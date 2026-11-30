@@ -1641,20 +1641,51 @@
       "availability_note": "Obtenible de forma repetible en Teselia (nubes de polvo, Galería Unión u otros métodos).",
       "locations": [
         {
-          "area": "Cueva Electrorroca",
-          "detail": "Objeto en el suelo en el interior de la cueva."
+          "area": "Cueva Electrorroca / Ciudad Mayólica",
+          "detail": "Objeto en el suelo en la Cueva Electrorroca y objeto oculto cerca del Centro Pokémon de Ciudad Mayólica (usar Zahorí)."
         },
         {
           "area": "Pokémon World Tournament / Metro Batalla",
           "detail": "Canjeable por 3 PB en los puestos de premios."
         },
         {
+          "area": "Ciudad Negra (Mercado)",
+          "detail": "A la venta por 10 000 ₽ de lunes a viernes en el Puesto 1 (1 unidad al día; requiere superar el Área 2 del Rascacielos Negro)."
+        },
+        {
           "area": "Nubes de polvo",
-          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia."
+          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia (Cueva Electrorroca, Túnel Yakón, Monte Tuerca, Calle Victoria, Boquete Gigante, etc.)."
         },
         {
           "area": "Galería Unión (Tienda de Antigüedades)",
-          "detail": "Obtenible aleatoriamente abriendo rocas y cajas en la Tienda de Antigüedades."
+          "detail": "Obtenible aleatoriamente abriendo piedras polvorientas en la Tienda de Antigüedades."
+        },
+        {
+          "area": "Claros Ocultos (0,25% oculto)",
+          "detail": "Aparece aleatoriamente como objeto oculto (usar Zahorí), p. ej. en el Claro Oculto de la Ruta 2 y 15 claros más.",
+          "extra_label": "Ver las 16 zonas posibles",
+          "extra_areas": [
+            "Ruta 2",
+            "Ruta 3 (hierba oscura)",
+            "Ruta 5",
+            "Ruta 6 (junto al Criador)",
+            "Ruta 7",
+            "Ruta 9",
+            "Ruta 13 (suroeste, tras 2 árboles de Corte)",
+            "Ruta 18",
+            "Ruta 22",
+            "Ruta 23",
+            "Rancho Ocre",
+            "Bosque Azulejo (exterior)",
+            "Bosque Azulejo (interior)",
+            "Bosque de los Perdidos",
+            "Santuario Abundancia (junto al Joven)",
+            "Boquete Gigante"
+          ]
+        },
+        {
+          "area": "Festival Nexo (Zona Nexo)",
+          "detail": "En las Misiones Festival del Nexárbol (C-Gear → Zona Nexo), como «¡Disfruta de las rebajas!» o «¡Menuda compra!»."
         }
       ],
       "category": "stone"
@@ -2001,20 +2032,26 @@
       "availability_note": "Obtenible de forma repetible en Teselia (nubes de polvo, Galería Unión u otros métodos).",
       "locations": [
         {
-          "area": "Bosque Azulejo",
-          "detail": "Objeto en el suelo en la zona interior del bosque."
-        },
-        {
-          "area": "Monte Tuerca",
-          "detail": "Objeto en el suelo en el interior de la cueva (post-Liga)."
+          "area": "Ruta 6 / Boquete Gigante",
+          "detail": "Objeto en el suelo en la Ruta 6 y en la zona exterior/interior del Boquete Gigante."
         },
         {
           "area": "Nubes de polvo",
-          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas (Cueva Electrorroca, Túnel Yakón, Montaña Reversia, Monte Tuerca, Calle Victoria, etc.)."
+          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia (Cueva Electrorroca, Túnel Yakón, Monte Tuerca, Calle Victoria, Boquete Gigante, etc.)."
         },
         {
           "area": "Galería Unión (Tienda de Antigüedades)",
-          "detail": "Obtenible aleatoriamente abriendo rocas y cajas en la Tienda de Antigüedades."
+          "detail": "Obtenible aleatoriamente abriendo piedras polvorientas en la Tienda de Antigüedades."
+        },
+        {
+          "area": "Claros Ocultos (0,25% oculto)",
+          "detail": "Aparece aleatoriamente como objeto oculto (usar Zahorí), p. ej. en el Claro Oculto de la Ruta 6 (entrada Cueva Loza) y 2 claros más.",
+          "extra_label": "Ver las 3 zonas posibles",
+          "extra_areas": [
+            "Ruta 6 (entrada de Cueva Loza)",
+            "Ruta 13 (sobre las escaleras junto al Boquete Gigante)",
+            "Santuario Abundancia (a la derecha del santuario)"
+          ]
         },
         {
           "area": "Pokémon salvajes",
@@ -2230,20 +2267,26 @@
       "availability_note": "Obtenible de forma repetible en Teselia (nubes de polvo, Galería Unión u otros métodos).",
       "locations": [
         {
-          "area": "Bosque Azulejo",
-          "detail": "Objeto en el suelo en la zona interior del bosque."
-        },
-        {
-          "area": "Monte Tuerca",
-          "detail": "Objeto en el suelo en el interior de la cueva (post-Liga)."
+          "area": "Ruta 6 / Boquete Gigante",
+          "detail": "Objeto en el suelo en la Ruta 6 y en la zona exterior/interior del Boquete Gigante."
         },
         {
           "area": "Nubes de polvo",
-          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas (Cueva Electrorroca, Túnel Yakón, Montaña Reversia, Monte Tuerca, Calle Victoria, etc.)."
+          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia (Cueva Electrorroca, Túnel Yakón, Monte Tuerca, Calle Victoria, Boquete Gigante, etc.)."
         },
         {
           "area": "Galería Unión (Tienda de Antigüedades)",
-          "detail": "Obtenible aleatoriamente abriendo rocas y cajas en la Tienda de Antigüedades."
+          "detail": "Obtenible aleatoriamente abriendo piedras polvorientas en la Tienda de Antigüedades."
+        },
+        {
+          "area": "Claros Ocultos (0,25% oculto)",
+          "detail": "Aparece aleatoriamente como objeto oculto (usar Zahorí), p. ej. en el Claro Oculto de la Ruta 6 (entrada Cueva Loza) y 2 claros más.",
+          "extra_label": "Ver las 3 zonas posibles",
+          "extra_areas": [
+            "Ruta 6 (entrada de Cueva Loza)",
+            "Ruta 13 (sobre las escaleras junto al Boquete Gigante)",
+            "Santuario Abundancia (a la derecha del santuario)"
+          ]
         },
         {
           "area": "Pokémon salvajes",
@@ -2429,20 +2472,26 @@
       "availability_note": "Obtenible de forma repetible en Teselia (nubes de polvo, Galería Unión u otros métodos).",
       "locations": [
         {
-          "area": "Bosque Azulejo",
-          "detail": "Objeto en el suelo en la zona interior del bosque."
-        },
-        {
-          "area": "Monte Tuerca",
-          "detail": "Objeto en el suelo en el interior de la cueva (post-Liga)."
+          "area": "Ruta 6 / Boquete Gigante",
+          "detail": "Objeto en el suelo en la Ruta 6 y en la zona exterior/interior del Boquete Gigante."
         },
         {
           "area": "Nubes de polvo",
-          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas (Cueva Electrorroca, Túnel Yakón, Montaña Reversia, Monte Tuerca, Calle Victoria, etc.)."
+          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia (Cueva Electrorroca, Túnel Yakón, Monte Tuerca, Calle Victoria, Boquete Gigante, etc.)."
         },
         {
           "area": "Galería Unión (Tienda de Antigüedades)",
-          "detail": "Obtenible aleatoriamente abriendo rocas y cajas en la Tienda de Antigüedades."
+          "detail": "Obtenible aleatoriamente abriendo piedras polvorientas en la Tienda de Antigüedades."
+        },
+        {
+          "area": "Claros Ocultos (0,25% oculto)",
+          "detail": "Aparece aleatoriamente como objeto oculto (usar Zahorí), p. ej. en el Claro Oculto de la Ruta 6 (entrada Cueva Loza) y 2 claros más.",
+          "extra_label": "Ver las 3 zonas posibles",
+          "extra_areas": [
+            "Ruta 6 (entrada de Cueva Loza)",
+            "Ruta 13 (sobre las escaleras junto al Boquete Gigante)",
+            "Santuario Abundancia (a la derecha del santuario)"
+          ]
         },
         {
           "area": "Pokémon salvajes",
@@ -2605,20 +2654,51 @@
       "availability_note": "Obtenible de forma repetible en Teselia (nubes de polvo, Galería Unión u otros métodos).",
       "locations": [
         {
-          "area": "Zona Desierto",
-          "detail": "Objeto en el suelo en la zona noroeste del desierto."
+          "area": "Zona Desierto / Pueblo Chamota",
+          "detail": "Objeto en el suelo en el noroeste de la Zona Desierto y en Pueblo Chamota."
         },
         {
           "area": "Pokémon World Tournament / Metro Batalla",
           "detail": "Canjeable por 3 PB en los puestos de premios."
         },
         {
+          "area": "Ciudad Negra (Mercado)",
+          "detail": "A la venta por 20 000 ₽ de lunes a viernes en el Puesto 2 (1 unidad al día; requiere superar el Área 5 del Rascacielos Negro)."
+        },
+        {
           "area": "Nubes de polvo",
-          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia."
+          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia (Cueva Electrorroca, Túnel Yakón, Monte Tuerca, Calle Victoria, Boquete Gigante, etc.)."
         },
         {
           "area": "Galería Unión (Tienda de Antigüedades)",
-          "detail": "Obtenible aleatoriamente abriendo rocas y cajas en la Tienda de Antigüedades."
+          "detail": "Obtenible aleatoriamente abriendo piedras polvorientas en la Tienda de Antigüedades."
+        },
+        {
+          "area": "Claros Ocultos (0,25% oculto)",
+          "detail": "Aparece aleatoriamente como objeto oculto (usar Zahorí), p. ej. en el Claro Oculto de la Ruta 2 y 15 claros más.",
+          "extra_label": "Ver las 16 zonas posibles",
+          "extra_areas": [
+            "Ruta 2",
+            "Ruta 3 (hierba oscura)",
+            "Ruta 5",
+            "Ruta 6 (junto al Criador)",
+            "Ruta 7",
+            "Ruta 9",
+            "Ruta 13 (suroeste, tras 2 árboles de Corte)",
+            "Ruta 18",
+            "Ruta 22",
+            "Ruta 23",
+            "Rancho Ocre",
+            "Bosque Azulejo (exterior)",
+            "Bosque Azulejo (interior)",
+            "Bosque de los Perdidos",
+            "Santuario Abundancia (junto al Joven)",
+            "Boquete Gigante"
+          ]
+        },
+        {
+          "area": "Festival Nexo (Zona Nexo)",
+          "detail": "En las Misiones Festival del Nexárbol (C-Gear → Zona Nexo), como «¡Busca los minerales misteriosos!» (10% en cuevas, Negro 2), «¡Disfruta de las rebajas!» o «¡Menuda compra!»."
         }
       ],
       "category": "stone"
@@ -2785,20 +2865,26 @@
       "availability_note": "Obtenible de forma repetible en Teselia (nubes de polvo, Galería Unión u otros métodos).",
       "locations": [
         {
-          "area": "Bosque Azulejo",
-          "detail": "Objeto en el suelo en la zona interior del bosque."
-        },
-        {
-          "area": "Monte Tuerca",
-          "detail": "Objeto en el suelo en el interior de la cueva (post-Liga)."
+          "area": "Ruta 6 / Boquete Gigante",
+          "detail": "Objeto en el suelo en la Ruta 6 y en la zona exterior/interior del Boquete Gigante."
         },
         {
           "area": "Nubes de polvo",
-          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas (Cueva Electrorroca, Túnel Yakón, Montaña Reversia, Monte Tuerca, Calle Victoria, etc.)."
+          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia (Cueva Electrorroca, Túnel Yakón, Monte Tuerca, Calle Victoria, Boquete Gigante, etc.)."
         },
         {
           "area": "Galería Unión (Tienda de Antigüedades)",
-          "detail": "Obtenible aleatoriamente abriendo rocas y cajas en la Tienda de Antigüedades."
+          "detail": "Obtenible aleatoriamente abriendo piedras polvorientas en la Tienda de Antigüedades."
+        },
+        {
+          "area": "Claros Ocultos (0,25% oculto)",
+          "detail": "Aparece aleatoriamente como objeto oculto (usar Zahorí), p. ej. en el Claro Oculto de la Ruta 6 (entrada Cueva Loza) y 2 claros más.",
+          "extra_label": "Ver las 3 zonas posibles",
+          "extra_areas": [
+            "Ruta 6 (entrada de Cueva Loza)",
+            "Ruta 13 (sobre las escaleras junto al Boquete Gigante)",
+            "Santuario Abundancia (a la derecha del santuario)"
+          ]
         },
         {
           "area": "Pokémon salvajes",
@@ -3158,20 +3244,51 @@
       "availability_note": "Obtenible de forma repetible en Teselia (nubes de polvo, Galería Unión u otros métodos).",
       "locations": [
         {
-          "area": "Ruta 6 / Bosque de los Perdidos",
-          "detail": "Objeto en el suelo en la Ruta 6 (requiere Surf) y en el Bosque de los Perdidos."
+          "area": "Ruta 7 / Bosque de los Perdidos",
+          "detail": "Objeto en el suelo en la Ruta 7 (requiere Surf) y en el Bosque de los Perdidos."
         },
         {
           "area": "Pokémon World Tournament / Metro Batalla",
           "detail": "Canjeable por 3 PB en los puestos de premios."
         },
         {
+          "area": "Bosque Blanco (Sistema de Claves)",
+          "detail": "A la venta por 1 000 ₽ de lunes a viernes en el Puesto 1 (1 unidad al día; requiere desbloquear el Bosque Blanco con la Llave Caverna de Blanco 2 y superar el Área 2)."
+        },
+        {
           "area": "Nubes de polvo",
-          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia."
+          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia (Cueva Electrorroca, Túnel Yakón, Monte Tuerca, Calle Victoria, Boquete Gigante, etc.)."
         },
         {
           "area": "Galería Unión (Tienda de Antigüedades)",
-          "detail": "Obtenible aleatoriamente abriendo rocas y cajas en la Tienda de Antigüedades."
+          "detail": "Obtenible aleatoriamente abriendo piedras polvorientas en la Tienda de Antigüedades."
+        },
+        {
+          "area": "Claros Ocultos (0,25% oculto)",
+          "detail": "Aparece aleatoriamente como objeto oculto (usar Zahorí), p. ej. en el Claro Oculto de la Ruta 2 y 15 claros más.",
+          "extra_label": "Ver las 16 zonas posibles",
+          "extra_areas": [
+            "Ruta 2",
+            "Ruta 3 (hierba oscura)",
+            "Ruta 5",
+            "Ruta 6 (junto al Criador)",
+            "Ruta 7",
+            "Ruta 9",
+            "Ruta 13 (suroeste, tras 2 árboles de Corte)",
+            "Ruta 18",
+            "Ruta 22",
+            "Ruta 23",
+            "Rancho Ocre",
+            "Bosque Azulejo (exterior)",
+            "Bosque Azulejo (interior)",
+            "Bosque de los Perdidos",
+            "Santuario Abundancia (junto al Joven)",
+            "Boquete Gigante"
+          ]
+        },
+        {
+          "area": "Festival Nexo (Zona Nexo)",
+          "detail": "En las Misiones Festival del Nexárbol (C-Gear → Zona Nexo), como «¡Disfruta de las rebajas!» o «¡Menuda compra!»."
         }
       ],
       "category": "stone"
@@ -4121,20 +4238,51 @@
       "availability_note": "Obtenible de forma repetible en Teselia (nubes de polvo, Galería Unión u otros métodos).",
       "locations": [
         {
-          "area": "Zona Desierto",
-          "detail": "Objeto en el suelo en la zona noroeste del desierto."
+          "area": "Zona Desierto / Pueblo Chamota",
+          "detail": "Objeto en el suelo en el noroeste de la Zona Desierto y en Pueblo Chamota."
         },
         {
           "area": "Pokémon World Tournament / Metro Batalla",
           "detail": "Canjeable por 3 PB en los puestos de premios."
         },
         {
+          "area": "Ciudad Negra (Mercado)",
+          "detail": "A la venta por 20 000 ₽ de lunes a viernes en el Puesto 2 (1 unidad al día; requiere superar el Área 5 del Rascacielos Negro)."
+        },
+        {
           "area": "Nubes de polvo",
-          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia."
+          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia (Cueva Electrorroca, Túnel Yakón, Monte Tuerca, Calle Victoria, Boquete Gigante, etc.)."
         },
         {
           "area": "Galería Unión (Tienda de Antigüedades)",
-          "detail": "Obtenible aleatoriamente abriendo rocas y cajas en la Tienda de Antigüedades."
+          "detail": "Obtenible aleatoriamente abriendo piedras polvorientas en la Tienda de Antigüedades."
+        },
+        {
+          "area": "Claros Ocultos (0,25% oculto)",
+          "detail": "Aparece aleatoriamente como objeto oculto (usar Zahorí), p. ej. en el Claro Oculto de la Ruta 2 y 15 claros más.",
+          "extra_label": "Ver las 16 zonas posibles",
+          "extra_areas": [
+            "Ruta 2",
+            "Ruta 3 (hierba oscura)",
+            "Ruta 5",
+            "Ruta 6 (junto al Criador)",
+            "Ruta 7",
+            "Ruta 9",
+            "Ruta 13 (suroeste, tras 2 árboles de Corte)",
+            "Ruta 18",
+            "Ruta 22",
+            "Ruta 23",
+            "Rancho Ocre",
+            "Bosque Azulejo (exterior)",
+            "Bosque Azulejo (interior)",
+            "Bosque de los Perdidos",
+            "Santuario Abundancia (junto al Joven)",
+            "Boquete Gigante"
+          ]
+        },
+        {
+          "area": "Festival Nexo (Zona Nexo)",
+          "detail": "En las Misiones Festival del Nexárbol (C-Gear → Zona Nexo), como «¡Busca los minerales misteriosos!» (10% en cuevas, Negro 2), «¡Disfruta de las rebajas!» o «¡Menuda compra!»."
         }
       ],
       "category": "stone"
@@ -4462,20 +4610,55 @@
       "availability_note": "Obtenible de forma repetible en Teselia (nubes de polvo, Galería Unión u otros métodos).",
       "locations": [
         {
-          "area": "Ruta 19 / Ciudad Engobe",
+          "area": "Ruta 19",
           "detail": "Objeto en el suelo accesible haciendo Surf desde la Ruta 19."
+        },
+        {
+          "area": "Túnel Yakón",
+          "detail": "Objeto oculto en una roca al suroeste del estanque en la 2.ª sala (usar Zahorí)."
         },
         {
           "area": "Pokémon World Tournament / Metro Batalla",
           "detail": "Canjeable por 3 PB en los puestos de premios."
         },
         {
+          "area": "Bosque Blanco (Sistema de Claves)",
+          "detail": "A la venta por 2 000 ₽ de lunes a viernes en el Puesto 2 (1 unidad al día; requiere desbloquear el Bosque Blanco con la Llave Caverna de Blanco 2 y superar el Área 5)."
+        },
+        {
           "area": "Nubes de polvo",
-          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia."
+          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia (Cueva Electrorroca, Túnel Yakón, Monte Tuerca, Calle Victoria, Boquete Gigante, etc.)."
         },
         {
           "area": "Galería Unión (Tienda de Antigüedades)",
-          "detail": "Obtenible aleatoriamente abriendo rocas y cajas en la Tienda de Antigüedades."
+          "detail": "Obtenible aleatoriamente abriendo piedras polvorientas en la Tienda de Antigüedades."
+        },
+        {
+          "area": "Claros Ocultos (0,25% oculto)",
+          "detail": "Aparece aleatoriamente como objeto oculto (usar Zahorí), p. ej. en el Claro Oculto de la Ruta 2 y 15 claros más.",
+          "extra_label": "Ver las 16 zonas posibles",
+          "extra_areas": [
+            "Ruta 2",
+            "Ruta 3 (hierba oscura)",
+            "Ruta 5",
+            "Ruta 6 (junto al Criador)",
+            "Ruta 7",
+            "Ruta 9",
+            "Ruta 13 (suroeste, tras 2 árboles de Corte)",
+            "Ruta 18",
+            "Ruta 22",
+            "Ruta 23",
+            "Rancho Ocre",
+            "Bosque Azulejo (exterior)",
+            "Bosque Azulejo (interior)",
+            "Bosque de los Perdidos",
+            "Santuario Abundancia (junto al Joven)",
+            "Boquete Gigante"
+          ]
+        },
+        {
+          "area": "Festival Nexo (Zona Nexo)",
+          "detail": "En las Misiones Festival del Nexárbol (C-Gear → Zona Nexo), como «¡Busca los minerales misteriosos!» (10% en cuevas, Negro 2), «¡Disfruta de las rebajas!» o «¡Menuda compra!»."
         }
       ],
       "category": "stone"
@@ -5044,20 +5227,51 @@
       "availability_note": "Obtenible de forma repetible en Teselia (nubes de polvo, Galería Unión u otros métodos).",
       "locations": [
         {
-          "area": "Ruta 6 / Bosque de los Perdidos",
-          "detail": "Objeto en el suelo en la Ruta 6 (requiere Surf) y en el Bosque de los Perdidos."
+          "area": "Ruta 7 / Bosque de los Perdidos",
+          "detail": "Objeto en el suelo en la Ruta 7 (requiere Surf) y en el Bosque de los Perdidos."
         },
         {
           "area": "Pokémon World Tournament / Metro Batalla",
           "detail": "Canjeable por 3 PB en los puestos de premios."
         },
         {
+          "area": "Bosque Blanco (Sistema de Claves)",
+          "detail": "A la venta por 1 000 ₽ de lunes a viernes en el Puesto 1 (1 unidad al día; requiere desbloquear el Bosque Blanco con la Llave Caverna de Blanco 2 y superar el Área 2)."
+        },
+        {
           "area": "Nubes de polvo",
-          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia."
+          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia (Cueva Electrorroca, Túnel Yakón, Monte Tuerca, Calle Victoria, Boquete Gigante, etc.)."
         },
         {
           "area": "Galería Unión (Tienda de Antigüedades)",
-          "detail": "Obtenible aleatoriamente abriendo rocas y cajas en la Tienda de Antigüedades."
+          "detail": "Obtenible aleatoriamente abriendo piedras polvorientas en la Tienda de Antigüedades."
+        },
+        {
+          "area": "Claros Ocultos (0,25% oculto)",
+          "detail": "Aparece aleatoriamente como objeto oculto (usar Zahorí), p. ej. en el Claro Oculto de la Ruta 2 y 15 claros más.",
+          "extra_label": "Ver las 16 zonas posibles",
+          "extra_areas": [
+            "Ruta 2",
+            "Ruta 3 (hierba oscura)",
+            "Ruta 5",
+            "Ruta 6 (junto al Criador)",
+            "Ruta 7",
+            "Ruta 9",
+            "Ruta 13 (suroeste, tras 2 árboles de Corte)",
+            "Ruta 18",
+            "Ruta 22",
+            "Ruta 23",
+            "Rancho Ocre",
+            "Bosque Azulejo (exterior)",
+            "Bosque Azulejo (interior)",
+            "Bosque de los Perdidos",
+            "Santuario Abundancia (junto al Joven)",
+            "Boquete Gigante"
+          ]
+        },
+        {
+          "area": "Festival Nexo (Zona Nexo)",
+          "detail": "En las Misiones Festival del Nexárbol (C-Gear → Zona Nexo), como «¡Disfruta de las rebajas!» o «¡Menuda compra!»."
         }
       ],
       "category": "stone"
@@ -6382,20 +6596,55 @@
       "availability_note": "Obtenible de forma repetible en Teselia (nubes de polvo, Galería Unión u otros métodos).",
       "locations": [
         {
-          "area": "Ruta 19 / Ciudad Engobe",
+          "area": "Ruta 19",
           "detail": "Objeto en el suelo accesible haciendo Surf desde la Ruta 19."
+        },
+        {
+          "area": "Túnel Yakón",
+          "detail": "Objeto oculto en una roca al suroeste del estanque en la 2.ª sala (usar Zahorí)."
         },
         {
           "area": "Pokémon World Tournament / Metro Batalla",
           "detail": "Canjeable por 3 PB en los puestos de premios."
         },
         {
+          "area": "Bosque Blanco (Sistema de Claves)",
+          "detail": "A la venta por 2 000 ₽ de lunes a viernes en el Puesto 2 (1 unidad al día; requiere desbloquear el Bosque Blanco con la Llave Caverna de Blanco 2 y superar el Área 5)."
+        },
+        {
           "area": "Nubes de polvo",
-          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia."
+          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia (Cueva Electrorroca, Túnel Yakón, Monte Tuerca, Calle Victoria, Boquete Gigante, etc.)."
         },
         {
           "area": "Galería Unión (Tienda de Antigüedades)",
-          "detail": "Obtenible aleatoriamente abriendo rocas y cajas en la Tienda de Antigüedades."
+          "detail": "Obtenible aleatoriamente abriendo piedras polvorientas en la Tienda de Antigüedades."
+        },
+        {
+          "area": "Claros Ocultos (0,25% oculto)",
+          "detail": "Aparece aleatoriamente como objeto oculto (usar Zahorí), p. ej. en el Claro Oculto de la Ruta 2 y 15 claros más.",
+          "extra_label": "Ver las 16 zonas posibles",
+          "extra_areas": [
+            "Ruta 2",
+            "Ruta 3 (hierba oscura)",
+            "Ruta 5",
+            "Ruta 6 (junto al Criador)",
+            "Ruta 7",
+            "Ruta 9",
+            "Ruta 13 (suroeste, tras 2 árboles de Corte)",
+            "Ruta 18",
+            "Ruta 22",
+            "Ruta 23",
+            "Rancho Ocre",
+            "Bosque Azulejo (exterior)",
+            "Bosque Azulejo (interior)",
+            "Bosque de los Perdidos",
+            "Santuario Abundancia (junto al Joven)",
+            "Boquete Gigante"
+          ]
+        },
+        {
+          "area": "Festival Nexo (Zona Nexo)",
+          "detail": "En las Misiones Festival del Nexárbol (C-Gear → Zona Nexo), como «¡Busca los minerales misteriosos!» (10% en cuevas, Negro 2), «¡Disfruta de las rebajas!» o «¡Menuda compra!»."
         }
       ],
       "category": "stone"
@@ -7209,20 +7458,51 @@
       "availability_note": "Obtenible de forma repetible en Teselia (nubes de polvo, Galería Unión u otros métodos).",
       "locations": [
         {
-          "area": "Ruta 6 / Bosque de los Perdidos",
-          "detail": "Objeto en el suelo en la Ruta 6 (requiere Surf) y en el Bosque de los Perdidos."
+          "area": "Ruta 7 / Bosque de los Perdidos",
+          "detail": "Objeto en el suelo en la Ruta 7 (requiere Surf) y en el Bosque de los Perdidos."
         },
         {
           "area": "Pokémon World Tournament / Metro Batalla",
           "detail": "Canjeable por 3 PB en los puestos de premios."
         },
         {
+          "area": "Bosque Blanco (Sistema de Claves)",
+          "detail": "A la venta por 1 000 ₽ de lunes a viernes en el Puesto 1 (1 unidad al día; requiere desbloquear el Bosque Blanco con la Llave Caverna de Blanco 2 y superar el Área 2)."
+        },
+        {
           "area": "Nubes de polvo",
-          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia."
+          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia (Cueva Electrorroca, Túnel Yakón, Monte Tuerca, Calle Victoria, Boquete Gigante, etc.)."
         },
         {
           "area": "Galería Unión (Tienda de Antigüedades)",
-          "detail": "Obtenible aleatoriamente abriendo rocas y cajas en la Tienda de Antigüedades."
+          "detail": "Obtenible aleatoriamente abriendo piedras polvorientas en la Tienda de Antigüedades."
+        },
+        {
+          "area": "Claros Ocultos (0,25% oculto)",
+          "detail": "Aparece aleatoriamente como objeto oculto (usar Zahorí), p. ej. en el Claro Oculto de la Ruta 2 y 15 claros más.",
+          "extra_label": "Ver las 16 zonas posibles",
+          "extra_areas": [
+            "Ruta 2",
+            "Ruta 3 (hierba oscura)",
+            "Ruta 5",
+            "Ruta 6 (junto al Criador)",
+            "Ruta 7",
+            "Ruta 9",
+            "Ruta 13 (suroeste, tras 2 árboles de Corte)",
+            "Ruta 18",
+            "Ruta 22",
+            "Ruta 23",
+            "Rancho Ocre",
+            "Bosque Azulejo (exterior)",
+            "Bosque Azulejo (interior)",
+            "Bosque de los Perdidos",
+            "Santuario Abundancia (junto al Joven)",
+            "Boquete Gigante"
+          ]
+        },
+        {
+          "area": "Festival Nexo (Zona Nexo)",
+          "detail": "En las Misiones Festival del Nexárbol (C-Gear → Zona Nexo), como «¡Disfruta de las rebajas!» o «¡Menuda compra!»."
         }
       ],
       "category": "stone"
@@ -7854,19 +8134,19 @@
       "description_es": "Curiosa piedra que hace evolucionar a Happiny al subir de nivel durante el día. Es redonda como un huevo.",
       "is_purchasable": false,
       "price": null,
-      "availability_note": "Obtenible de forma repetible en Teselia (nubes de polvo, Galería Unión u otros métodos).",
+      "availability_note": "Obtenible de forma repetible en Teselia (nubes de polvo, Bosque Blanco o Festival Nexo).",
       "locations": [
         {
-          "area": "Túnel Yakón / Monte Tuerca",
-          "detail": "Objeto en el suelo en el Túnel Yakón y en el Monte Tuerca."
-        },
-        {
           "area": "Nubes de polvo",
-          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia."
+          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia (Cueva Electrorroca, Túnel Yakón, Monte Tuerca, Calle Victoria, Boquete Gigante, etc.)."
         },
         {
-          "area": "Galería Unión (Tienda de Antigüedades)",
-          "detail": "Obtenible aleatoriamente abriendo rocas y cajas en la Tienda de Antigüedades."
+          "area": "Bosque Blanco (Sistema de Claves)",
+          "detail": "A la venta por 6 000 ₽ de lunes a viernes en el Puesto 4 (1 unidad al día; requiere desbloquear el Bosque Blanco con la Llave Caverna de Blanco 2 y superar el Área 10)."
+        },
+        {
+          "area": "Festival Nexo (Zona Nexo)",
+          "detail": "Recompensa o canje en la Misión Festival «¡Intercambiando, que es gerundio!» (C-Gear → Zona Nexo, post-Liga)."
         }
       ],
       "category": "stone"
@@ -8502,20 +8782,55 @@
       "availability_note": "Obtenible de forma repetible en Teselia (nubes de polvo, Galería Unión u otros métodos).",
       "locations": [
         {
-          "area": "Ruta 19 / Ciudad Engobe",
+          "area": "Ruta 19",
           "detail": "Objeto en el suelo accesible haciendo Surf desde la Ruta 19."
+        },
+        {
+          "area": "Túnel Yakón",
+          "detail": "Objeto oculto en una roca al suroeste del estanque en la 2.ª sala (usar Zahorí)."
         },
         {
           "area": "Pokémon World Tournament / Metro Batalla",
           "detail": "Canjeable por 3 PB en los puestos de premios."
         },
         {
+          "area": "Bosque Blanco (Sistema de Claves)",
+          "detail": "A la venta por 2 000 ₽ de lunes a viernes en el Puesto 2 (1 unidad al día; requiere desbloquear el Bosque Blanco con la Llave Caverna de Blanco 2 y superar el Área 5)."
+        },
+        {
           "area": "Nubes de polvo",
-          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia."
+          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia (Cueva Electrorroca, Túnel Yakón, Monte Tuerca, Calle Victoria, Boquete Gigante, etc.)."
         },
         {
           "area": "Galería Unión (Tienda de Antigüedades)",
-          "detail": "Obtenible aleatoriamente abriendo rocas y cajas en la Tienda de Antigüedades."
+          "detail": "Obtenible aleatoriamente abriendo piedras polvorientas en la Tienda de Antigüedades."
+        },
+        {
+          "area": "Claros Ocultos (0,25% oculto)",
+          "detail": "Aparece aleatoriamente como objeto oculto (usar Zahorí), p. ej. en el Claro Oculto de la Ruta 2 y 15 claros más.",
+          "extra_label": "Ver las 16 zonas posibles",
+          "extra_areas": [
+            "Ruta 2",
+            "Ruta 3 (hierba oscura)",
+            "Ruta 5",
+            "Ruta 6 (junto al Criador)",
+            "Ruta 7",
+            "Ruta 9",
+            "Ruta 13 (suroeste, tras 2 árboles de Corte)",
+            "Ruta 18",
+            "Ruta 22",
+            "Ruta 23",
+            "Rancho Ocre",
+            "Bosque Azulejo (exterior)",
+            "Bosque Azulejo (interior)",
+            "Bosque de los Perdidos",
+            "Santuario Abundancia (junto al Joven)",
+            "Boquete Gigante"
+          ]
+        },
+        {
+          "area": "Festival Nexo (Zona Nexo)",
+          "detail": "En las Misiones Festival del Nexárbol (C-Gear → Zona Nexo), como «¡Busca los minerales misteriosos!» (10% en cuevas, Negro 2), «¡Disfruta de las rebajas!» o «¡Menuda compra!»."
         }
       ],
       "category": "stone"
@@ -9370,20 +9685,55 @@
       "availability_note": "Obtenible de forma repetible en Teselia (nubes de polvo, Galería Unión u otros métodos).",
       "locations": [
         {
-          "area": "Ruta 19 / Ciudad Engobe",
+          "area": "Ruta 19",
           "detail": "Objeto en el suelo accesible haciendo Surf desde la Ruta 19."
+        },
+        {
+          "area": "Túnel Yakón",
+          "detail": "Objeto oculto en una roca al suroeste del estanque en la 2.ª sala (usar Zahorí)."
         },
         {
           "area": "Pokémon World Tournament / Metro Batalla",
           "detail": "Canjeable por 3 PB en los puestos de premios."
         },
         {
+          "area": "Bosque Blanco (Sistema de Claves)",
+          "detail": "A la venta por 2 000 ₽ de lunes a viernes en el Puesto 2 (1 unidad al día; requiere desbloquear el Bosque Blanco con la Llave Caverna de Blanco 2 y superar el Área 5)."
+        },
+        {
           "area": "Nubes de polvo",
-          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia."
+          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia (Cueva Electrorroca, Túnel Yakón, Monte Tuerca, Calle Victoria, Boquete Gigante, etc.)."
         },
         {
           "area": "Galería Unión (Tienda de Antigüedades)",
-          "detail": "Obtenible aleatoriamente abriendo rocas y cajas en la Tienda de Antigüedades."
+          "detail": "Obtenible aleatoriamente abriendo piedras polvorientas en la Tienda de Antigüedades."
+        },
+        {
+          "area": "Claros Ocultos (0,25% oculto)",
+          "detail": "Aparece aleatoriamente como objeto oculto (usar Zahorí), p. ej. en el Claro Oculto de la Ruta 2 y 15 claros más.",
+          "extra_label": "Ver las 16 zonas posibles",
+          "extra_areas": [
+            "Ruta 2",
+            "Ruta 3 (hierba oscura)",
+            "Ruta 5",
+            "Ruta 6 (junto al Criador)",
+            "Ruta 7",
+            "Ruta 9",
+            "Ruta 13 (suroeste, tras 2 árboles de Corte)",
+            "Ruta 18",
+            "Ruta 22",
+            "Ruta 23",
+            "Rancho Ocre",
+            "Bosque Azulejo (exterior)",
+            "Bosque Azulejo (interior)",
+            "Bosque de los Perdidos",
+            "Santuario Abundancia (junto al Joven)",
+            "Boquete Gigante"
+          ]
+        },
+        {
+          "area": "Festival Nexo (Zona Nexo)",
+          "detail": "En las Misiones Festival del Nexárbol (C-Gear → Zona Nexo), como «¡Busca los minerales misteriosos!» (10% en cuevas, Negro 2), «¡Disfruta de las rebajas!» o «¡Menuda compra!»."
         }
       ],
       "category": "stone"
@@ -9461,20 +9811,51 @@
       "availability_note": "Obtenible de forma repetible en Teselia (nubes de polvo, Galería Unión u otros métodos).",
       "locations": [
         {
-          "area": "Cueva Electrorroca",
-          "detail": "Objeto en el suelo en el interior de la cueva."
+          "area": "Cueva Electrorroca / Ciudad Mayólica",
+          "detail": "Objeto en el suelo en la Cueva Electrorroca y objeto oculto cerca del Centro Pokémon de Ciudad Mayólica (usar Zahorí)."
         },
         {
           "area": "Pokémon World Tournament / Metro Batalla",
           "detail": "Canjeable por 3 PB en los puestos de premios."
         },
         {
+          "area": "Ciudad Negra (Mercado)",
+          "detail": "A la venta por 10 000 ₽ de lunes a viernes en el Puesto 1 (1 unidad al día; requiere superar el Área 2 del Rascacielos Negro)."
+        },
+        {
           "area": "Nubes de polvo",
-          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia."
+          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia (Cueva Electrorroca, Túnel Yakón, Monte Tuerca, Calle Victoria, Boquete Gigante, etc.)."
         },
         {
           "area": "Galería Unión (Tienda de Antigüedades)",
-          "detail": "Obtenible aleatoriamente abriendo rocas y cajas en la Tienda de Antigüedades."
+          "detail": "Obtenible aleatoriamente abriendo piedras polvorientas en la Tienda de Antigüedades."
+        },
+        {
+          "area": "Claros Ocultos (0,25% oculto)",
+          "detail": "Aparece aleatoriamente como objeto oculto (usar Zahorí), p. ej. en el Claro Oculto de la Ruta 2 y 15 claros más.",
+          "extra_label": "Ver las 16 zonas posibles",
+          "extra_areas": [
+            "Ruta 2",
+            "Ruta 3 (hierba oscura)",
+            "Ruta 5",
+            "Ruta 6 (junto al Criador)",
+            "Ruta 7",
+            "Ruta 9",
+            "Ruta 13 (suroeste, tras 2 árboles de Corte)",
+            "Ruta 18",
+            "Ruta 22",
+            "Ruta 23",
+            "Rancho Ocre",
+            "Bosque Azulejo (exterior)",
+            "Bosque Azulejo (interior)",
+            "Bosque de los Perdidos",
+            "Santuario Abundancia (junto al Joven)",
+            "Boquete Gigante"
+          ]
+        },
+        {
+          "area": "Festival Nexo (Zona Nexo)",
+          "detail": "En las Misiones Festival del Nexárbol (C-Gear → Zona Nexo), como «¡Disfruta de las rebajas!» o «¡Menuda compra!»."
         }
       ],
       "category": "stone"
@@ -9552,20 +9933,51 @@
       "availability_note": "Obtenible de forma repetible en Teselia (nubes de polvo, Galería Unión u otros métodos).",
       "locations": [
         {
-          "area": "Zona Desierto",
-          "detail": "Objeto en el suelo en la zona noroeste del desierto."
+          "area": "Zona Desierto / Pueblo Chamota",
+          "detail": "Objeto en el suelo en el noroeste de la Zona Desierto y en Pueblo Chamota."
         },
         {
           "area": "Pokémon World Tournament / Metro Batalla",
           "detail": "Canjeable por 3 PB en los puestos de premios."
         },
         {
+          "area": "Ciudad Negra (Mercado)",
+          "detail": "A la venta por 20 000 ₽ de lunes a viernes en el Puesto 2 (1 unidad al día; requiere superar el Área 5 del Rascacielos Negro)."
+        },
+        {
           "area": "Nubes de polvo",
-          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia."
+          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia (Cueva Electrorroca, Túnel Yakón, Monte Tuerca, Calle Victoria, Boquete Gigante, etc.)."
         },
         {
           "area": "Galería Unión (Tienda de Antigüedades)",
-          "detail": "Obtenible aleatoriamente abriendo rocas y cajas en la Tienda de Antigüedades."
+          "detail": "Obtenible aleatoriamente abriendo piedras polvorientas en la Tienda de Antigüedades."
+        },
+        {
+          "area": "Claros Ocultos (0,25% oculto)",
+          "detail": "Aparece aleatoriamente como objeto oculto (usar Zahorí), p. ej. en el Claro Oculto de la Ruta 2 y 15 claros más.",
+          "extra_label": "Ver las 16 zonas posibles",
+          "extra_areas": [
+            "Ruta 2",
+            "Ruta 3 (hierba oscura)",
+            "Ruta 5",
+            "Ruta 6 (junto al Criador)",
+            "Ruta 7",
+            "Ruta 9",
+            "Ruta 13 (suroeste, tras 2 árboles de Corte)",
+            "Ruta 18",
+            "Ruta 22",
+            "Ruta 23",
+            "Rancho Ocre",
+            "Bosque Azulejo (exterior)",
+            "Bosque Azulejo (interior)",
+            "Bosque de los Perdidos",
+            "Santuario Abundancia (junto al Joven)",
+            "Boquete Gigante"
+          ]
+        },
+        {
+          "area": "Festival Nexo (Zona Nexo)",
+          "detail": "En las Misiones Festival del Nexárbol (C-Gear → Zona Nexo), como «¡Busca los minerales misteriosos!» (10% en cuevas, Negro 2), «¡Disfruta de las rebajas!» o «¡Menuda compra!»."
         }
       ],
       "category": "stone"
@@ -12489,19 +12901,33 @@
       "locations": [
         {
           "area": "Ciudad Mayólica",
-          "detail": "Regalo de un NPC en una casa al noroeste de la ciudad."
+          "detail": "Regalo de un Entrenador Guay en el edificio al norte del Centro Pokémon."
         },
         {
-          "area": "Castillo Ancestral",
-          "detail": "Objeto en el suelo en la zona arenosa del interior."
+          "area": "Castillo Ancestral / Boquete Gigante / Bosque Azulejo",
+          "detail": "Objeto en el suelo en el Castillo Ancestral, Boquete Gigante y Bosque Azulejo."
         },
         {
           "area": "Nubes de polvo",
-          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia."
+          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia (Cueva Electrorroca, Túnel Yakón, Monte Tuerca, Calle Victoria, Boquete Gigante, etc.)."
         },
         {
           "area": "Galería Unión (Tienda de Antigüedades)",
-          "detail": "Obtenible aleatoriamente abriendo rocas y cajas en la Tienda de Antigüedades."
+          "detail": "Obtenible aleatoriamente abriendo piedras polvorientas en la Tienda de Antigüedades."
+        },
+        {
+          "area": "Claros Ocultos (0,25% oculto)",
+          "detail": "Aparece aleatoriamente como objeto oculto (usar Zahorí), p. ej. en el Claro Oculto de la Ruta 6 (entrada Cueva Loza) y 2 claros más.",
+          "extra_label": "Ver las 3 zonas posibles",
+          "extra_areas": [
+            "Ruta 6 (entrada de Cueva Loza)",
+            "Ruta 13 (sobre las escaleras junto al Boquete Gigante)",
+            "Santuario Abundancia (a la derecha del santuario)"
+          ]
+        },
+        {
+          "area": "Festival Nexo (Zona Nexo)",
+          "detail": "A la venta en la Misión Festival «Regateo sin concesiones» (C-Gear → Zona Nexo, post-Liga en Negro 2)."
         },
         {
           "area": "Pokémon salvajes",
@@ -12509,7 +12935,7 @@
         },
         {
           "area": "Habilidad Recogida",
-          "detail": "Puede recogerse tras combatir con un Pokémon con Recogida (Nv. 41–100)."
+          "detail": "Puede recogerse tras combatir con un Pokémon con Recogida (Nv. 31–100)."
         }
       ],
       "category": "stone"
@@ -12894,19 +13320,23 @@
       "description_es": "Curioso objeto con forma de corona que puede amedrentar al rival al atacar. Hace evolucionar a Slowpoke y Poliwhirl al ser intercambiados equipados con él.",
       "is_purchasable": false,
       "price": null,
-      "availability_note": "Obtenible en Teselia (Buscatesoros de la Ruta 13, Pokémon salvajes o ubicaciones fijas).",
+      "availability_note": "Obtenible en Teselia (Galería Unión, Ciudad Negra/Bosque Blanco, Pokémon salvajes o ubicaciones fijas).",
       "locations": [
         {
-          "area": "Ruta 13 (Buscatesoros)",
-          "detail": "El Buscatesoros entrega al azar un objeto evolutivo o tesoro al día."
+          "area": "Pueblo Arcilla / Ciudad Teja",
+          "detail": "Objeto en el suelo o entrega en Pueblo Arcilla y Ciudad Teja."
         },
         {
-          "area": "Pokémon World Tournament / Metro Batalla",
-          "detail": "Canjeable por 8 PB en los puestos de premios."
+          "area": "Galería Unión (Tienda de Antigüedades)",
+          "detail": "Obtenible aleatoriamente abriendo cajas en la Tienda de Antigüedades."
+        },
+        {
+          "area": "Bosque Blanco (Sistema de Claves)",
+          "detail": "A la venta por 6 000 ₽ sábados y domingos en el Puesto 4 (1 unidad al día; requiere desbloquear el Bosque Blanco con la Llave Caverna de Blanco 2 y superar el Área 10)."
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "5% de probabilidad de que Poliwhirl, Poliwrath o Hariyama salvajes la lleven equipada."
+          "detail": "5% de probabilidad de que Poliwhirl, Poliwrath, Politoed o Hariyama salvajes la lleven equipada."
         },
         {
           "area": "Habilidad Recogida",
@@ -13293,19 +13723,33 @@
       "locations": [
         {
           "area": "Ciudad Mayólica",
-          "detail": "Regalo de un NPC en una casa al noroeste de la ciudad."
+          "detail": "Regalo de un Entrenador Guay en el edificio al norte del Centro Pokémon."
         },
         {
-          "area": "Castillo Ancestral",
-          "detail": "Objeto en el suelo en la zona arenosa del interior."
+          "area": "Castillo Ancestral / Boquete Gigante / Bosque Azulejo",
+          "detail": "Objeto en el suelo en el Castillo Ancestral, Boquete Gigante y Bosque Azulejo."
         },
         {
           "area": "Nubes de polvo",
-          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia."
+          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia (Cueva Electrorroca, Túnel Yakón, Monte Tuerca, Calle Victoria, Boquete Gigante, etc.)."
         },
         {
           "area": "Galería Unión (Tienda de Antigüedades)",
-          "detail": "Obtenible aleatoriamente abriendo rocas y cajas en la Tienda de Antigüedades."
+          "detail": "Obtenible aleatoriamente abriendo piedras polvorientas en la Tienda de Antigüedades."
+        },
+        {
+          "area": "Claros Ocultos (0,25% oculto)",
+          "detail": "Aparece aleatoriamente como objeto oculto (usar Zahorí), p. ej. en el Claro Oculto de la Ruta 6 (entrada Cueva Loza) y 2 claros más.",
+          "extra_label": "Ver las 3 zonas posibles",
+          "extra_areas": [
+            "Ruta 6 (entrada de Cueva Loza)",
+            "Ruta 13 (sobre las escaleras junto al Boquete Gigante)",
+            "Santuario Abundancia (a la derecha del santuario)"
+          ]
+        },
+        {
+          "area": "Festival Nexo (Zona Nexo)",
+          "detail": "A la venta en la Misión Festival «Regateo sin concesiones» (C-Gear → Zona Nexo, post-Liga en Negro 2)."
         },
         {
           "area": "Pokémon salvajes",
@@ -13313,7 +13757,7 @@
         },
         {
           "area": "Habilidad Recogida",
-          "detail": "Puede recogerse tras combatir con un Pokémon con Recogida (Nv. 41–100)."
+          "detail": "Puede recogerse tras combatir con un Pokémon con Recogida (Nv. 31–100)."
         }
       ],
       "category": "stone"
@@ -13768,19 +14212,23 @@
       "description_es": "Curioso objeto con forma de corona que puede amedrentar al rival al atacar. Hace evolucionar a Slowpoke y Poliwhirl al ser intercambiados equipados con él.",
       "is_purchasable": false,
       "price": null,
-      "availability_note": "Obtenible en Teselia (Buscatesoros de la Ruta 13, Pokémon salvajes o ubicaciones fijas).",
+      "availability_note": "Obtenible en Teselia (Galería Unión, Ciudad Negra/Bosque Blanco, Pokémon salvajes o ubicaciones fijas).",
       "locations": [
         {
-          "area": "Ruta 13 (Buscatesoros)",
-          "detail": "El Buscatesoros entrega al azar un objeto evolutivo o tesoro al día."
+          "area": "Pueblo Arcilla / Ciudad Teja",
+          "detail": "Objeto en el suelo o entrega en Pueblo Arcilla y Ciudad Teja."
         },
         {
-          "area": "Pokémon World Tournament / Metro Batalla",
-          "detail": "Canjeable por 8 PB en los puestos de premios."
+          "area": "Galería Unión (Tienda de Antigüedades)",
+          "detail": "Obtenible aleatoriamente abriendo cajas en la Tienda de Antigüedades."
+        },
+        {
+          "area": "Bosque Blanco (Sistema de Claves)",
+          "detail": "A la venta por 6 000 ₽ sábados y domingos en el Puesto 4 (1 unidad al día; requiere desbloquear el Bosque Blanco con la Llave Caverna de Blanco 2 y superar el Área 10)."
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "5% de probabilidad de que Poliwhirl, Poliwrath o Hariyama salvajes la lleven equipada."
+          "detail": "5% de probabilidad de que Poliwhirl, Poliwrath, Politoed o Hariyama salvajes la lleven equipada."
         },
         {
           "area": "Habilidad Recogida",
@@ -14455,19 +14903,27 @@
       "description_es": "Película de acero especial que potencia los ataques de tipo Acero. Hace evolucionar a Onix y Scyther al ser intercambiados equipados con él.",
       "is_purchasable": false,
       "price": null,
-      "availability_note": "Obtenible en Teselia (Buscatesoros de la Ruta 13, Pokémon salvajes o ubicaciones fijas).",
+      "availability_note": "Obtenible en Teselia (Galería Unión, Ciudad Negra/Bosque Blanco, Pokémon salvajes o ubicaciones fijas).",
       "locations": [
         {
-          "area": "Túnel Yakón",
-          "detail": "Objeto en el suelo en los pasadizos subterráneos del túnel."
+          "area": "Cueva Electrorroca / Túnel Yakón",
+          "detail": "Objeto en el suelo en la Cueva Electrorroca y en la 3.ª sala del Túnel Yakón."
         },
         {
-          "area": "Ruta 13 (Buscatesoros)",
-          "detail": "El Buscatesoros puede entregarlo al azar una vez al día."
+          "area": "Ciudad Negra (Mercado)",
+          "detail": "A la venta por 20 000 ₽ sábados y domingos en el Puesto 2 (1 unidad al día; requiere superar el Área 5 del Rascacielos Negro)."
+        },
+        {
+          "area": "Galería Unión (Tienda de Antigüedades)",
+          "detail": "Obtenible aleatoriamente abriendo cajas en la Tienda de Antigüedades."
+        },
+        {
+          "area": "Festival Nexo (Zona Nexo)",
+          "detail": "Recompensa o canje en la Misión Festival «¡Intercambiando, que es gerundio!» (C-Gear → Zona Nexo, post-Liga)."
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "5% de probabilidad de que Magnemite (Polígono Hormigón), Magneton (Laboratorio P+P), Metang (Boquete Gigante), Bronzor o Bronzong (Santuario Abundancia) lo lleven equipado."
+          "detail": "5% de probabilidad de que Magnemite, Magneton, Magnezone, Metang, Metagross, Bronzor o Bronzong salvajes lo lleven equipado."
         }
       ],
       "category": "trade"
@@ -14746,19 +15202,27 @@
       "description_es": "Película de acero especial que potencia los ataques de tipo Acero. Hace evolucionar a Onix y Scyther al ser intercambiados equipados con él.",
       "is_purchasable": false,
       "price": null,
-      "availability_note": "Obtenible en Teselia (Buscatesoros de la Ruta 13, Pokémon salvajes o ubicaciones fijas).",
+      "availability_note": "Obtenible en Teselia (Galería Unión, Ciudad Negra/Bosque Blanco, Pokémon salvajes o ubicaciones fijas).",
       "locations": [
         {
-          "area": "Túnel Yakón",
-          "detail": "Objeto en el suelo en los pasadizos subterráneos del túnel."
+          "area": "Cueva Electrorroca / Túnel Yakón",
+          "detail": "Objeto en el suelo en la Cueva Electrorroca y en la 3.ª sala del Túnel Yakón."
         },
         {
-          "area": "Ruta 13 (Buscatesoros)",
-          "detail": "El Buscatesoros puede entregarlo al azar una vez al día."
+          "area": "Ciudad Negra (Mercado)",
+          "detail": "A la venta por 20 000 ₽ sábados y domingos en el Puesto 2 (1 unidad al día; requiere superar el Área 5 del Rascacielos Negro)."
+        },
+        {
+          "area": "Galería Unión (Tienda de Antigüedades)",
+          "detail": "Obtenible aleatoriamente abriendo cajas en la Tienda de Antigüedades."
+        },
+        {
+          "area": "Festival Nexo (Zona Nexo)",
+          "detail": "Recompensa o canje en la Misión Festival «¡Intercambiando, que es gerundio!» (C-Gear → Zona Nexo, post-Liga)."
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "5% de probabilidad de que Magnemite (Polígono Hormigón), Magneton (Laboratorio P+P), Metang (Boquete Gigante), Bronzor o Bronzong (Santuario Abundancia) lo lleven equipado."
+          "detail": "5% de probabilidad de que Magnemite, Magneton, Magnezone, Metang, Metagross, Bronzor o Bronzong salvajes lo lleven equipado."
         }
       ],
       "category": "trade"
@@ -16005,19 +16469,23 @@
       "description_es": "Extraña y gruesa escama que potencia los movimientos de tipo Dragón. Hace evolucionar a Seadra al ser intercambiado equipado con ella.",
       "is_purchasable": false,
       "price": null,
-      "availability_note": "Obtenible en Teselia (Buscatesoros de la Ruta 13, Pokémon salvajes o ubicaciones fijas).",
+      "availability_note": "Obtenible en Teselia (Galería Unión, Ciudad Negra/Bosque Blanco, Pokémon salvajes o ubicaciones fijas).",
       "locations": [
         {
-          "area": "Ruta 18",
-          "detail": "Objeto en el suelo en la zona suroeste de la ruta (post-Liga)."
+          "area": "Calle Victoria",
+          "detail": "Objeto en el suelo en la Calle Victoria (post-Liga)."
         },
         {
-          "area": "Ruta 13 (Buscatesoros)",
-          "detail": "El Buscatesoros puede entregarla al azar una vez al día."
+          "area": "Galería Unión (Tienda de Antigüedades)",
+          "detail": "Obtenible aleatoriamente abriendo cajas en la Tienda de Antigüedades."
+        },
+        {
+          "area": "Bosque Blanco (Sistema de Claves)",
+          "detail": "A la venta por 4 000 ₽ sábados y domingos en el Puesto 3 (1 unidad al día; requiere desbloquear el Bosque Blanco con la Llave Caverna de Blanco 2 y superar el Área 8)."
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "5% de probabilidad de que Horsea, Seadra (Rutas 17–18 / Laboratorio P+P), Dratini, Dragonair o Dragonite (Torre Duodraco) la lleven equipada."
+          "detail": "5% de probabilidad de que Horsea, Seadra, Kingdra (Rutas 17–18 / Laboratorio P+P), Dratini, Dragonair o Dragonite (Torre Duodraco) la lleven equipada."
         }
       ],
       "category": "trade"
@@ -16222,19 +16690,19 @@
       "description_es": "Dispositivo de almacenamiento transparente desarrollado por Silph S.A. Hace evolucionar a Porygon al ser intercambiado equipado con él.",
       "is_purchasable": false,
       "price": null,
-      "availability_note": "Obtenible en Teselia (Buscatesoros de la Ruta 13, Pokémon salvajes o ubicaciones fijas).",
+      "availability_note": "Obtenible en Teselia (Galería Unión, Ciudad Negra/Bosque Blanco, Pokémon salvajes o ubicaciones fijas).",
       "locations": [
         {
-          "area": "Laboratorio P+P",
-          "detail": "Objeto en el suelo junto a la sede del Laboratorio P+P (Ruta 17, post-Liga)."
+          "area": "Bosque Azulejo / Ciudad Gres",
+          "detail": "Objeto en el suelo en el Bosque Azulejo y en Ciudad Gres."
         },
         {
-          "area": "Pokémon World Tournament / Metro Batalla",
-          "detail": "Canjeable por 8 PB en los puestos de premios."
+          "area": "Ciudad Negra (Mercado)",
+          "detail": "A la venta por 40 000 ₽ sábados y domingos en el Puesto 3 (1 unidad al día; requiere superar el Área 8 del Rascacielos Negro)."
         },
         {
-          "area": "Ruta 13 (Buscatesoros)",
-          "detail": "El Buscatesoros puede entregarla al azar una vez al día."
+          "area": "Galería Unión (Tienda de Antigüedades)",
+          "detail": "Obtenible aleatoriamente abriendo cajas en la Tienda de Antigüedades."
         }
       ],
       "category": "trade"
@@ -18675,20 +19143,55 @@
       "availability_note": "Obtenible de forma repetible en Teselia (nubes de polvo, Galería Unión u otros métodos).",
       "locations": [
         {
-          "area": "Ruta 19 / Ciudad Engobe",
+          "area": "Ruta 19",
           "detail": "Objeto en el suelo accesible haciendo Surf desde la Ruta 19."
+        },
+        {
+          "area": "Túnel Yakón",
+          "detail": "Objeto oculto en una roca al suroeste del estanque en la 2.ª sala (usar Zahorí)."
         },
         {
           "area": "Pokémon World Tournament / Metro Batalla",
           "detail": "Canjeable por 3 PB en los puestos de premios."
         },
         {
+          "area": "Bosque Blanco (Sistema de Claves)",
+          "detail": "A la venta por 2 000 ₽ de lunes a viernes en el Puesto 2 (1 unidad al día; requiere desbloquear el Bosque Blanco con la Llave Caverna de Blanco 2 y superar el Área 5)."
+        },
+        {
           "area": "Nubes de polvo",
-          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia."
+          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia (Cueva Electrorroca, Túnel Yakón, Monte Tuerca, Calle Victoria, Boquete Gigante, etc.)."
         },
         {
           "area": "Galería Unión (Tienda de Antigüedades)",
-          "detail": "Obtenible aleatoriamente abriendo rocas y cajas en la Tienda de Antigüedades."
+          "detail": "Obtenible aleatoriamente abriendo piedras polvorientas en la Tienda de Antigüedades."
+        },
+        {
+          "area": "Claros Ocultos (0,25% oculto)",
+          "detail": "Aparece aleatoriamente como objeto oculto (usar Zahorí), p. ej. en el Claro Oculto de la Ruta 2 y 15 claros más.",
+          "extra_label": "Ver las 16 zonas posibles",
+          "extra_areas": [
+            "Ruta 2",
+            "Ruta 3 (hierba oscura)",
+            "Ruta 5",
+            "Ruta 6 (junto al Criador)",
+            "Ruta 7",
+            "Ruta 9",
+            "Ruta 13 (suroeste, tras 2 árboles de Corte)",
+            "Ruta 18",
+            "Ruta 22",
+            "Ruta 23",
+            "Rancho Ocre",
+            "Bosque Azulejo (exterior)",
+            "Bosque Azulejo (interior)",
+            "Bosque de los Perdidos",
+            "Santuario Abundancia (junto al Joven)",
+            "Boquete Gigante"
+          ]
+        },
+        {
+          "area": "Festival Nexo (Zona Nexo)",
+          "detail": "En las Misiones Festival del Nexárbol (C-Gear → Zona Nexo), como «¡Busca los minerales misteriosos!» (10% en cuevas, Negro 2), «¡Disfruta de las rebajas!» o «¡Menuda compra!»."
         }
       ],
       "category": "stone"
@@ -18893,20 +19396,51 @@
       "availability_note": "Obtenible de forma repetible en Teselia (nubes de polvo, Galería Unión u otros métodos).",
       "locations": [
         {
-          "area": "Ruta 6 / Bosque de los Perdidos",
-          "detail": "Objeto en el suelo en la Ruta 6 (requiere Surf) y en el Bosque de los Perdidos."
+          "area": "Ruta 7 / Bosque de los Perdidos",
+          "detail": "Objeto en el suelo en la Ruta 7 (requiere Surf) y en el Bosque de los Perdidos."
         },
         {
           "area": "Pokémon World Tournament / Metro Batalla",
           "detail": "Canjeable por 3 PB en los puestos de premios."
         },
         {
+          "area": "Bosque Blanco (Sistema de Claves)",
+          "detail": "A la venta por 1 000 ₽ de lunes a viernes en el Puesto 1 (1 unidad al día; requiere desbloquear el Bosque Blanco con la Llave Caverna de Blanco 2 y superar el Área 2)."
+        },
+        {
           "area": "Nubes de polvo",
-          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia."
+          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia (Cueva Electrorroca, Túnel Yakón, Monte Tuerca, Calle Victoria, Boquete Gigante, etc.)."
         },
         {
           "area": "Galería Unión (Tienda de Antigüedades)",
-          "detail": "Obtenible aleatoriamente abriendo rocas y cajas en la Tienda de Antigüedades."
+          "detail": "Obtenible aleatoriamente abriendo piedras polvorientas en la Tienda de Antigüedades."
+        },
+        {
+          "area": "Claros Ocultos (0,25% oculto)",
+          "detail": "Aparece aleatoriamente como objeto oculto (usar Zahorí), p. ej. en el Claro Oculto de la Ruta 2 y 15 claros más.",
+          "extra_label": "Ver las 16 zonas posibles",
+          "extra_areas": [
+            "Ruta 2",
+            "Ruta 3 (hierba oscura)",
+            "Ruta 5",
+            "Ruta 6 (junto al Criador)",
+            "Ruta 7",
+            "Ruta 9",
+            "Ruta 13 (suroeste, tras 2 árboles de Corte)",
+            "Ruta 18",
+            "Ruta 22",
+            "Ruta 23",
+            "Rancho Ocre",
+            "Bosque Azulejo (exterior)",
+            "Bosque Azulejo (interior)",
+            "Bosque de los Perdidos",
+            "Santuario Abundancia (junto al Joven)",
+            "Boquete Gigante"
+          ]
+        },
+        {
+          "area": "Festival Nexo (Zona Nexo)",
+          "detail": "En las Misiones Festival del Nexárbol (C-Gear → Zona Nexo), como «¡Disfruta de las rebajas!» o «¡Menuda compra!»."
         }
       ],
       "category": "stone"
@@ -20634,20 +21168,26 @@
       "availability_note": "Obtenible de forma repetible en Teselia (nubes de polvo, Galería Unión u otros métodos).",
       "locations": [
         {
-          "area": "Bosque Azulejo",
-          "detail": "Objeto en el suelo en la zona interior del bosque."
-        },
-        {
-          "area": "Monte Tuerca",
-          "detail": "Objeto en el suelo en el interior de la cueva (post-Liga)."
+          "area": "Ruta 6 / Boquete Gigante",
+          "detail": "Objeto en el suelo en la Ruta 6 y en la zona exterior/interior del Boquete Gigante."
         },
         {
           "area": "Nubes de polvo",
-          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas (Cueva Electrorroca, Túnel Yakón, Montaña Reversia, Monte Tuerca, Calle Victoria, etc.)."
+          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia (Cueva Electrorroca, Túnel Yakón, Monte Tuerca, Calle Victoria, Boquete Gigante, etc.)."
         },
         {
           "area": "Galería Unión (Tienda de Antigüedades)",
-          "detail": "Obtenible aleatoriamente abriendo rocas y cajas en la Tienda de Antigüedades."
+          "detail": "Obtenible aleatoriamente abriendo piedras polvorientas en la Tienda de Antigüedades."
+        },
+        {
+          "area": "Claros Ocultos (0,25% oculto)",
+          "detail": "Aparece aleatoriamente como objeto oculto (usar Zahorí), p. ej. en el Claro Oculto de la Ruta 6 (entrada Cueva Loza) y 2 claros más.",
+          "extra_label": "Ver las 3 zonas posibles",
+          "extra_areas": [
+            "Ruta 6 (entrada de Cueva Loza)",
+            "Ruta 13 (sobre las escaleras junto al Boquete Gigante)",
+            "Santuario Abundancia (a la derecha del santuario)"
+          ]
         },
         {
           "area": "Pokémon salvajes",
@@ -23960,15 +24500,19 @@
       "description_es": "Misteriosa escama que hace evolucionar a Feebas en Milotic al ser intercambiado mientras la lleva equipada. Brilla con los colores del arcoíris.",
       "is_purchasable": false,
       "price": null,
-      "availability_note": "Obtenible en Teselia (Buscatesoros de la Ruta 13, Pokémon salvajes o ubicaciones fijas).",
+      "availability_note": "Obtenible en Teselia (Galería Unión, Ciudad Negra/Bosque Blanco, Pokémon salvajes o ubicaciones fijas).",
       "locations": [
         {
-          "area": "Ruta 13",
-          "detail": "Objeto oculto en el suelo cerca de la zona costera (usar Zahorí)."
+          "area": "Ruta 1 / Pueblo Arenisca",
+          "detail": "Objeto en el suelo en la Ruta 1 y en Pueblo Arenisca."
         },
         {
-          "area": "Pueblo Arenisca",
-          "detail": "Objeto oculto en la orilla oriental (usar Zahorí)."
+          "area": "Ruta 18 (Objeto oculto recurrente)",
+          "detail": "Objeto oculto que puede regenerarse periódicamente en la Ruta 18 (usar Zahorí)."
+        },
+        {
+          "area": "Galería Unión (Tienda de Antigüedades)",
+          "detail": "Obtenible aleatoriamente abriendo cajas en la Tienda de Antigüedades."
         },
         {
           "area": "Habilidad Recogida",
@@ -25110,19 +25654,23 @@
       "description_es": "Objeto evolutivo que aumenta el Ataque Especial de Clamperl. Al ser intercambiado equipado con él, evoluciona en Huntail.",
       "is_purchasable": false,
       "price": null,
-      "availability_note": "Obtenible en Teselia (Buscatesoros de la Ruta 13, Pokémon salvajes o ubicaciones fijas).",
+      "availability_note": "Obtenible en Teselia (Galería Unión, Ciudad Negra/Bosque Blanco, Pokémon salvajes o ubicaciones fijas).",
       "locations": [
         {
-          "area": "Ruta 21 / Fragata Plasma",
-          "detail": "Objeto en el suelo en la zona marítima de la Ruta 21 (requiere Surf)."
+          "area": "Galería Unión (Tienda de Antigüedades)",
+          "detail": "Obtenible aleatoriamente abriendo cajas en la Tienda de Antigüedades."
         },
         {
-          "area": "Ruta 13 (Buscatesoros)",
-          "detail": "El Buscatesoros puede entregarlo al azar una vez al día."
+          "area": "Bosque Blanco (Sistema de Claves)",
+          "detail": "A la venta por 1 000 ₽ sábados y domingos en el Puesto 1 (1 unidad al día; requiere desbloquear el Bosque Blanco con la Llave Caverna de Blanco 2 y superar el Área 2)."
+        },
+        {
+          "area": "Festival Nexo (Zona Nexo)",
+          "detail": "A la venta en la Misión Festival «Regateo sin concesiones» (C-Gear → Zona Nexo, post-Liga en Negro 2)."
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "5% de probabilidad de que Carvanha, Sharpedo (Puente Villa) o Clamperl (Ruta 4) lo lleven equipado."
+          "detail": "5% de probabilidad de que Carvanha, Sharpedo, Huntail o Basculin (Raya Roja) salvajes lo lleven equipado."
         }
       ],
       "category": "trade"
@@ -25197,19 +25745,19 @@
       "description_es": "Objeto evolutivo que aumenta la Defensa Especial de Clamperl. Al ser intercambiado equipado con él, evoluciona en Gorebyss.",
       "is_purchasable": false,
       "price": null,
-      "availability_note": "Obtenible en Teselia (Buscatesoros de la Ruta 13, Pokémon salvajes o ubicaciones fijas).",
+      "availability_note": "Obtenible en Teselia (Galería Unión, Ciudad Negra/Bosque Blanco, Pokémon salvajes o ubicaciones fijas).",
       "locations": [
         {
-          "area": "Bahía Arenisca",
-          "detail": "Objeto en el suelo / oculto en la Bahía Arenisca (requiere Surf)."
+          "area": "Galería Unión (Tienda de Antigüedades)",
+          "detail": "Obtenible aleatoriamente abriendo cajas en la Tienda de Antigüedades."
         },
         {
-          "area": "Ruta 13 (Buscatesoros)",
-          "detail": "El Buscatesoros puede entregarla al azar una vez al día."
+          "area": "Bosque Blanco (Sistema de Claves)",
+          "detail": "A la venta por 2 000 ₽ sábados y domingos en el Puesto 2 (1 unidad al día; requiere desbloquear el Bosque Blanco con la Llave Caverna de Blanco 2 y superar el Área 5)."
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "5% de probabilidad de que Chinchou, Lanturn (Bahía Arenisca), Clamperl o Relicanth (Ruta 4) la lleven equipada."
+          "detail": "5% de probabilidad de que Chinchou, Lanturn, Gorebyss, Relicanth o Basculin (Raya Azul) salvajes la lleven equipada."
         }
       ],
       "category": "trade"
@@ -27684,20 +28232,30 @@
       "availability_note": "Obtenible de forma repetible en Teselia (nubes de polvo, Galería Unión u otros métodos).",
       "locations": [
         {
-          "area": "Ruta 6",
-          "detail": "Objeto en el suelo en una zona elevada cerca de la Cueva Loza."
+          "area": "Ruta 6 / Santuario Abundancia / Torre Duodraco / Pueblo Arenisca",
+          "detail": "Objeto en el suelo en la Ruta 6 (junto a la Cueva Loza), Santuario Abundancia, Torre Duodraco (exterior, post-Liga) y Pueblo Arenisca."
         },
         {
-          "area": "Torre Duodraco",
-          "detail": "Objeto oculto / en el suelo en la zona exterior de la torre (post-Liga)."
+          "area": "Bosque Blanco (Sistema de Claves)",
+          "detail": "A la venta por 4 000 ₽ de lunes a viernes en el Puesto 3 (1 unidad al día; requiere desbloquear el Bosque Blanco con la Llave Caverna de Blanco 2 y superar el Área 8)."
         },
         {
           "area": "Nubes de polvo",
-          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia."
+          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia (Cueva Electrorroca, Túnel Yakón, Monte Tuerca, Calle Victoria, Boquete Gigante, etc.)."
         },
         {
           "area": "Galería Unión (Tienda de Antigüedades)",
-          "detail": "Obtenible aleatoriamente abriendo rocas y cajas en la Tienda de Antigüedades."
+          "detail": "Obtenible aleatoriamente abriendo piedras polvorientas en la Tienda de Antigüedades."
+        },
+        {
+          "area": "Claros Ocultos (0,25% oculto)",
+          "detail": "Aparece aleatoriamente como objeto oculto (usar Zahorí), p. ej. en el Claro Oculto de la Ruta 6 (entrada Cueva Loza) y 2 claros más.",
+          "extra_label": "Ver las 3 zonas posibles",
+          "extra_areas": [
+            "Ruta 6 (entrada de Cueva Loza)",
+            "Ruta 13 (sobre las escaleras junto al Boquete Gigante)",
+            "Santuario Abundancia (a la derecha del santuario)"
+          ]
         }
       ],
       "category": "stone"
@@ -29203,20 +29761,34 @@
       "availability_note": "Obtenible de forma repetible en Teselia (nubes de polvo, Galería Unión u otros métodos).",
       "locations": [
         {
-          "area": "Villa Horroris",
-          "detail": "Objeto en el suelo dentro de una de las habitaciones de Villa Horroris."
+          "area": "Villa Horroris / Monte Tuerca / Calle Victoria",
+          "detail": "Objeto en el suelo en Villa Horroris, Monte Tuerca (al este del obrero) y Calle Victoria."
         },
         {
-          "area": "Cueva Loza",
-          "detail": "Objeto en el suelo en el interior de la cueva."
+          "area": "Ciudad Negra (Mercado)",
+          "detail": "A la venta por 40 000 ₽ de lunes a viernes en el Puesto 3 (1 unidad al día; requiere superar el Área 8 del Rascacielos Negro)."
         },
         {
           "area": "Nubes de polvo",
-          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia."
+          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia (Cueva Electrorroca, Túnel Yakón, Monte Tuerca, Calle Victoria, Boquete Gigante, etc.)."
         },
         {
           "area": "Galería Unión (Tienda de Antigüedades)",
-          "detail": "Obtenible aleatoriamente abriendo rocas y cajas en la Tienda de Antigüedades."
+          "detail": "Obtenible aleatoriamente abriendo piedras polvorientas en la Tienda de Antigüedades."
+        },
+        {
+          "area": "Claros Ocultos (0,25% oculto)",
+          "detail": "Aparece aleatoriamente como objeto oculto (usar Zahorí), p. ej. en el Claro Oculto de la Ruta 6 (entrada Cueva Loza) y 2 claros más.",
+          "extra_label": "Ver las 3 zonas posibles",
+          "extra_areas": [
+            "Ruta 6 (entrada de Cueva Loza)",
+            "Ruta 13 (sobre las escaleras junto al Boquete Gigante)",
+            "Santuario Abundancia (a la derecha del santuario)"
+          ]
+        },
+        {
+          "area": "Festival Nexo (Zona Nexo)",
+          "detail": "En puntos brillantes de cuevas durante la Misión Festival «¡Busca los minerales misteriosos!» (5%, C-Gear → Zona Nexo, Negro 2)."
         }
       ],
       "category": "stone"
@@ -29294,20 +29866,34 @@
       "availability_note": "Obtenible de forma repetible en Teselia (nubes de polvo, Galería Unión u otros métodos).",
       "locations": [
         {
-          "area": "Villa Horroris",
-          "detail": "Objeto en el suelo dentro de una de las habitaciones de Villa Horroris."
+          "area": "Villa Horroris / Monte Tuerca / Calle Victoria",
+          "detail": "Objeto en el suelo en Villa Horroris, Monte Tuerca (al este del obrero) y Calle Victoria."
         },
         {
-          "area": "Cueva Loza",
-          "detail": "Objeto en el suelo en el interior de la cueva."
+          "area": "Ciudad Negra (Mercado)",
+          "detail": "A la venta por 40 000 ₽ de lunes a viernes en el Puesto 3 (1 unidad al día; requiere superar el Área 8 del Rascacielos Negro)."
         },
         {
           "area": "Nubes de polvo",
-          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia."
+          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia (Cueva Electrorroca, Túnel Yakón, Monte Tuerca, Calle Victoria, Boquete Gigante, etc.)."
         },
         {
           "area": "Galería Unión (Tienda de Antigüedades)",
-          "detail": "Obtenible aleatoriamente abriendo rocas y cajas en la Tienda de Antigüedades."
+          "detail": "Obtenible aleatoriamente abriendo piedras polvorientas en la Tienda de Antigüedades."
+        },
+        {
+          "area": "Claros Ocultos (0,25% oculto)",
+          "detail": "Aparece aleatoriamente como objeto oculto (usar Zahorí), p. ej. en el Claro Oculto de la Ruta 6 (entrada Cueva Loza) y 2 claros más.",
+          "extra_label": "Ver las 3 zonas posibles",
+          "extra_areas": [
+            "Ruta 6 (entrada de Cueva Loza)",
+            "Ruta 13 (sobre las escaleras junto al Boquete Gigante)",
+            "Santuario Abundancia (a la derecha del santuario)"
+          ]
+        },
+        {
+          "area": "Festival Nexo (Zona Nexo)",
+          "detail": "En puntos brillantes de cuevas durante la Misión Festival «¡Busca los minerales misteriosos!» (5%, C-Gear → Zona Nexo, Negro 2)."
         }
       ],
       "category": "stone"
@@ -29949,6 +30535,10 @@
         {
           "area": "Mercado de Ciudad Fayenza",
           "detail": "A la venta por 9 600 ₽ en el puesto de inciensos del Mercado de Ciudad Fayenza."
+        },
+        {
+          "area": "Festival Nexo (Zona Nexo)",
+          "detail": "Recompensa o canje en la Misión Festival «¡Intercambiando, que es gerundio!» (C-Gear → Zona Nexo, post-Liga)."
         }
       ],
       "category": "incense"
@@ -30029,6 +30619,10 @@
         {
           "area": "Mercado de Ciudad Fayenza",
           "detail": "A la venta por 9 600 ₽ en el puesto de inciensos del Mercado de Ciudad Fayenza."
+        },
+        {
+          "area": "Festival Nexo (Zona Nexo)",
+          "detail": "Recompensa o canje en la Misión Festival «¡Intercambiando, que es gerundio!» (C-Gear → Zona Nexo, post-Liga)."
         }
       ],
       "category": "incense"
@@ -31497,10 +32091,6 @@
         {
           "area": "Pokémon World Tournament / Metro Batalla",
           "detail": "Canjeable por 8 PB en los puestos de premios."
-        },
-        {
-          "area": "Ruta 13 (Buscatesoros)",
-          "detail": "El Buscatesoros puede entregarla al azar una vez al día."
         }
       ],
       "category": "trade"
@@ -31705,19 +32295,19 @@
       "description_es": "Objeto protector muy pesado. Hace evolucionar a Rhydon por intercambio.",
       "is_purchasable": false,
       "price": null,
-      "availability_note": "Obtenible en Teselia (Buscatesoros de la Ruta 13, Pokémon salvajes o ubicaciones fijas).",
+      "availability_note": "Obtenible en Teselia (Galería Unión, Ciudad Negra/Bosque Blanco, Pokémon salvajes o ubicaciones fijas).",
       "locations": [
         {
-          "area": "Ruta 11",
-          "detail": "Objeto en el suelo en la zona sur de la ruta (requiere Surf y Cascada)."
+          "area": "Cueva Manantial",
+          "detail": "Objeto en el suelo en el interior de la Cueva Manantial."
         },
         {
-          "area": "Pokémon World Tournament / Metro Batalla",
-          "detail": "Canjeable por 8 PB en los puestos de premios."
+          "area": "Ciudad Negra (Mercado)",
+          "detail": "A la venta por 10 000 ₽ sábados y domingos en el Puesto 1 (1 unidad al día; requiere superar el Área 2 del Rascacielos Negro)."
         },
         {
-          "area": "Ruta 13 (Buscatesoros)",
-          "detail": "El Buscatesoros puede entregarlo al azar una vez al día."
+          "area": "Galería Unión (Tienda de Antigüedades)",
+          "detail": "Obtenible aleatoriamente abriendo cajas en la Tienda de Antigüedades."
         }
       ],
       "category": "trade"
@@ -31869,15 +32459,15 @@
       "description_es": "Caja cargada de enorme energía eléctrica. Hace evolucionar a Electabuzz por intercambio.",
       "is_purchasable": false,
       "price": null,
-      "availability_note": "Obtenible en Teselia (Buscatesoros de la Ruta 13, Pokémon salvajes o ubicaciones fijas).",
+      "availability_note": "Obtenible en Teselia (Galería Unión, Ciudad Negra/Bosque Blanco, Pokémon salvajes o ubicaciones fijas).",
       "locations": [
         {
-          "area": "Pokémon World Tournament / Metro Batalla",
-          "detail": "Canjeable por 8 PB en los puestos de premios."
+          "area": "Galería Unión (Tienda de Antigüedades)",
+          "detail": "Obtenible aleatoriamente abriendo cajas en la Tienda de Antigüedades."
         },
         {
-          "area": "Ruta 13 (Buscatesoros)",
-          "detail": "El Buscatesoros puede entregarlo al azar una vez al día (en Negro 2 la Fragata Plasma contiene el Magmatizador en lugar del Electrizador)."
+          "area": "Nota de versión",
+          "detail": "En Pokémon Negro 2 la Fragata Plasma contiene el Magmatizador en lugar del Electrizador (en Blanco 2 aparece en la Fragata Plasma)."
         }
       ],
       "category": "trade"
@@ -31952,19 +32542,19 @@
       "description_es": "Caja cargada de enorme energía magmática. Hace evolucionar a Magmar por intercambio.",
       "is_purchasable": false,
       "price": null,
-      "availability_note": "Obtenible en Teselia (Buscatesoros de la Ruta 13, Pokémon salvajes o ubicaciones fijas).",
+      "availability_note": "Obtenible en Teselia (Galería Unión, Ciudad Negra/Bosque Blanco, Pokémon salvajes o ubicaciones fijas).",
       "locations": [
         {
           "area": "Fragata Plasma",
           "detail": "Objeto en el suelo dentro de la Fragata Plasma (exclusivo de Pokémon Negro 2 en lugar del Electrizador)."
         },
         {
-          "area": "Pokémon World Tournament / Metro Batalla",
-          "detail": "Canjeable por 8 PB en los puestos de premios."
+          "area": "Galería Unión (Tienda de Antigüedades)",
+          "detail": "Obtenible aleatoriamente abriendo cajas en la Tienda de Antigüedades."
         },
         {
-          "area": "Ruta 13 (Buscatesoros)",
-          "detail": "El Buscatesoros puede entregarlo al azar una vez al día."
+          "area": "Festival Nexo (Zona Nexo)",
+          "detail": "En puntos brillantes durante la Misión Festival «Objetos Perdidos... en el olvido» (10%, C-Gear → Zona Nexo, post-Liga en Negro 2)."
         },
         {
           "area": "Pokémon salvajes",
@@ -32046,20 +32636,30 @@
       "availability_note": "Obtenible de forma repetible en Teselia (nubes de polvo, Galería Unión u otros métodos).",
       "locations": [
         {
-          "area": "Ruta 6",
-          "detail": "Objeto en el suelo en una zona elevada cerca de la Cueva Loza."
+          "area": "Ruta 6 / Santuario Abundancia / Torre Duodraco / Pueblo Arenisca",
+          "detail": "Objeto en el suelo en la Ruta 6 (junto a la Cueva Loza), Santuario Abundancia, Torre Duodraco (exterior, post-Liga) y Pueblo Arenisca."
         },
         {
-          "area": "Torre Duodraco",
-          "detail": "Objeto oculto / en el suelo en la zona exterior de la torre (post-Liga)."
+          "area": "Bosque Blanco (Sistema de Claves)",
+          "detail": "A la venta por 4 000 ₽ de lunes a viernes en el Puesto 3 (1 unidad al día; requiere desbloquear el Bosque Blanco con la Llave Caverna de Blanco 2 y superar el Área 8)."
         },
         {
           "area": "Nubes de polvo",
-          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia."
+          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia (Cueva Electrorroca, Túnel Yakón, Monte Tuerca, Calle Victoria, Boquete Gigante, etc.)."
         },
         {
           "area": "Galería Unión (Tienda de Antigüedades)",
-          "detail": "Obtenible aleatoriamente abriendo rocas y cajas en la Tienda de Antigüedades."
+          "detail": "Obtenible aleatoriamente abriendo piedras polvorientas en la Tienda de Antigüedades."
+        },
+        {
+          "area": "Claros Ocultos (0,25% oculto)",
+          "detail": "Aparece aleatoriamente como objeto oculto (usar Zahorí), p. ej. en el Claro Oculto de la Ruta 6 (entrada Cueva Loza) y 2 claros más.",
+          "extra_label": "Ver las 3 zonas posibles",
+          "extra_areas": [
+            "Ruta 6 (entrada de Cueva Loza)",
+            "Ruta 13 (sobre las escaleras junto al Boquete Gigante)",
+            "Santuario Abundancia (a la derecha del santuario)"
+          ]
         }
       ],
       "category": "stone"
@@ -32341,15 +32941,11 @@
       "locations": [
         {
           "area": "Ruta 11",
-          "detail": "Objeto en el suelo en la parte oeste de la ruta."
+          "detail": "Objeto en el suelo en la parte oeste de la Ruta 11."
         },
         {
           "area": "Pokémon World Tournament / Metro Batalla",
           "detail": "Canjeable por 8 PB en los puestos de premios."
-        },
-        {
-          "area": "Ruta 13 (Buscatesoros)",
-          "detail": "El Buscatesoros puede entregarlo al azar una vez al día."
         }
       ],
       "category": "trade"
@@ -32493,19 +33089,23 @@
       "description_es": "Dispositivo transparente que encierra datos dudosos. Hace evolucionar a Porygon2 por intercambio.",
       "is_purchasable": false,
       "price": null,
-      "availability_note": "Obtenible en Teselia (Buscatesoros de la Ruta 13, Pokémon salvajes o ubicaciones fijas).",
+      "availability_note": "Obtenible en Teselia (Galería Unión, Ciudad Negra/Bosque Blanco, Pokémon salvajes o ubicaciones fijas).",
       "locations": [
         {
           "area": "Laboratorio P+P",
           "detail": "Objeto en el suelo junto al edificio del Laboratorio P+P (post-Liga)."
         },
         {
-          "area": "Pokémon World Tournament / Metro Batalla",
-          "detail": "Canjeable por 8 PB en los puestos de premios."
+          "area": "Ciudad Negra (Mercado)",
+          "detail": "A la venta por 60 000 ₽ sábados y domingos en el Puesto 4 (1 unidad al día; requiere superar el Área 10 del Rascacielos Negro)."
         },
         {
-          "area": "Ruta 13 (Buscatesoros)",
-          "detail": "El Buscatesoros puede entregarlo al azar una vez al día."
+          "area": "Galería Unión (Tienda de Antigüedades)",
+          "detail": "Obtenible aleatoriamente abriendo cajas en la Tienda de Antigüedades."
+        },
+        {
+          "area": "Festival Nexo (Zona Nexo)",
+          "detail": "En puntos brillantes durante la Misión Festival «Objetos Perdidos... en el olvido» (5%, C-Gear → Zona Nexo, post-Liga en Negro 2)."
         }
       ],
       "category": "trade"
@@ -32583,16 +33183,28 @@
       "availability_note": "Obtenible de forma repetible en Teselia (nubes de polvo, Galería Unión u otros métodos).",
       "locations": [
         {
-          "area": "Ruta 2 / Solar de los Sueños",
-          "detail": "Objeto en el suelo en la Ruta 2 (requiere Corte, post-Liga) y en Ciudad Gres."
+          "area": "Ruta 2 / Solar de los Sueños / Pantano Teja",
+          "detail": "Objeto en el suelo en la Ruta 2 (requiere Corte, post-Liga), Solar de los Sueños y Pantano Teja."
+        },
+        {
+          "area": "Ciudad Negra (Mercado)",
+          "detail": "A la venta por 60 000 ₽ de lunes a viernes en el Puesto 4 (1 unidad al día; requiere superar el Área 10 del Rascacielos Negro)."
         },
         {
           "area": "Nubes de polvo",
-          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia."
+          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia (Cueva Electrorroca, Túnel Yakón, Monte Tuerca, Calle Victoria, Boquete Gigante, etc.)."
         },
         {
           "area": "Galería Unión (Tienda de Antigüedades)",
-          "detail": "Obtenible aleatoriamente abriendo rocas y cajas en la Tienda de Antigüedades."
+          "detail": "Obtenible aleatoriamente abriendo piedras polvorientas en la Tienda de Antigüedades."
+        },
+        {
+          "area": "Ruta 3 (Claro Oculto)",
+          "detail": "Aparece aleatoriamente como objeto oculto (1% cada 256 pasos; usar Zahorí) en el Claro Oculto junto al estanque."
+        },
+        {
+          "area": "Festival Nexo (Zona Nexo)",
+          "detail": "Recompensa o canje en la Misión Festival «¡Intercambiando, que es gerundio!» (C-Gear → Zona Nexo, post-Liga)."
         }
       ],
       "category": "stone"
@@ -32728,19 +33340,19 @@
       "description_es": "Tela impregnada de poderosa energía fantasmal. Hace evolucionar a Dusclops por intercambio.",
       "is_purchasable": false,
       "price": null,
-      "availability_note": "Obtenible en Teselia (Buscatesoros de la Ruta 13, Pokémon salvajes o ubicaciones fijas).",
+      "availability_note": "Obtenible en Teselia (Galería Unión, Ciudad Negra/Bosque Blanco, Pokémon salvajes o ubicaciones fijas).",
       "locations": [
         {
-          "area": "Ruta 14 / Villa Horroris",
-          "detail": "Objeto en el suelo en la Ruta 14 (requiere Cascada)."
+          "area": "Solar de los Sueños",
+          "detail": "Objeto en el suelo en el Solar de los Sueños (post-Liga)."
         },
         {
-          "area": "Pokémon World Tournament / Metro Batalla",
-          "detail": "Canjeable por 8 PB en los puestos de premios."
+          "area": "Galería Unión (Tienda de Antigüedades)",
+          "detail": "Obtenible aleatoriamente abriendo cajas en la Tienda de Antigüedades."
         },
         {
-          "area": "Ruta 13 (Buscatesoros)",
-          "detail": "El Buscatesoros puede entregarla al azar una vez al día."
+          "area": "Festival Nexo (Zona Nexo)",
+          "detail": "Recompensa o canje en la Misión Festival «¡Intercambiando, que es gerundio!» (C-Gear → Zona Nexo, post-Liga)."
         }
       ],
       "category": "trade"
@@ -32818,16 +33430,28 @@
       "availability_note": "Obtenible de forma repetible en Teselia (nubes de polvo, Galería Unión u otros métodos).",
       "locations": [
         {
-          "area": "Ruta 2 / Solar de los Sueños",
-          "detail": "Objeto en el suelo en la Ruta 2 (requiere Corte, post-Liga) y en Ciudad Gres."
+          "area": "Ruta 2 / Solar de los Sueños / Pantano Teja",
+          "detail": "Objeto en el suelo en la Ruta 2 (requiere Corte, post-Liga), Solar de los Sueños y Pantano Teja."
+        },
+        {
+          "area": "Ciudad Negra (Mercado)",
+          "detail": "A la venta por 60 000 ₽ de lunes a viernes en el Puesto 4 (1 unidad al día; requiere superar el Área 10 del Rascacielos Negro)."
         },
         {
           "area": "Nubes de polvo",
-          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia."
+          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia (Cueva Electrorroca, Túnel Yakón, Monte Tuerca, Calle Victoria, Boquete Gigante, etc.)."
         },
         {
           "area": "Galería Unión (Tienda de Antigüedades)",
-          "detail": "Obtenible aleatoriamente abriendo rocas y cajas en la Tienda de Antigüedades."
+          "detail": "Obtenible aleatoriamente abriendo piedras polvorientas en la Tienda de Antigüedades."
+        },
+        {
+          "area": "Ruta 3 (Claro Oculto)",
+          "detail": "Aparece aleatoriamente como objeto oculto (1% cada 256 pasos; usar Zahorí) en el Claro Oculto junto al estanque."
+        },
+        {
+          "area": "Festival Nexo (Zona Nexo)",
+          "detail": "Recompensa o canje en la Misión Festival «¡Intercambiando, que es gerundio!» (C-Gear → Zona Nexo, post-Liga)."
         }
       ],
       "category": "stone"
@@ -35099,20 +35723,51 @@
       "availability_note": "Obtenible de forma repetible en Teselia (nubes de polvo, Galería Unión u otros métodos).",
       "locations": [
         {
-          "area": "Ruta 6 / Bosque de los Perdidos",
-          "detail": "Objeto en el suelo en la Ruta 6 (requiere Surf) y en el Bosque de los Perdidos."
+          "area": "Ruta 7 / Bosque de los Perdidos",
+          "detail": "Objeto en el suelo en la Ruta 7 (requiere Surf) y en el Bosque de los Perdidos."
         },
         {
           "area": "Pokémon World Tournament / Metro Batalla",
           "detail": "Canjeable por 3 PB en los puestos de premios."
         },
         {
+          "area": "Bosque Blanco (Sistema de Claves)",
+          "detail": "A la venta por 1 000 ₽ de lunes a viernes en el Puesto 1 (1 unidad al día; requiere desbloquear el Bosque Blanco con la Llave Caverna de Blanco 2 y superar el Área 2)."
+        },
+        {
           "area": "Nubes de polvo",
-          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia."
+          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia (Cueva Electrorroca, Túnel Yakón, Monte Tuerca, Calle Victoria, Boquete Gigante, etc.)."
         },
         {
           "area": "Galería Unión (Tienda de Antigüedades)",
-          "detail": "Obtenible aleatoriamente abriendo rocas y cajas en la Tienda de Antigüedades."
+          "detail": "Obtenible aleatoriamente abriendo piedras polvorientas en la Tienda de Antigüedades."
+        },
+        {
+          "area": "Claros Ocultos (0,25% oculto)",
+          "detail": "Aparece aleatoriamente como objeto oculto (usar Zahorí), p. ej. en el Claro Oculto de la Ruta 2 y 15 claros más.",
+          "extra_label": "Ver las 16 zonas posibles",
+          "extra_areas": [
+            "Ruta 2",
+            "Ruta 3 (hierba oscura)",
+            "Ruta 5",
+            "Ruta 6 (junto al Criador)",
+            "Ruta 7",
+            "Ruta 9",
+            "Ruta 13 (suroeste, tras 2 árboles de Corte)",
+            "Ruta 18",
+            "Ruta 22",
+            "Ruta 23",
+            "Rancho Ocre",
+            "Bosque Azulejo (exterior)",
+            "Bosque Azulejo (interior)",
+            "Bosque de los Perdidos",
+            "Santuario Abundancia (junto al Joven)",
+            "Boquete Gigante"
+          ]
+        },
+        {
+          "area": "Festival Nexo (Zona Nexo)",
+          "detail": "En las Misiones Festival del Nexárbol (C-Gear → Zona Nexo), como «¡Disfruta de las rebajas!» o «¡Menuda compra!»."
         }
       ],
       "category": "stone"
@@ -35256,20 +35911,51 @@
       "availability_note": "Obtenible de forma repetible en Teselia (nubes de polvo, Galería Unión u otros métodos).",
       "locations": [
         {
-          "area": "Zona Desierto",
-          "detail": "Objeto en el suelo en la zona noroeste del desierto."
+          "area": "Zona Desierto / Pueblo Chamota",
+          "detail": "Objeto en el suelo en el noroeste de la Zona Desierto y en Pueblo Chamota."
         },
         {
           "area": "Pokémon World Tournament / Metro Batalla",
           "detail": "Canjeable por 3 PB en los puestos de premios."
         },
         {
+          "area": "Ciudad Negra (Mercado)",
+          "detail": "A la venta por 20 000 ₽ de lunes a viernes en el Puesto 2 (1 unidad al día; requiere superar el Área 5 del Rascacielos Negro)."
+        },
+        {
           "area": "Nubes de polvo",
-          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia."
+          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia (Cueva Electrorroca, Túnel Yakón, Monte Tuerca, Calle Victoria, Boquete Gigante, etc.)."
         },
         {
           "area": "Galería Unión (Tienda de Antigüedades)",
-          "detail": "Obtenible aleatoriamente abriendo rocas y cajas en la Tienda de Antigüedades."
+          "detail": "Obtenible aleatoriamente abriendo piedras polvorientas en la Tienda de Antigüedades."
+        },
+        {
+          "area": "Claros Ocultos (0,25% oculto)",
+          "detail": "Aparece aleatoriamente como objeto oculto (usar Zahorí), p. ej. en el Claro Oculto de la Ruta 2 y 15 claros más.",
+          "extra_label": "Ver las 16 zonas posibles",
+          "extra_areas": [
+            "Ruta 2",
+            "Ruta 3 (hierba oscura)",
+            "Ruta 5",
+            "Ruta 6 (junto al Criador)",
+            "Ruta 7",
+            "Ruta 9",
+            "Ruta 13 (suroeste, tras 2 árboles de Corte)",
+            "Ruta 18",
+            "Ruta 22",
+            "Ruta 23",
+            "Rancho Ocre",
+            "Bosque Azulejo (exterior)",
+            "Bosque Azulejo (interior)",
+            "Bosque de los Perdidos",
+            "Santuario Abundancia (junto al Joven)",
+            "Boquete Gigante"
+          ]
+        },
+        {
+          "area": "Festival Nexo (Zona Nexo)",
+          "detail": "En las Misiones Festival del Nexárbol (C-Gear → Zona Nexo), como «¡Busca los minerales misteriosos!» (10% en cuevas, Negro 2), «¡Disfruta de las rebajas!» o «¡Menuda compra!»."
         }
       ],
       "category": "stone"
@@ -35413,20 +36099,55 @@
       "availability_note": "Obtenible de forma repetible en Teselia (nubes de polvo, Galería Unión u otros métodos).",
       "locations": [
         {
-          "area": "Ruta 19 / Ciudad Engobe",
+          "area": "Ruta 19",
           "detail": "Objeto en el suelo accesible haciendo Surf desde la Ruta 19."
+        },
+        {
+          "area": "Túnel Yakón",
+          "detail": "Objeto oculto en una roca al suroeste del estanque en la 2.ª sala (usar Zahorí)."
         },
         {
           "area": "Pokémon World Tournament / Metro Batalla",
           "detail": "Canjeable por 3 PB en los puestos de premios."
         },
         {
+          "area": "Bosque Blanco (Sistema de Claves)",
+          "detail": "A la venta por 2 000 ₽ de lunes a viernes en el Puesto 2 (1 unidad al día; requiere desbloquear el Bosque Blanco con la Llave Caverna de Blanco 2 y superar el Área 5)."
+        },
+        {
           "area": "Nubes de polvo",
-          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia."
+          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia (Cueva Electrorroca, Túnel Yakón, Monte Tuerca, Calle Victoria, Boquete Gigante, etc.)."
         },
         {
           "area": "Galería Unión (Tienda de Antigüedades)",
-          "detail": "Obtenible aleatoriamente abriendo rocas y cajas en la Tienda de Antigüedades."
+          "detail": "Obtenible aleatoriamente abriendo piedras polvorientas en la Tienda de Antigüedades."
+        },
+        {
+          "area": "Claros Ocultos (0,25% oculto)",
+          "detail": "Aparece aleatoriamente como objeto oculto (usar Zahorí), p. ej. en el Claro Oculto de la Ruta 2 y 15 claros más.",
+          "extra_label": "Ver las 16 zonas posibles",
+          "extra_areas": [
+            "Ruta 2",
+            "Ruta 3 (hierba oscura)",
+            "Ruta 5",
+            "Ruta 6 (junto al Criador)",
+            "Ruta 7",
+            "Ruta 9",
+            "Ruta 13 (suroeste, tras 2 árboles de Corte)",
+            "Ruta 18",
+            "Ruta 22",
+            "Ruta 23",
+            "Rancho Ocre",
+            "Bosque Azulejo (exterior)",
+            "Bosque Azulejo (interior)",
+            "Bosque de los Perdidos",
+            "Santuario Abundancia (junto al Joven)",
+            "Boquete Gigante"
+          ]
+        },
+        {
+          "area": "Festival Nexo (Zona Nexo)",
+          "detail": "En las Misiones Festival del Nexárbol (C-Gear → Zona Nexo), como «¡Busca los minerales misteriosos!» (10% en cuevas, Negro 2), «¡Disfruta de las rebajas!» o «¡Menuda compra!»."
         }
       ],
       "category": "stone"
@@ -35585,20 +36306,26 @@
       "availability_note": "Obtenible de forma repetible en Teselia (nubes de polvo, Galería Unión u otros métodos).",
       "locations": [
         {
-          "area": "Bosque Azulejo",
-          "detail": "Objeto en el suelo en la zona interior del bosque."
-        },
-        {
-          "area": "Monte Tuerca",
-          "detail": "Objeto en el suelo en el interior de la cueva (post-Liga)."
+          "area": "Ruta 6 / Boquete Gigante",
+          "detail": "Objeto en el suelo en la Ruta 6 y en la zona exterior/interior del Boquete Gigante."
         },
         {
           "area": "Nubes de polvo",
-          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas (Cueva Electrorroca, Túnel Yakón, Montaña Reversia, Monte Tuerca, Calle Victoria, etc.)."
+          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia (Cueva Electrorroca, Túnel Yakón, Monte Tuerca, Calle Victoria, Boquete Gigante, etc.)."
         },
         {
           "area": "Galería Unión (Tienda de Antigüedades)",
-          "detail": "Obtenible aleatoriamente abriendo rocas y cajas en la Tienda de Antigüedades."
+          "detail": "Obtenible aleatoriamente abriendo piedras polvorientas en la Tienda de Antigüedades."
+        },
+        {
+          "area": "Claros Ocultos (0,25% oculto)",
+          "detail": "Aparece aleatoriamente como objeto oculto (usar Zahorí), p. ej. en el Claro Oculto de la Ruta 6 (entrada Cueva Loza) y 2 claros más.",
+          "extra_label": "Ver las 3 zonas posibles",
+          "extra_areas": [
+            "Ruta 6 (entrada de Cueva Loza)",
+            "Ruta 13 (sobre las escaleras junto al Boquete Gigante)",
+            "Santuario Abundancia (a la derecha del santuario)"
+          ]
         },
         {
           "area": "Pokémon salvajes",
@@ -38038,19 +38765,33 @@
       "locations": [
         {
           "area": "Ciudad Mayólica",
-          "detail": "Regalo de un NPC en una casa al noroeste de la ciudad."
+          "detail": "Regalo de un Entrenador Guay en el edificio al norte del Centro Pokémon."
         },
         {
-          "area": "Castillo Ancestral",
-          "detail": "Objeto en el suelo en la zona arenosa del interior."
+          "area": "Castillo Ancestral / Boquete Gigante / Bosque Azulejo",
+          "detail": "Objeto en el suelo en el Castillo Ancestral, Boquete Gigante y Bosque Azulejo."
         },
         {
           "area": "Nubes de polvo",
-          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia."
+          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia (Cueva Electrorroca, Túnel Yakón, Monte Tuerca, Calle Victoria, Boquete Gigante, etc.)."
         },
         {
           "area": "Galería Unión (Tienda de Antigüedades)",
-          "detail": "Obtenible aleatoriamente abriendo rocas y cajas en la Tienda de Antigüedades."
+          "detail": "Obtenible aleatoriamente abriendo piedras polvorientas en la Tienda de Antigüedades."
+        },
+        {
+          "area": "Claros Ocultos (0,25% oculto)",
+          "detail": "Aparece aleatoriamente como objeto oculto (usar Zahorí), p. ej. en el Claro Oculto de la Ruta 6 (entrada Cueva Loza) y 2 claros más.",
+          "extra_label": "Ver las 3 zonas posibles",
+          "extra_areas": [
+            "Ruta 6 (entrada de Cueva Loza)",
+            "Ruta 13 (sobre las escaleras junto al Boquete Gigante)",
+            "Santuario Abundancia (a la derecha del santuario)"
+          ]
+        },
+        {
+          "area": "Festival Nexo (Zona Nexo)",
+          "detail": "A la venta en la Misión Festival «Regateo sin concesiones» (C-Gear → Zona Nexo, post-Liga en Negro 2)."
         },
         {
           "area": "Pokémon salvajes",
@@ -38058,7 +38799,7 @@
         },
         {
           "area": "Habilidad Recogida",
-          "detail": "Puede recogerse tras combatir con un Pokémon con Recogida (Nv. 41–100)."
+          "detail": "Puede recogerse tras combatir con un Pokémon con Recogida (Nv. 31–100)."
         }
       ],
       "category": "stone"
@@ -38199,19 +38940,33 @@
       "locations": [
         {
           "area": "Ciudad Mayólica",
-          "detail": "Regalo de un NPC en una casa al noroeste de la ciudad."
+          "detail": "Regalo de un Entrenador Guay en el edificio al norte del Centro Pokémon."
         },
         {
-          "area": "Castillo Ancestral",
-          "detail": "Objeto en el suelo en la zona arenosa del interior."
+          "area": "Castillo Ancestral / Boquete Gigante / Bosque Azulejo",
+          "detail": "Objeto en el suelo en el Castillo Ancestral, Boquete Gigante y Bosque Azulejo."
         },
         {
           "area": "Nubes de polvo",
-          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia."
+          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia (Cueva Electrorroca, Túnel Yakón, Monte Tuerca, Calle Victoria, Boquete Gigante, etc.)."
         },
         {
           "area": "Galería Unión (Tienda de Antigüedades)",
-          "detail": "Obtenible aleatoriamente abriendo rocas y cajas en la Tienda de Antigüedades."
+          "detail": "Obtenible aleatoriamente abriendo piedras polvorientas en la Tienda de Antigüedades."
+        },
+        {
+          "area": "Claros Ocultos (0,25% oculto)",
+          "detail": "Aparece aleatoriamente como objeto oculto (usar Zahorí), p. ej. en el Claro Oculto de la Ruta 6 (entrada Cueva Loza) y 2 claros más.",
+          "extra_label": "Ver las 3 zonas posibles",
+          "extra_areas": [
+            "Ruta 6 (entrada de Cueva Loza)",
+            "Ruta 13 (sobre las escaleras junto al Boquete Gigante)",
+            "Santuario Abundancia (a la derecha del santuario)"
+          ]
+        },
+        {
+          "area": "Festival Nexo (Zona Nexo)",
+          "detail": "A la venta en la Misión Festival «Regateo sin concesiones» (C-Gear → Zona Nexo, post-Liga en Negro 2)."
         },
         {
           "area": "Pokémon salvajes",
@@ -38219,7 +38974,7 @@
         },
         {
           "area": "Habilidad Recogida",
-          "detail": "Puede recogerse tras combatir con un Pokémon con Recogida (Nv. 41–100)."
+          "detail": "Puede recogerse tras combatir con un Pokémon con Recogida (Nv. 31–100)."
         }
       ],
       "category": "stone"
@@ -39964,20 +40719,30 @@
       "availability_note": "Obtenible de forma repetible en Teselia (nubes de polvo, Galería Unión u otros métodos).",
       "locations": [
         {
-          "area": "Ruta 6",
-          "detail": "Objeto en el suelo en una zona elevada cerca de la Cueva Loza."
+          "area": "Ruta 6 / Santuario Abundancia / Torre Duodraco / Pueblo Arenisca",
+          "detail": "Objeto en el suelo en la Ruta 6 (junto a la Cueva Loza), Santuario Abundancia, Torre Duodraco (exterior, post-Liga) y Pueblo Arenisca."
         },
         {
-          "area": "Torre Duodraco",
-          "detail": "Objeto oculto / en el suelo en la zona exterior de la torre (post-Liga)."
+          "area": "Bosque Blanco (Sistema de Claves)",
+          "detail": "A la venta por 4 000 ₽ de lunes a viernes en el Puesto 3 (1 unidad al día; requiere desbloquear el Bosque Blanco con la Llave Caverna de Blanco 2 y superar el Área 8)."
         },
         {
           "area": "Nubes de polvo",
-          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia."
+          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia (Cueva Electrorroca, Túnel Yakón, Monte Tuerca, Calle Victoria, Boquete Gigante, etc.)."
         },
         {
           "area": "Galería Unión (Tienda de Antigüedades)",
-          "detail": "Obtenible aleatoriamente abriendo rocas y cajas en la Tienda de Antigüedades."
+          "detail": "Obtenible aleatoriamente abriendo piedras polvorientas en la Tienda de Antigüedades."
+        },
+        {
+          "area": "Claros Ocultos (0,25% oculto)",
+          "detail": "Aparece aleatoriamente como objeto oculto (usar Zahorí), p. ej. en el Claro Oculto de la Ruta 6 (entrada Cueva Loza) y 2 claros más.",
+          "extra_label": "Ver las 3 zonas posibles",
+          "extra_areas": [
+            "Ruta 6 (entrada de Cueva Loza)",
+            "Ruta 13 (sobre las escaleras junto al Boquete Gigante)",
+            "Santuario Abundancia (a la derecha del santuario)"
+          ]
         }
       ],
       "category": "stone"
@@ -42321,20 +43086,51 @@
       "availability_note": "Obtenible de forma repetible en Teselia (nubes de polvo, Galería Unión u otros métodos).",
       "locations": [
         {
-          "area": "Cueva Electrorroca",
-          "detail": "Objeto en el suelo en el interior de la cueva."
+          "area": "Cueva Electrorroca / Ciudad Mayólica",
+          "detail": "Objeto en el suelo en la Cueva Electrorroca y objeto oculto cerca del Centro Pokémon de Ciudad Mayólica (usar Zahorí)."
         },
         {
           "area": "Pokémon World Tournament / Metro Batalla",
           "detail": "Canjeable por 3 PB en los puestos de premios."
         },
         {
+          "area": "Ciudad Negra (Mercado)",
+          "detail": "A la venta por 10 000 ₽ de lunes a viernes en el Puesto 1 (1 unidad al día; requiere superar el Área 2 del Rascacielos Negro)."
+        },
+        {
           "area": "Nubes de polvo",
-          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia."
+          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia (Cueva Electrorroca, Túnel Yakón, Monte Tuerca, Calle Victoria, Boquete Gigante, etc.)."
         },
         {
           "area": "Galería Unión (Tienda de Antigüedades)",
-          "detail": "Obtenible aleatoriamente abriendo rocas y cajas en la Tienda de Antigüedades."
+          "detail": "Obtenible aleatoriamente abriendo piedras polvorientas en la Tienda de Antigüedades."
+        },
+        {
+          "area": "Claros Ocultos (0,25% oculto)",
+          "detail": "Aparece aleatoriamente como objeto oculto (usar Zahorí), p. ej. en el Claro Oculto de la Ruta 2 y 15 claros más.",
+          "extra_label": "Ver las 16 zonas posibles",
+          "extra_areas": [
+            "Ruta 2",
+            "Ruta 3 (hierba oscura)",
+            "Ruta 5",
+            "Ruta 6 (junto al Criador)",
+            "Ruta 7",
+            "Ruta 9",
+            "Ruta 13 (suroeste, tras 2 árboles de Corte)",
+            "Ruta 18",
+            "Ruta 22",
+            "Ruta 23",
+            "Rancho Ocre",
+            "Bosque Azulejo (exterior)",
+            "Bosque Azulejo (interior)",
+            "Bosque de los Perdidos",
+            "Santuario Abundancia (junto al Joven)",
+            "Boquete Gigante"
+          ]
+        },
+        {
+          "area": "Festival Nexo (Zona Nexo)",
+          "detail": "En las Misiones Festival del Nexárbol (C-Gear → Zona Nexo), como «¡Disfruta de las rebajas!» o «¡Menuda compra!»."
         }
       ],
       "category": "stone"
@@ -42686,20 +43482,34 @@
       "availability_note": "Obtenible de forma repetible en Teselia (nubes de polvo, Galería Unión u otros métodos).",
       "locations": [
         {
-          "area": "Villa Horroris",
-          "detail": "Objeto en el suelo dentro de una de las habitaciones de Villa Horroris."
+          "area": "Villa Horroris / Monte Tuerca / Calle Victoria",
+          "detail": "Objeto en el suelo en Villa Horroris, Monte Tuerca (al este del obrero) y Calle Victoria."
         },
         {
-          "area": "Cueva Loza",
-          "detail": "Objeto en el suelo en el interior de la cueva."
+          "area": "Ciudad Negra (Mercado)",
+          "detail": "A la venta por 40 000 ₽ de lunes a viernes en el Puesto 3 (1 unidad al día; requiere superar el Área 8 del Rascacielos Negro)."
         },
         {
           "area": "Nubes de polvo",
-          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia."
+          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia (Cueva Electrorroca, Túnel Yakón, Monte Tuerca, Calle Victoria, Boquete Gigante, etc.)."
         },
         {
           "area": "Galería Unión (Tienda de Antigüedades)",
-          "detail": "Obtenible aleatoriamente abriendo rocas y cajas en la Tienda de Antigüedades."
+          "detail": "Obtenible aleatoriamente abriendo piedras polvorientas en la Tienda de Antigüedades."
+        },
+        {
+          "area": "Claros Ocultos (0,25% oculto)",
+          "detail": "Aparece aleatoriamente como objeto oculto (usar Zahorí), p. ej. en el Claro Oculto de la Ruta 6 (entrada Cueva Loza) y 2 claros más.",
+          "extra_label": "Ver las 3 zonas posibles",
+          "extra_areas": [
+            "Ruta 6 (entrada de Cueva Loza)",
+            "Ruta 13 (sobre las escaleras junto al Boquete Gigante)",
+            "Santuario Abundancia (a la derecha del santuario)"
+          ]
+        },
+        {
+          "area": "Festival Nexo (Zona Nexo)",
+          "detail": "En puntos brillantes de cuevas durante la Misión Festival «¡Busca los minerales misteriosos!» (5%, C-Gear → Zona Nexo, Negro 2)."
         }
       ],
       "category": "stone"

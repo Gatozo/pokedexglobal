@@ -96,6 +96,8 @@ export function openStoneModal(stoneSlug, stoneName, updateHistory = true) {
                     priceBadge.textContent = 'Nubes de polvo / Bosque Blanco';
                 } else if (cleanGameSlug === 'black') {
                     priceBadge.textContent = 'Nubes de polvo / Ciudad Negra';
+                } else if (stoneSlug === 'oval-stone') {
+                    priceBadge.textContent = 'Nubes de polvo / Bosque Blanco';
                 } else {
                     priceBadge.textContent = 'Nubes de polvo / Galería Unión';
                 }
@@ -129,20 +131,78 @@ export function openStoneModal(stoneSlug, stoneName, updateHistory = true) {
             locations.forEach((loc, index) => {
                 const locItem = document.createElement('div');
                 locItem.className = 'bg-white border-2 border-slate-950 rounded-xl p-2.5 shadow-[1.5px_1.5px_0px_0px_#0f172a] flex items-start gap-2.5';
-                locItem.innerHTML = `
-                    <span class="w-6 h-6 rounded-full bg-amber-300 border border-slate-950 font-black text-xs text-slate-950 flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
-                        ${index + 1}
-                    </span>
-                    <div class="space-y-0.5 min-w-0 flex-1">
-                        <h5 class="text-xs font-black text-slate-900 uppercase flex items-center gap-1.5">
-                            <img src="/media/items/town-map.png" alt="" class="w-3.5 h-3.5 object-contain pixel-art inline-block">
-                            ${loc.area}
-                        </h5>
-                        <p class="text-[11px] text-slate-600 font-medium">
-                            ${loc.detail}
-                        </p>
-                    </div>
-                `;
+
+                const numBadge = document.createElement('span');
+                numBadge.className = 'w-6 h-6 rounded-full bg-amber-300 border border-slate-950 font-black text-xs text-slate-950 flex items-center justify-center shrink-0 mt-0.5 shadow-sm';
+                numBadge.textContent = String(index + 1);
+
+                const body = document.createElement('div');
+                body.className = 'space-y-1 min-w-0 flex-1';
+
+                const heading = document.createElement('h5');
+                heading.className = 'text-xs font-black text-slate-900 uppercase flex items-center gap-1.5';
+                const mapIcon = document.createElement('img');
+                mapIcon.src = '/media/items/town-map.png';
+                mapIcon.alt = '';
+                mapIcon.className = 'w-3.5 h-3.5 object-contain pixel-art inline-block shrink-0';
+                heading.appendChild(mapIcon);
+                heading.appendChild(document.createTextNode(loc.area || ''));
+
+                const detailP = document.createElement('p');
+                detailP.className = 'text-[11px] text-slate-600 font-medium';
+                detailP.textContent = loc.detail || '';
+
+                body.appendChild(heading);
+                body.appendChild(detailP);
+
+                if (Array.isArray(loc.extra_areas) && loc.extra_areas.length > 0) {
+                    const toggleBtn = document.createElement('button');
+                    toggleBtn.type = 'button';
+                    toggleBtn.className = 'inline-flex items-center gap-1 text-[11px] font-black uppercase text-sky-700 hover:text-sky-900 cursor-pointer select-none pt-0.5';
+                    toggleBtn.setAttribute('aria-expanded', 'false');
+
+                    const labelText = loc.extra_label || `Ver las ${loc.extra_areas.length} zonas posibles`;
+                    const labelSpan = document.createElement('span');
+                    labelSpan.textContent = labelText;
+
+                    const chevron = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+                    chevron.setAttribute('class', 'w-3.5 h-3.5 transition-transform duration-150 shrink-0');
+                    chevron.setAttribute('fill', 'none');
+                    chevron.setAttribute('stroke', 'currentColor');
+                    chevron.setAttribute('viewBox', '0 0 24 24');
+                    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                    path.setAttribute('stroke-linecap', 'round');
+                    path.setAttribute('stroke-linejoin', 'round');
+                    path.setAttribute('stroke-width', '2.5');
+                    path.setAttribute('d', 'M19 9l-7 7-7-7');
+                    chevron.appendChild(path);
+
+                    toggleBtn.appendChild(labelSpan);
+                    toggleBtn.appendChild(chevron);
+
+                    const extraList = document.createElement('div');
+                    extraList.className = 'hidden mt-1.5 pt-1.5 border-t border-slate-200 flex flex-wrap gap-1';
+                    loc.extra_areas.forEach(areaName => {
+                        const chip = document.createElement('span');
+                        chip.className = 'px-1.5 py-0.5 rounded bg-slate-100 border border-slate-300 text-[10px] font-bold text-slate-700';
+                        chip.textContent = areaName;
+                        extraList.appendChild(chip);
+                    });
+
+                    toggleBtn.addEventListener('click', () => {
+                        const willOpen = extraList.classList.contains('hidden');
+                        extraList.classList.toggle('hidden', !willOpen);
+                        chevron.classList.toggle('rotate-180', willOpen);
+                        toggleBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+                        labelSpan.textContent = willOpen ? 'Ocultar zonas' : labelText;
+                    });
+
+                    body.appendChild(toggleBtn);
+                    body.appendChild(extraList);
+                }
+
+                locItem.appendChild(numBadge);
+                locItem.appendChild(body);
                 locContainer.appendChild(locItem);
             });
         }

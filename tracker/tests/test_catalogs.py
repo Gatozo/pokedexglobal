@@ -5941,6 +5941,41 @@ class PokemonBlack2Gen5Tests(TestCase):
         self.assertIn("8 PB", claw["availability_note"])
         self.assertIn("Pokémon World Tournament", claw["availability_note"])
 
+        # Auditoría B2W2: sin Buscatesoros de Ruta 13 ni PWT 8 PB en objetos de intercambio; con Túnel Yakón, Claros Ocultos, Ciudad Negra/Bosque Blanco y Galería Unión
+        water = resolve_evolution_stone(item_slug="water-stone", game_slug="black-2")
+        water_areas = [l["area"] for l in water["locations"]]
+        self.assertIn("Túnel Yakón", water_areas)
+        self.assertIn("Bosque Blanco (Sistema de Claves)", water_areas)
+        self.assertIn("Galería Unión (Tienda de Antigüedades)", water_areas)
+        grotto_loc = next(l for l in water["locations"] if "Claros Ocultos" in l["area"])
+        self.assertEqual(len(grotto_loc["extra_areas"]), 16)
+        self.assertIn("Ruta 2", grotto_loc["extra_areas"])
+
+        moon = resolve_evolution_stone(item_slug="moon-stone", game_slug="black-2")
+        moon_grotto = next(l for l in moon["locations"] if "Claros Ocultos" in l["area"])
+        self.assertEqual(len(moon_grotto["extra_areas"]), 3)
+
+        oval = resolve_evolution_stone(item_slug="oval-stone", game_slug="black-2")
+        self.assertNotIn("Galería Unión", json.dumps(oval, ensure_ascii=False))
+        self.assertIn("Bosque Blanco", oval["availability_note"])
+
+        for no_buscatesoros in (
+            "kings-rock", "metal-coat", "dragon-scale", "up-grade",
+            "deep-sea-tooth", "deep-sea-scale", "protector", "electirizer",
+            "magmarizer", "dubious-disc", "reaper-cloth", "razor-claw", "razor-fang",
+        ):
+            blob = json.dumps(stones[no_buscatesoros]["games"]["black-2"], ensure_ascii=False)
+            self.assertNotIn("Buscatesoros", blob, f"{no_buscatesoros} no debe incluir Buscatesoros en black-2")
+
+        for no_pwt in ("kings-rock", "up-grade", "protector", "electirizer", "magmarizer", "dubious-disc", "reaper-cloth"):
+            blob = json.dumps(stones[no_pwt]["games"]["black-2"], ensure_ascii=False)
+            self.assertNotIn("8 PB", blob, f"{no_pwt} no se canjea por 8 PB en black-2")
+            self.assertIn("Galería Unión (Tienda de Antigüedades)", blob)
+
+        for fossil_slug in ("cover-fossil", "plume-fossil"):
+            blob = json.dumps(stones[fossil_slug]["games"]["black-2"], ensure_ascii=False)
+            self.assertIn("Galería Unión (Tienda de Antigüedades)", blob)
+
     def test_black2_views_ui_palette_toolbar_and_unown(self):
         from tracker.unown_data import get_game_unown_chambers, get_unown_catalog
 

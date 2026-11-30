@@ -688,8 +688,12 @@ def resolve_evolution_stone(
                     availability_note = "Obtenible de forma repetible en Teselia (nubes de polvo, Bosque Blanco u otros métodos)."
                 elif effective_game == 'black':
                     availability_note = "Obtenible de forma repetible en Teselia (nubes de polvo, Ciudad Negra u otros métodos)."
+                elif slug == 'oval-stone' and is_b2w2:
+                    availability_note = "Obtenible de forma repetible en Teselia (nubes de polvo, Bosque Blanco o Festival Nexo)."
                 else:
                     availability_note = "Obtenible de forma repetible en Teselia (nubes de polvo, Galería Unión u otros métodos)."
+            elif is_b2w2:
+                availability_note = "Obtenible en Teselia (Galería Unión, Ciudad Negra/Bosque Blanco, Pokémon salvajes o ubicaciones fijas)."
             else:
                 availability_note = "Obtenible en Teselia (Buscatesoros de la Ruta 13, Pokémon salvajes o ubicaciones fijas)."
         elif not availability_note or "2.100" in availability_note:
