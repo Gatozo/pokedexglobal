@@ -333,6 +333,25 @@ def _clean_wikitext_flavor(text: str) -> str:
     return text
 
 
+_JOHTO_SAFARI_BIOME_TAGS = {
+    "albufera": "safari_albufera",
+    "arboleda": "safari_arboleda",
+    "desierto": "safari_desierto",
+    "lagos": "safari_lagos",
+    "laguna": "safari_laguna",
+    "montaña": "safari_montana",
+    "montana": "safari_montana",
+    "pantano": "safari_pantano",
+    "parterre": "safari_parterre",
+    "peña": "safari_pena",
+    "pena": "safari_pena",
+    "prado": "safari_prado",
+    "páramo": "safari_paramo",
+    "paramo": "safari_paramo",
+    "sabana": "safari_sabana",
+}
+
+
 class CatalogEntry:
     """
     Adaptador inmutable de entrada de Pokédex.
@@ -447,6 +466,202 @@ class CatalogEntry:
             return None
         return res
 
+    @staticmethod
+    def _is_daycare_location(area: str, method: str, nat_num: int) -> bool:
+        """Determina si una ubicación corresponde a crianza en guardería (excluyendo a Manaphy)."""
+        area_l = area.lower()
+        method_l = method.lower()
+        return ("guarder" in area_l or "guarder" in method_l or "crianza" in method_l) and (nat_num != 490)
+
+    def _is_event_or_mythical_obtaining(self, obt: dict, nat_num: int, full_obt_text: str) -> bool:
+        """Determina si la obtención corresponde a evento, distribución externa o mítico/legendario."""
+        return (
+            obt.get("type") in ["event", "mythical"]
+            or nat_num in LEGENDARY_NATIONAL_NUMBERS
+            or "regalo misterioso" in full_obt_text
+            or "mystery gift" in full_obt_text
+            or "distribución" in full_obt_text
+            or "distribucion" in full_obt_text
+            or "ranger net" in full_obt_text
+        )
+
+    def _extract_location_tags(
+        self,
+        area: str,
+        method: str,
+        *,
+        gen: int,
+        obt_type: str,
+        is_transfer: bool,
+        is_event_or_mythical: bool,
+        nat_num: int,
+        clean_slug: str,
+        is_daycare: bool,
+    ) -> set:
+        """Extrae las etiquetas de encuentro asociadas estrictamente a una ubicación (área + método)."""
+        tags = set()
+        area_lower = (area or "").lower()
+        method_lower = (method or "").lower()
+        loc_entry_text = f"{method_lower} {area_lower}"
+
+        # Regalo / NPC ligado a esta ubicación
+        if not is_event_or_mythical and not is_transfer:
+            if "regalo" in loc_entry_text or (obt_type == "gift" and not is_daycare):
+                tags.add("gift")
+
+        # Zona Safari y Biomas de Johto (HG/SS)
+        if not is_transfer:
+            has_safari_area = "zona safari" in area_lower or ("safari" in area_lower and "acceso al safari" not in area_lower)
+            if has_safari_area:
+                m = re.search(r"Zona Safari \((.*?)\)", area, re.IGNORECASE)
+                if m:
+                    biome_name = m.group(1).strip().lower()
+                    if biome_name in _JOHTO_SAFARI_BIOME_TAGS:
+                        tags.add(_JOHTO_SAFARI_BIOME_TAGS[biome_name])
+            if has_safari_area or ("safari" in loc_entry_text and "acceso al safari" not in loc_entry_text):
+                tags.add("safari")
+
+        # Gran Pantano, Árboles de Miel, Poké Radar, Inserción Dual y Manadas
+        if ("gran pantano" in loc_entry_text or "great-marsh" in loc_entry_text) and not is_transfer:
+            tags.add("great_marsh")
+        if ("miel" in loc_entry_text or "honey" in loc_entry_text) and not is_transfer:
+            tags.add("honey_tree")
+        if gen == 4 and "radar" in loc_entry_text and not is_transfer:
+            tags.add("radar")
+        if ("inserción dual" in loc_entry_text or "insercion dual" in loc_entry_text or "dual-slot" in loc_entry_text or "gba:" in loc_entry_text) and not is_transfer:
+            tags.add("dual_slot")
+        if ("manada" in loc_entry_text or "swarm" in loc_entry_text) and not is_transfer:
+            tags.add("swarm")
+
+        # Surf (solo si este método real usa Surf)
+        if "surf" in method_lower and not is_transfer and obt_type not in ("trade", "fossil"):
+            tags.add("surf")
+
+        # Golpe Cabeza (2ª Gen y HG/SS)
+        if (gen == 2 or self.game_slug in ["heartgold", "soulsilver"]) and "golpe cabeza" in loc_entry_text:
+            tags.add("headbutt")
+
+        # Concurso de Captura de Bichos
+        if ("concurso" in loc_entry_text or (obt_type == "contest" and not is_daycare)) and not is_transfer:
+            tags.add("bug_contest")
+
+        # Golpe Roca
+        if ("golpe roca" in loc_entry_text or "rock smash" in loc_entry_text or "rock-smash" in loc_entry_text) and not is_transfer:
+            tags.add("rock_smash")
+
+        # Pokéwalker
+        if "pokéwalker" in loc_entry_text or "pokewalker" in loc_entry_text:
+            tags.add("pokewalker")
+
+        # Sintonías Radio Pokégear (Hoenn y Sinnoh)
+        is_wild_inaccessible = is_transfer or obt_type == "trade"
+        if ("sintonía de hoenn" in loc_entry_text or ("hoenn" in loc_entry_text and "radio" in loc_entry_text)) and not is_wild_inaccessible:
+            tags.add("hoenn_sound")
+        if ("sintonía de sinnoh" in loc_entry_text or ("sinnoh" in loc_entry_text and "radio" in loc_entry_text)) and not is_wild_inaccessible:
+            tags.add("sinnoh_sound")
+
+        # Franjas horarias (Mañana, Día, Noche) excluyendo piedras evolutivas
+        if not is_transfer:
+            method_for_time = re.sub(r"\bpiedra\s+(?:d[ií]a|noche)\b", "", method_lower)
+            if re.search(r"\b(mañana|morning)\b", method_for_time):
+                tags.add("time_morning")
+            if re.search(r"\b(d[ií]a|day)\b", method_for_time):
+                tags.add("time_day")
+            if re.search(r"\b(noche|night)\b", method_for_time):
+                tags.add("time_night")
+
+        # Estaciones y encuentros especiales (5.ª Generación - Teselia)
+        if gen >= 5 and not is_transfer:
+            if nat_num in (585, 586) and not is_daycare:
+                for s in ("spring", "summer", "autumn", "winter"):
+                    tags.add(f"season_{s}")
+            if re.search(r"\bprimavera\b", method_lower):
+                tags.add("season_spring")
+            if re.search(r"\bverano\b", method_lower):
+                tags.add("season_summer")
+            if re.search(r"\boto[ñn]o\b", method_lower):
+                tags.add("season_autumn")
+            if re.search(r"\binvierno\b", method_lower):
+                tags.add("season_winter")
+
+            if "hierba movediza" in method_lower:
+                tags.add("spot_grass")
+            if "hierba oscura" in method_lower:
+                tags.add("dark_grass")
+            if "nube de polvo" in method_lower:
+                tags.add("spot_dust")
+            if "sombra en el puente" in method_lower:
+                tags.add("spot_bridge")
+            if "surf en sombra del agua" in method_lower:
+                tags.add("spot_surf")
+            if "supercaña en sombra del agua" in method_lower or "supercana en sombra del agua" in method_lower:
+                tags.add("spot_fishing")
+            if "claro oculto" in method_lower or "claros ocultos" in method_lower:
+                tags.add("hidden_grotto")
+            if clean_slug == "white" and "bosque blanco" in loc_entry_text:
+                tags.add("white_forest")
+
+        # RAdar Pokémon (Nintendo 3DS - Negro 2 / Blanco 2)
+        if clean_slug in ("black-2", "white-2") and ("rádar pokémon" in loc_entry_text or "radar pokémon" in loc_entry_text):
+            tags.add("dream_radar")
+
+        # Cañas de pescar
+        if not is_transfer and obt_type != "trade":
+            has_old = bool(re.search(r"\b(caña\s*vieja|cañavieja|old\s*rod)\b", method_lower))
+            has_good = bool(re.search(r"\b(caña\s*buena|cañabuena|good\s*rod)\b", method_lower))
+            has_super = bool(re.search(r"\b(s[uú]per\s*caña|supercaña|súpercaña|super\s*rod)\b", method_lower))
+            if has_old:
+                tags.add("rod_old")
+            if has_good:
+                tags.add("rod_good")
+            if has_super:
+                tags.add("rod_super")
+            if has_old or has_good or has_super or (obt_type == "fishing" and not is_daycare) or "pesca con caña" in method_lower:
+                tags.add("rod_any")
+
+        return tags
+
+    def _build_location_tags_map(self) -> Dict[str, set]:
+        """Agrupa las etiquetas de encuentro por área normalizada de obtención."""
+        obt = self.obtaining_info or {}
+        locations = obt.get("locations", [])
+        if not locations:
+            return {}
+
+        nat_num = getattr(self.pokemon, "national_number", 0)
+        gen = get_game_generation(self.game_slug)
+        obt_type = obt.get("type") or ""
+        is_transfer = (obt_type == "transfer")
+        clean_slug = (self.game_slug or "").removesuffix("_national")
+        methods_lower = " ".join((loc.get("method") or "").lower() for loc in locations)
+        areas_lower = " ".join((loc.get("area") or "").lower() for loc in locations)
+        summary_lower = (obt.get("summary") or "").lower()
+        full_obt_text = f"{methods_lower} {areas_lower} {summary_lower}"
+        is_event_or_mythical = self._is_event_or_mythical_obtaining(obt, nat_num, full_obt_text)
+
+        loc_tags_map: Dict[str, set] = {}
+        for loc in locations:
+            area = loc.get("area", "")
+            method = loc.get("method", "")
+            if not area:
+                continue
+            is_daycare = self._is_daycare_location(area, method, nat_num)
+            resolved_area = "Guardería Pokémon" if is_daycare else area
+            entry_tags = self._extract_location_tags(
+                area,
+                method,
+                gen=gen,
+                obt_type=obt_type,
+                is_transfer=is_transfer,
+                is_event_or_mythical=is_event_or_mythical,
+                nat_num=nat_num,
+                clean_slug=clean_slug,
+                is_daycare=is_daycare,
+            )
+            bucket = loc_tags_map.setdefault(resolved_area, set())
+            bucket.update(entry_tags)
+        return loc_tags_map
+
     @property
     def filter_locations(self) -> str:
         """
@@ -461,16 +676,23 @@ class CatalogEntry:
         seen_areas = set()
         for loc in obt.get("locations", []):
             area = loc.get("area", "")
-            method = loc.get("method", "").lower()
+            method = loc.get("method", "")
             if not area:
                 continue
-            is_daycare = ("guarder" in area.lower() or "guarder" in method or "crianza" in method) and (nat_num != 490)
+            is_daycare = self._is_daycare_location(area, method, nat_num)
             resolved_area = "Guardería Pokémon" if is_daycare else area
             if resolved_area not in seen_areas:
                 seen_areas.add(resolved_area)
                 clean_areas.append(resolved_area)
 
         return " | ".join(clean_areas)
+
+    @property
+    def filter_location_tags_json(self) -> str:
+        """Mapa JSON compacto `{área: "tag1 tag2"}` para cruzar búsqueda de ruta con filtros de encuentro."""
+        loc_map = self._build_location_tags_map()
+        compact = {area: " ".join(sorted(tags)) for area, tags in loc_map.items() if tags}
+        return json.dumps(compact, ensure_ascii=False, separators=(",", ":")) if compact else ""
 
     @property
     def filter_tags(self) -> str:
@@ -480,6 +702,10 @@ class CatalogEntry:
         nat_num = getattr(self.pokemon, "national_number", 0)
         gen = get_game_generation(self.game_slug)
 
+        # Etiquetas derivadas de cada ubicación real
+        for loc_tags in self._build_location_tags_map().values():
+            tags.update(loc_tags)
+
         # Iniciales y evoluciones (Pikachu y Raichu no cuentan como iniciales)
         if nat_num not in [25, 26] and (obt.get("type") == "starter" or nat_num in STARTER_NATIONAL_NUMBERS):
             tags.add("starter")
@@ -488,129 +714,40 @@ class CatalogEntry:
         if obt.get("type") in ["legendary", "mythical"] or nat_num in LEGENDARY_NATIONAL_NUMBERS:
             tags.add("legendary")
 
-        # Métodos y áreas de obtención en texto
         methods_lower = " ".join([loc.get("method", "").lower() for loc in obt.get("locations", [])])
         areas_lower = " ".join([loc.get("area", "").lower() for loc in obt.get("locations", [])])
         summary_lower = (obt.get("summary") or "").lower()
         full_obt_text = f"{methods_lower} {areas_lower} {summary_lower}"
-        loc_text = f"{methods_lower} {areas_lower}"
         is_transfer = (obt.get("type") == "transfer")
+        is_event_or_mythical = self._is_event_or_mythical_obtaining(obt, nat_num, full_obt_text)
 
-        # Regalos de NPC in-game (excluyendo míticos, eventos de distribución, spin-offs o transferencias)
-        is_event_or_mythical = (
-            obt.get("type") in ["event", "mythical"]
-            or nat_num in LEGENDARY_NATIONAL_NUMBERS
-            or "regalo misterioso" in full_obt_text
-            or "mystery gift" in full_obt_text
-            or "distribución" in full_obt_text
-            or "distribucion" in full_obt_text
-            or "ranger net" in full_obt_text
-        )
+        # Respaldos globales por summary/type para entradas sin método explícito en locations
         if not is_event_or_mythical and not is_transfer:
-            if obt.get("type") == "gift" or ("regalo" in full_obt_text and "huevo" in full_obt_text) or "regalo" in loc_text:
+            if obt.get("type") == "gift" or ("regalo" in full_obt_text and "huevo" in full_obt_text):
                 tags.add("gift")
 
-        # Zona Safari y Biomas de Johto (HG/SS)
-        has_safari_encounter = False
-        JOHTO_SAFARI_BIOME_TAGS = {
-            "albufera": "safari_albufera",
-            "arboleda": "safari_arboleda",
-            "desierto": "safari_desierto",
-            "lagos": "safari_lagos",
-            "laguna": "safari_laguna",
-            "montaña": "safari_montana",
-            "montana": "safari_montana",
-            "pantano": "safari_pantano",
-            "parterre": "safari_parterre",
-            "peña": "safari_pena",
-            "pena": "safari_pena",
-            "prado": "safari_prado",
-            "páramo": "safari_paramo",
-            "paramo": "safari_paramo",
-            "sabana": "safari_sabana",
-        }
-        for loc in obt.get("locations", []):
-            area = loc.get("area", "")
-            area_lower = area.lower()
-            if "zona safari" in area_lower or ("safari" in area_lower and "acceso al safari" not in area_lower):
-                has_safari_encounter = True
-                m = re.search(r"Zona Safari \((.*?)\)", area, re.IGNORECASE)
-                if m:
-                    biome_name = m.group(1).strip().lower()
-                    if biome_name in JOHTO_SAFARI_BIOME_TAGS:
-                        tags.add(JOHTO_SAFARI_BIOME_TAGS[biome_name])
-
-        if (has_safari_encounter or ("safari" in loc_text and "acceso al safari" not in loc_text and not is_transfer)) and not is_transfer:
-            tags.add("safari")
-
-        # Gran Pantano (Sinnoh)
-        if ("gran pantano" in loc_text or "great-marsh" in loc_text) and not is_transfer:
-            tags.add("great_marsh")
-
-        # Árboles de Miel (Sinnoh)
-        if ("miel" in loc_text or "honey" in loc_text) and not is_transfer:
-            tags.add("honey_tree")
-
-        # Poké Radar (Sinnoh - Gen 4)
-        if gen == 4 and "radar" in loc_text and not is_transfer:
-            tags.add("radar")
-
-        # Inserción Dual GBA (Sinnoh)
-        if ("inserción dual" in loc_text or "insercion dual" in loc_text or "dual-slot" in loc_text or "gba:" in loc_text) and not is_transfer:
-            tags.add("dual_slot")
-
-        # Manadas Pokémon / Brotes
-        if ("manada" in loc_text or "swarm" in loc_text) and not is_transfer:
-            tags.add("swarm")
-
-
-        # Surf (solo si un método de ubicación real usa Surf, nunca por menciones de acceso en summary)
-        if "surf" in methods_lower and not is_transfer and obt.get("type") not in ("trade", "fossil"):
-            tags.add("surf")
-
-        # Golpe Cabeza (2ª Gen y HG/SS)
         if (gen == 2 or self.game_slug in ["heartgold", "soulsilver"]) and "golpe cabeza" in full_obt_text:
             tags.add("headbutt")
 
-        # Concurso de Captura de Bichos (Parque Nacional)
         if ("concurso" in full_obt_text or obt.get("type") == "contest") and not is_transfer:
             tags.add("bug_contest")
 
-        # Golpe Roca
         fossil_stone_text = " ".join(
             f"{l.get('area', '')} {l.get('detail', '')}".lower()
             for l in (self.evolution_stone or {}).get("locations", [])
         ) if obt.get("type") == "fossil" else ""
-        if (
-            "golpe roca" in loc_text
-            or "rock smash" in loc_text
-            or "rock-smash" in loc_text
-            or "golpe roca" in fossil_stone_text
-        ) and not is_transfer:
+        if "golpe roca" in fossil_stone_text and not is_transfer:
             tags.add("rock_smash")
 
-        # Pokéwalker
         if "pokéwalker" in full_obt_text or "pokewalker" in full_obt_text:
             tags.add("pokewalker")
 
-        # Sintonías Radio Pokégear (Hoenn y Sinnoh)
         is_wild_inaccessible = is_transfer or obt.get("type") == "trade"
         if ("sintonía de hoenn" in full_obt_text or ("hoenn" in full_obt_text and "radio" in full_obt_text)) and not is_wild_inaccessible:
             tags.add("hoenn_sound")
         if ("sintonía de sinnoh" in full_obt_text or ("sinnoh" in full_obt_text and "radio" in full_obt_text)) and not is_wild_inaccessible:
             tags.add("sinnoh_sound")
 
-        # Franjas horarias (Mañana, Día, Noche) excluyendo nombres de piedras evolutivas ('Piedra Día', 'Piedra Noche')
-        if not is_transfer:
-            methods_for_time = re.sub(r"\bpiedra\s+(?:d[ií]a|noche)\b", "", methods_lower)
-            if re.search(r"\b(mañana|morning)\b", methods_for_time):
-                tags.add("time_morning")
-            if re.search(r"\b(d[ií]a|day)\b", methods_for_time):
-                tags.add("time_day")
-            if re.search(r"\b(noche|night)\b", methods_for_time):
-                tags.add("time_night")
-
-        # Estaciones y encuentros especiales (5.ª Generación - Teselia)
         if gen >= 5 and not is_transfer:
             valid_seasons = {"spring", "summer", "autumn", "winter"}
             for s in (obt.get("seasons") or []):
@@ -619,51 +756,9 @@ class CatalogEntry:
             if nat_num in (585, 586):
                 for s in valid_seasons:
                     tags.add(f"season_{s}")
-            if re.search(r"\bprimavera\b", methods_lower):
-                tags.add("season_spring")
-            if re.search(r"\bverano\b", methods_lower):
-                tags.add("season_summer")
-            if re.search(r"\boto[ñn]o\b", methods_lower):
-                tags.add("season_autumn")
-            if re.search(r"\binvierno\b", methods_lower):
-                tags.add("season_winter")
 
-            if "hierba movediza" in methods_lower:
-                tags.add("spot_grass")
-            if "hierba oscura" in methods_lower:
-                tags.add("dark_grass")
-            if "nube de polvo" in methods_lower:
-                tags.add("spot_dust")
-            if "sombra en el puente" in methods_lower:
-                tags.add("spot_bridge")
-            if "surf en sombra del agua" in methods_lower:
-                tags.add("spot_surf")
-            if "supercaña en sombra del agua" in methods_lower or "supercana en sombra del agua" in methods_lower:
-                tags.add("spot_fishing")
-            if "claro oculto" in methods_lower or "claros ocultos" in methods_lower:
-                tags.add("hidden_grotto")
-            if (self.game_slug or "").removesuffix("_national") == "white" and "bosque blanco" in loc_text:
-                tags.add("white_forest")
-
-        # RAdar Pokémon (Nintendo 3DS - Negro 2 / Blanco 2, incluye especies transferibles)
-        clean_slug = (self.game_slug or "").removesuffix("_national")
-        if clean_slug in ("black-2", "white-2") and ("rádar pokémon" in loc_text or "radar pokémon" in loc_text):
-            tags.add("dream_radar")
-
-        # Cañas de pescar (evaluado únicamente sobre métodos reales de ubicación para evitar falsos positivos en exclusivos/summary)
-        has_old = bool(re.search(r"\b(caña\s*vieja|cañavieja|old\s*rod)\b", methods_lower))
-        has_good = bool(re.search(r"\b(caña\s*buena|cañabuena|good\s*rod)\b", methods_lower))
-        has_super = bool(re.search(r"\b(s[uú]per\s*caña|supercaña|súpercaña|super\s*rod)\b", methods_lower))
-
-        if not is_transfer and obt.get("type") != "trade":
-            if has_old:
-                tags.add("rod_old")
-            if has_good:
-                tags.add("rod_good")
-            if has_super:
-                tags.add("rod_super")
-            if has_old or has_good or has_super or obt.get("type") == "fishing" or "pesca con caña" in methods_lower:
-                tags.add("rod_any")
+        if not is_transfer and obt.get("type") == "fishing":
+            tags.add("rod_any")
 
         # Fósiles y sus evoluciones
         if (
@@ -694,11 +789,6 @@ class CatalogEntry:
                 tags.add("friendship")
 
         return " ".join(sorted(tags))
-
-    def __copy__(self):
-        new_copy = CatalogEntry.__new__(CatalogEntry)
-        new_copy.__dict__.update(self.__dict__)
-        return new_copy
 
 
     @property

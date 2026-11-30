@@ -578,6 +578,7 @@ class FrontendInteractivityInvariantsTests(TestCase):
         self.assertIn("window.toggleModalGender =", content)
         self.assertIn("window.__pokedexActionQueue =", content)
         self.assertIn("window.__pokedexReady =", content)
+        self.assertIn("data-location-tags=", content)
 
     def test_modal_comic_notes_accordion_and_badge_elements(self):
         url = reverse("tracker:pokedex_default", kwargs={"game_slug": "emerald"})

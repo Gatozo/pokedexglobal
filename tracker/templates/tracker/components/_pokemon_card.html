@@ -13,6 +13,7 @@
     data-caught="{% if entry.is_caught %}true{% else %}false{% endif %}"
     data-shiny-caught="{% if entry.is_shiny_caught %}true{% else %}false{% endif %}"
     data-locations="{{ entry.filter_locations|escape }}"
+    data-location-tags="{{ entry.filter_location_tags_json|escape }}"
     data-tags="{{ entry.filter_tags }}"
     data-sprite-retro="{{ entry.game_sprite_url|default:entry.pokemon.sprite_url }}"
     data-sprite-modern="{{ entry.pokemon.sprite_url }}"

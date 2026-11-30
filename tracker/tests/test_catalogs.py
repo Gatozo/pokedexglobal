@@ -5984,6 +5984,46 @@ class PokemonBlack2Gen5Tests(TestCase):
         self.assertEqual(res_hub.status_code, 200)
         self.assertIn("Kyurem Negro", res_hub.content.decode("utf-8"))
 
+    def test_filter_location_tags_json_cross_filtering_isolation(self):
+        """Verifica que filter_location_tags_json vincule cada etiqueta de encuentro con su ubicación exacta."""
+        import json as _json
+        from tracker.catalog_service import get_compiled_catalog
+
+        b2_nat = {e.pokemon.national_number: e for e in get_compiled_catalog("black-2", is_national=True)}
+
+        # Legítimos de Ruta 2 + Claros Ocultos
+        for nid in (29, 32, 210, 505):
+            loc_tags = _json.loads(b2_nat[nid].filter_location_tags_json)
+            self.assertIn("hidden_grotto", loc_tags.get("Ruta 2 (Claro Oculto)", "").split())
+            self.assertNotIn("hidden_grotto", loc_tags.get("Ruta 2", "").split())
+
+        # Falsos positivos históricos en Ruta 2 + Claros Ocultos
+        dunsparce_tags = _json.loads(b2_nat[206].filter_location_tags_json)
+        self.assertEqual(dunsparce_tags.get("Ruta 2"), "spot_grass")
+        self.assertIn("hidden_grotto", dunsparce_tags.get("Rancho Ocre (Claro Oculto)", "").split())
+        self.assertIn("hidden_grotto", dunsparce_tags.get("Ruta 6 (Claro Oculto Norte)", "").split())
+
+        herdier_tags = _json.loads(b2_nat[507].filter_location_tags_json)
+        self.assertNotIn("Ruta 2", herdier_tags)
+        self.assertIn("hidden_grotto", herdier_tags.get("Rancho Ocre (Claro Oculto)", "").split())
+
+        liepard_tags = _json.loads(b2_nat[510].filter_location_tags_json)
+        self.assertNotIn("Ruta 2", liepard_tags)
+        self.assertIn("hidden_grotto", liepard_tags.get("Ruta 5 (Claro Oculto)", "").split())
+        self.assertIn("hidden_grotto", liepard_tags.get("Ruta 9 (Claro Oculto)", "").split())
+
+        # Aislamiento estacional: Spheal solo tiene season_winter en Bahía Arenisca, no en Claro Oculto de Ruta 13
+        spheal_tags = _json.loads(b2_nat[363].filter_location_tags_json)
+        self.assertIn("season_winter", spheal_tags.get("Bahía Arenisca", "").split())
+        self.assertIn("surf", spheal_tags.get("Bahía Arenisca", "").split())
+        self.assertEqual(spheal_tags.get("Ruta 13 (Claro Oculto Escaleras)"), "hidden_grotto")
+
+        # Gift sin palabra literal 'regalo' en método (Larvesta en Negro 1) se asocia a su zona real, no a Guardería
+        b1_reg = {e.pokemon.national_number: e for e in get_compiled_catalog("black", is_national=False)}
+        larvesta_tags = _json.loads(b1_reg[636].filter_location_tags_json)
+        self.assertIn("gift", larvesta_tags.get("Ruta 18 (Cabaña)", "").split())
+        self.assertNotIn("gift", larvesta_tags.get("Guardería Pokémon", "").split())
+
 
 
 

@@ -47,6 +47,75 @@ export function normalizeSearchText(str) {
         .toLowerCase();
 }
 
+const LOCATION_SCOPED_TAGS = new Set([
+    'gift',
+    'safari',
+    'safari_albufera',
+    'safari_arboleda',
+    'safari_desierto',
+    'safari_lagos',
+    'safari_laguna',
+    'safari_montana',
+    'safari_pantano',
+    'safari_parterre',
+    'safari_pena',
+    'safari_prado',
+    'safari_paramo',
+    'safari_sabana',
+    'great_marsh',
+    'honey_tree',
+    'radar',
+    'dual_slot',
+    'swarm',
+    'surf',
+    'headbutt',
+    'bug_contest',
+    'rock_smash',
+    'pokewalker',
+    'hoenn_sound',
+    'sinnoh_sound',
+    'time_morning',
+    'time_day',
+    'time_night',
+    'season_spring',
+    'season_summer',
+    'season_autumn',
+    'season_winter',
+    'spot_grass',
+    'dark_grass',
+    'spot_dust',
+    'spot_bridge',
+    'spot_surf',
+    'spot_fishing',
+    'hidden_grotto',
+    'white_forest',
+    'dream_radar',
+    'rod_old',
+    'rod_good',
+    'rod_super',
+    'rod_any'
+]);
+
+function getCardLocationTagEntries(card) {
+    const raw = card.dataset.locationTags || '';
+    if (!raw) return [];
+    if (card._locTagsRaw === raw && Array.isArray(card._locTagsEntries)) {
+        return card._locTagsEntries;
+    }
+    try {
+        const parsed = JSON.parse(raw);
+        const entries = Object.entries(parsed).map(([area, tagStr]) => [
+            area,
+            String(tagStr || '').split(' ').filter(Boolean)
+        ]);
+        card._locTagsRaw = raw;
+        card._locTagsEntries = entries;
+        return entries;
+    } catch (e) {
+        return [];
+    }
+}
+
 export function matchesLocationQuery(locationsStr, queryStr) {
     if (!locationsStr || !queryStr) return false;
     const normLoc = normalizeSearchText(locationsStr);
@@ -283,6 +352,7 @@ export async function filterCards() {
 
         // 1. Filtro de texto / ubicación (nombre, número, tipo en es/en, o ruta/lugar)
         let matchesText = true;
+        let matchedOnlyByLocation = false;
         if (normQ) {
             const normDisplay = normalizeSearchText(display);
             const normType1Es = normalizeSearchText(type1Es);
@@ -296,7 +366,9 @@ export async function filterCards() {
                                 normType1Es.includes(normQ) || normType2Es.includes(normQ);
             const matchesLoc = matchesLocationQuery(locations, normQ);
 
-            matchesText = matchesName || matchesNumber || matchesType || matchesLoc;
+            const matchesIdentity = matchesName || matchesNumber || matchesType;
+            matchesText = matchesIdentity || matchesLoc;
+            matchedOnlyByLocation = matchesLoc && !matchesIdentity;
         }
 
         // 2. Filtro de estado (Todos, Capturados, Pendientes)
@@ -309,15 +381,29 @@ export async function filterCards() {
 
         // 3. Filtro de etiquetas avanzadas (Iniciales, Legendarios, Regalos, Surf, Cañas, etc.)
         let matchesTags = true;
-        if (state.selectedFilterTags.size > 0) {
+        if (matchesText && state.selectedFilterTags.size > 0) {
             const natNum = parseInt(card.dataset.nationalNumber || card.dataset.number || '0', 10);
-            matchesTags = tags.some(tag => {
-                if (!state.selectedFilterTags.has(tag)) return false;
-                if (tag === 'white_forest' && whiteForestActiveSpeciesIds) {
-                    return whiteForestActiveSpeciesIds.has(natNum);
-                }
-                return true;
-            });
+            if (matchedOnlyByLocation) {
+                const locTagEntries = getCardLocationTagEntries(card);
+                const matchingAreas = locTagEntries.filter(([area]) => matchesLocationQuery(area, normQ));
+                matchesTags = Array.from(state.selectedFilterTags).some(tag => {
+                    if (tag === 'white_forest' && whiteForestActiveSpeciesIds && !whiteForestActiveSpeciesIds.has(natNum)) {
+                        return false;
+                    }
+                    if (!LOCATION_SCOPED_TAGS.has(tag)) {
+                        return tags.includes(tag);
+                    }
+                    return matchingAreas.some(([, areaTags]) => areaTags.includes(tag));
+                });
+            } else {
+                matchesTags = tags.some(tag => {
+                    if (!state.selectedFilterTags.has(tag)) return false;
+                    if (tag === 'white_forest' && whiteForestActiveSpeciesIds) {
+                        return whiteForestActiveSpeciesIds.has(natNum);
+                    }
+                    return true;
+                });
+            }
         }
 
         // 4. Filtro de tipos elementales
