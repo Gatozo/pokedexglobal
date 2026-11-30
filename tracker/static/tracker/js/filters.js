@@ -3,7 +3,7 @@
  * Manejo de filtros por texto, ruta/localización, tipos elementales, etiquetas y estado de captura.
  */
 
-import { state, THEME_ACTIVE_BTN, SEASON_TAG_MAP } from './state.js';
+import { state, config, currentGameSlug, THEME_ACTIVE_BTN, SEASON_TAG_MAP } from './state.js';
 import { applyAllSeasonalCardSprites } from './cards.js';
 import { loadGameConfig } from './game_config.js';
 import { calculateWhiteForestResults } from './white_forest_data.js';
@@ -17,9 +17,44 @@ import {
     restoreDefaultNationalBadges
 } from './national_bar.js';
 
-export function setStatusFilter(status) {
-    state.currentStatusFilter = status;
+let _isRestoringFilters = false;
 
+export function getFilterStorageKey() {
+    const slug = currentGameSlug || 'default';
+    const mode = config.isNational ? 'nat' : 'reg';
+    return `pokedex_filters_${slug}_${mode}`;
+}
+
+export function saveFilterState() {
+    if (_isRestoringFilters) return;
+    try {
+        const searchInput = document.getElementById('search-input');
+        const rawQuery = searchInput ? searchInput.value : '';
+        const hasState = Boolean(rawQuery.trim()) ||
+            (state.currentStatusFilter !== 'all') ||
+            (state.selectedFilterTags.size > 0) ||
+            (state.selectedFilterTypes.size > 0) ||
+            Boolean(state.isFilterPanelOpen);
+
+        const key = getFilterStorageKey();
+        if (!hasState) {
+            sessionStorage.removeItem(key);
+            return;
+        }
+
+        const payload = {
+            q: rawQuery.trim() ? rawQuery : '',
+            status: state.currentStatusFilter,
+            tags: Array.from(state.selectedFilterTags),
+            types: Array.from(state.selectedFilterTypes),
+            seasonOrder: state.activeSeasonOrder.slice(),
+            panelOpen: Boolean(state.isFilterPanelOpen)
+        };
+        sessionStorage.setItem(key, JSON.stringify(payload));
+    } catch (e) {}
+}
+
+function applyStatusFilterUI(status) {
     const activeBaseClass = 'h-full text-xs font-black uppercase flex items-center justify-center transition-colors select-none ' + THEME_ACTIVE_BTN;
     const inactiveBaseClass = 'h-full text-xs font-black uppercase flex items-center justify-center text-slate-700 hover:text-slate-950 hover:bg-slate-100 transition-colors select-none';
 
@@ -36,7 +71,109 @@ export function setStatusFilter(status) {
     if (btnUncaught) {
         btnUncaught.className = (status === 'uncaught' ? activeBaseClass : inactiveBaseClass) + ' w-[94px]';
     }
+}
 
+function setTagPillActiveUI(el, isActive) {
+    if (!el) return;
+    if (isActive) {
+        el.classList.remove('bg-white', 'text-slate-800');
+        el.classList.add('bg-amber-300', 'ring-2', 'ring-slate-950', 'text-slate-950');
+    } else {
+        el.classList.remove('bg-amber-300', 'ring-2', 'ring-slate-950', 'text-slate-950');
+        el.classList.add('bg-white', 'text-slate-800');
+    }
+}
+
+function applyFilterPanelUI(isOpen) {
+    const panel = document.getElementById('filter-panel');
+    const btnToggle = document.getElementById('btn-filter-toggle');
+    if (!panel) return;
+
+    if (isOpen) {
+        panel.classList.remove('hidden');
+        if (btnToggle) {
+            btnToggle.classList.add('bg-amber-100', 'border-amber-950');
+        }
+    } else {
+        panel.classList.add('hidden');
+        if (btnToggle && (state.selectedFilterTags.size === 0 && state.selectedFilterTypes.size === 0)) {
+            btnToggle.classList.remove('bg-amber-100', 'border-amber-950');
+        }
+    }
+}
+
+export function restoreFilterState() {
+    let raw = null;
+    try {
+        raw = sessionStorage.getItem(getFilterStorageKey());
+    } catch (e) {
+        return false;
+    }
+    if (!raw) return false;
+
+    let saved = null;
+    try {
+        saved = JSON.parse(raw);
+    } catch (e) {
+        return false;
+    }
+    if (!saved || typeof saved !== 'object') return false;
+
+    _isRestoringFilters = true;
+    try {
+        const searchInput = document.getElementById('search-input');
+        if (searchInput && !searchInput.value && typeof saved.q === 'string' && saved.q.trim()) {
+            searchInput.value = saved.q;
+        }
+
+        const validStatuses = new Set(['all', 'caught', 'uncaught']);
+        const targetStatus = validStatuses.has(saved.status) ? saved.status : 'all';
+        state.currentStatusFilter = targetStatus;
+        applyStatusFilterUI(targetStatus);
+
+        if (Array.isArray(saved.tags)) {
+            saved.tags.forEach(tag => {
+                const pill = document.querySelector(`.filter-tag-pill[data-tag="${tag}"]`);
+                if (pill) {
+                    state.selectedFilterTags.add(tag);
+                    setTagPillActiveUI(pill, true);
+                }
+            });
+        }
+
+        if (Array.isArray(saved.seasonOrder)) {
+            const activeSeasons = new Set(
+                Array.from(state.selectedFilterTags)
+                    .map(t => SEASON_TAG_MAP[t])
+                    .filter(Boolean)
+            );
+            state.activeSeasonOrder = saved.seasonOrder.filter(k => activeSeasons.has(k));
+            if (state.activeSeasonOrder.length > 0) {
+                state.seasonFilterRevision++;
+            }
+        }
+
+        if (Array.isArray(saved.types)) {
+            saved.types.forEach(type => {
+                const pill = document.querySelector(`.filter-type-pill[data-type="${type}"]`);
+                if (pill) {
+                    state.selectedFilterTypes.add(type);
+                }
+            });
+        }
+
+        state.isFilterPanelOpen = Boolean(saved.panelOpen);
+        applyFilterPanelUI(state.isFilterPanelOpen);
+        updateFilterUI();
+        return true;
+    } finally {
+        _isRestoringFilters = false;
+    }
+}
+
+export function setStatusFilter(status) {
+    state.currentStatusFilter = status;
+    applyStatusFilterUI(status);
     filterCards();
 }
 
@@ -128,21 +265,11 @@ export function matchesLocationQuery(locationsStr, queryStr) {
 
 export function toggleFilterPanel() {
     const panel = document.getElementById('filter-panel');
-    const btnToggle = document.getElementById('btn-filter-toggle');
     if (!panel) return;
 
     state.isFilterPanelOpen = !state.isFilterPanelOpen;
-    if (state.isFilterPanelOpen) {
-        panel.classList.remove('hidden');
-        if (btnToggle) {
-            btnToggle.classList.add('bg-amber-100', 'border-amber-950');
-        }
-    } else {
-        panel.classList.add('hidden');
-        if (btnToggle && (state.selectedFilterTags.size === 0 && state.selectedFilterTypes.size === 0)) {
-            btnToggle.classList.remove('bg-amber-100', 'border-amber-950');
-        }
-    }
+    applyFilterPanelUI(state.isFilterPanelOpen);
+    saveFilterState();
 }
 
 export function updateFilterUI() {
@@ -201,22 +328,14 @@ export function toggleSafariTag(tag, el) {
         safariBiomes.forEach(bTag => {
             if (state.selectedFilterTags.has(bTag)) {
                 state.selectedFilterTags.delete(bTag);
-                const bEl = document.querySelector(`.filter-safari-pill[data-tag="${bTag}"]`);
-                if (bEl) {
-                    bEl.classList.remove('bg-amber-300', 'ring-2', 'ring-slate-950', 'text-slate-950');
-                    bEl.classList.add('bg-white', 'text-slate-800');
-                }
+                setTagPillActiveUI(document.querySelector(`.filter-safari-pill[data-tag="${bTag}"]`), false);
             }
         });
         toggleFilterTag('safari', el);
     } else {
         if (state.selectedFilterTags.has('safari')) {
             state.selectedFilterTags.delete('safari');
-            const allEl = document.querySelector('.filter-safari-pill[data-tag="safari"]');
-            if (allEl) {
-                allEl.classList.remove('bg-amber-300', 'ring-2', 'ring-slate-950', 'text-slate-950');
-                allEl.classList.add('bg-white', 'text-slate-800');
-            }
+            setTagPillActiveUI(document.querySelector('.filter-safari-pill[data-tag="safari"]'), false);
         }
         toggleFilterTag(tag, el);
     }
@@ -230,10 +349,7 @@ export function toggleFilterTag(tag, el) {
             state.activeSeasonOrder = state.activeSeasonOrder.filter(k => k !== seasonKey);
             state.seasonFilterRevision++;
         }
-        if (el) {
-            el.classList.remove('bg-amber-300', 'ring-2', 'ring-slate-950', 'text-slate-950');
-            el.classList.add('bg-white', 'text-slate-800');
-        }
+        setTagPillActiveUI(el, false);
     } else {
         state.selectedFilterTags.add(tag);
         if (seasonKey) {
@@ -241,10 +357,7 @@ export function toggleFilterTag(tag, el) {
             state.activeSeasonOrder.push(seasonKey);
             state.seasonFilterRevision++;
         }
-        if (el) {
-            el.classList.remove('bg-white', 'text-slate-800');
-            el.classList.add('bg-amber-300', 'ring-2', 'ring-slate-950', 'text-slate-950');
-        }
+        setTagPillActiveUI(el, true);
     }
     updateFilterUI();
     filterCards();
@@ -269,8 +382,7 @@ export function clearAllFilters() {
     }
 
     document.querySelectorAll('.filter-tag-pill').forEach(el => {
-        el.classList.remove('bg-amber-300', 'ring-2', 'ring-slate-950', 'text-slate-950');
-        el.classList.add('bg-white', 'text-slate-800');
+        setTagPillActiveUI(el, false);
     });
 
     document.querySelectorAll('.filter-type-pill').forEach(el => {
@@ -286,6 +398,8 @@ export function clearAllFilters() {
 }
 
 export async function filterCards() {
+    saveFilterState();
+
     const searchInput = document.getElementById('search-input');
     const rawQuery = searchInput ? searchInput.value.trim() : '';
     const normQ = normalizeSearchText(rawQuery);

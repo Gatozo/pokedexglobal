@@ -491,3 +491,66 @@
         </div>
     </div>
 </div>
+<script>
+(function() {
+    if (!document.documentElement.classList.contains('pokedex-restoring-filters')) return;
+    try {
+        var raw = sessionStorage.getItem('pokedex_filters_{{ game.slug|escapejs }}_{% if pokedex.is_national %}nat{% else %}reg{% endif %}');
+        if (!raw) return;
+        var s = JSON.parse(raw);
+        var inp = document.getElementById('search-input');
+        if (inp && !inp.value && typeof s.q === 'string' && s.q.trim()) {
+            inp.value = s.q;
+        }
+        var activeTags = Array.isArray(s.tags) ? s.tags : [];
+        var activeTypes = Array.isArray(s.types) ? s.types : [];
+        var totalActive = 0;
+
+        activeTags.forEach(function(tag) {
+            var pill = document.querySelector('.filter-tag-pill[data-tag="' + tag + '"]');
+            if (pill) {
+                pill.classList.remove('bg-white', 'text-slate-800');
+                pill.classList.add('bg-amber-300', 'ring-2', 'ring-slate-950', 'text-slate-950');
+                totalActive++;
+            }
+        });
+
+        var matchedTypes = {};
+        activeTypes.forEach(function(t) {
+            if (document.querySelector('.filter-type-pill[data-type="' + t + '"]')) {
+                matchedTypes[t] = true;
+                totalActive++;
+            }
+        });
+        if (Object.keys(matchedTypes).length > 0) {
+            document.querySelectorAll('.filter-type-pill').forEach(function(pill) {
+                if (matchedTypes[pill.dataset.type]) {
+                    pill.classList.remove('opacity-40');
+                    pill.classList.add('ring-2', 'ring-slate-950', 'brightness-110');
+                } else {
+                    pill.classList.add('opacity-40');
+                    pill.classList.remove('ring-2', 'ring-slate-950', 'brightness-110');
+                }
+            });
+        }
+
+        var badge = document.getElementById('active-filters-badge');
+        if (badge && totalActive > 0) {
+            badge.textContent = totalActive;
+            badge.classList.remove('hidden');
+        }
+        var btnClear = document.getElementById('btn-clear-filters');
+        if (btnClear) {
+            btnClear.disabled = (totalActive === 0);
+        }
+        var btnToggle = document.getElementById('btn-filter-toggle');
+        if (s.panelOpen) {
+            var panel = document.getElementById('filter-panel');
+            if (panel) panel.classList.remove('hidden');
+            if (btnToggle) btnToggle.classList.add('bg-amber-100', 'border-amber-950');
+        } else if (btnToggle && totalActive > 0) {
+            btnToggle.classList.add('bg-amber-100');
+        }
+    } catch (e) {}
+})();
+</script>

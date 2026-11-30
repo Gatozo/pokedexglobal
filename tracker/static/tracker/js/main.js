@@ -30,7 +30,8 @@ import {
     toggleSafariTag,
     toggleFilterType, 
     clearAllFilters, 
-    filterCards 
+    filterCards,
+    restoreFilterState
 } from './filters.js';
 import { 
     openStoneModal, 
@@ -365,7 +366,7 @@ function onDOMReady(fn) {
     }
 }
 
-onDOMReady(() => {
+onDOMReady(async () => {
     try {
         const savedStyle = localStorage.getItem('pokedex_sprite_style');
         const cookieMatch = document.cookie.match(/(?:^|;\s*)pokedex_sprite_style=([^;]*)/);
@@ -401,17 +402,26 @@ onDOMReady(() => {
     } catch (e) {}
 
     try {
-        updateFilterUI();
-        filterCards();
-    } catch (e) {}
-
-    try {
         initNationalGenerationBar();
     } catch (e) {}
 
     try {
         initGameConfig();
     } catch (e) {}
+
+    const wasRestoringFilters = document.documentElement.classList.contains('pokedex-restoring-filters');
+    try {
+        restoreFilterState();
+        updateFilterUI();
+        await filterCards();
+    } catch (e) {
+    } finally {
+        if (wasRestoringFilters) {
+            await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+            document.documentElement.classList.add('pokedex-filters-revealed');
+        }
+        document.documentElement.classList.remove('pokedex-restoring-filters');
+    }
 
     // Re-evaluar deep link por si la tarjeta se encontraba más abajo en el render inicial
     if (window.location.hash) {

@@ -579,6 +579,9 @@ class FrontendInteractivityInvariantsTests(TestCase):
         self.assertIn("window.__pokedexActionQueue =", content)
         self.assertIn("window.__pokedexReady =", content)
         self.assertIn("data-location-tags=", content)
+        self.assertIn("pokedex-restoring-filters", content)
+        self.assertIn('id="filter-restoring-indicator"', content)
+        self.assertIn("sessionStorage.getItem('pokedex_filters_emerald_reg')", content)
 
     def test_modal_comic_notes_accordion_and_badge_elements(self):
         url = reverse("tracker:pokedex_default", kwargs={"game_slug": "emerald"})
