@@ -296,7 +296,9 @@ export function updateFilterUI() {
     }
 
     if (btnClear) {
-        btnClear.disabled = (totalActive === 0);
+        const searchInput = document.getElementById('search-input');
+        const hasSearchQuery = Boolean(searchInput && searchInput.value.trim());
+        btnClear.disabled = (totalActive === 0 && !hasSearchQuery && state.currentStatusFilter === 'all');
     }
 
     // Actualizar visualmente botones de tipos
@@ -374,6 +376,14 @@ export function toggleFilterType(type, el) {
 }
 
 export function clearAllFilters() {
+    const searchInput = document.getElementById('search-input');
+    if (searchInput) {
+        searchInput.value = '';
+    }
+
+    state.currentStatusFilter = 'all';
+    applyStatusFilterUI('all');
+
     state.selectedFilterTags.clear();
     state.selectedFilterTypes.clear();
     if (state.activeSeasonOrder.length > 0) {
@@ -399,6 +409,7 @@ export function clearAllFilters() {
 
 export async function filterCards() {
     saveFilterState();
+    updateFilterUI();
 
     const searchInput = document.getElementById('search-input');
     const rawQuery = searchInput ? searchInput.value.trim() : '';
@@ -417,6 +428,8 @@ export async function filterCards() {
             if (isGlobalFilterActive()) {
                 exitGlobalFilterMode();
                 applyAllSeasonalCardSprites();
+                const matchesCountEl = document.getElementById('filter-matches-count');
+                if (matchesCountEl) matchesCountEl.textContent = '';
                 const emptyState = document.getElementById('empty-state');
                 if (emptyState) emptyState.classList.add('hidden');
                 return;

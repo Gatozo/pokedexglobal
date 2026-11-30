@@ -540,8 +540,10 @@
             badge.classList.remove('hidden');
         }
         var btnClear = document.getElementById('btn-clear-filters');
+        var hasSearchQuery = Boolean(inp && inp.value.trim());
+        var hasStatusFilter = Boolean(s.status && s.status !== 'all');
         if (btnClear) {
-            btnClear.disabled = (totalActive === 0);
+            btnClear.disabled = (totalActive === 0 && !hasSearchQuery && !hasStatusFilter);
         }
         var btnToggle = document.getElementById('btn-filter-toggle');
         if (s.panelOpen) {
