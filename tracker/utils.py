@@ -476,7 +476,7 @@ EVOLUTION_ITEMS_ES = {
     'protector': 'Protector',
     'electirizer': 'Electrizador',
     'magmarizer': 'Magmatizador',
-    'dubious-disc': 'Discoxtraño',
+    'dubious-disc': 'Disco Extraño',
     'reaper-cloth': 'Tela Terrible',
     'razor-claw': 'Garra Afilada',
     'razor-fang': 'Colmillo Agudo',
@@ -675,7 +675,7 @@ def resolve_evolution_stone(
                 availability_note = "Objeto fósil restaurable en el Museo de Ciudad Esmalte."
             elif slug.endswith("-incense"):
                 if is_b2w2:
-                    availability_note = "A la venta por 9 600 ₽ en el Mercado de Ciudad Fayenza."
+                    availability_note = "A la venta por 9 600 ₽ en el Mercado de Fayenza."
                 else:
                     availability_note = "A la venta por 9 600 ₽ en el Mercado de Ciudad Fayenza (post-game)."
             elif slug in ('razor-claw', 'razor-fang'):

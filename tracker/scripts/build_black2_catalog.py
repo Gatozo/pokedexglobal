@@ -619,12 +619,12 @@ SPECIAL_OBTAINING_BLACK2 = {
         ]
     },
 
-    # Fósiles clásicos de Gen 1–4 (Monte Tuerca post-Liga + Tienda de Antigüedades Galería Unión -> Museo Ciudad Esmalte)
+    # Fósiles clásicos de Gen 1–4 (Monte Tuerca post-Liga + Anticuario Galería Unión -> Museo Ciudad Esmalte)
     138: {
         'type': 'fossil',
         'badge_label': 'Fósil Hélix',
         'badge_color': 'blue',
-        'summary': 'Restaurar en el Museo de Ciudad Esmalte el Fósil Hélix obtenido al azar del obrero diario del Monte Tuerca (post-Liga) o en la Tienda de Antigüedades de la Galería Unión (también por crianza).',
+        'summary': 'Restaurar en el Museo de Ciudad Esmalte el Fósil Hélix obtenido al azar del obrero diario del Monte Tuerca (post-Liga) o en el Anticuario de la Galería Unión (también por crianza).',
         'locations': [
             {'area': 'Museo de Ciudad Esmalte', 'method': 'Restauración de Fósil Hélix'},
             DAYCARE_LOCATION
@@ -634,7 +634,7 @@ SPECIAL_OBTAINING_BLACK2 = {
         'type': 'fossil',
         'badge_label': 'Fósil Domo',
         'badge_color': 'blue',
-        'summary': 'Restaurar en el Museo de Ciudad Esmalte el Fósil Domo obtenido al azar del obrero diario del Monte Tuerca (post-Liga) o en la Tienda de Antigüedades de la Galería Unión (también por crianza).',
+        'summary': 'Restaurar en el Museo de Ciudad Esmalte el Fósil Domo obtenido al azar del obrero diario del Monte Tuerca (post-Liga) o en el Anticuario de la Galería Unión (también por crianza).',
         'locations': [
             {'area': 'Museo de Ciudad Esmalte', 'method': 'Restauración de Fósil Domo'},
             DAYCARE_LOCATION
@@ -644,7 +644,7 @@ SPECIAL_OBTAINING_BLACK2 = {
         'type': 'fossil',
         'badge_label': 'Ámbar Viejo',
         'badge_color': 'amber',
-        'summary': 'Restaurar en el Museo de Ciudad Esmalte el Ámbar Viejo obtenido al azar del obrero diario del Monte Tuerca (post-Liga) o en la Tienda de Antigüedades de la Galería Unión (también por crianza).',
+        'summary': 'Restaurar en el Museo de Ciudad Esmalte el Ámbar Viejo obtenido al azar del obrero diario del Monte Tuerca (post-Liga) o en el Anticuario de la Galería Unión (también por crianza).',
         'locations': [
             {'area': 'Museo de Ciudad Esmalte', 'method': 'Restauración de Ámbar Viejo'},
             DAYCARE_LOCATION
@@ -654,7 +654,7 @@ SPECIAL_OBTAINING_BLACK2 = {
         'type': 'fossil',
         'badge_label': 'Fósil Raíz',
         'badge_color': 'emerald',
-        'summary': 'Restaurar en el Museo de Ciudad Esmalte el Fósil Raíz obtenido al azar del obrero diario del Monte Tuerca (post-Liga) o en la Tienda de Antigüedades de la Galería Unión (también por crianza).',
+        'summary': 'Restaurar en el Museo de Ciudad Esmalte el Fósil Raíz obtenido al azar del obrero diario del Monte Tuerca (post-Liga) o en el Anticuario de la Galería Unión (también por crianza).',
         'locations': [
             {'area': 'Museo de Ciudad Esmalte', 'method': 'Restauración de Fósil Raíz'},
             DAYCARE_LOCATION
@@ -664,7 +664,7 @@ SPECIAL_OBTAINING_BLACK2 = {
         'type': 'fossil',
         'badge_label': 'Fósil Garra',
         'badge_color': 'amber',
-        'summary': 'Restaurar en el Museo de Ciudad Esmalte el Fósil Garra obtenido al azar del obrero diario del Monte Tuerca (post-Liga) o en la Tienda de Antigüedades de la Galería Unión (también por crianza).',
+        'summary': 'Restaurar en el Museo de Ciudad Esmalte el Fósil Garra obtenido al azar del obrero diario del Monte Tuerca (post-Liga) o en el Anticuario de la Galería Unión (también por crianza).',
         'locations': [
             {'area': 'Museo de Ciudad Esmalte', 'method': 'Restauración de Fósil Garra'},
             DAYCARE_LOCATION
@@ -674,7 +674,7 @@ SPECIAL_OBTAINING_BLACK2 = {
         'type': 'fossil',
         'badge_label': 'Fósil Cráneo',
         'badge_color': 'blue',
-        'summary': 'Restaurar en el Museo de Ciudad Esmalte el Fósil Cráneo (obrero diario del Monte Tuerca o Tienda de Antigüedades de la Galería Unión). Además, el Presentador Julián (protagonista Nanci) lo ofrece por intercambio NPC en Ciudad Mayólica (también por crianza).',
+        'summary': 'Restaurar en el Museo de Ciudad Esmalte el Fósil Cráneo (obrero diario del Monte Tuerca o Anticuario de la Galería Unión). Además, el Presentador Julián (protagonista Nanci) lo ofrece por intercambio NPC en Ciudad Mayólica (también por crianza).',
         'locations': [
             {'area': 'Museo de Ciudad Esmalte', 'method': 'Restauración de Fósil Cráneo'},
             DAYCARE_LOCATION
@@ -684,7 +684,7 @@ SPECIAL_OBTAINING_BLACK2 = {
         'type': 'fossil',
         'badge_label': 'Fósil Coraza',
         'badge_color': 'zinc',
-        'summary': 'Restaurar en el Museo de Ciudad Esmalte el Fósil Coraza (obrero diario del Monte Tuerca o Tienda de Antigüedades de la Galería Unión). Además, la Presentadora Belinda (protagonista Rizzo) lo ofrece por intercambio NPC en Ciudad Mayólica (también por crianza).',
+        'summary': 'Restaurar en el Museo de Ciudad Esmalte el Fósil Coraza (obrero diario del Monte Tuerca o Anticuario de la Galería Unión). Además, la Presentadora Belinda (protagonista Rizzo) lo ofrece por intercambio NPC en Ciudad Mayólica (también por crianza).',
         'locations': [
             {'area': 'Museo de Ciudad Esmalte', 'method': 'Restauración de Fósil Coraza'},
             DAYCARE_LOCATION
@@ -953,7 +953,7 @@ SEASONAL_FORM_SPECIES_IDS = {585, 586}
 
 _POSTGAME_FOSSIL_B2_TEXT = (
     "En el post-Liga, el obrero del Monte Tuerca entrega aleatoriamente un fósil clásico al día (entre los 7 de Gen 1–4). "
-    "Además, pueden obtenerse abriendo rocas y cajas en la Tienda de Antigüedades de la Galería Unión; "
+    "Además, pueden obtenerse al tasar rocas (Roca áspera, Roca rugosa, Roca rasposa o Roca lisa) en el Anticuario de la Galería Unión; "
     "todos se restauran en el Museo de Ciudad Esmalte."
 )
 

@@ -390,16 +390,20 @@
       ],
       "black-2": [
         {
-          "area": "Ruta 6 / Boquete Gigante",
-          "detail": "Objeto en el suelo en la Ruta 6 y en la zona exterior/interior del Boquete Gigante."
+          "area": "Ruta 6",
+          "detail": "Objeto en el suelo junto al Centro de Estudios Estacionales."
+        },
+        {
+          "area": "Boquete Gigante",
+          "detail": "Objeto en el suelo en la zona boscosa interior / cráter."
         },
         {
           "area": "Nubes de polvo",
           "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia (Cueva Electrorroca, Túnel Yakón, Monte Tuerca, Calle Victoria, Boquete Gigante, etc.)."
         },
         {
-          "area": "Galería Unión (Tienda de Antigüedades)",
-          "detail": "Obtenible aleatoriamente abriendo piedras polvorientas en la Tienda de Antigüedades."
+          "area": "Galería Unión (Anticuario)",
+          "detail": "Obtenible aleatoriamente al tasar piedras misteriosas (Piedra sucia, Piedra azabache, Piedra oscura o Piedra opaca) en el Anticuario."
         },
         {
           "area": "Claros Ocultos (0,25% oculto)",
@@ -649,8 +653,12 @@
       ],
       "black-2": [
         {
-          "area": "Zona Desierto / Pueblo Chamota",
-          "detail": "Objeto en el suelo en el noroeste de la Zona Desierto y en Pueblo Chamota."
+          "area": "Zona Desierto",
+          "detail": "Objeto oculto al suroeste del desierto (usar Zahorí)."
+        },
+        {
+          "area": "Pueblo Chamota",
+          "detail": "Objeto en el suelo en la colina situada al norte del Centro Pokémon (accediendo por la parte alta de la pista de aterrizaje)."
         },
         {
           "area": "Pokémon World Tournament / Metro Batalla",
@@ -665,8 +673,8 @@
           "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia (Cueva Electrorroca, Túnel Yakón, Monte Tuerca, Calle Victoria, Boquete Gigante, etc.)."
         },
         {
-          "area": "Galería Unión (Tienda de Antigüedades)",
-          "detail": "Obtenible aleatoriamente abriendo piedras polvorientas en la Tienda de Antigüedades."
+          "area": "Galería Unión (Anticuario)",
+          "detail": "Obtenible aleatoriamente al tasar piedras misteriosas (Piedra sucia, Piedra azabache, Piedra oscura o Piedra opaca) en el Anticuario."
         },
         {
           "area": "Claros Ocultos (0,25% oculto)",
@@ -957,16 +965,16 @@
           "detail": "Canjeable por 3 PB en los puestos de premios."
         },
         {
-          "area": "Bosque Blanco (Sistema de Claves)",
-          "detail": "A la venta por 2 000 ₽ de lunes a viernes en el Puesto 2 (1 unidad al día; requiere desbloquear el Bosque Blanco con la Llave Caverna de Blanco 2 y superar el Área 5)."
+          "area": "Bosque Blanco (Sistema Clave)",
+          "detail": "A la venta por 2 000 ₽ de lunes a viernes en el Puesto 2 (1 unidad al día; requiere desbloquear el Bosque Blanco con la Clave Cavernogal de Blanco 2 y superar el Área 5 del Cavernogal Blanco)."
         },
         {
           "area": "Nubes de polvo",
           "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia (Cueva Electrorroca, Túnel Yakón, Monte Tuerca, Calle Victoria, Boquete Gigante, etc.)."
         },
         {
-          "area": "Galería Unión (Tienda de Antigüedades)",
-          "detail": "Obtenible aleatoriamente abriendo piedras polvorientas en la Tienda de Antigüedades."
+          "area": "Galería Unión (Anticuario)",
+          "detail": "Obtenible aleatoriamente al tasar piedras misteriosas (Piedra sucia, Piedra azabache, Piedra oscura o Piedra opaca) en el Anticuario."
         },
         {
           "area": "Claros Ocultos (0,25% oculto)",
@@ -1233,8 +1241,12 @@
       ],
       "black-2": [
         {
-          "area": "Cueva Electrorroca / Ciudad Mayólica",
-          "detail": "Objeto en el suelo en la Cueva Electrorroca y objeto oculto cerca del Centro Pokémon de Ciudad Mayólica (usar Zahorí)."
+          "area": "Cueva Electrorroca",
+          "detail": "Objeto en el suelo en el sótano 1 (cerca de las escaleras hacia el sótano 2)."
+        },
+        {
+          "area": "Ciudad Mayólica",
+          "detail": "Objeto oculto al oeste del Centro Pokémon (usar Zahorí)."
         },
         {
           "area": "Pokémon World Tournament / Metro Batalla",
@@ -1249,8 +1261,8 @@
           "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia (Cueva Electrorroca, Túnel Yakón, Monte Tuerca, Calle Victoria, Boquete Gigante, etc.)."
         },
         {
-          "area": "Galería Unión (Tienda de Antigüedades)",
-          "detail": "Obtenible aleatoriamente abriendo piedras polvorientas en la Tienda de Antigüedades."
+          "area": "Galería Unión (Anticuario)",
+          "detail": "Obtenible aleatoriamente al tasar piedras misteriosas (Piedra sucia, Piedra azabache, Piedra oscura o Piedra opaca) en el Anticuario."
         },
         {
           "area": "Claros Ocultos (0,25% oculto)",
@@ -1521,24 +1533,28 @@
       ],
       "black-2": [
         {
-          "area": "Ruta 7 / Bosque de los Perdidos",
-          "detail": "Objeto en el suelo en la Ruta 7 (requiere Surf) y en el Bosque de los Perdidos."
+          "area": "Ruta 7",
+          "detail": "Objeto en el suelo en la hierba frente a la Torre de los Cielos."
+        },
+        {
+          "area": "Bosque de los Perdidos",
+          "detail": "Objeto oculto en el bosque (usar Zahorí)."
         },
         {
           "area": "Pokémon World Tournament / Metro Batalla",
           "detail": "Canjeable por 3 PB en los puestos de premios."
         },
         {
-          "area": "Bosque Blanco (Sistema de Claves)",
-          "detail": "A la venta por 1 000 ₽ de lunes a viernes en el Puesto 1 (1 unidad al día; requiere desbloquear el Bosque Blanco con la Llave Caverna de Blanco 2 y superar el Área 2)."
+          "area": "Bosque Blanco (Sistema Clave)",
+          "detail": "A la venta por 1 000 ₽ de lunes a viernes en el Puesto 1 (1 unidad al día; requiere desbloquear el Bosque Blanco con la Clave Cavernogal de Blanco 2 y superar el Área 2 del Cavernogal Blanco)."
         },
         {
           "area": "Nubes de polvo",
           "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia (Cueva Electrorroca, Túnel Yakón, Monte Tuerca, Calle Victoria, Boquete Gigante, etc.)."
         },
         {
-          "area": "Galería Unión (Tienda de Antigüedades)",
-          "detail": "Obtenible aleatoriamente abriendo piedras polvorientas en la Tienda de Antigüedades."
+          "area": "Galería Unión (Anticuario)",
+          "detail": "Obtenible aleatoriamente al tasar piedras misteriosas (Piedra sucia, Piedra azabache, Piedra oscura o Piedra opaca) en el Anticuario."
         },
         {
           "area": "Claros Ocultos (0,25% oculto)",
@@ -1768,19 +1784,27 @@
       "black-2": [
         {
           "area": "Ciudad Mayólica",
-          "detail": "Regalo de un Entrenador Guay en el edificio al norte del Centro Pokémon."
+          "detail": "Regalo de un chico en la 2.ª planta del primer edificio situado al norte del Centro Pokémon."
         },
         {
-          "area": "Castillo Ancestral / Boquete Gigante / Bosque Azulejo",
-          "detail": "Objeto en el suelo en el Castillo Ancestral, Boquete Gigante y Bosque Azulejo."
+          "area": "Castillo Ancestral",
+          "detail": "Objeto oculto en el sótano accesible desde el Pasadizo Ancestral (usar Zahorí)."
+        },
+        {
+          "area": "Boquete Gigante",
+          "detail": "Objeto en el suelo en la zona norte del bosque del cráter, entre dos rocas."
+        },
+        {
+          "area": "Bosque Azulejo",
+          "detail": "Objeto en el suelo al sureste de la entrada al Claro Filosofía."
         },
         {
           "area": "Nubes de polvo",
           "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia (Cueva Electrorroca, Túnel Yakón, Monte Tuerca, Calle Victoria, Boquete Gigante, etc.)."
         },
         {
-          "area": "Galería Unión (Tienda de Antigüedades)",
-          "detail": "Obtenible aleatoriamente abriendo piedras polvorientas en la Tienda de Antigüedades."
+          "area": "Galería Unión (Anticuario)",
+          "detail": "Obtenible aleatoriamente al tasar piedras misteriosas (Piedra sucia, Piedra azabache, Piedra oscura o Piedra opaca) en el Anticuario."
         },
         {
           "area": "Claros Ocultos (0,25% oculto)",
@@ -2020,16 +2044,20 @@
       ],
       "black-2": [
         {
-          "area": "Pueblo Arcilla / Ciudad Teja",
-          "detail": "Objeto en el suelo o entrega en Pueblo Arcilla y Ciudad Teja."
+          "area": "Pueblo Arcilla",
+          "detail": "Objeto en la habitación del protagonista anterior (Lucho o Liza)."
         },
         {
-          "area": "Galería Unión (Tienda de Antigüedades)",
-          "detail": "Obtenible aleatoriamente abriendo cajas en la Tienda de Antigüedades."
+          "area": "Ciudad Teja",
+          "detail": "Entrega del presidente del Club de Fans de Pokémon al mostrarle un Pokémon que haya subido 99 niveles desde su captura o eclosión."
         },
         {
-          "area": "Bosque Blanco (Sistema de Claves)",
-          "detail": "A la venta por 6 000 ₽ sábados y domingos en el Puesto 4 (1 unidad al día; requiere desbloquear el Bosque Blanco con la Llave Caverna de Blanco 2 y superar el Área 10)."
+          "area": "Galería Unión (Anticuario)",
+          "detail": "Obtenible aleatoriamente al tasar cajas (Caja gigante, Caja grande, Caja normal o Caja pequeña) en el Anticuario."
+        },
+        {
+          "area": "Bosque Blanco (Sistema Clave)",
+          "detail": "A la venta por 6 000 ₽ sábados y domingos en el Puesto 4 (1 unidad al día; requiere desbloquear el Bosque Blanco con la Clave Cavernogal de Blanco 2 y superar el Área 10 del Cavernogal Blanco)."
         },
         {
           "area": "Pokémon salvajes",
@@ -2235,16 +2263,20 @@
       ],
       "black-2": [
         {
-          "area": "Cueva Electrorroca / Túnel Yakón",
-          "detail": "Objeto en el suelo en la Cueva Electrorroca y en la 3.ª sala del Túnel Yakón."
+          "area": "Cueva Electrorroca",
+          "detail": "Objeto en el suelo en el sótano 2."
+        },
+        {
+          "area": "Túnel Yakón",
+          "detail": "Objeto en el suelo en la 3.ª sala (sala con dos lagos)."
         },
         {
           "area": "Ciudad Negra (Mercado)",
           "detail": "A la venta por 20 000 ₽ sábados y domingos en el Puesto 2 (1 unidad al día; requiere superar el Área 5 del Rascacielos Negro)."
         },
         {
-          "area": "Galería Unión (Tienda de Antigüedades)",
-          "detail": "Obtenible aleatoriamente abriendo cajas en la Tienda de Antigüedades."
+          "area": "Galería Unión (Anticuario)",
+          "detail": "Obtenible aleatoriamente al tasar cajas (Caja gigante, Caja grande, Caja normal o Caja pequeña) en el Anticuario."
         },
         {
           "area": "Festival Nexo (Zona Nexo)",
@@ -2252,7 +2284,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "5% de probabilidad de que Magnemite, Magneton, Magnezone, Metang, Metagross, Bronzor o Bronzong salvajes lo lleven equipado."
+          "detail": "5% de probabilidad de que Magnemite, Magneton, Magnezone, Steelix, Metang, Metagross, Bronzor o Bronzong salvajes lo lleven equipado."
         }
       ]
     }
@@ -2447,15 +2479,15 @@
       "black-2": [
         {
           "area": "Calle Victoria",
-          "detail": "Objeto en el suelo en la Calle Victoria (post-Liga)."
+          "detail": "Objeto en el suelo en el 2.º piso de la zona de cueva."
         },
         {
-          "area": "Galería Unión (Tienda de Antigüedades)",
-          "detail": "Obtenible aleatoriamente abriendo cajas en la Tienda de Antigüedades."
+          "area": "Galería Unión (Anticuario)",
+          "detail": "Obtenible aleatoriamente al tasar cajas (Caja gigante, Caja grande, Caja normal o Caja pequeña) en el Anticuario."
         },
         {
-          "area": "Bosque Blanco (Sistema de Claves)",
-          "detail": "A la venta por 4 000 ₽ sábados y domingos en el Puesto 3 (1 unidad al día; requiere desbloquear el Bosque Blanco con la Llave Caverna de Blanco 2 y superar el Área 8)."
+          "area": "Bosque Blanco (Sistema Clave)",
+          "detail": "A la venta por 4 000 ₽ sábados y domingos en el Puesto 3 (1 unidad al día; requiere desbloquear el Bosque Blanco con la Clave Cavernogal de Blanco 2 y superar el Área 8 del Cavernogal Blanco)."
         },
         {
           "area": "Pokémon salvajes",
@@ -2593,16 +2625,20 @@
       ],
       "black-2": [
         {
-          "area": "Bosque Azulejo / Ciudad Gres",
-          "detail": "Objeto en el suelo en el Bosque Azulejo y en Ciudad Gres."
+          "area": "Bosque Azulejo",
+          "detail": "Entrega de Cheren en el interior del bosque tras investigarlo y enfrentarte a Blau."
+        },
+        {
+          "area": "Ciudad Gres",
+          "detail": "Objeto en el suelo en la planta alta de la antigua casa de Oryza."
         },
         {
           "area": "Ciudad Negra (Mercado)",
           "detail": "A la venta por 40 000 ₽ sábados y domingos en el Puesto 3 (1 unidad al día; requiere superar el Área 8 del Rascacielos Negro)."
         },
         {
-          "area": "Galería Unión (Tienda de Antigüedades)",
-          "detail": "Obtenible aleatoriamente abriendo cajas en la Tienda de Antigüedades."
+          "area": "Galería Unión (Anticuario)",
+          "detail": "Obtenible aleatoriamente al tasar cajas (Caja gigante, Caja grande, Caja normal o Caja pequeña) en el Anticuario."
         }
       ]
     }
@@ -2734,12 +2770,12 @@
       ],
       "black-2": [
         {
-          "area": "Galería Unión (Tienda de Antigüedades)",
-          "detail": "Obtenible aleatoriamente abriendo cajas en la Tienda de Antigüedades."
+          "area": "Galería Unión (Anticuario)",
+          "detail": "Obtenible aleatoriamente al tasar cajas (Caja gigante, Caja grande, Caja normal o Caja pequeña) en el Anticuario."
         },
         {
-          "area": "Bosque Blanco (Sistema de Claves)",
-          "detail": "A la venta por 1 000 ₽ sábados y domingos en el Puesto 1 (1 unidad al día; requiere desbloquear el Bosque Blanco con la Llave Caverna de Blanco 2 y superar el Área 2)."
+          "area": "Bosque Blanco (Sistema Clave)",
+          "detail": "A la venta por 1 000 ₽ sábados y domingos en el Puesto 1 (1 unidad al día; requiere desbloquear el Bosque Blanco con la Clave Cavernogal de Blanco 2 y superar el Área 2 del Cavernogal Blanco)."
         },
         {
           "area": "Festival Nexo (Zona Nexo)",
@@ -2879,12 +2915,12 @@
       ],
       "black-2": [
         {
-          "area": "Galería Unión (Tienda de Antigüedades)",
-          "detail": "Obtenible aleatoriamente abriendo cajas en la Tienda de Antigüedades."
+          "area": "Galería Unión (Anticuario)",
+          "detail": "Obtenible aleatoriamente al tasar cajas (Caja gigante, Caja grande, Caja normal o Caja pequeña) en el Anticuario."
         },
         {
-          "area": "Bosque Blanco (Sistema de Claves)",
-          "detail": "A la venta por 2 000 ₽ sábados y domingos en el Puesto 2 (1 unidad al día; requiere desbloquear el Bosque Blanco con la Llave Caverna de Blanco 2 y superar el Área 5)."
+          "area": "Bosque Blanco (Sistema Clave)",
+          "detail": "A la venta por 2 000 ₽ sábados y domingos en el Puesto 2 (1 unidad al día; requiere desbloquear el Bosque Blanco con la Clave Cavernogal de Blanco 2 y superar el Área 5 del Cavernogal Blanco)."
         },
         {
           "area": "Pokémon salvajes",
@@ -2977,8 +3013,8 @@
       ],
       "black-2": [
         {
-          "area": "Mercado de Ciudad Fayenza",
-          "detail": "A la venta por 9 600 ₽ en el puesto de inciensos del Mercado de Ciudad Fayenza."
+          "area": "Mercado de Fayenza",
+          "detail": "A la venta por 9 600 ₽ en el puesto de inciensos del Mercado de Fayenza."
         }
       ]
     }
@@ -3067,8 +3103,8 @@
       ],
       "black-2": [
         {
-          "area": "Mercado de Ciudad Fayenza",
-          "detail": "A la venta por 9 600 ₽ en el puesto de inciensos del Mercado de Ciudad Fayenza."
+          "area": "Mercado de Fayenza",
+          "detail": "A la venta por 9 600 ₽ en el puesto de inciensos del Mercado de Fayenza."
         }
       ]
     }
@@ -3202,20 +3238,32 @@
       ],
       "black-2": [
         {
-          "area": "Ruta 6 / Santuario Abundancia / Torre Duodraco / Pueblo Arenisca",
-          "detail": "Objeto en el suelo en la Ruta 6 (junto a la Cueva Loza), Santuario Abundancia, Torre Duodraco (exterior, post-Liga) y Pueblo Arenisca."
+          "area": "Ruta 6",
+          "detail": "Entrega de una niña dentro de la cabaña situada tras cruzar dos puentes."
         },
         {
-          "area": "Bosque Blanco (Sistema de Claves)",
-          "detail": "A la venta por 4 000 ₽ de lunes a viernes en el Puesto 3 (1 unidad al día; requiere desbloquear el Bosque Blanco con la Llave Caverna de Blanco 2 y superar el Área 8)."
+          "area": "Santuario Abundancia",
+          "detail": "Objeto en el suelo dentro del santuario."
+        },
+        {
+          "area": "Torre Duodraco",
+          "detail": "Objeto en el suelo en el 2.º piso de la torre (post-Liga)."
+        },
+        {
+          "area": "Pueblo Arenisca",
+          "detail": "Objeto en el suelo al lado izquierdo de la máquina excavadora."
+        },
+        {
+          "area": "Bosque Blanco (Sistema Clave)",
+          "detail": "A la venta por 4 000 ₽ de lunes a viernes en el Puesto 3 (1 unidad al día; requiere desbloquear el Bosque Blanco con la Clave Cavernogal de Blanco 2 y superar el Área 8 del Cavernogal Blanco)."
         },
         {
           "area": "Nubes de polvo",
           "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia (Cueva Electrorroca, Túnel Yakón, Monte Tuerca, Calle Victoria, Boquete Gigante, etc.)."
         },
         {
-          "area": "Galería Unión (Tienda de Antigüedades)",
-          "detail": "Obtenible aleatoriamente abriendo piedras polvorientas en la Tienda de Antigüedades."
+          "area": "Galería Unión (Anticuario)",
+          "detail": "Obtenible aleatoriamente al tasar piedras misteriosas (Piedra sucia, Piedra azabache, Piedra oscura o Piedra opaca) en el Anticuario."
         },
         {
           "area": "Claros Ocultos (0,25% oculto)",
@@ -3375,8 +3423,16 @@
       ],
       "black-2": [
         {
-          "area": "Villa Horroris / Monte Tuerca / Calle Victoria",
-          "detail": "Objeto en el suelo en Villa Horroris, Monte Tuerca (al este del obrero) y Calle Victoria."
+          "area": "Villa Horroris",
+          "detail": "Objeto en el suelo en la biblioteca."
+        },
+        {
+          "area": "Monte Tuerca",
+          "detail": "Objeto en el suelo en la cueva a la derecha antes de bajar las escaleras (al este del obrero)."
+        },
+        {
+          "area": "Calle Victoria",
+          "detail": "Objeto oculto en una roca por la parte derecha de la entrada (usar Zahorí)."
         },
         {
           "area": "Ciudad Negra (Mercado)",
@@ -3387,8 +3443,8 @@
           "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia (Cueva Electrorroca, Túnel Yakón, Monte Tuerca, Calle Victoria, Boquete Gigante, etc.)."
         },
         {
-          "area": "Galería Unión (Tienda de Antigüedades)",
-          "detail": "Obtenible aleatoriamente abriendo piedras polvorientas en la Tienda de Antigüedades."
+          "area": "Galería Unión (Anticuario)",
+          "detail": "Obtenible aleatoriamente al tasar piedras misteriosas (Piedra sucia, Piedra azabache, Piedra oscura o Piedra opaca) en el Anticuario."
         },
         {
           "area": "Claros Ocultos (0,25% oculto)",
@@ -3536,8 +3592,16 @@
       ],
       "black-2": [
         {
-          "area": "Ruta 2 / Solar de los Sueños / Pantano Teja",
-          "detail": "Objeto en el suelo en la Ruta 2 (requiere Corte, post-Liga), Solar de los Sueños y Pantano Teja."
+          "area": "Ruta 2",
+          "detail": "Entrega de una chica en la zona este de la ruta al mostrarle un Pokémon con la habilidad Roca sólida."
+        },
+        {
+          "area": "Solar de los Sueños",
+          "detail": "Objeto en el suelo en el sótano (post-Liga)."
+        },
+        {
+          "area": "Pantano Teja",
+          "detail": "Objeto oculto en el pantano (usar Zahorí)."
         },
         {
           "area": "Ciudad Negra (Mercado)",
@@ -3548,12 +3612,12 @@
           "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia (Cueva Electrorroca, Túnel Yakón, Monte Tuerca, Calle Victoria, Boquete Gigante, etc.)."
         },
         {
-          "area": "Galería Unión (Tienda de Antigüedades)",
-          "detail": "Obtenible aleatoriamente abriendo piedras polvorientas en la Tienda de Antigüedades."
+          "area": "Galería Unión (Anticuario)",
+          "detail": "Obtenible aleatoriamente al tasar piedras misteriosas (Piedra sucia, Piedra azabache, Piedra oscura o Piedra opaca) en el Anticuario."
         },
         {
           "area": "Ruta 3 (Claro Oculto)",
-          "detail": "Aparece aleatoriamente como objeto oculto (1% cada 256 pasos; usar Zahorí) en el Claro Oculto junto al estanque."
+          "detail": "Aparece aleatoriamente como objeto oculto (1% al regenerarse cada 256 pasos; usar Zahorí) en el Claro Oculto junto al estanque."
         },
         {
           "area": "Festival Nexo (Zona Nexo)",
@@ -3687,8 +3751,8 @@
           "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia (Cueva Electrorroca, Túnel Yakón, Monte Tuerca, Calle Victoria, Boquete Gigante, etc.)."
         },
         {
-          "area": "Bosque Blanco (Sistema de Claves)",
-          "detail": "A la venta por 6 000 ₽ de lunes a viernes en el Puesto 4 (1 unidad al día; requiere desbloquear el Bosque Blanco con la Llave Caverna de Blanco 2 y superar el Área 10)."
+          "area": "Bosque Blanco (Sistema Clave)",
+          "detail": "A la venta por 6 000 ₽ de lunes a viernes en el Puesto 4 (1 unidad al día; requiere desbloquear el Bosque Blanco con la Clave Cavernogal de Blanco 2 y superar el Área 10 del Cavernogal Blanco)."
         },
         {
           "area": "Festival Nexo (Zona Nexo)",
@@ -3770,8 +3834,8 @@
           "detail": "A la venta por 10 000 ₽ sábados y domingos en el Puesto 1 (1 unidad al día; requiere superar el Área 2 del Rascacielos Negro)."
         },
         {
-          "area": "Galería Unión (Tienda de Antigüedades)",
-          "detail": "Obtenible aleatoriamente abriendo cajas en la Tienda de Antigüedades."
+          "area": "Galería Unión (Anticuario)",
+          "detail": "Obtenible aleatoriamente al tasar cajas (Caja gigante, Caja grande, Caja normal o Caja pequeña) en el Anticuario."
         }
       ]
     }
@@ -3849,8 +3913,12 @@
       ],
       "black-2": [
         {
-          "area": "Galería Unión (Tienda de Antigüedades)",
-          "detail": "Obtenible aleatoriamente abriendo cajas en la Tienda de Antigüedades."
+          "area": "Ruta 13",
+          "detail": "Objeto en el suelo en la zona suroeste de la ruta (requiere Corte)."
+        },
+        {
+          "area": "Galería Unión (Anticuario)",
+          "detail": "Obtenible aleatoriamente al tasar cajas (Caja gigante, Caja grande, Caja normal o Caja pequeña) en el Anticuario."
         },
         {
           "area": "Nota de versión",
@@ -3928,8 +3996,8 @@
           "detail": "Objeto en el suelo dentro de la Fragata Plasma (exclusivo de Pokémon Negro 2 en lugar del Electrizador)."
         },
         {
-          "area": "Galería Unión (Tienda de Antigüedades)",
-          "detail": "Obtenible aleatoriamente abriendo cajas en la Tienda de Antigüedades."
+          "area": "Galería Unión (Anticuario)",
+          "detail": "Obtenible aleatoriamente al tasar cajas (Caja gigante, Caja grande, Caja normal o Caja pequeña) en el Anticuario."
         },
         {
           "area": "Festival Nexo (Zona Nexo)",
@@ -3944,7 +4012,7 @@
   },
   "dubious-disc": {
     "slug": "dubious-disc",
-    "name_es": "Discoxtraño",
+    "name_es": "Disco Extraño",
     "icon_url": "/media/items/dubious-disc.png",
     "description_es": "Dispositivo transparente que encierra datos dudosos. Hace evolucionar a Porygon2 por intercambio.",
     "is_purchasable": false,
@@ -4015,8 +4083,8 @@
           "detail": "A la venta por 60 000 ₽ sábados y domingos en el Puesto 4 (1 unidad al día; requiere superar el Área 10 del Rascacielos Negro)."
         },
         {
-          "area": "Galería Unión (Tienda de Antigüedades)",
-          "detail": "Obtenible aleatoriamente abriendo cajas en la Tienda de Antigüedades."
+          "area": "Galería Unión (Anticuario)",
+          "detail": "Obtenible aleatoriamente al tasar cajas (Caja gigante, Caja grande, Caja normal o Caja pequeña) en el Anticuario."
         },
         {
           "area": "Festival Nexo (Zona Nexo)",
@@ -4106,8 +4174,8 @@
           "detail": "Objeto en el suelo en el Solar de los Sueños (post-Liga)."
         },
         {
-          "area": "Galería Unión (Tienda de Antigüedades)",
-          "detail": "Obtenible aleatoriamente abriendo cajas en la Tienda de Antigüedades."
+          "area": "Galería Unión (Anticuario)",
+          "detail": "Obtenible aleatoriamente al tasar cajas (Caja gigante, Caja grande, Caja normal o Caja pequeña) en el Anticuario."
         },
         {
           "area": "Festival Nexo (Zona Nexo)",
@@ -4309,7 +4377,7 @@
       "black-2": [
         {
           "area": "Ruta 11",
-          "detail": "Objeto en el suelo en la parte oeste de la Ruta 11."
+          "detail": "Objeto oculto en la zona sureste de la ruta (arriba de la cascada; requiere Surf, Cascada y Zahorí)."
         },
         {
           "area": "Pokémon World Tournament / Metro Batalla",
@@ -4372,8 +4440,8 @@
       ],
       "black-2": [
         {
-          "area": "Mercado de Ciudad Fayenza",
-          "detail": "A la venta por 9 600 ₽ en el puesto de inciensos del Mercado de Ciudad Fayenza."
+          "area": "Mercado de Fayenza",
+          "detail": "A la venta por 9 600 ₽ en el puesto de inciensos del Mercado de Fayenza."
         }
       ]
     }
@@ -4432,8 +4500,8 @@
       ],
       "black-2": [
         {
-          "area": "Mercado de Ciudad Fayenza",
-          "detail": "A la venta por 9 600 ₽ en el puesto de inciensos del Mercado de Ciudad Fayenza."
+          "area": "Mercado de Fayenza",
+          "detail": "A la venta por 9 600 ₽ en el puesto de inciensos del Mercado de Fayenza."
         }
       ]
     }
@@ -4492,8 +4560,8 @@
       ],
       "black-2": [
         {
-          "area": "Mercado de Ciudad Fayenza",
-          "detail": "A la venta por 9 600 ₽ en el puesto de inciensos del Mercado de Ciudad Fayenza."
+          "area": "Mercado de Fayenza",
+          "detail": "A la venta por 9 600 ₽ en el puesto de inciensos del Mercado de Fayenza."
         }
       ]
     }
@@ -4552,8 +4620,8 @@
       ],
       "black-2": [
         {
-          "area": "Mercado de Ciudad Fayenza",
-          "detail": "A la venta por 9 600 ₽ en el puesto de inciensos del Mercado de Ciudad Fayenza."
+          "area": "Mercado de Fayenza",
+          "detail": "A la venta por 9 600 ₽ en el puesto de inciensos del Mercado de Fayenza."
         },
         {
           "area": "Festival Nexo (Zona Nexo)",
@@ -4616,8 +4684,8 @@
       ],
       "black-2": [
         {
-          "area": "Mercado de Ciudad Fayenza",
-          "detail": "A la venta por 9 600 ₽ en el puesto de inciensos del Mercado de Ciudad Fayenza."
+          "area": "Mercado de Fayenza",
+          "detail": "A la venta por 9 600 ₽ en el puesto de inciensos del Mercado de Fayenza."
         },
         {
           "area": "Festival Nexo (Zona Nexo)",
@@ -4680,8 +4748,8 @@
       ],
       "black-2": [
         {
-          "area": "Mercado de Ciudad Fayenza",
-          "detail": "A la venta por 9 600 ₽ en el puesto de inciensos del Mercado de Ciudad Fayenza."
+          "area": "Mercado de Fayenza",
+          "detail": "A la venta por 9 600 ₽ en el puesto de inciensos del Mercado de Fayenza."
         }
       ]
     }
@@ -4740,8 +4808,8 @@
       ],
       "black-2": [
         {
-          "area": "Mercado de Ciudad Fayenza",
-          "detail": "A la venta por 9 600 ₽ en el puesto de inciensos del Mercado de Ciudad Fayenza."
+          "area": "Mercado de Fayenza",
+          "detail": "A la venta por 9 600 ₽ en el puesto de inciensos del Mercado de Fayenza."
         }
       ]
     }
@@ -4785,16 +4853,20 @@
       ],
       "black-2": [
         {
-          "area": "Ruta 1 / Pueblo Arenisca",
-          "detail": "Objeto en el suelo en la Ruta 1 y en Pueblo Arenisca."
+          "area": "Ruta 1",
+          "detail": "Objeto en el suelo en la costa sur/sureste de la ruta (requiere Surf)."
+        },
+        {
+          "area": "Pueblo Arenisca",
+          "detail": "Regalo de un hombre dentro del Centro Pokémon (a la izquierda del mostrador)."
         },
         {
           "area": "Ruta 18 (Objeto oculto recurrente)",
           "detail": "Objeto oculto que puede regenerarse periódicamente en la Ruta 18 (usar Zahorí)."
         },
         {
-          "area": "Galería Unión (Tienda de Antigüedades)",
-          "detail": "Obtenible aleatoriamente abriendo cajas en la Tienda de Antigüedades."
+          "area": "Galería Unión (Anticuario)",
+          "detail": "Obtenible aleatoriamente al tasar cajas (Caja gigante, Caja grande, Caja normal o Caja pequeña) en el Anticuario."
         },
         {
           "area": "Habilidad Recogida",
@@ -4908,8 +4980,8 @@
           "detail": "Un obrero en el interior del Monte Tuerca entrega aleatoriamente un fósil clásico al día (entre los 7 de Gen 1–4, incluido Fósil Hélix). Restaurable en el Museo de Ciudad Esmalte."
         },
         {
-          "area": "Galería Unión (Tienda de Antigüedades)",
-          "detail": "Obtenible aleatoriamente abriendo rocas en la Tienda de Antigüedades (tras superar la Liga Pokémon y alcanzar Rango 15 de Galería Unión). Restaurable en el Museo de Ciudad Esmalte."
+          "area": "Galería Unión (Anticuario)",
+          "detail": "Obtenible aleatoriamente al tasar rocas (Roca áspera, Roca rugosa, Roca rasposa o Roca lisa) en el Anticuario (tras superar la Liga Pokémon y alcanzar el Rango 15 de la Galería Unión). Restaurable en el Museo de Ciudad Esmalte."
         }
       ]
     }
@@ -5019,8 +5091,8 @@
           "detail": "Un obrero en el interior del Monte Tuerca entrega aleatoriamente un fósil clásico al día (entre los 7 de Gen 1–4, incluido Fósil Domo). Restaurable en el Museo de Ciudad Esmalte."
         },
         {
-          "area": "Galería Unión (Tienda de Antigüedades)",
-          "detail": "Obtenible aleatoriamente abriendo rocas en la Tienda de Antigüedades (tras superar la Liga Pokémon y alcanzar Rango 15 de Galería Unión). Restaurable en el Museo de Ciudad Esmalte."
+          "area": "Galería Unión (Anticuario)",
+          "detail": "Obtenible aleatoriamente al tasar rocas (Roca áspera, Roca rugosa, Roca rasposa o Roca lisa) en el Anticuario (tras superar la Liga Pokémon y alcanzar el Rango 15 de la Galería Unión). Restaurable en el Museo de Ciudad Esmalte."
         },
         {
           "area": "Festival Nexo (Zona Nexo)",
@@ -5130,8 +5202,8 @@
           "detail": "Un obrero en el interior del Monte Tuerca entrega aleatoriamente un fósil clásico al día (entre los 7 de Gen 1–4, incluido Ámbar Viejo). Restaurable en el Museo de Ciudad Esmalte."
         },
         {
-          "area": "Galería Unión (Tienda de Antigüedades)",
-          "detail": "Obtenible aleatoriamente abriendo rocas en la Tienda de Antigüedades (tras superar la Liga Pokémon y alcanzar Rango 15 de Galería Unión). Restaurable en el Museo de Ciudad Esmalte."
+          "area": "Galería Unión (Anticuario)",
+          "detail": "Obtenible aleatoriamente al tasar rocas (Roca áspera, Roca rugosa, Roca rasposa o Roca lisa) en el Anticuario (tras superar la Liga Pokémon y alcanzar el Rango 15 de la Galería Unión). Restaurable en el Museo de Ciudad Esmalte."
         },
         {
           "area": "Festival Nexo (Zona Nexo)",
@@ -5235,8 +5307,8 @@
           "detail": "Un obrero en el interior del Monte Tuerca entrega aleatoriamente un fósil clásico al día (entre los 7 de Gen 1–4, incluido Fósil Raíz). Restaurable en el Museo de Ciudad Esmalte."
         },
         {
-          "area": "Galería Unión (Tienda de Antigüedades)",
-          "detail": "Obtenible aleatoriamente abriendo rocas en la Tienda de Antigüedades (tras superar la Liga Pokémon y alcanzar Rango 15 de Galería Unión). Restaurable en el Museo de Ciudad Esmalte."
+          "area": "Galería Unión (Anticuario)",
+          "detail": "Obtenible aleatoriamente al tasar rocas (Roca áspera, Roca rugosa, Roca rasposa o Roca lisa) en el Anticuario (tras superar la Liga Pokémon y alcanzar el Rango 15 de la Galería Unión). Restaurable en el Museo de Ciudad Esmalte."
         },
         {
           "area": "Festival Nexo (Zona Nexo)",
@@ -5340,8 +5412,8 @@
           "detail": "Un obrero en el interior del Monte Tuerca entrega aleatoriamente un fósil clásico al día (entre los 7 de Gen 1–4, incluido Fósil Garra). Restaurable en el Museo de Ciudad Esmalte."
         },
         {
-          "area": "Galería Unión (Tienda de Antigüedades)",
-          "detail": "Obtenible aleatoriamente abriendo rocas en la Tienda de Antigüedades (tras superar la Liga Pokémon y alcanzar Rango 15 de Galería Unión). Restaurable en el Museo de Ciudad Esmalte."
+          "area": "Galería Unión (Anticuario)",
+          "detail": "Obtenible aleatoriamente al tasar rocas (Roca áspera, Roca rugosa, Roca rasposa o Roca lisa) en el Anticuario (tras superar la Liga Pokémon y alcanzar el Rango 15 de la Galería Unión). Restaurable en el Museo de Ciudad Esmalte."
         }
       ]
     }
@@ -5412,8 +5484,8 @@
           "detail": "Un obrero en el interior del Monte Tuerca entrega aleatoriamente un fósil clásico al día (entre los 7 de Gen 1–4, incluido Fósil Cráneo). Restaurable en el Museo de Ciudad Esmalte."
         },
         {
-          "area": "Galería Unión (Tienda de Antigüedades)",
-          "detail": "Obtenible aleatoriamente abriendo rocas en la Tienda de Antigüedades (tras superar la Liga Pokémon y alcanzar Rango 15 de Galería Unión). Restaurable en el Museo de Ciudad Esmalte."
+          "area": "Galería Unión (Anticuario)",
+          "detail": "Obtenible aleatoriamente al tasar rocas (Roca áspera, Roca rugosa, Roca rasposa o Roca lisa) en el Anticuario (tras superar la Liga Pokémon y alcanzar el Rango 15 de la Galería Unión). Restaurable en el Museo de Ciudad Esmalte."
         },
         {
           "area": "Festival Nexo (Zona Nexo)",
@@ -5488,8 +5560,8 @@
           "detail": "Un obrero en el interior del Monte Tuerca entrega aleatoriamente un fósil clásico al día (entre los 7 de Gen 1–4, incluido Fósil Coraza). Restaurable en el Museo de Ciudad Esmalte."
         },
         {
-          "area": "Galería Unión (Tienda de Antigüedades)",
-          "detail": "Obtenible aleatoriamente abriendo rocas en la Tienda de Antigüedades (tras superar la Liga Pokémon y alcanzar Rango 15 de Galería Unión). Restaurable en el Museo de Ciudad Esmalte."
+          "area": "Galería Unión (Anticuario)",
+          "detail": "Obtenible aleatoriamente al tasar rocas (Roca áspera, Roca rugosa, Roca rasposa o Roca lisa) en el Anticuario (tras superar la Liga Pokémon y alcanzar el Rango 15 de la Galería Unión). Restaurable en el Museo de Ciudad Esmalte."
         }
       ]
     }
@@ -5525,8 +5597,8 @@
           "detail": "Aloe te regala a elegir entre el Fósil Tapa (Tirtouga) o el Fósil Pluma (Archen) al visitarla en el Museo tras superar la Liga Pokémon. Restaurable en el mostrador del mismo museo."
         },
         {
-          "area": "Galería Unión (Tienda de Antigüedades)",
-          "detail": "Obtenible aleatoriamente abriendo rocas en la Tienda de Antigüedades (tras superar la Liga Pokémon y alcanzar Rango 15 de Galería Unión). Restaurable en el Museo de Ciudad Esmalte."
+          "area": "Galería Unión (Anticuario)",
+          "detail": "Obtenible aleatoriamente al tasar rocas (Roca áspera, Roca rugosa, Roca rasposa o Roca lisa) en el Anticuario (tras superar la Liga Pokémon y alcanzar el Rango 15 de la Galería Unión). Restaurable en el Museo de Ciudad Esmalte."
         },
         {
           "area": "Festival Nexo (Zona Nexo)",
@@ -5566,8 +5638,8 @@
           "detail": "Aloe te regala a elegir entre el Fósil Pluma (Archen) o el Fósil Tapa (Tirtouga) al visitarla en el Museo tras superar la Liga Pokémon. Restaurable en el mostrador del mismo museo."
         },
         {
-          "area": "Galería Unión (Tienda de Antigüedades)",
-          "detail": "Obtenible aleatoriamente abriendo rocas en la Tienda de Antigüedades (tras superar la Liga Pokémon y alcanzar Rango 15 de Galería Unión). Restaurable en el Museo de Ciudad Esmalte."
+          "area": "Galería Unión (Anticuario)",
+          "detail": "Obtenible aleatoriamente al tasar rocas (Roca áspera, Roca rugosa, Roca rasposa o Roca lisa) en el Anticuario (tras superar la Liga Pokémon y alcanzar el Rango 15 de la Galería Unión). Restaurable en el Museo de Ciudad Esmalte."
         }
       ]
     }
