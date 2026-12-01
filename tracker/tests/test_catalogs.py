@@ -5946,10 +5946,13 @@ class PokemonBlack2Gen5Tests(TestCase):
         water_areas = [l["area"] for l in water["locations"]]
         self.assertIn("Túnel Yakón", water_areas)
         self.assertIn("Bosque Blanco (Sistema Clave)", water_areas)
-        self.assertIn("Galería Unión (Anticuario)", water_areas)
+        self.assertIn("Galería Unión (Anticuario • Tipo 2 / Tipo 4)", water_areas)
         water_blob = json.dumps(water, ensure_ascii=False)
         self.assertIn("Clave Cavernogal", water_blob)
         self.assertIn("Piedra sucia", water_blob)
+        self.assertIn("Atilio", water_blob)
+        self.assertIn("Jules", water_blob)
+        self.assertIn("Amando", water_blob)
         self.assertNotIn("Tienda de Antigüedades", water_blob)
         self.assertNotIn("piedras polvorientas", water_blob)
         grotto_loc = next(l for l in water["locations"] if "Claros Ocultos" in l["area"])
@@ -5964,6 +5967,9 @@ class PokemonBlack2Gen5Tests(TestCase):
 
         electirizer = resolve_evolution_stone(item_slug="electirizer", game_slug="black-2")
         self.assertIn("Ruta 13", [l["area"] for l in electirizer["locations"]])
+        self.assertIn("Galería Unión (Anticuario • Tipo 3)", [l["area"] for l in electirizer["locations"]])
+        electirizer_blob = json.dumps(electirizer, ensure_ascii=False)
+        self.assertIn("Ágata", electirizer_blob)
 
         dubious = resolve_evolution_stone(item_slug="dubious-disc", game_slug="black-2")
         self.assertEqual(dubious["name_es"], "Disco Extraño")
@@ -5987,11 +5993,12 @@ class PokemonBlack2Gen5Tests(TestCase):
         for no_pwt in ("kings-rock", "up-grade", "protector", "electirizer", "magmarizer", "dubious-disc", "reaper-cloth"):
             blob = json.dumps(stones[no_pwt]["games"]["black-2"], ensure_ascii=False)
             self.assertNotIn("8 PB", blob, f"{no_pwt} no se canjea por 8 PB en black-2")
-            self.assertIn("Galería Unión (Anticuario)", blob)
+            self.assertIn("Galería Unión (Anticuario", blob)
 
         for fossil_slug in ("cover-fossil", "plume-fossil"):
             blob = json.dumps(stones[fossil_slug]["games"]["black-2"], ensure_ascii=False)
-            self.assertIn("Galería Unión (Anticuario)", blob)
+            self.assertIn("Galería Unión (Anticuario • Tipo 1 / Tipo 3)", blob)
+            self.assertIn("Annetta", blob)
             self.assertIn("Roca áspera", blob)
 
     def test_black2_views_ui_palette_toolbar_and_unown(self):
