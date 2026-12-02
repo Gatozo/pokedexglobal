@@ -1616,7 +1616,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "5% de probabilidad de que Solrock salvaje (Boquete Gigante) la lleve equipada."
+          "detail": "5% de probabilidad de que Solrock salvaje (Boquete Gigante, Ruta 13 y Ruta 22) la lleve equipada."
         },
         {
           "area": "Habilidad Recogida",
@@ -3151,7 +3151,7 @@
         },
         {
           "area": "Festival Nexo (Zona Nexo)",
-          "detail": "En las Misiones Festival del Nexárbol (C-Gear → Zona Nexo), como «¡Disfruta de las rebajas!» o «¡Menuda compra!»."
+          "detail": "En las Misiones Festival del Nexárbol (C-Gear → Zona Nexo), a la venta en «Regateo sin concesiones» (post-Liga en Negro 2), o en «¡Busca los minerales brillantes!» (10% en cuevas) y «¡Bueno, bonito y barato!» (participando con un anfitrión de Blanco 2)."
         }
       ],
       "category": "stone"
@@ -3343,7 +3343,7 @@
         },
         {
           "area": "Festival Nexo (Zona Nexo)",
-          "detail": "En las Misiones Festival del Nexárbol (C-Gear → Zona Nexo), como «¡Busca los minerales misteriosos!» (10% en cuevas, Negro 2), «¡Disfruta de las rebajas!» o «¡Menuda compra!»."
+          "detail": "En las Misiones Festival del Nexárbol (C-Gear → Zona Nexo), en «¡Busca los minerales misteriosos!» (10% en cuevas, Negro 2) o a la venta en «Regateo sin concesiones» (post-Liga en Negro 2) y «¡Bueno, bonito y barato!» (con anfitrión de Blanco 2)."
         }
       ],
       "category": "stone"
@@ -3535,7 +3535,7 @@
         },
         {
           "area": "Festival Nexo (Zona Nexo)",
-          "detail": "En las Misiones Festival del Nexárbol (C-Gear → Zona Nexo), como «¡Busca los minerales misteriosos!» (10% en cuevas, Negro 2), «¡Disfruta de las rebajas!» o «¡Menuda compra!»."
+          "detail": "En las Misiones Festival del Nexárbol (C-Gear → Zona Nexo), en «¡Busca los minerales misteriosos!» (10% en cuevas, Negro 2) o a la venta en «Regateo sin concesiones» (post-Liga en Negro 2) y «¡Bueno, bonito y barato!» (con anfitrión de Blanco 2)."
         }
       ],
       "category": "stone"
@@ -4246,7 +4246,7 @@
         },
         {
           "area": "Festival Nexo (Zona Nexo)",
-          "detail": "En las Misiones Festival del Nexárbol (C-Gear → Zona Nexo), como «¡Busca los minerales misteriosos!» (10% en cuevas, Negro 2), «¡Disfruta de las rebajas!» o «¡Menuda compra!»."
+          "detail": "En las Misiones Festival del Nexárbol (C-Gear → Zona Nexo), en «¡Busca los minerales misteriosos!» (10% en cuevas, Negro 2) o a la venta en «Regateo sin concesiones» (post-Liga en Negro 2) y «¡Bueno, bonito y barato!» (con anfitrión de Blanco 2)."
         }
       ],
       "category": "stone"
@@ -4673,16 +4673,16 @@
       "availability_note": "Obtenible en Teselia (Galería Unión, Ciudad Negra/Bosque Blanco, Pokémon salvajes o ubicaciones fijas).",
       "locations": [
         {
-          "area": "Ruta 13",
-          "detail": "Objeto en el suelo en la zona suroeste de la ruta (requiere Corte)."
-        },
-        {
           "area": "Galería Unión (Anticuario • Tipo 3)",
           "detail": "Obtenible aleatoriamente al tasar cajas (Caja gigante, Caja grande, Caja normal o Caja pequeña) en un Anticuario de Tipo 3 (Damas parasol Jane o Jody, Criadora Ágata / amigo de Blanco 2)."
         },
         {
+          "area": "Festival Nexo (Zona Nexo)",
+          "detail": "En puntos brillantes de la Misión Festival «Objetos Perdidos sin encontrar» (10%, C-Gear → Zona Nexo, participando mediante conexión inalámbrica con un anfitrión de Pokémon Blanco 2 tras superar la Liga Pokémon)."
+        },
+        {
           "area": "Nota de versión",
-          "detail": "En Pokémon Negro 2 la Fragata Plasma contiene el Magmatizador en lugar del Electrizador (en Blanco 2 aparece en la Fragata Plasma)."
+          "detail": "En Pokémon Negro 2 no existe en el suelo de la Ruta 13 ni en la Fragata Plasma (donde aparece el Magmatizador en su lugar; en Blanco 2 sí aparece en la Fragata Plasma)."
         }
       ],
       "category": "trade"
@@ -6421,6 +6421,10 @@
           "detail": "Objeto en el suelo en la zona boscosa interior / cráter."
         },
         {
+          "area": "Solar de los Sueños",
+          "detail": "Objeto en el suelo en la zona exterior norte, junto a las escaleras que bajan al sótano (al noroeste de la hierba alta del este)."
+        },
+        {
           "area": "Nubes de polvo",
           "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia (Cueva Electrorroca, Túnel Yakón, Monte Tuerca, Calle Victoria, Boquete Gigante, etc.)."
         },
@@ -6439,8 +6443,12 @@
           ]
         },
         {
+          "area": "Festival Nexo (Zona Nexo)",
+          "detail": "A la venta (1%) en la Misión Festival «¡Bueno, bonito y barato!» (C-Gear → Zona Nexo, participando mediante conexión inalámbrica con un anfitrión de Pokémon Blanco 2 que haya superado la Liga Pokémon)."
+        },
+        {
           "area": "Pokémon salvajes",
-          "detail": "5% de probabilidad de que Clefairy, Clefable o Lunatone salvajes (Boquete Gigante) la lleven equipada."
+          "detail": "5% de probabilidad de que Clefairy, Clefable (Boquete Gigante) o Lunatone salvajes (Boquete Gigante, Ruta 13 y Ruta 22) la lleven equipada."
         },
         {
           "area": "Habilidad Recogida",
@@ -6786,7 +6794,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "5% de probabilidad de que Solrock salvaje (Boquete Gigante) la lleve equipada."
+          "detail": "5% de probabilidad de que Solrock salvaje (Boquete Gigante, Ruta 13 y Ruta 22) la lleve equipada."
         },
         {
           "area": "Habilidad Recogida",
@@ -6969,7 +6977,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "5% de probabilidad de que Solrock salvaje (Boquete Gigante) la lleve equipada."
+          "detail": "5% de probabilidad de que Solrock salvaje (Boquete Gigante, Ruta 13 y Ruta 22) la lleve equipada."
         },
         {
           "area": "Habilidad Recogida",
@@ -7140,6 +7148,10 @@
           "detail": "Objeto en el suelo en la zona boscosa interior / cráter."
         },
         {
+          "area": "Solar de los Sueños",
+          "detail": "Objeto en el suelo en la zona exterior norte, junto a las escaleras que bajan al sótano (al noroeste de la hierba alta del este)."
+        },
+        {
           "area": "Nubes de polvo",
           "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia (Cueva Electrorroca, Túnel Yakón, Monte Tuerca, Calle Victoria, Boquete Gigante, etc.)."
         },
@@ -7158,8 +7170,12 @@
           ]
         },
         {
+          "area": "Festival Nexo (Zona Nexo)",
+          "detail": "A la venta (1%) en la Misión Festival «¡Bueno, bonito y barato!» (C-Gear → Zona Nexo, participando mediante conexión inalámbrica con un anfitrión de Pokémon Blanco 2 que haya superado la Liga Pokémon)."
+        },
+        {
           "area": "Pokémon salvajes",
-          "detail": "5% de probabilidad de que Clefairy, Clefable o Lunatone salvajes (Boquete Gigante) la lleven equipada."
+          "detail": "5% de probabilidad de que Clefairy, Clefable (Boquete Gigante) o Lunatone salvajes (Boquete Gigante, Ruta 13 y Ruta 22) la lleven equipada."
         },
         {
           "area": "Habilidad Recogida",
@@ -7407,6 +7423,10 @@
           "detail": "Objeto en el suelo en la zona boscosa interior / cráter."
         },
         {
+          "area": "Solar de los Sueños",
+          "detail": "Objeto en el suelo en la zona exterior norte, junto a las escaleras que bajan al sótano (al noroeste de la hierba alta del este)."
+        },
+        {
           "area": "Nubes de polvo",
           "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia (Cueva Electrorroca, Túnel Yakón, Monte Tuerca, Calle Victoria, Boquete Gigante, etc.)."
         },
@@ -7425,8 +7445,12 @@
           ]
         },
         {
+          "area": "Festival Nexo (Zona Nexo)",
+          "detail": "A la venta (1%) en la Misión Festival «¡Bueno, bonito y barato!» (C-Gear → Zona Nexo, participando mediante conexión inalámbrica con un anfitrión de Pokémon Blanco 2 que haya superado la Liga Pokémon)."
+        },
+        {
           "area": "Pokémon salvajes",
-          "detail": "5% de probabilidad de que Clefairy, Clefable o Lunatone salvajes (Boquete Gigante) la lleven equipada."
+          "detail": "5% de probabilidad de que Clefairy, Clefable (Boquete Gigante) o Lunatone salvajes (Boquete Gigante, Ruta 13 y Ruta 22) la lleven equipada."
         },
         {
           "area": "Habilidad Recogida",
@@ -7622,7 +7646,7 @@
         },
         {
           "area": "Festival Nexo (Zona Nexo)",
-          "detail": "En las Misiones Festival del Nexárbol (C-Gear → Zona Nexo), como «¡Busca los minerales misteriosos!» (10% en cuevas, Negro 2), «¡Disfruta de las rebajas!» o «¡Menuda compra!»."
+          "detail": "En las Misiones Festival del Nexárbol (C-Gear → Zona Nexo), en «¡Busca los minerales misteriosos!» (10% en cuevas, Negro 2) o a la venta en «Regateo sin concesiones» (post-Liga en Negro 2) y «¡Bueno, bonito y barato!» (con anfitrión de Blanco 2)."
         }
       ],
       "category": "stone"
@@ -7748,7 +7772,7 @@
         },
         {
           "area": "Festival Nexo (Zona Nexo)",
-          "detail": "En las Misiones Festival del Nexárbol (C-Gear → Zona Nexo), como «¡Disfruta de las rebajas!» o «¡Menuda compra!»."
+          "detail": "En las Misiones Festival del Nexárbol (C-Gear → Zona Nexo), a la venta en «Regateo sin concesiones» (post-Liga en Negro 2), o en «¡Busca los minerales brillantes!» (10% en cuevas) y «¡Bueno, bonito y barato!» (participando con un anfitrión de Blanco 2)."
         }
       ],
       "category": "stone"
@@ -7874,7 +7898,7 @@
         },
         {
           "area": "Festival Nexo (Zona Nexo)",
-          "detail": "En las Misiones Festival del Nexárbol (C-Gear → Zona Nexo), como «¡Busca los minerales misteriosos!» (10% en cuevas, Negro 2), «¡Disfruta de las rebajas!» o «¡Menuda compra!»."
+          "detail": "En las Misiones Festival del Nexárbol (C-Gear → Zona Nexo), en «¡Busca los minerales misteriosos!» (10% en cuevas, Negro 2) o a la venta en «Regateo sin concesiones» (post-Liga en Negro 2) y «¡Bueno, bonito y barato!» (con anfitrión de Blanco 2)."
         }
       ],
       "category": "stone"
@@ -8949,7 +8973,7 @@
         },
         {
           "area": "Pueblo Arenisca",
-          "detail": "Objeto en el suelo al lado izquierdo de la máquina excavadora."
+          "detail": "Objeto oculto frente a la excavadora (al lado izquierdo), en la zona norte del pueblo (usar Zahorí)."
         },
         {
           "area": "Bosque Blanco (Sistema Clave)",
@@ -8972,6 +8996,10 @@
             "Ruta 13 (sobre las escaleras junto al Boquete Gigante)",
             "Santuario Abundancia (a la derecha del santuario)"
           ]
+        },
+        {
+          "area": "Festival Nexo (Zona Nexo)",
+          "detail": "En puntos brillantes de cuevas durante la Misión Festival «¡Busca los minerales brillantes!» (5%, C-Gear → Zona Nexo, participando mediante conexión inalámbrica con un anfitrión de Pokémon Blanco 2)."
         }
       ],
       "category": "stone"
@@ -10816,7 +10844,7 @@
         },
         {
           "area": "Pueblo Arenisca",
-          "detail": "Objeto en el suelo al lado izquierdo de la máquina excavadora."
+          "detail": "Objeto oculto frente a la excavadora (al lado izquierdo), en la zona norte del pueblo (usar Zahorí)."
         },
         {
           "area": "Bosque Blanco (Sistema Clave)",
@@ -10839,6 +10867,10 @@
             "Ruta 13 (sobre las escaleras junto al Boquete Gigante)",
             "Santuario Abundancia (a la derecha del santuario)"
           ]
+        },
+        {
+          "area": "Festival Nexo (Zona Nexo)",
+          "detail": "En puntos brillantes de cuevas durante la Misión Festival «¡Busca los minerales brillantes!» (5%, C-Gear → Zona Nexo, participando mediante conexión inalámbrica con un anfitrión de Pokémon Blanco 2)."
         }
       ],
       "category": "stone"
@@ -14048,7 +14080,7 @@
         },
         {
           "area": "Festival Nexo (Zona Nexo)",
-          "detail": "En las Misiones Festival del Nexárbol (C-Gear → Zona Nexo), como «¡Disfruta de las rebajas!» o «¡Menuda compra!»."
+          "detail": "En las Misiones Festival del Nexárbol (C-Gear → Zona Nexo), a la venta en «Regateo sin concesiones» (post-Liga en Negro 2), o en «¡Busca los minerales brillantes!» (10% en cuevas) y «¡Bueno, bonito y barato!» (participando con un anfitrión de Blanco 2)."
         }
       ],
       "category": "stone"
@@ -18583,7 +18615,7 @@
         },
         {
           "area": "Festival Nexo (Zona Nexo)",
-          "detail": "En las Misiones Festival del Nexárbol (C-Gear → Zona Nexo), como «¡Busca los minerales misteriosos!» (10% en cuevas, Negro 2), «¡Disfruta de las rebajas!» o «¡Menuda compra!»."
+          "detail": "En las Misiones Festival del Nexárbol (C-Gear → Zona Nexo), en «¡Busca los minerales misteriosos!» (10% en cuevas, Negro 2) o a la venta en «Regateo sin concesiones» (post-Liga en Negro 2) y «¡Bueno, bonito y barato!» (con anfitrión de Blanco 2)."
         }
       ],
       "category": "stone"
@@ -19351,7 +19383,7 @@
         },
         {
           "area": "Festival Nexo (Zona Nexo)",
-          "detail": "En las Misiones Festival del Nexárbol (C-Gear → Zona Nexo), como «¡Busca los minerales misteriosos!» (10% en cuevas, Negro 2), «¡Disfruta de las rebajas!» o «¡Menuda compra!»."
+          "detail": "En las Misiones Festival del Nexárbol (C-Gear → Zona Nexo), en «¡Busca los minerales misteriosos!» (10% en cuevas, Negro 2) o a la venta en «Regateo sin concesiones» (post-Liga en Negro 2) y «¡Bueno, bonito y barato!» (con anfitrión de Blanco 2)."
         }
       ],
       "category": "stone"
@@ -21763,6 +21795,10 @@
           "detail": "Objeto en el suelo en la zona boscosa interior / cráter."
         },
         {
+          "area": "Solar de los Sueños",
+          "detail": "Objeto en el suelo en la zona exterior norte, junto a las escaleras que bajan al sótano (al noroeste de la hierba alta del este)."
+        },
+        {
           "area": "Nubes de polvo",
           "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia (Cueva Electrorroca, Túnel Yakón, Monte Tuerca, Calle Victoria, Boquete Gigante, etc.)."
         },
@@ -21781,8 +21817,12 @@
           ]
         },
         {
+          "area": "Festival Nexo (Zona Nexo)",
+          "detail": "A la venta (1%) en la Misión Festival «¡Bueno, bonito y barato!» (C-Gear → Zona Nexo, participando mediante conexión inalámbrica con un anfitrión de Pokémon Blanco 2 que haya superado la Liga Pokémon)."
+        },
+        {
           "area": "Pokémon salvajes",
-          "detail": "5% de probabilidad de que Clefairy, Clefable o Lunatone salvajes (Boquete Gigante) la lleven equipada."
+          "detail": "5% de probabilidad de que Clefairy, Clefable (Boquete Gigante) o Lunatone salvajes (Boquete Gigante, Ruta 13 y Ruta 22) la lleven equipada."
         },
         {
           "area": "Habilidad Recogida",

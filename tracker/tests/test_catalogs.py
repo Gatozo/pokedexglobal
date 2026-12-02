@@ -5966,17 +5966,36 @@ class PokemonBlack2Gen5Tests(TestCase):
         self.assertIn("Pokémon World Tournament / Metro Batalla", thunder_areas)
 
         electirizer = resolve_evolution_stone(item_slug="electirizer", game_slug="black-2")
-        self.assertIn("Ruta 13", [l["area"] for l in electirizer["locations"]])
+        self.assertNotIn("Ruta 13", [l["area"] for l in electirizer["locations"]])
         self.assertIn("Galería Unión (Anticuario • Tipo 3)", [l["area"] for l in electirizer["locations"]])
         electirizer_blob = json.dumps(electirizer, ensure_ascii=False)
         self.assertIn("Ágata", electirizer_blob)
+        self.assertIn("Objetos Perdidos sin encontrar", electirizer_blob)
 
         dubious = resolve_evolution_stone(item_slug="dubious-disc", game_slug="black-2")
         self.assertEqual(dubious["name_es"], "Disco Extraño")
 
         moon = resolve_evolution_stone(item_slug="moon-stone", game_slug="black-2")
+        moon_areas = [l["area"] for l in moon["locations"]]
+        self.assertIn("Solar de los Sueños", moon_areas)
+        moon_blob = json.dumps(moon, ensure_ascii=False)
+        self.assertIn("¡Bueno, bonito y barato!", moon_blob)
+        self.assertNotIn("RAdar Pokémon", moon_blob)
         moon_grotto = next(l for l in moon["locations"] if "Claros Ocultos" in l["area"])
         self.assertEqual(len(moon_grotto["extra_areas"]), 3)
+
+        for elemental_slug in ("fire-stone", "water-stone", "thunder-stone", "leaf-stone"):
+            el_blob = json.dumps(resolve_evolution_stone(item_slug=elemental_slug, game_slug="black-2"), ensure_ascii=False)
+            self.assertIn("Regateo sin concesiones", el_blob)
+            self.assertNotIn("¡Disfruta de las rebajas!", el_blob)
+            self.assertNotIn("¡Menuda compra!", el_blob)
+
+        shiny = resolve_evolution_stone(item_slug="shiny-stone", game_slug="black-2")
+        shiny_undella = next(l for l in shiny["locations"] if l["area"] == "Pueblo Arenisca")
+        self.assertIn("Zahorí", shiny_undella["detail"])
+
+        deep_scale = resolve_evolution_stone(item_slug="deep-sea-scale", game_slug="black-2")
+        self.assertNotIn("Gorebyss", json.dumps(deep_scale["locations"], ensure_ascii=False))
 
         oval = resolve_evolution_stone(item_slug="oval-stone", game_slug="black-2")
         self.assertNotIn("Galería Unión", json.dumps(oval, ensure_ascii=False))

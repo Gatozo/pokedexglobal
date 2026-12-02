@@ -12,6 +12,27 @@ import {
     registerModalClose
 } from './url_sync.js';
 
+const TRADE_EVOLUTION_SLUGS = new Set([
+    'kings-rock', 'metal-coat', 'dragon-scale', 'up-grade', 'deep-sea-tooth', 'deep-sea-scale',
+    'protector', 'electirizer', 'magmarizer', 'dubious-disc', 'reaper-cloth', 'prism-scale',
+]);
+
+function getStoneCategory(stone, stoneSlug) {
+    if (stone.category === 'fossil' || stoneSlug.includes('fossil') || stoneSlug === 'old-amber') {
+        return 'fossil';
+    }
+    if (stone.category === 'incense' || stoneSlug.includes('incense')) {
+        return 'incense';
+    }
+    if (stone.category === 'trade' || TRADE_EVOLUTION_SLUGS.has(stoneSlug)) {
+        return 'trade';
+    }
+    if (stoneSlug.endsWith('-stone')) {
+        return 'stone';
+    }
+    return 'special';
+}
+
 export function openStoneModal(stoneSlug, stoneName, updateHistory = true) {
     if (!stoneSlug) return;
     const stone = evolutionStonesCatalog[stoneSlug] || {};
@@ -20,6 +41,7 @@ export function openStoneModal(stoneSlug, stoneName, updateHistory = true) {
     const desc = stone.description_es || 'Objeto evolutivo especial.';
     const isPurchasable = stone.is_purchasable;
     const price = stone.price;
+    const category = getStoneCategory(stone, stoneSlug);
 
     // 1. Textos y cabecera
     const stoneTitle = document.getElementById('stone-modal-name');
@@ -27,34 +49,29 @@ export function openStoneModal(stoneSlug, stoneName, updateHistory = true) {
     const headerIcon = document.getElementById('stone-modal-icon-header');
     if (headerIcon) headerIcon.src = iconUrl;
 
+    const categoryBadges = {
+        fossil: 'Fósil Restaurable',
+        incense: 'Incienso Especial',
+        trade: 'Objeto de Intercambio',
+        stone: 'Piedra Evolutiva',
+        special: 'Objeto Evolutivo',
+    };
+    const guideTypes = {
+        fossil: 'fósiles y restauración',
+        incense: 'inciensos y crianza especial',
+        trade: 'objetos de intercambio',
+        stone: 'piedras evolutivas',
+        special: 'objetos especiales',
+    };
+
     const catBadge = document.getElementById('stone-modal-category-badge');
     if (catBadge) {
-        let catLabel = 'Objeto Evolutivo';
-        if (stone.category === 'fossil' || stoneSlug.includes('fossil') || stoneSlug === 'old-amber') {
-            catLabel = 'Fósil Restaurable';
-        } else if (stone.category === 'incense' || stoneSlug.includes('incense')) {
-            catLabel = 'Incienso Especial';
-        } else if (stone.category === 'trade' || ['kings-rock', 'metal-coat', 'dragon-scale', 'up-grade', 'deep-sea-tooth', 'deep-sea-scale'].includes(stoneSlug)) {
-            catLabel = 'Objeto de Intercambio';
-        } else if (stoneSlug.endsWith('-stone')) {
-            catLabel = 'Piedra Evolutiva';
-        }
-        catBadge.textContent = `${catLabel} • ${currentGameDisplayName.toUpperCase()}`;
+        catBadge.textContent = `${categoryBadges[category]} • ${currentGameDisplayName.toUpperCase()}`;
     }
 
     const footerText = document.getElementById('stone-modal-footer-text');
     if (footerText) {
-        let guideType = 'objetos especiales';
-        if (stone.category === 'fossil' || stoneSlug.includes('fossil') || stoneSlug === 'old-amber') {
-            guideType = 'fósiles y restauración';
-        } else if (stone.category === 'incense' || stoneSlug.includes('incense')) {
-            guideType = 'inciensos y crianza especial';
-        } else if (stoneSlug.endsWith('-stone')) {
-            guideType = 'piedras evolutivas';
-        } else if (stone.category === 'trade' || ['kings-rock', 'metal-coat', 'dragon-scale', 'up-grade', 'deep-sea-tooth', 'deep-sea-scale'].includes(stoneSlug)) {
-            guideType = 'objetos de intercambio';
-        }
-        footerText.textContent = `Guía de ${guideType} • ${currentGameDisplayName}`;
+        footerText.textContent = `Guía de ${guideTypes[category]} • ${currentGameDisplayName}`;
     }
 
     // 2. Ficha del objeto
@@ -97,7 +114,9 @@ export function openStoneModal(stoneSlug, stoneName, updateHistory = true) {
                 } else if (cleanGameSlug === 'black') {
                     priceBadge.textContent = 'Nubes de polvo / Ciudad Negra';
                 } else if (stoneSlug === 'oval-stone') {
-                    priceBadge.textContent = 'Nubes de polvo / Bosque Blanco';
+                    priceBadge.textContent = ['black-2', 'black2'].includes(cleanGameSlug)
+                        ? 'Nubes de polvo / Festival Nexo'
+                        : 'Nubes de polvo / Bosque Blanco';
                 } else {
                     priceBadge.textContent = 'Nubes de polvo / Galería Unión';
                 }
