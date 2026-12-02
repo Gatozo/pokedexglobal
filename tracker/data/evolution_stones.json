@@ -2069,7 +2069,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "5% de probabilidad de que Poliwhirl, Poliwrath, Politoed o Hariyama salvajes la lleven equipada."
+          "detail": "5% de probabilidad de que Poliwhirl, Poliwrath o Politoed salvajes la lleven equipada."
         },
         {
           "area": "Habilidad Recogida",
@@ -3617,7 +3617,7 @@
         },
         {
           "area": "Solar de los Sueños",
-          "detail": "Objeto en el suelo en el sótano (post-Liga)."
+          "detail": "Objeto en el suelo en el sótano."
         },
         {
           "area": "Pantano Teja",
@@ -3942,7 +3942,8 @@
         },
         {
           "area": "Nota de versión",
-          "detail": "En Pokémon Negro 2 no existe en el suelo de la Ruta 13 ni en la Fragata Plasma (donde aparece el Magmatizador en su lugar; en Blanco 2 sí aparece en la Fragata Plasma)."
+          "is_note": true,
+          "detail": "En Pokémon Negro 2 la Fragata Plasma contiene el Magmatizador en lugar del Electrizador (en Blanco 2 sí aparece en la Fragata Plasma)."
         }
       ]
     }
@@ -4013,7 +4014,7 @@
       "black-2": [
         {
           "area": "Fragata Plasma",
-          "detail": "Objeto en el suelo dentro de la Fragata Plasma (exclusivo de Pokémon Negro 2 en lugar del Electrizador)."
+          "detail": "Objeto en el suelo dentro de la Fragata Plasma."
         },
         {
           "area": "Galería Unión (Anticuario • Tipo 4)",
@@ -4024,8 +4025,9 @@
           "detail": "En puntos brillantes durante la Misión Festival «Objetos Perdidos... en el olvido» (10%, C-Gear → Zona Nexo, post-Liga en Negro 2)."
         },
         {
-          "area": "Pokémon salvajes",
-          "detail": "5% de probabilidad de que Magby salvaje (Polígono Hormigón) lo lleve equipado."
+          "area": "Nota de versión",
+          "is_note": true,
+          "detail": "En Pokémon Negro 2 la Fragata Plasma contiene el Magmatizador en lugar del Electrizador (en Blanco 2 aparece el Electrizador en su lugar)."
         }
       ]
     }
@@ -4191,7 +4193,7 @@
       "black-2": [
         {
           "area": "Solar de los Sueños",
-          "detail": "Objeto en el suelo en el Solar de los Sueños (post-Liga)."
+          "detail": "Objeto en el suelo en la zona sur, al oeste de las escaleras."
         },
         {
           "area": "Galería Unión (Anticuario • Tipo 4)",
@@ -4882,7 +4884,7 @@
         },
         {
           "area": "Ruta 18 (Objeto oculto recurrente)",
-          "detail": "Objeto oculto que puede regenerarse periódicamente en la Ruta 18 (usar Zahorí)."
+          "detail": "Objeto oculto que puede regenerarse periódicamente en la playa aislada del extremo este, bajo el acantilado (accesible haciendo Surf por las corrientes desde el norte de la Ruta 17; usar Zahorí)."
         },
         {
           "area": "Galería Unión (Anticuario • Tipo 3)",

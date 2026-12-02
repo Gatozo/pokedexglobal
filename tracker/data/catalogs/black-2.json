@@ -4452,7 +4452,7 @@
       "locations": [
         {
           "area": "Fragata Plasma",
-          "detail": "Objeto en el suelo dentro de la Fragata Plasma (exclusivo de Pokémon Negro 2 en lugar del Electrizador)."
+          "detail": "Objeto en el suelo dentro de la Fragata Plasma."
         },
         {
           "area": "Galería Unión (Anticuario • Tipo 4)",
@@ -4463,8 +4463,9 @@
           "detail": "En puntos brillantes durante la Misión Festival «Objetos Perdidos... en el olvido» (10%, C-Gear → Zona Nexo, post-Liga en Negro 2)."
         },
         {
-          "area": "Pokémon salvajes",
-          "detail": "5% de probabilidad de que Magby salvaje (Polígono Hormigón) lo lleve equipado."
+          "area": "Nota de versión",
+          "is_note": true,
+          "detail": "En Pokémon Negro 2 la Fragata Plasma contiene el Magmatizador en lugar del Electrizador (en Blanco 2 aparece el Electrizador en su lugar)."
         }
       ],
       "category": "trade"
@@ -4682,7 +4683,8 @@
         },
         {
           "area": "Nota de versión",
-          "detail": "En Pokémon Negro 2 no existe en el suelo de la Ruta 13 ni en la Fragata Plasma (donde aparece el Magmatizador en su lugar; en Blanco 2 sí aparece en la Fragata Plasma)."
+          "is_note": true,
+          "detail": "En Pokémon Negro 2 la Fragata Plasma contiene el Magmatizador en lugar del Electrizador (en Blanco 2 sí aparece en la Fragata Plasma)."
         }
       ],
       "category": "trade"

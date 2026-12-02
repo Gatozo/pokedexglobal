@@ -5969,8 +5969,17 @@ class PokemonBlack2Gen5Tests(TestCase):
         self.assertNotIn("Ruta 13", [l["area"] for l in electirizer["locations"]])
         self.assertIn("Galería Unión (Anticuario • Tipo 3)", [l["area"] for l in electirizer["locations"]])
         electirizer_blob = json.dumps(electirizer, ensure_ascii=False)
+        self.assertNotIn("Ruta 13", electirizer_blob)
         self.assertIn("Ágata", electirizer_blob)
         self.assertIn("Objetos Perdidos sin encontrar", electirizer_blob)
+        electirizer_note = next(l for l in electirizer["locations"] if l.get("is_note"))
+        self.assertIn("Fragata Plasma", electirizer_note["detail"])
+
+        magmarizer = resolve_evolution_stone(item_slug="magmarizer", game_slug="black-2")
+        magmarizer_blob = json.dumps(magmarizer["locations"], ensure_ascii=False)
+        self.assertNotIn("Magby", magmarizer_blob)
+        magmarizer_note = next(l for l in magmarizer["locations"] if l.get("is_note"))
+        self.assertIn("Fragata Plasma", magmarizer_note["detail"])
 
         dubious = resolve_evolution_stone(item_slug="dubious-disc", game_slug="black-2")
         self.assertEqual(dubious["name_es"], "Disco Extraño")
@@ -5996,6 +6005,9 @@ class PokemonBlack2Gen5Tests(TestCase):
 
         deep_scale = resolve_evolution_stone(item_slug="deep-sea-scale", game_slug="black-2")
         self.assertNotIn("Gorebyss", json.dumps(deep_scale["locations"], ensure_ascii=False))
+
+        kings_rock = resolve_evolution_stone(item_slug="kings-rock", game_slug="black-2")
+        self.assertNotIn("Hariyama", json.dumps(kings_rock["locations"], ensure_ascii=False))
 
         oval = resolve_evolution_stone(item_slug="oval-stone", game_slug="black-2")
         self.assertNotIn("Galería Unión", json.dumps(oval, ensure_ascii=False))

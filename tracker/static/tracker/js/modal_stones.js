@@ -133,13 +133,17 @@ export function openStoneModal(stoneSlug, stoneName, updateHistory = true) {
         }
     }
 
-    // 3. Localizaciones para la versión actual
+    // 3. Localizaciones y notas de versión para la versión actual
     const locContainer = document.getElementById('stone-modal-locations-list');
+    const notesSection = document.getElementById('stone-modal-notes-section');
+    const notesContainer = document.getElementById('stone-modal-notes-list');
+    const gamesMap = stone.games || {};
+    const allEntries = gamesMap[cleanGameSlug] || gamesMap[currentGameSlug] || [];
+    const locations = allEntries.filter(loc => !loc.is_note && loc.area !== 'Nota de versión');
+    const versionNotes = allEntries.filter(loc => loc.is_note || loc.area === 'Nota de versión');
+
     if (locContainer) {
         locContainer.innerHTML = '';
-        const gamesMap = stone.games || {};
-        const cleanGameSlug = (currentGameSlug || '').replace('_national', '');
-        const locations = gamesMap[cleanGameSlug] || gamesMap[currentGameSlug] || [];
 
         if (locations.length === 0) {
             const emptyMsg = document.createElement('div');
@@ -223,6 +227,44 @@ export function openStoneModal(stoneSlug, stoneName, updateHistory = true) {
                 locItem.appendChild(numBadge);
                 locItem.appendChild(body);
                 locContainer.appendChild(locItem);
+            });
+        }
+    }
+
+    if (notesSection && notesContainer) {
+        notesContainer.innerHTML = '';
+        if (versionNotes.length === 0) {
+            notesSection.classList.add('hidden');
+        } else {
+            notesSection.classList.remove('hidden');
+            versionNotes.forEach(note => {
+                const noteCard = document.createElement('div');
+                noteCard.className = 'bg-amber-50/90 border-2 border-slate-950 rounded-xl p-2.5 shadow-[1.5px_1.5px_0px_0px_#0f172a] flex items-start gap-2.5';
+
+                const iconWrap = document.createElement('div');
+                iconWrap.className = 'w-6 h-6 flex items-center justify-center shrink-0 mt-0.5';
+                const noteIcon = document.createElement('img');
+                noteIcon.src = '/media/items/rule-book.png';
+                noteIcon.alt = '';
+                noteIcon.className = 'w-5 h-5 object-contain pixel-art drop-shadow-sm';
+                iconWrap.appendChild(noteIcon);
+
+                const body = document.createElement('div');
+                body.className = 'space-y-0.5 min-w-0 flex-1';
+
+                const heading = document.createElement('h5');
+                heading.className = 'text-xs font-black text-slate-900 uppercase';
+                heading.textContent = note.area || 'Nota de versión';
+
+                const detailP = document.createElement('p');
+                detailP.className = 'text-[11px] text-slate-700 font-medium';
+                detailP.textContent = note.detail || '';
+
+                body.appendChild(heading);
+                body.appendChild(detailP);
+                noteCard.appendChild(iconWrap);
+                noteCard.appendChild(body);
+                notesContainer.appendChild(noteCard);
             });
         }
     }
