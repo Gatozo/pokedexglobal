@@ -58,6 +58,30 @@ export function handleExclusivesBackdropClick(e) {
     }
 }
 
+const EXCLUSIVES_TAB_ACTIVE_THEME = {
+    gold_silver: 'bg-gradient-to-r from-amber-400 to-slate-200 text-slate-950',
+    ruby_sapphire: 'bg-gradient-to-r from-rose-300 to-sky-300 text-slate-950',
+    diamond_pearl: 'bg-gradient-to-r from-blue-200 to-pink-200 text-slate-950',
+    white: 'bg-slate-200 text-slate-950',
+    white2: 'bg-[#cbd5e1] text-rose-950',
+    black2: 'bg-sky-200 text-slate-950',
+    black: 'bg-slate-900 text-white',
+    blue: 'bg-blue-600 text-white',
+    diamond: 'bg-[#1e40af] text-blue-100',
+    pearl: 'bg-[#be185d] text-pink-100',
+    platinum: 'bg-[#475569] text-slate-100',
+    ruby: 'bg-rose-900 text-rose-100',
+    sapphire: 'bg-[#0f3870] text-sky-100',
+    emerald: 'bg-[#059669] text-emerald-100',
+    firered: 'bg-[#ea580c] text-white',
+    leafgreen: 'bg-[#16a34a] text-emerald-100',
+    crystal: 'bg-sky-500 text-slate-950',
+    silver: 'bg-slate-500 text-white',
+    gold: 'bg-[#c59b27] text-slate-950',
+    amber: 'bg-amber-400 text-slate-950',
+    red: 'bg-red-600 text-white',
+};
+
 export function switchExclusivesTab(tab) {
     const panelCounterpart = document.getElementById('exclusives-panel-counterpart');
     const panelOwn = document.getElementById('exclusives-panel-own');
@@ -68,10 +92,14 @@ export function switchExclusivesTab(tab) {
 
     const modal = document.getElementById('exclusives-modal');
     const counterpartTheme = modal ? modal.dataset.counterpartTheme : 'red';
+    const ownTheme = modal ? modal.dataset.ownTheme : 'red';
     const counterpartActiveClasses = (counterpartTheme === 'gold_silver') ? 'bg-gradient-to-r from-amber-400 to-slate-200 text-slate-950' :
+        ((counterpartTheme === 'ruby_sapphire') ? 'bg-gradient-to-r from-rose-300 to-sky-300 text-slate-950' :
+        ((counterpartTheme === 'diamond_pearl') ? 'bg-gradient-to-r from-blue-200 to-pink-200 text-slate-950' :
         ((counterpartTheme === 'white') ? 'bg-slate-200 text-slate-950' :
-        ((counterpartTheme === 'white2') ? 'bg-rose-200 text-rose-950' :
-        ((counterpartTheme === 'black2') ? 'bg-sky-200 text-slate-950' : 'bg-amber-400 text-slate-950')));
+        ((counterpartTheme === 'white2') ? 'bg-[#cbd5e1] text-rose-950' :
+        ((counterpartTheme === 'black2') ? 'bg-sky-200 text-slate-950' : 'bg-amber-400 text-slate-950')))));
+    const ownActiveClasses = EXCLUSIVES_TAB_ACTIVE_THEME[ownTheme] || 'bg-amber-400 text-slate-950';
 
     if (tab === 'counterpart') {
         panelCounterpart.classList.remove('hidden');
@@ -81,7 +109,7 @@ export function switchExclusivesTab(tab) {
     } else {
         panelOwn.classList.remove('hidden');
         panelCounterpart.classList.add('hidden');
-        if (btnOwn) btnOwn.className = 'flex-1 py-2 px-3 rounded-lg text-xs font-black uppercase tracking-wider border-2 border-slate-950 shadow-[2px_2px_0px_0px_#0f172a] transition-all bg-amber-400 text-slate-950 flex items-center justify-center gap-2';
+        if (btnOwn) btnOwn.className = `flex-1 py-2 px-3 rounded-lg text-xs font-black uppercase tracking-wider border-2 border-slate-950 shadow-[2px_2px_0px_0px_#0f172a] transition-all ${ownActiveClasses} flex items-center justify-center gap-2`;
         if (btnCounterpart) btnCounterpart.className = 'flex-1 py-2 px-3 rounded-lg text-xs font-black uppercase tracking-wider border-2 border-slate-950 shadow-[2px_2px_0px_0px_#0f172a] transition-all bg-white hover:bg-slate-50 text-slate-700 flex items-center justify-center gap-2';
     }
 }
@@ -126,7 +154,7 @@ export function updateExclusivesProgressUI() {
         ((counterpartTheme === 'gold_silver') ? 'bg-gradient-to-r from-[#c59b27] to-[#94a3b8]' :
         ((counterpartTheme === 'white') ? 'bg-slate-300' :
         ((counterpartTheme === 'black') ? 'bg-slate-900' :
-        ((counterpartTheme === 'white2') ? 'bg-rose-600' :
+        ((counterpartTheme === 'white2') ? 'bg-rose-500' :
         ((counterpartTheme === 'black2') ? 'bg-sky-600' :
         ((counterpartTheme === 'crystal') ? 'bg-sky-500' : 'bg-red-600'))))))))));
 

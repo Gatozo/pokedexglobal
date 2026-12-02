@@ -1327,6 +1327,77 @@ class GameSelectorClassificationTests(TestCase):
         self.assertEqual(payload["unown_total_forms"], 28)
         self.assertEqual(payload["unown_normal_count"], 1)
 
+    def test_black2_and_white2_modal_themes(self):
+        """Verifica que Negro 2 y Blanco 2 aplican sus paletas en Exclusivos, Transferir y resto de modales."""
+        from django.template.loader import render_to_string
+        from tracker.exclusives import _get_game_modal_theme
+
+        game_b2, _ = Game.objects.get_or_create(slug="black-2", defaults={"name": "Pokémon Negro 2", "generation": 5})
+        Pokedex.objects.get_or_create(game=game_b2, slug="national", defaults={"name": "Pokédex Nacional", "is_national": True})
+
+        resp_nat = self.client.get(reverse("tracker:pokedex_detail", kwargs={"game_slug": "black-2", "pokedex_slug": "national"}))
+        self.assertEqual(resp_nat.status_code, 200)
+        html_nat = resp_nat.content.decode("utf-8")
+
+        # Exclusivos de Blanco 2 visto desde Negro 2: cabecera plateada (#cbd5e1) + texto carmesí, acordeón propio sin azul por defecto
+        self.assertIn('data-own-theme="black2"', html_nat)
+        self.assertIn("bg-[#cbd5e1] text-rose-950 border-b-4", html_nat)
+        self.assertNotIn("bg-rose-700 text-white", html_nat)
+        self.assertNotIn('id="exclusives-own-accordion" class="border-2 border-slate-950 rounded-xl overflow-hidden shadow-[2px_2px_0px_0px_#0f172a] bg-blue-50"', html_nat)
+
+        # Transferir en Negro 2: usa paleta black2 (#0f172a / sky-600), no indigo
+        self.assertNotIn("bg-indigo-600", html_nat)
+        self.assertNotIn("bg-indigo-50/90", html_nat)
+        self.assertIn('id="transfers-progress-bar" class="bg-sky-600', html_nat)
+
+        # Blanco 2 en modales cómic, piedras, unown, banner y transferir
+        game_w2 = Game(slug="white-2", name="Pokémon Blanco 2", generation=5)
+        w2_theme = _get_game_modal_theme("white-2")
+        self.assertEqual(w2_theme["header_bg"], "bg-[#cbd5e1] text-rose-950")
+        self.assertEqual(w2_theme["progress_bar"], "bg-rose-500")
+
+        for tpl_name in (
+            "tracker/components/_modal_comic.html",
+            "tracker/components/_modal_stones.html",
+            "tracker/components/_unown_modal.html",
+            "tracker/components/_hero_banner.html",
+        ):
+            rendered = render_to_string(
+                tpl_name,
+                {"game": game_w2, "pokedex": {"name": "Pokédex de Teselia"}, "unown_total_forms": 28, "is_unova": True},
+            )
+            self.assertIn("bg-[#cbd5e1]", rendered, tpl_name)
+            self.assertIn("text-rose-950", rendered, tpl_name)
+            self.assertNotIn("bg-red-600", rendered, tpl_name)
+
+        excl_w2_html = render_to_string(
+            "tracker/components/_modal_exclusives.html",
+            {
+                "game": game_w2,
+                "exclusives_info": {
+                    "has_exclusives": True,
+                    "counterpart_theme": "black2",
+                    "own_theme": "white2",
+                    "own_theme_classes": w2_theme,
+                    "counterpart_short_name": "Negro 2",
+                    "counterpart_name": "Pokémon Negro 2",
+                    "counterpart_total": 1,
+                    "counterpart_caught": 0,
+                    "counterpart_percent": 0,
+                    "own_total": 1,
+                    "counterpart_list": [
+                        {"national_number": 574, "number": "125", "name": "Gothita", "origin_badge": "Solo Negro 2", "primary_type": "psychic", "primary_type_es": "Psíquico"},
+                        {"national_number": 577, "number": "128", "name": "Solosis", "origin_badge": "Solo Blanco 2", "primary_type": "psychic", "primary_type_es": "Psíquico"},
+                    ],
+                    "own_list": [],
+                },
+            },
+        )
+        self.assertIn("bg-[#0f172a] text-sky-200", excl_w2_html)
+        self.assertIn("bg-slate-900 text-sky-200 border-slate-950", excl_w2_html)
+        self.assertIn("bg-slate-200 text-rose-900 border-rose-700", excl_w2_html)
+        self.assertNotIn("bg-blue-100 text-blue-900 border-blue-950", excl_w2_html)
+
 
 
 

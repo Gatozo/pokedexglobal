@@ -205,6 +205,11 @@ body[data-game="black-2"] {
     background-image: radial-gradient(rgba(2, 132, 199, 0.16) 1.5px, transparent 1.5px);
     background-size: 16px 16px;
 }
+body[data-game="white-2"] {
+    background-color: #f1f5f9;
+    background-image: radial-gradient(rgba(225, 29, 72, 0.14) 1.5px, transparent 1.5px);
+    background-size: 16px 16px;
+}
 body,
 body[data-game="red"] {
     background-color: #faebed;
@@ -685,15 +690,6 @@ body[data-game="white"] #exclusives-modal .comic-header-pattern {
         #020617 24px
     );
 }
-body[data-game="white"] #transfers-modal .comic-header-pattern {
-    background: repeating-linear-gradient(
-        -45deg,
-        #4f46e5,
-        #4f46e5 12px,
-        #4338ca 12px,
-        #4338ca 24px
-    );
-}
 body[data-game="white"] .pokemon-card.caught-card {
     background-color: #f1f5f9 !important;
     border-color: #475569 !important;
@@ -718,19 +714,10 @@ body[data-game="black-2"] .comic-header-pattern {
 body[data-game="black-2"] #exclusives-modal .comic-header-pattern {
     background: repeating-linear-gradient(
         -45deg,
-        #be123c,
-        #be123c 12px,
-        #9f1239 12px,
-        #9f1239 24px
-    );
-}
-body[data-game="black-2"] #transfers-modal .comic-header-pattern {
-    background: repeating-linear-gradient(
-        -45deg,
-        #4f46e5,
-        #4f46e5 12px,
-        #4338ca 12px,
-        #4338ca 24px
+        #cbd5e1,
+        #cbd5e1 12px,
+        #e2e8f0 12px,
+        #e2e8f0 24px
     );
 }
 body[data-game="black-2"] .pokemon-card.caught-card {
@@ -742,6 +729,36 @@ body[data-game="black-2"] .status-caught-active {
     background-color: #0f172a !important;
     color: #7dd3fc !important;
     border-color: #0284c7 !important;
+}
+
+/* White 2 (Kyurem Blanco) */
+body[data-game="white-2"] .comic-header-pattern {
+    background: repeating-linear-gradient(
+        -45deg,
+        #cbd5e1,
+        #cbd5e1 12px,
+        #e2e8f0 12px,
+        #e2e8f0 24px
+    );
+}
+body[data-game="white-2"] #exclusives-modal .comic-header-pattern {
+    background: repeating-linear-gradient(
+        -45deg,
+        #0f172a,
+        #0f172a 12px,
+        #0c2442 12px,
+        #0c2442 24px
+    );
+}
+body[data-game="white-2"] .pokemon-card.caught-card {
+    background-color: #f8fafc !important;
+    border-color: #be123c !important;
+    box-shadow: 3px 3px 0px 0px #9f1239;
+}
+body[data-game="white-2"] .status-caught-active {
+    background-color: #e2e8f0 !important;
+    color: #881337 !important;
+    border-color: #be123c !important;
 }
 
 /* Default / Red */

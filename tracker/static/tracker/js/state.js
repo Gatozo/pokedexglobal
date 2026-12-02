@@ -9,43 +9,29 @@ export const currentGameDisplayName = config.gameDisplayName || '';
 export const evolutionStonesCatalog = config.evolutionStonesCatalog || {};
 
 // Constantes de estilo temático según el juego activo (Game Boy / GBA / DS Palette)
-export const THEME_ACTIVE_BTN = currentGameSlug === 'yellow'
-    ? 'bg-amber-400 text-slate-950 font-black'
-    : (currentGameSlug === 'blue' 
-        ? 'bg-blue-600 text-white font-black' 
-        : (currentGameSlug === 'gold' 
-            ? 'bg-[#c59b27] text-slate-950 font-black' 
-            : (currentGameSlug === 'silver'
-                ? 'bg-slate-500 text-white font-black'
-                : (currentGameSlug === 'crystal'
-                    ? 'bg-sky-500 text-slate-950 font-black'
-                    : (currentGameSlug === 'ruby'
-                        ? 'bg-rose-900 text-rose-100 font-black'
-                        : (currentGameSlug === 'sapphire'
-                            ? 'bg-[#0f3870] text-sky-100 font-black'
-                            : (currentGameSlug === 'emerald'
-                                ? 'bg-[#059669] text-emerald-100 font-black'
-                                : (currentGameSlug === 'firered'
-                                    ? 'bg-orange-600 text-white font-black'
-                                    : (currentGameSlug === 'leafgreen'
-                                        ? 'bg-[#16a34a] text-white font-black'
-                                        : (currentGameSlug === 'diamond'
-                                            ? 'bg-[#1e40af] text-blue-100 font-black'
-                                            : (currentGameSlug === 'pearl'
-                                                ? 'bg-[#be185d] text-pink-100 font-black'
-                                                : (currentGameSlug === 'platinum'
-                                                    ? 'bg-[#475569] text-slate-100 font-black'
-                                                    : (currentGameSlug === 'heartgold'
-                                                        ? 'bg-[#b45309] text-white font-black'
-                                                        : (currentGameSlug === 'soulsilver'
-                                                            ? 'bg-[#475569] text-slate-100 font-black'
-                                                            : (currentGameSlug === 'black'
-                                                                ? 'bg-slate-900 text-white font-black'
-                                                                : (currentGameSlug === 'white'
-                                                                    ? 'bg-slate-200 text-slate-950 font-black'
-                                                                    : (currentGameSlug === 'black-2'
-                                                                        ? 'bg-[#0f172a] text-sky-300 font-black'
-                                                                        : 'bg-red-600 text-white font-black')))))))))))))))));
+const THEME_ACTIVE_BTN_MAP = {
+    yellow: 'bg-amber-400 text-slate-950 font-black',
+    blue: 'bg-blue-600 text-white font-black',
+    gold: 'bg-[#c59b27] text-slate-950 font-black',
+    silver: 'bg-slate-500 text-white font-black',
+    crystal: 'bg-sky-500 text-slate-950 font-black',
+    ruby: 'bg-rose-900 text-rose-100 font-black',
+    sapphire: 'bg-[#0f3870] text-sky-100 font-black',
+    emerald: 'bg-[#059669] text-emerald-100 font-black',
+    firered: 'bg-orange-600 text-white font-black',
+    leafgreen: 'bg-[#16a34a] text-white font-black',
+    diamond: 'bg-[#1e40af] text-blue-100 font-black',
+    pearl: 'bg-[#be185d] text-pink-100 font-black',
+    platinum: 'bg-[#475569] text-slate-100 font-black',
+    heartgold: 'bg-[#b45309] text-white font-black',
+    soulsilver: 'bg-[#475569] text-slate-100 font-black',
+    black: 'bg-slate-900 text-white font-black',
+    white: 'bg-slate-200 text-slate-950 font-black',
+    'black-2': 'bg-[#0f172a] text-sky-300 font-black',
+    'white-2': 'bg-[#cbd5e1] text-rose-950 font-black',
+};
+
+export const THEME_ACTIVE_BTN = THEME_ACTIVE_BTN_MAP[currentGameSlug] || 'bg-red-600 text-white font-black';
 
 export const THEME_STATUS_CAUGHT_CLASS = 'status-caught-active';
 export const THEME_UNCAUGHT_BTN = 'card-action-btn mt-3 w-full h-9 px-3 rounded-xl text-xs font-black uppercase tracking-wider flex items-center justify-center gap-1.5 border-2 border-slate-950 shadow-[2px_2px_0px_0px_#0f172a] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all cursor-pointer shrink-0 bg-emerald-500 hover:bg-emerald-400 text-white';

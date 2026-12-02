@@ -5811,6 +5811,7 @@ class PokemonBlack2Gen5Tests(TestCase):
         self.assertTrue(excl_ctx["has_exclusives"])
         self.assertEqual(excl_ctx["counterpart_theme"], "white2")
         self.assertEqual(excl_ctx["own_theme"], "black2")
+        self.assertEqual(excl_ctx["own_theme_classes"]["acc_btn"], "bg-slate-200/90 hover:bg-slate-200 text-slate-950")
         self.assertEqual(excl_ctx["counterpart_total"], 26)
         self.assertEqual(excl_ctx["own_total"], 29)
         self.assertIn("Sistema Clave", GAME_VERSION_EXCLUSIVES_NOTICES["black-2"])
@@ -5824,6 +5825,8 @@ class PokemonBlack2Gen5Tests(TestCase):
         nat_tr_ctx = get_version_transfers_context(game, nat_pd, set())
         self.assertTrue(nat_tr_ctx["has_transfers"])
         self.assertEqual(nat_tr_ctx["total"], len(b2_transfers))
+        self.assertEqual(nat_tr_ctx["theme"]["header_bg"], "bg-[#0f172a] text-sky-200")
+        self.assertEqual(nat_tr_ctx["theme"]["progress_bar"], "bg-sky-600")
         self.assertIn("Dream World", nat_tr_ctx["historical_note"])
         self.assertIn("RAdar Pokémon", nat_tr_ctx["historical_note"])
 

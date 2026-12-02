@@ -2786,6 +2786,377 @@ def _build_exclusive_item(
 
 
 
+# Paleta compartida por edición para los modales de Exclusivos y Transferir
+GAME_MODAL_THEMES: Dict[str, Dict[str, str]] = {
+    'red': {
+        'header_bg': 'bg-red-600 text-white',
+        'header_title': 'text-white [text-shadow:2px_2px_0px_#0f172a]',
+        'dot': 'bg-red-500',
+        'btn_dot': 'bg-red-600',
+        'caught_text': 'text-red-600',
+        'btn_text': 'text-red-600 group-hover:text-red-800',
+        'progress_bar': 'bg-red-600',
+        'acc_bg': 'bg-red-50',
+        'acc_btn': 'bg-red-100/90 hover:bg-red-100 text-red-950',
+        'acc_title': 'text-red-950',
+        'acc_muted': 'text-red-900',
+        'acc_badge_border': 'border-red-950',
+        'acc_box': 'bg-red-50/80 border-red-200 text-red-950',
+        'badge': 'border-red-950 bg-red-100 text-red-900',
+    },
+    'blue': {
+        'header_bg': 'bg-blue-600 text-white',
+        'header_title': 'text-white [text-shadow:2px_2px_0px_#0f172a]',
+        'dot': 'bg-blue-500',
+        'btn_dot': 'bg-blue-600',
+        'caught_text': 'text-blue-600',
+        'btn_text': 'text-blue-600 group-hover:text-blue-800',
+        'progress_bar': 'bg-blue-600',
+        'acc_bg': 'bg-blue-50',
+        'acc_btn': 'bg-blue-100/90 hover:bg-blue-100 text-blue-950',
+        'acc_title': 'text-blue-950',
+        'acc_muted': 'text-blue-900',
+        'acc_badge_border': 'border-blue-950',
+        'acc_box': 'bg-blue-50/80 border-blue-200 text-blue-950',
+        'badge': 'border-blue-950 bg-blue-100 text-blue-900',
+    },
+    'amber': {
+        'header_bg': 'bg-amber-400 text-slate-950',
+        'header_title': 'text-slate-950',
+        'dot': 'bg-amber-500',
+        'btn_dot': 'bg-amber-500',
+        'caught_text': 'text-amber-600',
+        'btn_text': 'text-amber-600 group-hover:text-amber-800',
+        'progress_bar': 'bg-amber-400',
+        'acc_bg': 'bg-amber-50',
+        'acc_btn': 'bg-amber-100/90 hover:bg-amber-100 text-amber-950',
+        'acc_title': 'text-amber-950',
+        'acc_muted': 'text-amber-900',
+        'acc_badge_border': 'border-amber-950',
+        'acc_box': 'bg-amber-50/80 border-amber-200 text-amber-950',
+        'badge': 'border-amber-950 bg-amber-100 text-amber-950',
+    },
+    'gold': {
+        'header_bg': 'bg-[#c59b27] text-slate-950',
+        'header_title': 'text-slate-950',
+        'dot': 'bg-[#c59b27]',
+        'btn_dot': 'bg-[#c59b27]',
+        'caught_text': 'text-[#9e7514]',
+        'btn_text': 'text-[#9e7514] group-hover:text-[#78590c]',
+        'progress_bar': 'bg-[#c59b27]',
+        'acc_bg': 'bg-amber-50',
+        'acc_btn': 'bg-amber-100/90 hover:bg-amber-100 text-amber-950',
+        'acc_title': 'text-amber-950',
+        'acc_muted': 'text-amber-900',
+        'acc_badge_border': 'border-amber-950',
+        'acc_box': 'bg-amber-50/80 border-amber-200 text-amber-950',
+        'badge': 'border-amber-950 bg-amber-100 text-amber-950',
+    },
+    'heartgold': {
+        'header_bg': 'bg-[#b45309] text-white',
+        'header_title': 'text-white [text-shadow:2px_2px_0px_#78350f]',
+        'dot': 'bg-[#b45309]',
+        'btn_dot': 'bg-[#b45309]',
+        'caught_text': 'text-[#b45309]',
+        'btn_text': 'text-amber-700 group-hover:text-amber-900',
+        'progress_bar': 'bg-[#b45309]',
+        'acc_bg': 'bg-amber-50',
+        'acc_btn': 'bg-amber-100/90 hover:bg-amber-100 text-amber-950',
+        'acc_title': 'text-amber-950',
+        'acc_muted': 'text-amber-900',
+        'acc_badge_border': 'border-amber-950',
+        'acc_box': 'bg-amber-50/80 border-amber-200 text-amber-950',
+        'badge': 'border-amber-950 bg-amber-100 text-amber-950',
+    },
+    'silver': {
+        'header_bg': 'bg-slate-600 text-white',
+        'header_title': 'text-slate-100 [text-shadow:2px_2px_0px_#0f172a]',
+        'dot': 'bg-slate-400',
+        'btn_dot': 'bg-slate-500',
+        'caught_text': 'text-slate-600',
+        'btn_text': 'text-slate-600 group-hover:text-slate-800',
+        'progress_bar': 'bg-slate-500',
+        'acc_bg': 'bg-slate-100',
+        'acc_btn': 'bg-slate-200/90 hover:bg-slate-200 text-slate-900',
+        'acc_title': 'text-slate-900',
+        'acc_muted': 'text-slate-700',
+        'acc_badge_border': 'border-slate-950',
+        'acc_box': 'bg-slate-100 border-slate-300 text-slate-900',
+        'badge': 'border-slate-950 bg-slate-200 text-slate-800',
+    },
+    'soulsilver': {
+        'header_bg': 'bg-[#475569] text-slate-100',
+        'header_title': 'text-slate-100 [text-shadow:2px_2px_0px_#1e293b]',
+        'dot': 'bg-slate-400',
+        'btn_dot': 'bg-slate-500',
+        'caught_text': 'text-slate-600',
+        'btn_text': 'text-slate-600 group-hover:text-slate-800',
+        'progress_bar': 'bg-slate-500',
+        'acc_bg': 'bg-slate-100',
+        'acc_btn': 'bg-slate-200/90 hover:bg-slate-200 text-slate-900',
+        'acc_title': 'text-slate-900',
+        'acc_muted': 'text-slate-700',
+        'acc_badge_border': 'border-slate-950',
+        'acc_box': 'bg-slate-100 border-slate-300 text-slate-900',
+        'badge': 'border-slate-950 bg-slate-200 text-slate-800',
+    },
+    'crystal': {
+        'header_bg': 'bg-sky-600 text-white',
+        'header_title': 'text-sky-100 [text-shadow:2px_2px_0px_#0f172a]',
+        'dot': 'bg-sky-500',
+        'btn_dot': 'bg-sky-500',
+        'caught_text': 'text-sky-600',
+        'btn_text': 'text-sky-600 group-hover:text-sky-800',
+        'progress_bar': 'bg-sky-500',
+        'acc_bg': 'bg-sky-50',
+        'acc_btn': 'bg-sky-100/90 hover:bg-sky-100 text-sky-950',
+        'acc_title': 'text-sky-950',
+        'acc_muted': 'text-sky-900',
+        'acc_badge_border': 'border-sky-950',
+        'acc_box': 'bg-sky-50/80 border-sky-200 text-sky-950',
+        'badge': 'border-sky-950 bg-sky-100 text-sky-900',
+    },
+    'ruby': {
+        'header_bg': 'bg-rose-900 text-rose-100',
+        'header_title': 'text-rose-100 [text-shadow:2px_2px_0px_#475569]',
+        'dot': 'bg-rose-900',
+        'btn_dot': 'bg-rose-900',
+        'caught_text': 'text-rose-900',
+        'btn_text': 'text-rose-900 group-hover:text-rose-950',
+        'progress_bar': 'bg-rose-900',
+        'acc_bg': 'bg-rose-50',
+        'acc_btn': 'bg-rose-100/90 hover:bg-rose-100 text-rose-950',
+        'acc_title': 'text-rose-950',
+        'acc_muted': 'text-rose-900',
+        'acc_badge_border': 'border-rose-950',
+        'acc_box': 'bg-rose-50/80 border-rose-200 text-rose-950',
+        'badge': 'border-rose-950 bg-rose-100 text-rose-900',
+    },
+    'sapphire': {
+        'header_bg': 'bg-[#0f3870] text-sky-100',
+        'header_title': 'text-sky-100 [text-shadow:2px_2px_0px_#071a33]',
+        'dot': 'bg-[#0f3870]',
+        'btn_dot': 'bg-[#0f3870]',
+        'caught_text': 'text-[#0f3870]',
+        'btn_text': 'text-[#0f3870] group-hover:text-[#0a254a]',
+        'progress_bar': 'bg-[#0f3870]',
+        'acc_bg': 'bg-sky-50',
+        'acc_btn': 'bg-sky-100/90 hover:bg-sky-100 text-sky-950',
+        'acc_title': 'text-sky-950',
+        'acc_muted': 'text-sky-900',
+        'acc_badge_border': 'border-sky-950',
+        'acc_box': 'bg-sky-50/80 border-sky-200 text-sky-950',
+        'badge': 'border-sky-950 bg-sky-100 text-[#0f3870]',
+    },
+    'emerald': {
+        'header_bg': 'bg-[#059669] text-emerald-100',
+        'header_title': 'text-emerald-100 [text-shadow:2px_2px_0px_#064e3b]',
+        'dot': 'bg-[#059669]',
+        'btn_dot': 'bg-emerald-600',
+        'caught_text': 'text-[#059669]',
+        'btn_text': 'text-emerald-700 group-hover:text-emerald-900',
+        'progress_bar': 'bg-[#059669]',
+        'acc_bg': 'bg-emerald-50',
+        'acc_btn': 'bg-emerald-100/90 hover:bg-emerald-100 text-emerald-950',
+        'acc_title': 'text-emerald-950',
+        'acc_muted': 'text-emerald-900',
+        'acc_badge_border': 'border-emerald-950',
+        'acc_box': 'bg-emerald-50/80 border-emerald-200 text-emerald-950',
+        'badge': 'border-emerald-950 bg-emerald-100 text-emerald-900',
+    },
+    'firered': {
+        'header_bg': 'bg-[#ea580c] text-white',
+        'header_title': 'text-white [text-shadow:2px_2px_0px_#7c2d12]',
+        'dot': 'bg-[#ea580c]',
+        'btn_dot': 'bg-[#ea580c]',
+        'caught_text': 'text-[#ea580c]',
+        'btn_text': 'text-orange-600 group-hover:text-orange-800',
+        'progress_bar': 'bg-[#ea580c]',
+        'acc_bg': 'bg-orange-50',
+        'acc_btn': 'bg-orange-100/90 hover:bg-orange-100 text-orange-950',
+        'acc_title': 'text-orange-950',
+        'acc_muted': 'text-orange-900',
+        'acc_badge_border': 'border-orange-950',
+        'acc_box': 'bg-orange-50/80 border-orange-200 text-orange-950',
+        'badge': 'border-orange-950 bg-orange-100 text-orange-900',
+    },
+    'leafgreen': {
+        'header_bg': 'bg-[#16a34a] text-white',
+        'header_title': 'text-white [text-shadow:2px_2px_0px_#14532d]',
+        'dot': 'bg-[#16a34a]',
+        'btn_dot': 'bg-emerald-600',
+        'caught_text': 'text-[#16a34a]',
+        'btn_text': 'text-emerald-700 group-hover:text-emerald-900',
+        'progress_bar': 'bg-[#16a34a]',
+        'acc_bg': 'bg-emerald-50',
+        'acc_btn': 'bg-emerald-100/90 hover:bg-emerald-100 text-emerald-950',
+        'acc_title': 'text-emerald-950',
+        'acc_muted': 'text-emerald-900',
+        'acc_badge_border': 'border-emerald-950',
+        'acc_box': 'bg-emerald-50/80 border-emerald-200 text-emerald-950',
+        'badge': 'border-emerald-950 bg-emerald-100 text-emerald-900',
+    },
+    'diamond': {
+        'header_bg': 'bg-[#1e40af] text-blue-100',
+        'header_title': 'text-white [text-shadow:2px_2px_0px_#172554]',
+        'dot': 'bg-[#1e40af]',
+        'btn_dot': 'bg-blue-600',
+        'caught_text': 'text-[#1e40af]',
+        'btn_text': 'text-blue-600 group-hover:text-blue-800',
+        'progress_bar': 'bg-[#1e40af]',
+        'acc_bg': 'bg-blue-50',
+        'acc_btn': 'bg-blue-100/90 hover:bg-blue-100 text-blue-950',
+        'acc_title': 'text-blue-950',
+        'acc_muted': 'text-blue-900',
+        'acc_badge_border': 'border-blue-950',
+        'acc_box': 'bg-blue-50/80 border-blue-200 text-blue-950',
+        'badge': 'border-blue-950 bg-blue-100 text-blue-900',
+    },
+    'pearl': {
+        'header_bg': 'bg-[#be185d] text-pink-100',
+        'header_title': 'text-white [text-shadow:2px_2px_0px_#831843]',
+        'dot': 'bg-[#be185d]',
+        'btn_dot': 'bg-pink-500',
+        'caught_text': 'text-[#be185d]',
+        'btn_text': 'text-pink-600 group-hover:text-pink-800',
+        'progress_bar': 'bg-[#be185d]',
+        'acc_bg': 'bg-pink-50',
+        'acc_btn': 'bg-pink-100/90 hover:bg-pink-100 text-pink-950',
+        'acc_title': 'text-pink-950',
+        'acc_muted': 'text-pink-900',
+        'acc_badge_border': 'border-pink-950',
+        'acc_box': 'bg-pink-50/80 border-pink-200 text-pink-950',
+        'badge': 'border-pink-950 bg-pink-100 text-pink-900',
+    },
+    'platinum': {
+        'header_bg': 'bg-[#475569] text-slate-100',
+        'header_title': 'text-white [text-shadow:2px_2px_0px_#1e293b]',
+        'dot': 'bg-[#475569]',
+        'btn_dot': 'bg-[#475569]',
+        'caught_text': 'text-[#475569]',
+        'btn_text': 'text-slate-700 group-hover:text-slate-950',
+        'progress_bar': 'bg-[#475569]',
+        'acc_bg': 'bg-slate-100',
+        'acc_btn': 'bg-slate-200/90 hover:bg-slate-200 text-slate-950',
+        'acc_title': 'text-slate-950',
+        'acc_muted': 'text-slate-700',
+        'acc_badge_border': 'border-slate-950',
+        'acc_box': 'bg-slate-100 border-slate-300 text-slate-900',
+        'badge': 'border-slate-950 bg-slate-200 text-slate-900',
+    },
+    'black': {
+        'header_bg': 'bg-slate-900 text-white',
+        'header_title': 'text-white [text-shadow:2px_2px_0px_#020617]',
+        'dot': 'bg-slate-900',
+        'btn_dot': 'bg-slate-900',
+        'caught_text': 'text-slate-900',
+        'btn_text': 'text-slate-900 group-hover:text-black',
+        'progress_bar': 'bg-slate-900',
+        'acc_bg': 'bg-slate-100',
+        'acc_btn': 'bg-slate-200/90 hover:bg-slate-200 text-slate-950',
+        'acc_title': 'text-slate-950',
+        'acc_muted': 'text-slate-700',
+        'acc_badge_border': 'border-slate-950',
+        'acc_box': 'bg-slate-100 border-slate-300 text-slate-900',
+        'badge': 'border-slate-950 bg-slate-900 text-white',
+    },
+    'white': {
+        'header_bg': 'bg-slate-200 text-slate-950',
+        'header_title': 'text-slate-950',
+        'dot': 'bg-slate-300 border border-slate-950',
+        'btn_dot': 'bg-white',
+        'caught_text': 'text-slate-800',
+        'btn_text': 'text-slate-800 group-hover:text-slate-950',
+        'progress_bar': 'bg-slate-400',
+        'acc_bg': 'bg-slate-50',
+        'acc_btn': 'bg-slate-200/80 hover:bg-slate-200 text-slate-950',
+        'acc_title': 'text-slate-950',
+        'acc_muted': 'text-slate-700',
+        'acc_badge_border': 'border-slate-950',
+        'acc_box': 'bg-slate-100 border-slate-300 text-slate-900',
+        'badge': 'border-slate-950 bg-white text-slate-900',
+    },
+    'black2': {
+        'header_bg': 'bg-[#0f172a] text-sky-200',
+        'header_title': 'text-sky-200 [text-shadow:2px_2px_0px_#020617]',
+        'dot': 'bg-sky-500',
+        'btn_dot': 'bg-[#0f172a] border-sky-400',
+        'caught_text': 'text-sky-700',
+        'btn_text': 'text-sky-700 group-hover:text-sky-900',
+        'progress_bar': 'bg-sky-600',
+        'acc_bg': 'bg-slate-100',
+        'acc_btn': 'bg-slate-200/90 hover:bg-slate-200 text-slate-950',
+        'acc_title': 'text-slate-950',
+        'acc_muted': 'text-sky-900',
+        'acc_badge_border': 'border-slate-950',
+        'acc_box': 'bg-sky-50/80 border-sky-300 text-slate-900',
+        'badge': 'border-slate-950 bg-slate-900 text-sky-200',
+    },
+    'white2': {
+        'header_bg': 'bg-[#cbd5e1] text-rose-950',
+        'header_title': 'text-rose-950',
+        'dot': 'bg-rose-500',
+        'btn_dot': 'bg-[#cbd5e1] border-rose-500',
+        'caught_text': 'text-rose-700',
+        'btn_text': 'text-rose-700 group-hover:text-rose-900',
+        'progress_bar': 'bg-rose-500',
+        'acc_bg': 'bg-slate-100',
+        'acc_btn': 'bg-slate-200/90 hover:bg-slate-200 text-rose-950',
+        'acc_title': 'text-rose-950',
+        'acc_muted': 'text-rose-800',
+        'acc_badge_border': 'border-rose-950',
+        'acc_box': 'bg-rose-50/80 border-rose-300 text-rose-950',
+        'badge': 'border-rose-700 bg-slate-200 text-rose-900',
+    },
+}
+
+
+def _resolve_game_theme_key(slug: str) -> str:
+    """Devuelve la clave de tema compartida para una edición."""
+    if slug in ['sapphire']:
+        return 'sapphire'
+    if slug in ['ruby']:
+        return 'ruby'
+    if slug in ['emerald']:
+        return 'emerald'
+    if slug in ['firered']:
+        return 'firered'
+    if slug in ['leafgreen']:
+        return 'leafgreen'
+    if slug in ['diamond', 'brilliant-diamond']:
+        return 'diamond'
+    if slug in ['pearl', 'shining-pearl']:
+        return 'pearl'
+    if slug in ['blue', 'moon', 'shield', 'violet']:
+        return 'blue'
+    if slug in ['white']:
+        return 'white'
+    if slug in ['crystal']:
+        return 'crystal'
+    if slug in ['gold', 'heartgold']:
+        return 'gold'
+    if slug in ['silver', 'soulsilver']:
+        return 'silver'
+    if slug in ['yellow']:
+        return 'amber'
+    if slug in ['platinum']:
+        return 'platinum'
+    if slug in ['black']:
+        return 'black'
+    if slug in ['black-2']:
+        return 'black2'
+    if slug in ['white-2']:
+        return 'white2'
+    return 'red'
+
+
+def _get_game_modal_theme(slug: str) -> Dict[str, str]:
+    """Obtiene la paleta de clases UI correspondiente al slug de la edición."""
+    if slug in GAME_MODAL_THEMES:
+        return GAME_MODAL_THEMES[slug]
+    return GAME_MODAL_THEMES.get(_resolve_game_theme_key(slug), GAME_MODAL_THEMES['red'])
+
+
 def get_version_exclusives_context(
 
     current_game: Game,
@@ -2830,81 +3201,7 @@ def get_version_exclusives_context(
 
 
 
-    def _resolve_theme(slug: str) -> str:
-
-        if slug in ['sapphire']:
-
-            return 'sapphire'
-
-        elif slug in ['ruby']:
-
-            return 'ruby'
-
-        elif slug in ['emerald']:
-
-            return 'emerald'
-
-        elif slug in ['firered']:
-
-            return 'firered'
-
-        elif slug in ['leafgreen']:
-
-            return 'leafgreen'
-
-        elif slug in ['diamond', 'brilliant-diamond']:
-
-            return 'diamond'
-
-        elif slug in ['pearl', 'shining-pearl']:
-
-            return 'pearl'
-
-        elif slug in ['blue', 'moon', 'shield', 'violet']:
-
-            return 'blue'
-
-        elif slug in ['white']:
-
-            return 'white'
-
-        elif slug in ['crystal']:
-
-            return 'crystal'
-
-        elif slug in ['gold', 'heartgold']:
-
-            return 'gold'
-
-        elif slug in ['silver', 'soulsilver']:
-
-            return 'silver'
-
-        elif slug in ['yellow']:
-
-            return 'amber'
-
-        elif slug in ['platinum']:
-
-            return 'platinum'
-
-        elif slug in ['black']:
-
-            return 'black'
-
-        elif slug in ['black-2']:
-
-            return 'black2'
-
-        elif slug in ['white-2']:
-
-            return 'white2'
-
-        return 'red'
-
-
-
-    own_theme = _resolve_theme(current_game.slug)
+    own_theme = _resolve_game_theme_key(current_game.slug)
 
 
 
@@ -2942,7 +3239,7 @@ def get_version_exclusives_context(
 
         notice = GAME_VERSION_EXCLUSIVES_NOTICES.get(current_game.slug)
 
-        counterpart_theme = _resolve_theme(counterpart_slug)
+        counterpart_theme = _resolve_game_theme_key(counterpart_slug)
 
         counterpart_game = Game.objects.filter(slug=counterpart_slug).first()
 
@@ -3053,6 +3350,8 @@ def get_version_exclusives_context(
         'counterpart_theme': counterpart_theme,
 
         'own_theme': own_theme,
+
+        'own_theme_classes': _get_game_modal_theme(current_game.slug),
 
         'notice': notice,
 
@@ -3207,6 +3506,8 @@ def get_version_transfers_context(
         'caught': caught,
 
         'percent': percent,
+
+        'theme': _get_game_modal_theme(current_game.slug),
 
     }
 
