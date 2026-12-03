@@ -98,6 +98,38 @@ body.overflow-hidden {
     letter-spacing: 0.02em;
 }
 
+/* Tipografía Cómic Uniforme para Etiqueta de Consola en Game Hub */
+.game-platform-comic {
+    color: #ffffff !important;
+    text-shadow:
+        1px 1px 0px #0f172a,
+        -1px -1px 0px #0f172a,
+        1px -1px 0px #0f172a,
+        -1px 1px 0px #0f172a,
+        0px 1px 0px #0f172a,
+        0px -1px 0px #0f172a,
+        1px 0px 0px #0f172a,
+        -1px 0px 0px #0f172a,
+        1.5px 1.5px 0px #0f172a;
+    letter-spacing: 0.05em;
+}
+
+/* Etiqueta universal de Generación estilo recorte cómic en Game Hub */
+.game-gen-badge-comic {
+    display: inline-block;
+    padding: 0.15rem 0.6rem;
+    border-radius: 9999px;
+    background-color: #fffef5;
+    background-clip: border-box;
+    color: #0f172a;
+    border: 2px dotted #0f172a;
+    font-size: 10px;
+    font-weight: 900;
+    line-height: 1.25;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
 /* Textura de puntos estilo cómic suave para cuerpo de tarjeta de juego */
 .game-card-comic-body {
     position: relative;

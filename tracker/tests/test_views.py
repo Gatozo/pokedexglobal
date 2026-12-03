@@ -1406,6 +1406,8 @@ class GameSelectorClassificationTests(TestCase):
         games_html = resp_games.content.decode("utf-8")
         self.assertIn("Pokémon Blanco 2", games_html)
         self.assertIn("/white-2/", games_html)
+        self.assertIn("game-gen-badge-comic", games_html)
+        self.assertIn("game-platform-comic", games_html)
         self.assertIn("bg-gradient-to-r from-[#f8fafc] via-[#fee2e2] to-[#b91c1c]", games_html)
 
         # Pokédex Regional de Blanco 2 (301 entradas: #000 Victini + Teselia)
