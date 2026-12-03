@@ -1398,6 +1398,71 @@ class GameSelectorClassificationTests(TestCase):
         self.assertIn("bg-slate-200 text-rose-900 border-rose-700", excl_w2_html)
         self.assertNotIn("bg-blue-100 text-blue-900 border-blue-950", excl_w2_html)
 
+    def test_white2_toolbar_hidden_grottos_themes_and_unown_toggle(self):
+        """Verifica barra de filtros, modales, tema Blanco 2, /games/ y toggle Unown (28 formas) en white-2."""
+        # Selector de juegos incluye Pokémon Blanco 2
+        resp_games = self.client.get(reverse("tracker:game_selector"))
+        self.assertEqual(resp_games.status_code, 200)
+        games_html = resp_games.content.decode("utf-8")
+        self.assertIn("Pokémon Blanco 2", games_html)
+        self.assertIn("/white-2/", games_html)
+
+        # Pokédex Regional de Blanco 2 (301 entradas: #000 Victini + Teselia)
+        resp_reg = self.client.get(reverse("tracker:pokedex_default", kwargs={"game_slug": "white-2"}))
+        self.assertEqual(resp_reg.status_code, 200)
+        self.assertEqual(resp_reg.context["total_pokemon"], 301)
+        html_reg = resp_reg.content.decode("utf-8")
+
+        self.assertIn('data-game="white-2"', html_reg)
+        self.assertIn("#000", html_reg)
+        self.assertIn("Reshiram", html_reg)
+        self.assertIn('data-tag="hidden_grotto"', html_reg)
+        self.assertIn('data-tag="dream_radar"', html_reg)
+        self.assertIn('data-tag="baby"', html_reg)
+        self.assertIn("data-location-tags=", html_reg)
+        self.assertNotIn('data-tag="white_forest"', html_reg)
+        self.assertNotIn('id="btn-game-config"', html_reg)
+        self.assertNotIn('id="white-forest-modal"', html_reg)
+
+        # Presencia de modales activos y tematización white2
+        self.assertIn('id="comic-modal"', html_reg)
+        self.assertIn('id="stone-location-modal"', html_reg)
+        self.assertIn('id="exclusives-modal"', html_reg)
+        self.assertIn("bg-[#cbd5e1] text-rose-950", html_reg)
+
+        # Pokédex Nacional de Blanco 2 (649 entradas, incluye Manadas y modales Transferencias / Unown)
+        resp_nat = self.client.get(
+            reverse("tracker:pokedex_detail", kwargs={"game_slug": "white-2", "pokedex_slug": "national"})
+        )
+        self.assertEqual(resp_nat.status_code, 200)
+        self.assertEqual(resp_nat.context["total_pokemon"], 649)
+        html_nat = resp_nat.content.decode("utf-8")
+        self.assertIn('data-tag="swarm"', html_nat)
+        self.assertIn('id="transfers-modal"', html_nat)
+        self.assertIn('id="unown-modal"', html_nat)
+
+        # Toggle de 28 formas de Unown (#201 -> ID 11701 en white-2 nacional)
+        unown_url = reverse("tracker:toggle_unown_catch")
+        for letter in [chr(c) for c in range(ord("a"), ord("z") + 1)] + ["exclamation", "question"]:
+            r_unown = self.client.post(
+                unown_url,
+                data=json.dumps({
+                    "entry_id": 11701,
+                    "letter": letter,
+                    "is_shiny": False,
+                    "game_slug": "white-2",
+                    "is_national": True,
+                }),
+                content_type="application/json",
+            )
+            self.assertEqual(r_unown.status_code, 200)
+
+        catch_rec = UserPokemonCatch.objects.filter(game_slug="white-2", entry_number=201).first()
+        self.assertIsNotNone(catch_rec)
+        self.assertTrue(catch_rec.is_caught)
+        self.assertEqual(len(catch_rec.unown_forms_caught.get("normal", [])), 28)
+
+
 
 
 

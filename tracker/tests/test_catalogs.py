@@ -4607,7 +4607,7 @@ class GlobalFormContractInvariantsTests(TestCase):
                             checked_paths.add(rel)
 
         # Ninguna especie con diferencias reales en Gen 4-5 (salvo #277/#278 excluidos) debe faltar en disco
-        for slug in ("diamond", "platinum", "heartgold", "black", "white", "black-2"):
+        for slug in ("diamond", "platinum", "heartgold", "black", "white", "black-2", "white-2"):
             for nid in GENDER_DIFFERENCES_GEN5:
                 if nid in (277, 278):
                     continue
@@ -6117,6 +6117,158 @@ class PokemonBlack2Gen5Tests(TestCase):
         larvesta_tags = _json.loads(b1_reg[636].filter_location_tags_json)
         self.assertIn("gift", larvesta_tags.get("Ruta 18 (Cabaña)", "").split())
         self.assertNotIn("gift", larvesta_tags.get("Guardería Pokémon", "").split())
+
+
+class PokemonWhite2Gen5Tests(TestCase):
+    """Invariantes técnicas y de exclusividad para Pokémon Blanco 2 (Teselia Gen 5)."""
+
+    def test_catalog_counts_ids_victini_and_gen5_types(self):
+        from tracker.catalog_service import get_compiled_catalog
+
+        regional = get_compiled_catalog("white-2", is_national=False)
+        national = get_compiled_catalog("white-2", is_national=True)
+
+        self.assertEqual(len(regional), 301)
+        self.assertEqual(len(national), 649)
+
+        reg_ids = [e.id for e in regional]
+        nat_ids = [e.id for e in national]
+        self.assertEqual(reg_ids, list(range(11100, 11401)))
+        self.assertEqual(nat_ids, list(range(11501, 12150)))
+
+        victini = regional[0]
+        self.assertEqual(victini.id, 11100)
+        self.assertEqual(victini.pokemon.national_number, 494)
+        self.assertEqual(victini.display_number, "000")
+
+        by_nid = {e.pokemon.national_number: e for e in national}
+        # Tipos históricos Gen 5 (sin Hada)
+        self.assertEqual(by_nid[35].pokemon.primary_type, "normal")     # Clefairy
+        self.assertIsNone(by_nid[35].pokemon.secondary_type)
+        self.assertEqual(by_nid[39].pokemon.primary_type, "normal")     # Jigglypuff
+        self.assertIsNone(by_nid[39].pokemon.secondary_type)
+        self.assertEqual(by_nid[280].pokemon.primary_type, "psychic")   # Ralts
+        self.assertIsNone(by_nid[280].pokemon.secondary_type)
+        self.assertEqual(by_nid[298].pokemon.primary_type, "normal")    # Azurill
+        self.assertIsNone(by_nid[298].pokemon.secondary_type)
+        self.assertEqual(by_nid[546].pokemon.primary_type, "grass")     # Cottonee
+        self.assertIsNone(by_nid[546].pokemon.secondary_type)
+
+        # Mascota Blanco 2 y legendarios clave
+        self.assertIn("Torre Duodraco", by_nid[643].obtaining_info["summary"])
+        self.assertIn("Orbe Claro", by_nid[643].obtaining_info["summary"])
+        self.assertIn("Solar de los Sueños", by_nid[380].obtaining_info["summary"])
+        self.assertIn("Cámara Iceberg", by_nid[378].obtaining_info["locations"][0]["area"])
+
+    def test_white2_exclusives_transfers_and_anti_leftovers(self):
+        import json as _json
+        from tracker.catalog_service import get_compiled_catalog
+        from tracker.exclusives import (
+            GAME_VERSION_EXCLUSIVES_NOTICES,
+            VERSION_EXCLUSIVES_CATALOG,
+            VERSION_TRANSFERS_CATALOG,
+        )
+
+        w2_excl = VERSION_EXCLUSIVES_CATALOG["white-2"]
+        b2_excl = VERSION_EXCLUSIVES_CATALOG["black-2"]
+        self.assertEqual(len(w2_excl), 26)
+        self.assertEqual(len(b2_excl), 29)
+        self.assertIn("white-2", GAME_VERSION_EXCLUSIVES_NOTICES)
+        self.assertIn("Clave Hierro", GAME_VERSION_EXCLUSIVES_NOTICES["white-2"])
+
+        transfers = VERSION_TRANSFERS_CATALOG["white-2"]
+        self.assertEqual(len(transfers), 160)
+
+        w2_nat = {e.pokemon.national_number: e for e in get_compiled_catalog("white-2", is_national=True)}
+        w2_reg = {e.pokemon.national_number: e for e in get_compiled_catalog("white-2", is_national=False)}
+
+        # Especies exclusivas de Blanco 2 y sus detalles propios
+        self.assertNotIn(147, w2_reg)  # Dratini es exclusivo de la Nacional (Cavernogal Blanco)
+        self.assertIn("Cavernogal Blanco", w2_nat[147].obtaining_info["summary"])
+        dratini_tags = _json.loads(w2_nat[147].filter_location_tags_json)
+        self.assertIn("gift", dratini_tags.get("Pueblo Ocre (Casa de Mirto)", "").split())
+
+        self.assertIn("lunes", w2_reg[628].obtaining_info["summary"].lower())   # Braviary
+        self.assertIn("jueves", w2_reg[593].obtaining_info["summary"].lower())  # Jellicent hembra
+        self.assertIn("Cotona", w2_reg[546].obtaining_info["summary"])          # Cottonee intercambio
+        self.assertIn("Ruta 4", w2_nat[368].obtaining_info["summary"])          # Gorebyss salvaje
+        self.assertIn("Evoluciona de Clamperl", w2_nat[367].obtaining_info["summary"])
+
+        # Manadas exclusivas de Blanco 2 (4)
+        for nid in (314, 312, 122, 166):
+            self.assertIn("swarm", w2_nat[nid].filter_tags.split())
+
+        # Especies solo por Claros Ocultos en Blanco 2 sin surf ni polvo falso
+        for nid in (12, 127, 431):
+            self.assertIn("hidden_grotto", w2_nat[nid].filter_tags.split())
+            self.assertNotIn("surf", w2_nat[nid].filter_tags.split())
+            self.assertNotIn("spot_dust", w2_nat[nid].filter_tags.split())
+
+        # Sin restos de Negro 2 en especies obtenibles nativamente en Blanco 2 (salvo Regigigas por Clave Hierro)
+        for e in w2_nat.values():
+            nid = e.pokemon.national_number
+            if nid == 486 or nid in b2_excl or nid in transfers:
+                continue
+            summary_low = e.obtaining_info.get("summary", "").lower()
+            self.assertNotIn("negro 2", summary_low, f"Resto inesperado en #{nid}")
+            self.assertNotIn("ciudad negra", summary_low, f"Resto inesperado en #{nid}")
+            self.assertNotIn("rascacielos negro", summary_low, f"Resto inesperado en #{nid}")
+            self.assertNotIn("registeel", summary_low, f"Resto inesperado en #{nid}")
+
+        # RAdar Pokémon (13 regional / 26 nacional)
+        dr_reg = [e for e in w2_reg.values() if "dream_radar" in e.filter_tags.split()]
+        dr_nat = [e for e in w2_nat.values() if "dream_radar" in e.filter_tags.split()]
+        self.assertEqual(len(dr_reg), 13)
+        self.assertEqual(len(dr_nat), 26)
+
+    def test_white2_forms_and_evolution_stones_inversions(self):
+        import json as _json
+        from pathlib import Path
+        from django.conf import settings
+        from tracker.pokemon_forms import GAME_SPRITE_CONFIG, get_pokemon_forms
+
+        self.assertIn("white-2", GAME_SPRITE_CONFIG)
+        self.assertEqual(GAME_SPRITE_CONFIG["white-2"]["anim_dir"], "white-2_animated")
+        self.assertTrue(GAME_SPRITE_CONFIG["white-2"]["has_animated_back"])
+
+        # Formas B2W2 y nota específica de Kyurem en Blanco 2
+        kyurem_forms = get_pokemon_forms(646, "white-2")
+        self.assertEqual([f["form_key"] for f in kyurem_forms], ["normal", "black", "white"])
+        self.assertIn("Reshiram", kyurem_forms[0]["notes"][0]["text"])
+
+        for nid in (386, 479, 492, 641, 642, 645, 647, 648):
+            self.assertGreaterEqual(len(get_pokemon_forms(nid, "white-2")), 2)
+
+        basculin = get_pokemon_forms(550, "white-2")
+        self.assertEqual([f["form_key"] for f in basculin], ["red_striped", "blue_striped"])
+        self.assertIn("predominante", basculin[1]["notes"][0]["text"])
+
+        stones_path = Path(settings.BASE_DIR) / "tracker" / "data" / "evolution_stones.json"
+        items = _json.loads(stones_path.read_text(encoding="utf-8"))
+        self.assertEqual(len(items), 42)
+
+        for item_id, item in items.items():
+            self.assertIn("white-2", item["games"], f"Falta white-2 en {item_id}")
+
+        # Inversiones clave frente a Negro 2
+        electirizer_locs = items["electirizer"]["games"]["white-2"]
+        magmarizer_locs = items["magmarizer"]["games"]["white-2"]
+        self.assertTrue(any(loc["area"] == "Fragata Plasma" and not loc.get("is_note") for loc in electirizer_locs))
+        self.assertFalse(any(loc["area"] == "Fragata Plasma" for loc in magmarizer_locs))
+        self.assertTrue(any(loc.get("is_note") and "Electrizador" in loc["detail"] for loc in electirizer_locs))
+
+        scale_wild = next(loc["detail"] for loc in items["deep-sea-scale"]["games"]["white-2"] if loc["area"] == "Pokémon salvajes")
+        tooth_wild = next(loc["detail"] for loc in items["deep-sea-tooth"]["games"]["white-2"] if loc["area"] == "Pokémon salvajes")
+        self.assertIn("Gorebyss", scale_wild)
+        self.assertNotIn("Huntail", tooth_wild)
+
+        # Mercado de Bosque Blanco y Claros Ocultos extra_areas
+        sun_locs = items["sun-stone"]["games"]["white-2"]
+        self.assertTrue(any(loc.get("extra_areas") for loc in sun_locs))
+        scale_locs = items["deep-sea-scale"]["games"]["white-2"]
+        self.assertTrue(any("Bosque Blanco (Mercado)" in loc["area"] and not loc.get("is_note") for loc in scale_locs))
+        self.assertFalse(any("Ciudad Negra (Mercado)" in loc["area"] and not loc.get("is_note") for loc in scale_locs))
+
 
 
 

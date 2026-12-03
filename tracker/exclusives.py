@@ -835,10 +835,11 @@ VERSION_TRANSFERS_CATALOG: Dict[str, List[int]] = {
     'platinum': NON_SINNOH_TRANSFERS_PLATINUM,
     'heartgold': NON_JOHTO_KANTO_TRANSFERS_HGSS,
     'soulsilver': NON_JOHTO_KANTO_TRANSFERS_HGSS,
-    # Gen 5 (Pokédex Nacional de Pokémon Negro, Blanco y Negro 2)
+    # Gen 5 (Pokédex Nacional de Pokémon Negro, Blanco, Negro 2 y Blanco 2)
     'black': NON_UNOVA_TRANSFERS_BLACK,
     'white': NON_UNOVA_TRANSFERS_BLACK,
     'black-2': NON_UNOVA_TRANSFERS_B2W2,
+    'white-2': NON_UNOVA_TRANSFERS_B2W2,
 }
 
 
@@ -2337,6 +2338,31 @@ VERSION_TRANSFERS_META: Dict[str, Dict[str, Any]] = {
         'default_origin': 'Pokétransfer (Ruta 15) / Gen 5',
         'origins': {}
     },
+    'white-2': {
+        'mechanic_title': 'Pokétransfer y Gen 5 • Teselia 2',
+        'mechanic_badge': 'Pokétransfer',
+        'subtitle': 'Especies de generaciones anteriores que requieren transferencia vía Pokétransfer (Ruta 15) o intercambio desde Negro/Blanco',
+        'description': (
+            'Para completar la Pokédex Nacional en <strong>Pokémon Blanco 2</strong>, estas 160 especies foráneas '
+            'de Kanto, Johto, Hoenn y Sinnoh deben transferirse desde cartuchos de 4.ª Generación '
+            '(Diamante, Perla, Platino, HeartGold o SoulSilver) mediante el <strong>Laboratorio de Pokétransfer</strong> '
+            'de la <strong>Ruta 15</strong>, o bien recibirse mediante intercambio desde <strong>Pokémon Negro</strong> '
+            'o <strong>Pokémon Blanco</strong>.'
+        ),
+        'historical_note': (
+            '<strong>Nota histórica (Pokémon Dream World y RAdar Pokémon):</strong> Varias especies de generaciones '
+            'anteriores podían obtenerse originalmente mediante <strong>Pokémon Dream World / Bosque Nexo</strong> '
+            '(servicio cerrado definitivamente entre finales de 2013 y enero de 2014) o a través de la aplicación '
+            '<strong>RAdar Pokémon</strong> de Nintendo 3DS (inaccesible para nuevas descargas tras el cierre de la '
+            'Nintendo eShop en marzo de 2023; permitía obtener entre otros a Porygon, Dialga, Palkia, Giratina, '
+            'Lugia, Ho-Oh y las Formas Tótem de Tornadus, Thundurus y Landorus).<br><br>'
+            'Actualmente, las vías oficiales disponibles son el Pokétransfer desde 4.ª Generación y el intercambio '
+            'local entre cartuchos de 5.ª Generación; no obstante, existen proyectos externos de preservación '
+            'comunitaria (como <em>Entralinked</em>) que permiten emular el Bosque Nexo de forma no oficial.'
+        ),
+        'default_origin': 'Pokétransfer (Ruta 15) / Gen 5',
+        'origins': {}
+    },
 }
 
 
@@ -2583,6 +2609,19 @@ GAME_VERSION_EXCLUSIVES_NOTICES: Dict[str, str] = {
         '<em>Mankey, Cranidos, Sableye y Phanpy</em>.<br><br>'
         '<strong>Especies depuradas:</strong> <em>Petilil/Cottonee</em> quedan fuera porque se consiguen por intercambio NPC en la '
         '<strong>Ruta 4</strong>, y <em>Volbeat/Illumise</em> quedan fuera porque en 5.ª Generación se obtienen criando con Ditto.'
+    ),
+    'white-2': (
+        'Estos Pokémon <span class="underline">no aparecen salvajes</span> en tu edición de <strong>Pokémon Blanco 2</strong>. '
+        'Para completar la Pokédex requieres conseguirlos mediante intercambio con un jugador de <strong>Pokémon Negro 2</strong>.<br><br>'
+        '<strong>Sistema Clave (Registeel):</strong> Puedes capturar a <strong>Registeel</strong> dentro de tu propia partida de Blanco 2 '
+        'en las <strong>Ruinas Subterráneas</strong> si recibes la <strong>Clave Hierro</strong> desde Pokémon Negro 2 mediante '
+        '<strong>Nexo Teselia</strong>.<br><br>'
+        '<strong>Intercambios de Ciudad Mayólica (Belinda / Julián):</strong> Al completar las 51 llamadas del Videomisor, el personaje '
+        'depende del género de tu protagonista: con <strong>Rizzo</strong> (Presentadora <strong>Belinda</strong>) recibes '
+        '<em>Meowth, Shieldon, Mawile y Teddiursa</em>; con <strong>Nanci</strong> (Presentador <strong>Julián</strong>) recibes '
+        '<em>Mankey, Cranidos, Sableye y Phanpy</em>.<br><br>'
+        '<strong>Especies depuradas:</strong> <em>Cottonee/Petilil</em> quedan fuera porque en Blanco 2 obtienes a Cottonee por intercambio NPC en la '
+        '<strong>Ruta 4</strong>, y <em>Volbeat/Illumise</em> quedan fuera porque en 5.ª Generación criar Illumise produce ambos al 50 %.'
     ),
 }
 

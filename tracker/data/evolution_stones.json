@@ -431,6 +431,50 @@
           "area": "Habilidad Recogida",
           "detail": "Puede recogerse tras combatir con un Pokémon con Recogida (Nv. 41–100)."
         }
+      ],
+      "white-2": [
+        {
+          "area": "Ruta 6",
+          "detail": "Objeto en el suelo junto al Centro de Estudios Estacionales."
+        },
+        {
+          "area": "Boquete Gigante",
+          "detail": "Objeto en el suelo en la zona boscosa interior / cráter."
+        },
+        {
+          "area": "Solar de los Sueños",
+          "detail": "Objeto en el suelo en la zona exterior norte, junto a las escaleras que bajan al sótano (al noroeste de la hierba alta del este)."
+        },
+        {
+          "area": "Nubes de polvo",
+          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia (Cueva Electrorroca, Túnel Yakón, Monte Tuerca, Calle Victoria, Boquete Gigante, etc.)."
+        },
+        {
+          "area": "Galería Unión (Anticuario • Tipo 2 / Tipo 4)",
+          "detail": "Obtenible aleatoriamente al tasar piedras misteriosas (Piedra sucia, Piedra azabache, Piedra oscura o Piedra opaca) en un Anticuario de Tipo 2 (Pokémon Ranger ♂ Atilio / amigo de Negro) o Tipo 4 (Montañero Jules, Criador Amando / amigo de Negro 2)."
+        },
+        {
+          "area": "Claros Ocultos (0,25% oculto)",
+          "detail": "Aparece aleatoriamente como objeto oculto (usar Zahorí), p. ej. en el Claro Oculto de la Ruta 6 (entrada Cueva Loza) y 2 claros más.",
+          "extra_label": "Ver las 3 zonas posibles",
+          "extra_areas": [
+            "Ruta 6 (entrada de Cueva Loza)",
+            "Ruta 13 (sobre las escaleras junto al Boquete Gigante)",
+            "Santuario Abundancia (a la derecha del santuario)"
+          ]
+        },
+        {
+          "area": "Festival Nexo (Zona Nexo)",
+          "detail": "A la venta (1%) en la Misión Festival «¡Bueno, bonito y barato!» (C-Gear → Zona Nexo, post-Liga en Blanco 2)."
+        },
+        {
+          "area": "Pokémon salvajes",
+          "detail": "5% de probabilidad de que Clefairy, Clefable (Boquete Gigante) o Lunatone salvajes (Boquete Gigante, Ruta 13 y Ruta 22) la lleven equipada."
+        },
+        {
+          "area": "Habilidad Recogida",
+          "detail": "Puede recogerse tras combatir con un Pokémon con Recogida (Nv. 41–100)."
+        }
       ]
     }
   },
@@ -710,6 +754,59 @@
         {
           "area": "Festival Nexo (Zona Nexo)",
           "detail": "En las Misiones Festival del Nexárbol (C-Gear → Zona Nexo), en «¡Busca los minerales misteriosos!» (10% en cuevas, Negro 2) o a la venta en «Regateo sin concesiones» (post-Liga en Negro 2) y «¡Bueno, bonito y barato!» (con anfitrión de Blanco 2)."
+        }
+      ],
+      "white-2": [
+        {
+          "area": "Zona Desierto",
+          "detail": "Objeto oculto al suroeste del desierto (usar Zahorí)."
+        },
+        {
+          "area": "Pueblo Chamota",
+          "detail": "Objeto en el suelo en la colina situada al norte del Centro Pokémon (accediendo por la parte alta de la pista de aterrizaje)."
+        },
+        {
+          "area": "Pokémon World Tournament / Metro Batalla",
+          "detail": "Canjeable por 3 PB en los puestos de premios."
+        },
+        {
+          "area": "Ciudad Negra (Sistema Clave)",
+          "detail": "A la venta por 20 000 ₽ de lunes a viernes en el Puesto 2 (1 unidad al día; requiere desbloquear Ciudad Negra con la Clave Rascacielos de Negro 2 y superar el Área 5 del Rascacielos Negro)."
+        },
+        {
+          "area": "Nubes de polvo",
+          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia (Cueva Electrorroca, Túnel Yakón, Monte Tuerca, Calle Victoria, Boquete Gigante, etc.)."
+        },
+        {
+          "area": "Galería Unión (Anticuario • Tipo 1 / Tipo 3)",
+          "detail": "Obtenible aleatoriamente al tasar piedras misteriosas (Piedra sucia, Piedra azabache, Piedra oscura o Piedra opaca) en un Anticuario de Tipo 1 (Pokémon Ranger ♀ Annetta / amigo de Blanco) o Tipo 3 (Damas parasol Jane o Jody, Criadora Ágata / amigo de Blanco 2)."
+        },
+        {
+          "area": "Claros Ocultos (0,25% oculto)",
+          "detail": "Aparece aleatoriamente como objeto oculto (usar Zahorí), p. ej. en el Claro Oculto de la Ruta 2 y 15 claros más.",
+          "extra_label": "Ver las 16 zonas posibles",
+          "extra_areas": [
+            "Ruta 2",
+            "Ruta 3 (hierba oscura)",
+            "Ruta 5",
+            "Ruta 6 (junto al Criador)",
+            "Ruta 7",
+            "Ruta 9",
+            "Ruta 13 (suroeste, tras 2 árboles de Corte)",
+            "Ruta 18",
+            "Ruta 22",
+            "Ruta 23",
+            "Rancho Ocre",
+            "Bosque Azulejo (exterior)",
+            "Bosque Azulejo (interior)",
+            "Bosque de los Perdidos",
+            "Santuario Abundancia (junto al Joven)",
+            "Boquete Gigante"
+          ]
+        },
+        {
+          "area": "Festival Nexo (Zona Nexo)",
+          "detail": "En las Misiones Festival del Nexárbol (C-Gear → Zona Nexo), a la venta en «¡Bueno, bonito y barato!» (post-Liga en Blanco 2), o mediante conexión inalámbrica con un anfitrión de Pokémon Negro 2 en «¡Busca los minerales misteriosos!» (10% en cuevas) y «Regateo sin concesiones»."
         }
       ]
     }
@@ -1011,6 +1108,59 @@
           "area": "Festival Nexo (Zona Nexo)",
           "detail": "En las Misiones Festival del Nexárbol (C-Gear → Zona Nexo), en «¡Busca los minerales misteriosos!» (10% en cuevas, Negro 2) o a la venta en «Regateo sin concesiones» (post-Liga en Negro 2) y «¡Bueno, bonito y barato!» (con anfitrión de Blanco 2)."
         }
+      ],
+      "white-2": [
+        {
+          "area": "Ruta 19",
+          "detail": "Objeto en el suelo accesible haciendo Surf desde la Ruta 19."
+        },
+        {
+          "area": "Túnel Yakón",
+          "detail": "Objeto oculto en una roca al suroeste del estanque en la 2.ª sala (usar Zahorí)."
+        },
+        {
+          "area": "Pokémon World Tournament / Metro Batalla",
+          "detail": "Canjeable por 3 PB en los puestos de premios."
+        },
+        {
+          "area": "Bosque Blanco (Mercado)",
+          "detail": "A la venta por 2 000 ₽ de lunes a viernes en el Puesto 2 (1 unidad al día; requiere superar el Área 5 del Cavernogal Blanco)."
+        },
+        {
+          "area": "Nubes de polvo",
+          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia (Cueva Electrorroca, Túnel Yakón, Monte Tuerca, Calle Victoria, Boquete Gigante, etc.)."
+        },
+        {
+          "area": "Galería Unión (Anticuario • Tipo 2 / Tipo 4)",
+          "detail": "Obtenible aleatoriamente al tasar piedras misteriosas (Piedra sucia, Piedra azabache, Piedra oscura o Piedra opaca) en un Anticuario de Tipo 2 (Pokémon Ranger ♂ Atilio / amigo de Negro) o Tipo 4 (Montañero Jules, Criador Amando / amigo de Negro 2)."
+        },
+        {
+          "area": "Claros Ocultos (0,25% oculto)",
+          "detail": "Aparece aleatoriamente como objeto oculto (usar Zahorí), p. ej. en el Claro Oculto de la Ruta 2 y 15 claros más.",
+          "extra_label": "Ver las 16 zonas posibles",
+          "extra_areas": [
+            "Ruta 2",
+            "Ruta 3 (hierba oscura)",
+            "Ruta 5",
+            "Ruta 6 (junto al Criador)",
+            "Ruta 7",
+            "Ruta 9",
+            "Ruta 13 (suroeste, tras 2 árboles de Corte)",
+            "Ruta 18",
+            "Ruta 22",
+            "Ruta 23",
+            "Rancho Ocre",
+            "Bosque Azulejo (exterior)",
+            "Bosque Azulejo (interior)",
+            "Bosque de los Perdidos",
+            "Santuario Abundancia (junto al Joven)",
+            "Boquete Gigante"
+          ]
+        },
+        {
+          "area": "Festival Nexo (Zona Nexo)",
+          "detail": "En las Misiones Festival del Nexárbol (C-Gear → Zona Nexo), a la venta en «¡Bueno, bonito y barato!» (post-Liga en Blanco 2), o mediante conexión inalámbrica con un anfitrión de Pokémon Negro 2 en «¡Busca los minerales misteriosos!» (10% en cuevas) y «Regateo sin concesiones»."
+        }
       ]
     }
   },
@@ -1298,6 +1448,59 @@
         {
           "area": "Festival Nexo (Zona Nexo)",
           "detail": "En las Misiones Festival del Nexárbol (C-Gear → Zona Nexo), a la venta en «Regateo sin concesiones» (post-Liga en Negro 2), o en «¡Busca los minerales brillantes!» (10% en cuevas) y «¡Bueno, bonito y barato!» (participando con un anfitrión de Blanco 2)."
+        }
+      ],
+      "white-2": [
+        {
+          "area": "Cueva Electrorroca",
+          "detail": "Objeto en el suelo en el sótano 1 (cerca de las escaleras hacia el sótano 2)."
+        },
+        {
+          "area": "Ciudad Mayólica",
+          "detail": "Objeto oculto al oeste del Centro Pokémon (usar Zahorí)."
+        },
+        {
+          "area": "Pokémon World Tournament / Metro Batalla",
+          "detail": "Canjeable por 3 PB en los puestos de premios."
+        },
+        {
+          "area": "Ciudad Negra (Sistema Clave)",
+          "detail": "A la venta por 10 000 ₽ de lunes a viernes en el Puesto 1 (1 unidad al día; requiere desbloquear Ciudad Negra con la Clave Rascacielos de Negro 2 y superar el Área 2 del Rascacielos Negro)."
+        },
+        {
+          "area": "Nubes de polvo",
+          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia (Cueva Electrorroca, Túnel Yakón, Monte Tuerca, Calle Victoria, Boquete Gigante, etc.)."
+        },
+        {
+          "area": "Galería Unión (Anticuario • Tipo 2 / Tipo 4)",
+          "detail": "Obtenible aleatoriamente al tasar piedras misteriosas (Piedra sucia, Piedra azabache, Piedra oscura o Piedra opaca) en un Anticuario de Tipo 2 (Pokémon Ranger ♂ Atilio / amigo de Negro) o Tipo 4 (Montañero Jules, Criador Amando / amigo de Negro 2)."
+        },
+        {
+          "area": "Claros Ocultos (0,25% oculto)",
+          "detail": "Aparece aleatoriamente como objeto oculto (usar Zahorí), p. ej. en el Claro Oculto de la Ruta 2 y 15 claros más.",
+          "extra_label": "Ver las 16 zonas posibles",
+          "extra_areas": [
+            "Ruta 2",
+            "Ruta 3 (hierba oscura)",
+            "Ruta 5",
+            "Ruta 6 (junto al Criador)",
+            "Ruta 7",
+            "Ruta 9",
+            "Ruta 13 (suroeste, tras 2 árboles de Corte)",
+            "Ruta 18",
+            "Ruta 22",
+            "Ruta 23",
+            "Rancho Ocre",
+            "Bosque Azulejo (exterior)",
+            "Bosque Azulejo (interior)",
+            "Bosque de los Perdidos",
+            "Santuario Abundancia (junto al Joven)",
+            "Boquete Gigante"
+          ]
+        },
+        {
+          "area": "Festival Nexo (Zona Nexo)",
+          "detail": "En las Misiones Festival del Nexárbol (C-Gear → Zona Nexo), en «¡Busca los minerales brillantes!» (10% en cuevas, Blanco 2) o a la venta en «¡Bueno, bonito y barato!» (post-Liga en Blanco 2) y «Regateo sin concesiones» (con anfitrión de Negro 2)."
         }
       ]
     }
@@ -1591,6 +1794,59 @@
           "area": "Festival Nexo (Zona Nexo)",
           "detail": "En las Misiones Festival del Nexárbol (C-Gear → Zona Nexo), a la venta en «Regateo sin concesiones» (post-Liga en Negro 2), o en «¡Busca los minerales brillantes!» (10% en cuevas) y «¡Bueno, bonito y barato!» (participando con un anfitrión de Blanco 2)."
         }
+      ],
+      "white-2": [
+        {
+          "area": "Ruta 7",
+          "detail": "Objeto en el suelo en la hierba frente a la Torre de los Cielos."
+        },
+        {
+          "area": "Bosque de los Perdidos",
+          "detail": "Objeto oculto en el bosque (usar Zahorí)."
+        },
+        {
+          "area": "Pokémon World Tournament / Metro Batalla",
+          "detail": "Canjeable por 3 PB en los puestos de premios."
+        },
+        {
+          "area": "Bosque Blanco (Mercado)",
+          "detail": "A la venta por 1 000 ₽ de lunes a viernes en el Puesto 1 (1 unidad al día; requiere superar el Área 2 del Cavernogal Blanco)."
+        },
+        {
+          "area": "Nubes de polvo",
+          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia (Cueva Electrorroca, Túnel Yakón, Monte Tuerca, Calle Victoria, Boquete Gigante, etc.)."
+        },
+        {
+          "area": "Galería Unión (Anticuario • Tipo 1 / Tipo 3)",
+          "detail": "Obtenible aleatoriamente al tasar piedras misteriosas (Piedra sucia, Piedra azabache, Piedra oscura o Piedra opaca) en un Anticuario de Tipo 1 (Pokémon Ranger ♀ Annetta / amigo de Blanco) o Tipo 3 (Damas parasol Jane o Jody, Criadora Ágata / amigo de Blanco 2)."
+        },
+        {
+          "area": "Claros Ocultos (0,25% oculto)",
+          "detail": "Aparece aleatoriamente como objeto oculto (usar Zahorí), p. ej. en el Claro Oculto de la Ruta 2 y 15 claros más.",
+          "extra_label": "Ver las 16 zonas posibles",
+          "extra_areas": [
+            "Ruta 2",
+            "Ruta 3 (hierba oscura)",
+            "Ruta 5",
+            "Ruta 6 (junto al Criador)",
+            "Ruta 7",
+            "Ruta 9",
+            "Ruta 13 (suroeste, tras 2 árboles de Corte)",
+            "Ruta 18",
+            "Ruta 22",
+            "Ruta 23",
+            "Rancho Ocre",
+            "Bosque Azulejo (exterior)",
+            "Bosque Azulejo (interior)",
+            "Bosque de los Perdidos",
+            "Santuario Abundancia (junto al Joven)",
+            "Boquete Gigante"
+          ]
+        },
+        {
+          "area": "Festival Nexo (Zona Nexo)",
+          "detail": "En las Misiones Festival del Nexárbol (C-Gear → Zona Nexo), en «¡Busca los minerales brillantes!» (10% en cuevas, Blanco 2) o a la venta en «¡Bueno, bonito y barato!» (post-Liga en Blanco 2) y «Regateo sin concesiones» (con anfitrión de Negro 2)."
+        }
       ]
     }
   },
@@ -1827,6 +2083,54 @@
         {
           "area": "Festival Nexo (Zona Nexo)",
           "detail": "A la venta en la Misión Festival «Regateo sin concesiones» (C-Gear → Zona Nexo, post-Liga en Negro 2)."
+        },
+        {
+          "area": "Pokémon salvajes",
+          "detail": "5% de probabilidad de que Solrock salvaje (Boquete Gigante, Ruta 13 y Ruta 22) la lleve equipada."
+        },
+        {
+          "area": "Habilidad Recogida",
+          "detail": "Puede recogerse tras combatir con un Pokémon con Recogida (Nv. 31–100)."
+        }
+      ],
+      "white-2": [
+        {
+          "area": "Ciudad Mayólica",
+          "detail": "Regalo de un chico en la 2.ª planta del primer edificio situado al norte del Centro Pokémon."
+        },
+        {
+          "area": "Castillo Ancestral",
+          "detail": "Objeto oculto en el sótano accesible desde el Pasadizo Ancestral (usar Zahorí)."
+        },
+        {
+          "area": "Boquete Gigante",
+          "detail": "Objeto en el suelo en la zona norte del bosque del cráter, entre dos rocas."
+        },
+        {
+          "area": "Bosque Azulejo",
+          "detail": "Objeto en el suelo al sureste de la entrada al Claro Filosofía."
+        },
+        {
+          "area": "Nubes de polvo",
+          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia (Cueva Electrorroca, Túnel Yakón, Monte Tuerca, Calle Victoria, Boquete Gigante, etc.)."
+        },
+        {
+          "area": "Galería Unión (Anticuario • Tipo 1 / Tipo 3)",
+          "detail": "Obtenible aleatoriamente al tasar piedras misteriosas (Piedra sucia, Piedra azabache, Piedra oscura o Piedra opaca) en un Anticuario de Tipo 1 (Pokémon Ranger ♀ Annetta / amigo de Blanco) o Tipo 3 (Damas parasol Jane o Jody, Criadora Ágata / amigo de Blanco 2)."
+        },
+        {
+          "area": "Claros Ocultos (0,25% oculto)",
+          "detail": "Aparece aleatoriamente como objeto oculto (usar Zahorí), p. ej. en el Claro Oculto de la Ruta 6 (entrada Cueva Loza) y 2 claros más.",
+          "extra_label": "Ver las 3 zonas posibles",
+          "extra_areas": [
+            "Ruta 6 (entrada de Cueva Loza)",
+            "Ruta 13 (sobre las escaleras junto al Boquete Gigante)",
+            "Santuario Abundancia (a la derecha del santuario)"
+          ]
+        },
+        {
+          "area": "Festival Nexo (Zona Nexo)",
+          "detail": "A la venta en la Misión Festival «Regateo sin concesiones» (C-Gear → Zona Nexo, participando mediante conexión inalámbrica con un anfitrión de Pokémon Negro 2 tras superar la Liga Pokémon)."
         },
         {
           "area": "Pokémon salvajes",
@@ -2075,6 +2379,32 @@
           "area": "Habilidad Recogida",
           "detail": "Puede recogerse tras combatir con un Pokémon con Recogida (Nv. 11–30)."
         }
+      ],
+      "white-2": [
+        {
+          "area": "Pueblo Arcilla",
+          "detail": "Objeto en la habitación del protagonista anterior (Lucho o Liza)."
+        },
+        {
+          "area": "Ciudad Teja",
+          "detail": "Entrega del presidente del Club de Fans de Pokémon al mostrarle un Pokémon que haya subido 99 niveles desde su captura o eclosión."
+        },
+        {
+          "area": "Galería Unión (Anticuario • Tipo 2)",
+          "detail": "Obtenible aleatoriamente al tasar cajas (Caja gigante, Caja grande, Caja normal o Caja pequeña) en un Anticuario de Tipo 2 (Pokémon Ranger ♂ Atilio / amigo de Negro)."
+        },
+        {
+          "area": "Bosque Blanco (Mercado)",
+          "detail": "A la venta por 6 000 ₽ sábados y domingos en el Puesto 4 (1 unidad al día; requiere superar el Área 10 del Cavernogal Blanco)."
+        },
+        {
+          "area": "Pokémon salvajes",
+          "detail": "5% de probabilidad de que Poliwhirl, Poliwrath o Politoed salvajes la lleven equipada."
+        },
+        {
+          "area": "Habilidad Recogida",
+          "detail": "Puede recogerse tras combatir con un Pokémon con Recogida (Nv. 11–30)."
+        }
       ]
     }
   },
@@ -2281,6 +2611,32 @@
         {
           "area": "Ciudad Negra (Mercado)",
           "detail": "A la venta por 20 000 ₽ sábados y domingos en el Puesto 2 (1 unidad al día; requiere superar el Área 5 del Rascacielos Negro)."
+        },
+        {
+          "area": "Galería Unión (Anticuario • Tipo 1)",
+          "detail": "Obtenible aleatoriamente al tasar cajas (Caja gigante, Caja grande, Caja normal o Caja pequeña) en un Anticuario de Tipo 1 (Pokémon Ranger ♀ Annetta / amigo de Blanco)."
+        },
+        {
+          "area": "Festival Nexo (Zona Nexo)",
+          "detail": "Recompensa o canje en la Misión Festival «¡Intercambiando, que es gerundio!» (C-Gear → Zona Nexo, post-Liga)."
+        },
+        {
+          "area": "Pokémon salvajes",
+          "detail": "5% de probabilidad de que Magnemite, Magneton, Magnezone, Steelix, Metang, Metagross, Bronzor o Bronzong salvajes lo lleven equipado."
+        }
+      ],
+      "white-2": [
+        {
+          "area": "Cueva Electrorroca",
+          "detail": "Objeto en el suelo en el sótano 2."
+        },
+        {
+          "area": "Túnel Yakón",
+          "detail": "Objeto en el suelo en la 3.ª sala (sala con dos lagos)."
+        },
+        {
+          "area": "Ciudad Negra (Sistema Clave)",
+          "detail": "A la venta por 20 000 ₽ sábados y domingos en el Puesto 2 (1 unidad al día; requiere desbloquear Ciudad Negra con la Clave Rascacielos de Negro 2 y superar el Área 5 del Rascacielos Negro)."
         },
         {
           "area": "Galería Unión (Anticuario • Tipo 1)",
@@ -2501,6 +2857,24 @@
           "area": "Pokémon salvajes",
           "detail": "5% de probabilidad de que Horsea, Seadra, Kingdra (Rutas 17–18 / Laboratorio P+P), Dratini, Dragonair o Dragonite (Torre Duodraco) la lleven equipada."
         }
+      ],
+      "white-2": [
+        {
+          "area": "Calle Victoria",
+          "detail": "Objeto en el suelo en el 2.º piso de la zona de cueva."
+        },
+        {
+          "area": "Galería Unión (Anticuario • Tipo 1)",
+          "detail": "Obtenible aleatoriamente al tasar cajas (Caja gigante, Caja grande, Caja normal o Caja pequeña) en un Anticuario de Tipo 1 (Pokémon Ranger ♀ Annetta / amigo de Blanco)."
+        },
+        {
+          "area": "Bosque Blanco (Mercado)",
+          "detail": "A la venta por 4 000 ₽ sábados y domingos en el Puesto 3 (1 unidad al día; requiere superar el Área 8 del Cavernogal Blanco)."
+        },
+        {
+          "area": "Pokémon salvajes",
+          "detail": "5% de probabilidad de que Horsea, Seadra, Kingdra (Rutas 17–18 / Laboratorio P+P), Dratini, Dragonair o Dragonite (Torre Duodraco) la lleven equipada."
+        }
       ]
     }
   },
@@ -2652,6 +3026,28 @@
           "area": "Festival Nexo (Zona Nexo)",
           "detail": "En puntos brillantes de la Misión Festival «Objetos Perdidos sin encontrar» (5%, C-Gear → Zona Nexo, participando mediante conexión inalámbrica con un anfitrión de Pokémon Blanco 2 tras superar la Liga Pokémon)."
         }
+      ],
+      "white-2": [
+        {
+          "area": "Bosque Azulejo",
+          "detail": "Entrega de Cheren en el interior del bosque tras investigarlo y enfrentarte a Blau."
+        },
+        {
+          "area": "Ciudad Gres",
+          "detail": "Objeto en el suelo en la planta alta de la antigua casa de Oryza."
+        },
+        {
+          "area": "Ciudad Negra (Sistema Clave)",
+          "detail": "A la venta por 40 000 ₽ sábados y domingos en el Puesto 3 (1 unidad al día; requiere desbloquear Ciudad Negra con la Clave Rascacielos de Negro 2 y superar el Área 8 del Rascacielos Negro)."
+        },
+        {
+          "area": "Galería Unión (Anticuario • Tipo 1)",
+          "detail": "Obtenible aleatoriamente al tasar cajas (Caja gigante, Caja grande, Caja normal o Caja pequeña) en un Anticuario de Tipo 1 (Pokémon Ranger ♀ Annetta / amigo de Blanco)."
+        },
+        {
+          "area": "Festival Nexo (Zona Nexo)",
+          "detail": "En puntos brillantes de la Misión Festival «Objetos Perdidos sin encontrar» (5%, C-Gear → Zona Nexo, post-Liga en Blanco 2)."
+        }
       ]
     }
   },
@@ -2796,6 +3192,24 @@
         {
           "area": "Pokémon salvajes",
           "detail": "5% de probabilidad de que Carvanha, Sharpedo, Huntail o Basculin (Raya Roja) salvajes lo lleven equipado."
+        }
+      ],
+      "white-2": [
+        {
+          "area": "Galería Unión (Anticuario • Tipo 2)",
+          "detail": "Obtenible aleatoriamente al tasar cajas (Caja gigante, Caja grande, Caja normal o Caja pequeña) en un Anticuario de Tipo 2 (Pokémon Ranger ♂ Atilio / amigo de Negro)."
+        },
+        {
+          "area": "Bosque Blanco (Mercado)",
+          "detail": "A la venta por 1 000 ₽ sábados y domingos en el Puesto 1 (1 unidad al día; requiere superar el Área 2 del Cavernogal Blanco)."
+        },
+        {
+          "area": "Festival Nexo (Zona Nexo)",
+          "detail": "A la venta en la Misión Festival «Regateo sin concesiones» (C-Gear → Zona Nexo, participando mediante conexión inalámbrica con un anfitrión de Pokémon Negro 2 tras superar la Liga Pokémon)."
+        },
+        {
+          "area": "Pokémon salvajes",
+          "detail": "5% de probabilidad de que Carvanha, Sharpedo o Basculin (Raya Roja) salvajes lo lleven equipado."
         }
       ]
     }
@@ -2942,6 +3356,24 @@
           "area": "Pokémon salvajes",
           "detail": "5% de probabilidad de que Chinchou, Lanturn, Relicanth o Basculin (Raya Azul) salvajes la lleven equipada."
         }
+      ],
+      "white-2": [
+        {
+          "area": "Galería Unión (Anticuario • Tipo 2)",
+          "detail": "Obtenible aleatoriamente al tasar cajas (Caja gigante, Caja grande, Caja normal o Caja pequeña) en un Anticuario de Tipo 2 (Pokémon Ranger ♂ Atilio / amigo de Negro)."
+        },
+        {
+          "area": "Bosque Blanco (Mercado)",
+          "detail": "A la venta por 2 000 ₽ sábados y domingos en el Puesto 2 (1 unidad al día; requiere superar el Área 5 del Cavernogal Blanco)."
+        },
+        {
+          "area": "Festival Nexo (Zona Nexo)",
+          "detail": "A la venta (5%) en la Misión Festival «¡Bueno, bonito y barato!» (C-Gear → Zona Nexo, post-Liga en Blanco 2)."
+        },
+        {
+          "area": "Pokémon salvajes",
+          "detail": "5% de probabilidad de que Chinchou, Lanturn, Gorebyss, Relicanth o Basculin (Raya Azul) salvajes la lleven equipada."
+        }
       ]
     }
   },
@@ -3032,6 +3464,12 @@
           "area": "Mercado de Fayenza",
           "detail": "A la venta por 9 600 ₽ en el puesto de inciensos del Mercado de Fayenza."
         }
+      ],
+      "white-2": [
+        {
+          "area": "Mercado de Fayenza",
+          "detail": "A la venta por 9 600 ₽ en el puesto de inciensos del Mercado de Fayenza."
+        }
       ]
     }
   },
@@ -3118,6 +3556,12 @@
         }
       ],
       "black-2": [
+        {
+          "area": "Mercado de Fayenza",
+          "detail": "A la venta por 9 600 ₽ en el puesto de inciensos del Mercado de Fayenza."
+        }
+      ],
+      "white-2": [
         {
           "area": "Mercado de Fayenza",
           "detail": "A la venta por 9 600 ₽ en el puesto de inciensos del Mercado de Fayenza."
@@ -3294,6 +3738,50 @@
         {
           "area": "Festival Nexo (Zona Nexo)",
           "detail": "En puntos brillantes de cuevas durante la Misión Festival «¡Busca los minerales brillantes!» (5%, C-Gear → Zona Nexo, participando mediante conexión inalámbrica con un anfitrión de Pokémon Blanco 2)."
+        }
+      ],
+      "white-2": [
+        {
+          "area": "Ruta 6",
+          "detail": "Entrega de una niña dentro de la cabaña situada tras cruzar dos puentes."
+        },
+        {
+          "area": "Santuario Abundancia",
+          "detail": "Objeto en el suelo dentro del santuario."
+        },
+        {
+          "area": "Torre Duodraco",
+          "detail": "Objeto en el suelo en el 2.º piso de la torre (post-Liga)."
+        },
+        {
+          "area": "Pueblo Arenisca",
+          "detail": "Objeto oculto frente a la excavadora (al lado izquierdo), en la zona norte del pueblo (usar Zahorí)."
+        },
+        {
+          "area": "Bosque Blanco (Mercado)",
+          "detail": "A la venta por 4 000 ₽ de lunes a viernes en el Puesto 3 (1 unidad al día; requiere superar el Área 8 del Cavernogal Blanco)."
+        },
+        {
+          "area": "Nubes de polvo",
+          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia (Cueva Electrorroca, Túnel Yakón, Monte Tuerca, Calle Victoria, Boquete Gigante, etc.)."
+        },
+        {
+          "area": "Galería Unión (Anticuario • Tipo 1 / Tipo 3)",
+          "detail": "Obtenible aleatoriamente al tasar piedras misteriosas (Piedra sucia, Piedra azabache, Piedra oscura o Piedra opaca) en un Anticuario de Tipo 1 (Pokémon Ranger ♀ Annetta / amigo de Blanco) o Tipo 3 (Damas parasol Jane o Jody, Criadora Ágata / amigo de Blanco 2)."
+        },
+        {
+          "area": "Claros Ocultos (0,25% oculto)",
+          "detail": "Aparece aleatoriamente como objeto oculto (usar Zahorí), p. ej. en el Claro Oculto de la Ruta 6 (entrada Cueva Loza) y 2 claros más.",
+          "extra_label": "Ver las 3 zonas posibles",
+          "extra_areas": [
+            "Ruta 6 (entrada de Cueva Loza)",
+            "Ruta 13 (sobre las escaleras junto al Boquete Gigante)",
+            "Santuario Abundancia (a la derecha del santuario)"
+          ]
+        },
+        {
+          "area": "Festival Nexo (Zona Nexo)",
+          "detail": "En puntos brillantes de cuevas durante la Misión Festival «¡Busca los minerales brillantes!» (5%, C-Gear → Zona Nexo, Blanco 2)."
         }
       ]
     }
@@ -3480,6 +3968,46 @@
           "area": "Festival Nexo (Zona Nexo)",
           "detail": "En puntos brillantes de cuevas durante la Misión Festival «¡Busca los minerales misteriosos!» (5%, C-Gear → Zona Nexo, Negro 2)."
         }
+      ],
+      "white-2": [
+        {
+          "area": "Villa Horroris",
+          "detail": "Objeto en el suelo en la biblioteca."
+        },
+        {
+          "area": "Monte Tuerca",
+          "detail": "Objeto en el suelo en la cueva a la derecha antes de bajar las escaleras (al este del obrero)."
+        },
+        {
+          "area": "Calle Victoria",
+          "detail": "Objeto oculto en una roca por la parte derecha de la entrada (usar Zahorí)."
+        },
+        {
+          "area": "Ciudad Negra (Sistema Clave)",
+          "detail": "A la venta por 40 000 ₽ de lunes a viernes en el Puesto 3 (1 unidad al día; requiere desbloquear Ciudad Negra con la Clave Rascacielos de Negro 2 y superar el Área 8 del Rascacielos Negro)."
+        },
+        {
+          "area": "Nubes de polvo",
+          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia (Cueva Electrorroca, Túnel Yakón, Monte Tuerca, Calle Victoria, Boquete Gigante, etc.)."
+        },
+        {
+          "area": "Galería Unión (Anticuario • Tipo 2 / Tipo 4)",
+          "detail": "Obtenible aleatoriamente al tasar piedras misteriosas (Piedra sucia, Piedra azabache, Piedra oscura o Piedra opaca) en un Anticuario de Tipo 2 (Pokémon Ranger ♂ Atilio / amigo de Negro) o Tipo 4 (Montañero Jules, Criador Amando / amigo de Negro 2)."
+        },
+        {
+          "area": "Claros Ocultos (0,25% oculto)",
+          "detail": "Aparece aleatoriamente como objeto oculto (usar Zahorí), p. ej. en el Claro Oculto de la Ruta 6 (entrada Cueva Loza) y 2 claros más.",
+          "extra_label": "Ver las 3 zonas posibles",
+          "extra_areas": [
+            "Ruta 6 (entrada de Cueva Loza)",
+            "Ruta 13 (sobre las escaleras junto al Boquete Gigante)",
+            "Santuario Abundancia (a la derecha del santuario)"
+          ]
+        },
+        {
+          "area": "Festival Nexo (Zona Nexo)",
+          "detail": "En puntos brillantes de cuevas durante la Misión Festival «¡Busca los minerales misteriosos!» (5%, C-Gear → Zona Nexo, participando mediante conexión inalámbrica con un anfitrión de Pokémon Negro 2)."
+        }
       ]
     }
   },
@@ -3643,6 +4171,40 @@
           "area": "Festival Nexo (Zona Nexo)",
           "detail": "Recompensa o canje en la Misión Festival «¡Intercambiando, que es gerundio!» (C-Gear → Zona Nexo, post-Liga)."
         }
+      ],
+      "white-2": [
+        {
+          "area": "Ruta 2",
+          "detail": "Entrega de una chica en la zona este de la ruta al mostrarle un Pokémon con la habilidad Roca sólida."
+        },
+        {
+          "area": "Solar de los Sueños",
+          "detail": "Objeto en el suelo en el sótano."
+        },
+        {
+          "area": "Pantano Teja",
+          "detail": "Objeto oculto en el pantano (usar Zahorí)."
+        },
+        {
+          "area": "Ciudad Negra (Sistema Clave)",
+          "detail": "A la venta por 60 000 ₽ de lunes a viernes en el Puesto 4 (1 unidad al día; requiere desbloquear Ciudad Negra con la Clave Rascacielos de Negro 2 y superar el Área 10 del Rascacielos Negro)."
+        },
+        {
+          "area": "Nubes de polvo",
+          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia (Cueva Electrorroca, Túnel Yakón, Monte Tuerca, Calle Victoria, Boquete Gigante, etc.)."
+        },
+        {
+          "area": "Galería Unión (Anticuario • Tipo 2 / Tipo 4)",
+          "detail": "Obtenible aleatoriamente al tasar piedras misteriosas (Piedra sucia, Piedra azabache, Piedra oscura o Piedra opaca) en un Anticuario de Tipo 2 (Pokémon Ranger ♂ Atilio / amigo de Negro) o Tipo 4 (Montañero Jules, Criador Amando / amigo de Negro 2)."
+        },
+        {
+          "area": "Ruta 3 (Claro Oculto)",
+          "detail": "Aparece aleatoriamente como objeto oculto (1% al regenerarse cada 256 pasos; usar Zahorí) en el Claro Oculto junto al estanque."
+        },
+        {
+          "area": "Festival Nexo (Zona Nexo)",
+          "detail": "Recompensa o canje en la Misión Festival «¡Intercambiando, que es gerundio!» (C-Gear → Zona Nexo, post-Liga)."
+        }
       ]
     }
   },
@@ -3778,6 +4340,20 @@
           "area": "Festival Nexo (Zona Nexo)",
           "detail": "Recompensa o canje en la Misión Festival «¡Intercambiando, que es gerundio!» (C-Gear → Zona Nexo, post-Liga)."
         }
+      ],
+      "white-2": [
+        {
+          "area": "Nubes de polvo",
+          "detail": "Aparece aleatoriamente al pisar nubes de polvo en cuevas de Teselia (Cueva Electrorroca, Túnel Yakón, Monte Tuerca, Calle Victoria, Boquete Gigante, etc.)."
+        },
+        {
+          "area": "Bosque Blanco (Mercado)",
+          "detail": "A la venta por 6 000 ₽ de lunes a viernes en el Puesto 4 (1 unidad al día; requiere superar el Área 10 del Cavernogal Blanco)."
+        },
+        {
+          "area": "Festival Nexo (Zona Nexo)",
+          "detail": "Recompensa o canje en la Misión Festival «¡Intercambiando, que es gerundio!» (C-Gear → Zona Nexo, post-Liga)."
+        }
       ]
     }
   },
@@ -3852,6 +4428,20 @@
         {
           "area": "Ciudad Negra (Mercado)",
           "detail": "A la venta por 10 000 ₽ sábados y domingos en el Puesto 1 (1 unidad al día; requiere superar el Área 2 del Rascacielos Negro)."
+        },
+        {
+          "area": "Galería Unión (Anticuario • Tipo 4)",
+          "detail": "Obtenible aleatoriamente al tasar cajas (Caja gigante, Caja grande, Caja normal o Caja pequeña) en un Anticuario de Tipo 4 (Montañero Jules, Criador Amando / amigo de Negro 2)."
+        }
+      ],
+      "white-2": [
+        {
+          "area": "Cueva Manantial",
+          "detail": "Objeto en el suelo en el interior de la Cueva Manantial."
+        },
+        {
+          "area": "Ciudad Negra (Sistema Clave)",
+          "detail": "A la venta por 10 000 ₽ sábados y domingos en el Puesto 1 (1 unidad al día; requiere desbloquear Ciudad Negra con la Clave Rascacielos de Negro 2 y superar el Área 2 del Rascacielos Negro)."
         },
         {
           "area": "Galería Unión (Anticuario • Tipo 4)",
@@ -3945,6 +4535,25 @@
           "is_note": true,
           "detail": "En Pokémon Negro 2 la Fragata Plasma contiene el Magmatizador en lugar del Electrizador (en Blanco 2 sí aparece en la Fragata Plasma)."
         }
+      ],
+      "white-2": [
+        {
+          "area": "Fragata Plasma",
+          "detail": "Objeto en el suelo dentro de la Fragata Plasma."
+        },
+        {
+          "area": "Galería Unión (Anticuario • Tipo 3)",
+          "detail": "Obtenible aleatoriamente al tasar cajas (Caja gigante, Caja grande, Caja normal o Caja pequeña) en un Anticuario de Tipo 3 (Damas parasol Jane o Jody, Criadora Ágata / amigo de Blanco 2)."
+        },
+        {
+          "area": "Festival Nexo (Zona Nexo)",
+          "detail": "En puntos brillantes de la Misión Festival «Objetos Perdidos sin encontrar» (10%, C-Gear → Zona Nexo, post-Liga en Blanco 2)."
+        },
+        {
+          "area": "Nota de versión",
+          "is_note": true,
+          "detail": "En Pokémon Blanco 2 la Fragata Plasma contiene el Electrizador en lugar del Magmatizador (en Negro 2 aparece el Magmatizador en su lugar)."
+        }
       ]
     }
   },
@@ -4029,6 +4638,21 @@
           "is_note": true,
           "detail": "En Pokémon Negro 2 la Fragata Plasma contiene el Magmatizador en lugar del Electrizador (en Blanco 2 aparece el Electrizador en su lugar)."
         }
+      ],
+      "white-2": [
+        {
+          "area": "Galería Unión (Anticuario • Tipo 4)",
+          "detail": "Obtenible aleatoriamente al tasar cajas (Caja gigante, Caja grande, Caja normal o Caja pequeña) en un Anticuario de Tipo 4 (Montañero Jules, Criador Amando / amigo de Negro 2)."
+        },
+        {
+          "area": "Festival Nexo (Zona Nexo)",
+          "detail": "En puntos brillantes durante la Misión Festival «Objetos Perdidos... en el olvido» (10%, C-Gear → Zona Nexo, participando mediante conexión inalámbrica con un anfitrión de Pokémon Negro 2 tras superar la Liga Pokémon)."
+        },
+        {
+          "area": "Nota de versión",
+          "is_note": true,
+          "detail": "En Pokémon Blanco 2 la Fragata Plasma contiene el Electrizador en lugar del Magmatizador (en Negro 2 sí aparece en la Fragata Plasma)."
+        }
       ]
     }
   },
@@ -4112,6 +4736,24 @@
           "area": "Festival Nexo (Zona Nexo)",
           "detail": "En puntos brillantes durante la Misión Festival «Objetos Perdidos... en el olvido» (5%, C-Gear → Zona Nexo, post-Liga en Negro 2)."
         }
+      ],
+      "white-2": [
+        {
+          "area": "Laboratorio P+P",
+          "detail": "Objeto en el suelo junto al edificio del Laboratorio P+P (post-Liga)."
+        },
+        {
+          "area": "Ciudad Negra (Sistema Clave)",
+          "detail": "A la venta por 60 000 ₽ sábados y domingos en el Puesto 4 (1 unidad al día; requiere desbloquear Ciudad Negra con la Clave Rascacielos de Negro 2 y superar el Área 10 del Rascacielos Negro)."
+        },
+        {
+          "area": "Galería Unión (Anticuario • Tipo 3)",
+          "detail": "Obtenible aleatoriamente al tasar cajas (Caja gigante, Caja grande, Caja normal o Caja pequeña) en un Anticuario de Tipo 3 (Damas parasol Jane o Jody, Criadora Ágata / amigo de Blanco 2)."
+        },
+        {
+          "area": "Festival Nexo (Zona Nexo)",
+          "detail": "En puntos brillantes durante la Misión Festival «Objetos Perdidos... en el olvido» (5%, C-Gear → Zona Nexo, participando mediante conexión inalámbrica con un anfitrión de Pokémon Negro 2 tras superar la Liga Pokémon)."
+        }
       ]
     }
   },
@@ -4191,6 +4833,20 @@
         }
       ],
       "black-2": [
+        {
+          "area": "Solar de los Sueños",
+          "detail": "Objeto en el suelo en la zona sur, al oeste de las escaleras."
+        },
+        {
+          "area": "Galería Unión (Anticuario • Tipo 4)",
+          "detail": "Obtenible aleatoriamente al tasar cajas (Caja gigante, Caja grande, Caja normal o Caja pequeña) en un Anticuario de Tipo 4 (Montañero Jules, Criador Amando / amigo de Negro 2)."
+        },
+        {
+          "area": "Festival Nexo (Zona Nexo)",
+          "detail": "Recompensa o canje en la Misión Festival «¡Intercambiando, que es gerundio!» (C-Gear → Zona Nexo, post-Liga)."
+        }
+      ],
+      "white-2": [
         {
           "area": "Solar de los Sueños",
           "detail": "Objeto en el suelo en la zona sur, al oeste de las escaleras."
@@ -4310,6 +4966,16 @@
           "area": "Pokémon World Tournament / Metro Batalla",
           "detail": "Canjeable por 8 PB en los puestos de premios."
         }
+      ],
+      "white-2": [
+        {
+          "area": "Boquete Gigante",
+          "detail": "Objeto en el suelo en la zona nevada del Boquete Gigante."
+        },
+        {
+          "area": "Pokémon World Tournament / Metro Batalla",
+          "detail": "Canjeable por 8 PB en los puestos de premios."
+        }
       ]
     }
   },
@@ -4405,6 +5071,16 @@
           "area": "Pokémon World Tournament / Metro Batalla",
           "detail": "Canjeable por 8 PB en los puestos de premios."
         }
+      ],
+      "white-2": [
+        {
+          "area": "Ruta 11",
+          "detail": "Objeto oculto en la zona sureste de la ruta (arriba de la cascada; requiere Surf, Cascada y Zahorí)."
+        },
+        {
+          "area": "Pokémon World Tournament / Metro Batalla",
+          "detail": "Canjeable por 8 PB en los puestos de premios."
+        }
       ]
     }
   },
@@ -4461,6 +5137,12 @@
         }
       ],
       "black-2": [
+        {
+          "area": "Mercado de Fayenza",
+          "detail": "A la venta por 9 600 ₽ en el puesto de inciensos del Mercado de Fayenza."
+        }
+      ],
+      "white-2": [
         {
           "area": "Mercado de Fayenza",
           "detail": "A la venta por 9 600 ₽ en el puesto de inciensos del Mercado de Fayenza."
@@ -4525,6 +5207,12 @@
           "area": "Mercado de Fayenza",
           "detail": "A la venta por 9 600 ₽ en el puesto de inciensos del Mercado de Fayenza."
         }
+      ],
+      "white-2": [
+        {
+          "area": "Mercado de Fayenza",
+          "detail": "A la venta por 9 600 ₽ en el puesto de inciensos del Mercado de Fayenza."
+        }
       ]
     }
   },
@@ -4585,6 +5273,12 @@
           "area": "Mercado de Fayenza",
           "detail": "A la venta por 9 600 ₽ en el puesto de inciensos del Mercado de Fayenza."
         }
+      ],
+      "white-2": [
+        {
+          "area": "Mercado de Fayenza",
+          "detail": "A la venta por 9 600 ₽ en el puesto de inciensos del Mercado de Fayenza."
+        }
       ]
     }
   },
@@ -4641,6 +5335,16 @@
         }
       ],
       "black-2": [
+        {
+          "area": "Mercado de Fayenza",
+          "detail": "A la venta por 9 600 ₽ en el puesto de inciensos del Mercado de Fayenza."
+        },
+        {
+          "area": "Festival Nexo (Zona Nexo)",
+          "detail": "Recompensa o canje en la Misión Festival «¡Intercambiando, que es gerundio!» (C-Gear → Zona Nexo, post-Liga)."
+        }
+      ],
+      "white-2": [
         {
           "area": "Mercado de Fayenza",
           "detail": "A la venta por 9 600 ₽ en el puesto de inciensos del Mercado de Fayenza."
@@ -4713,6 +5417,16 @@
           "area": "Festival Nexo (Zona Nexo)",
           "detail": "Recompensa o canje en la Misión Festival «¡Intercambiando, que es gerundio!» (C-Gear → Zona Nexo, post-Liga)."
         }
+      ],
+      "white-2": [
+        {
+          "area": "Mercado de Fayenza",
+          "detail": "A la venta por 9 600 ₽ en el puesto de inciensos del Mercado de Fayenza."
+        },
+        {
+          "area": "Festival Nexo (Zona Nexo)",
+          "detail": "Recompensa o canje en la Misión Festival «¡Intercambiando, que es gerundio!» (C-Gear → Zona Nexo, post-Liga)."
+        }
       ]
     }
   },
@@ -4769,6 +5483,12 @@
         }
       ],
       "black-2": [
+        {
+          "area": "Mercado de Fayenza",
+          "detail": "A la venta por 9 600 ₽ en el puesto de inciensos del Mercado de Fayenza."
+        }
+      ],
+      "white-2": [
         {
           "area": "Mercado de Fayenza",
           "detail": "A la venta por 9 600 ₽ en el puesto de inciensos del Mercado de Fayenza."
@@ -4833,6 +5553,12 @@
           "area": "Mercado de Fayenza",
           "detail": "A la venta por 9 600 ₽ en el puesto de inciensos del Mercado de Fayenza."
         }
+      ],
+      "white-2": [
+        {
+          "area": "Mercado de Fayenza",
+          "detail": "A la venta por 9 600 ₽ en el puesto de inciensos del Mercado de Fayenza."
+        }
       ]
     }
   },
@@ -4874,6 +5600,28 @@
         }
       ],
       "black-2": [
+        {
+          "area": "Ruta 1",
+          "detail": "Objeto en el suelo en la costa sur/sureste de la ruta (requiere Surf)."
+        },
+        {
+          "area": "Pueblo Arenisca",
+          "detail": "Regalo de un hombre dentro del Centro Pokémon (a la izquierda del mostrador)."
+        },
+        {
+          "area": "Ruta 18 (Objeto oculto recurrente)",
+          "detail": "Objeto oculto que puede regenerarse periódicamente en la playa aislada del extremo este, bajo el acantilado (accesible haciendo Surf por las corrientes desde el norte de la Ruta 17; usar Zahorí)."
+        },
+        {
+          "area": "Galería Unión (Anticuario • Tipo 3)",
+          "detail": "Obtenible aleatoriamente al tasar cajas (Caja gigante, Caja grande, Caja normal o Caja pequeña) en un Anticuario de Tipo 3 (Damas parasol Jane o Jody, Criadora Ágata / amigo de Blanco 2)."
+        },
+        {
+          "area": "Habilidad Recogida",
+          "detail": "Puede recogerse tras combatir con un Pokémon con Recogida (Nv. 51–100)."
+        }
+      ],
+      "white-2": [
         {
           "area": "Ruta 1",
           "detail": "Objeto en el suelo en la costa sur/sureste de la ruta (requiere Surf)."
@@ -5009,6 +5757,20 @@
           "area": "Festival Nexo (Zona Nexo)",
           "detail": "A la venta (5%) en la Misión Festival «¡Bueno, bonito y barato!» (C-Gear → Zona Nexo, participando mediante conexión inalámbrica con un anfitrión de Pokémon Blanco 2 tras superar la Liga Pokémon). Restaurable en el Museo de Ciudad Esmalte."
         }
+      ],
+      "white-2": [
+        {
+          "area": "Monte Tuerca (Post-Liga)",
+          "detail": "Un obrero en el interior del Monte Tuerca entrega aleatoriamente un fósil clásico al día (entre los 7 de Gen 1–4, incluido Fósil Hélix). Restaurable en el Museo de Ciudad Esmalte."
+        },
+        {
+          "area": "Galería Unión (Anticuario • Tipo 2 / Tipo 4)",
+          "detail": "Obtenible aleatoriamente al tasar rocas (Roca áspera, Roca rugosa, Roca rasposa o Roca lisa) en un Anticuario de Tipo 2 (Pokémon Ranger ♂ Atilio / amigo de Negro) o Tipo 4 (Montañero Jules, Criador Amando / amigo de Negro 2) tras superar la Liga Pokémon y alcanzar el Rango 15 de la Galería Unión. Restaurable en el Museo de Ciudad Esmalte."
+        },
+        {
+          "area": "Festival Nexo (Zona Nexo)",
+          "detail": "A la venta (5%) en la Misión Festival «¡Bueno, bonito y barato!» (C-Gear → Zona Nexo, post-Liga en Blanco 2). Restaurable en el Museo de Ciudad Esmalte."
+        }
       ]
     }
   },
@@ -5124,6 +5886,20 @@
           "area": "Festival Nexo (Zona Nexo)",
           "detail": "A la venta en la Misión Festival «Regateo sin concesiones» (C-Gear → Zona Nexo, post-Liga en Negro 2). Restaurable en el Museo de Ciudad Esmalte."
         }
+      ],
+      "white-2": [
+        {
+          "area": "Monte Tuerca (Post-Liga)",
+          "detail": "Un obrero en el interior del Monte Tuerca entrega aleatoriamente un fósil clásico al día (entre los 7 de Gen 1–4, incluido Fósil Domo). Restaurable en el Museo de Ciudad Esmalte."
+        },
+        {
+          "area": "Galería Unión (Anticuario • Tipo 1 / Tipo 3)",
+          "detail": "Obtenible aleatoriamente al tasar rocas (Roca áspera, Roca rugosa, Roca rasposa o Roca lisa) en un Anticuario de Tipo 1 (Pokémon Ranger ♀ Annetta / amigo de Blanco) o Tipo 3 (Damas parasol Jane o Jody, Criadora Ágata / amigo de Blanco 2) tras superar la Liga Pokémon y alcanzar el Rango 15 de la Galería Unión. Restaurable en el Museo de Ciudad Esmalte."
+        },
+        {
+          "area": "Festival Nexo (Zona Nexo)",
+          "detail": "A la venta en la Misión Festival «Regateo sin concesiones» (C-Gear → Zona Nexo, participando mediante conexión inalámbrica con un anfitrión de Pokémon Negro 2 tras superar la Liga Pokémon). Restaurable en el Museo de Ciudad Esmalte."
+        }
       ]
     }
   },
@@ -5235,6 +6011,20 @@
           "area": "Festival Nexo (Zona Nexo)",
           "detail": "A la venta (1%) en las Misiones Festival «Regateo sin concesiones» (post-Liga en Negro 2) o «¡Bueno, bonito y barato!» (C-Gear → Zona Nexo, con anfitrión de Blanco 2). Restaurable en el Museo de Ciudad Esmalte."
         }
+      ],
+      "white-2": [
+        {
+          "area": "Monte Tuerca (Post-Liga)",
+          "detail": "Un obrero en el interior del Monte Tuerca entrega aleatoriamente un fósil clásico al día (entre los 7 de Gen 1–4, incluido Ámbar Viejo). Restaurable en el Museo de Ciudad Esmalte."
+        },
+        {
+          "area": "Galería Unión (Anticuario • Tipo 2 / Tipo 4)",
+          "detail": "Obtenible aleatoriamente al tasar rocas (Roca áspera, Roca rugosa, Roca rasposa o Roca lisa) en un Anticuario de Tipo 2 (Pokémon Ranger ♂ Atilio / amigo de Negro) o Tipo 4 (Montañero Jules, Criador Amando / amigo de Negro 2) tras superar la Liga Pokémon y alcanzar el Rango 15 de la Galería Unión. Restaurable en el Museo de Ciudad Esmalte."
+        },
+        {
+          "area": "Festival Nexo (Zona Nexo)",
+          "detail": "A la venta (1%) en las Misiones Festival «¡Bueno, bonito y barato!» (post-Liga en Blanco 2) o «Regateo sin concesiones» (C-Gear → Zona Nexo, con anfitrión de Negro 2). Restaurable en el Museo de Ciudad Esmalte."
+        }
       ]
     }
   },
@@ -5339,6 +6129,20 @@
         {
           "area": "Festival Nexo (Zona Nexo)",
           "detail": "A la venta en la Misión Festival «Regateo sin concesiones» (C-Gear → Zona Nexo, post-Liga en Negro 2). Restaurable en el Museo de Ciudad Esmalte."
+        }
+      ],
+      "white-2": [
+        {
+          "area": "Monte Tuerca (Post-Liga)",
+          "detail": "Un obrero en el interior del Monte Tuerca entrega aleatoriamente un fósil clásico al día (entre los 7 de Gen 1–4, incluido Fósil Raíz). Restaurable en el Museo de Ciudad Esmalte."
+        },
+        {
+          "area": "Galería Unión (Anticuario • Tipo 2 / Tipo 4)",
+          "detail": "Obtenible aleatoriamente al tasar rocas (Roca áspera, Roca rugosa, Roca rasposa o Roca lisa) en un Anticuario de Tipo 2 (Pokémon Ranger ♂ Atilio / amigo de Negro) o Tipo 4 (Montañero Jules, Criador Amando / amigo de Negro 2) tras superar la Liga Pokémon y alcanzar el Rango 15 de la Galería Unión. Restaurable en el Museo de Ciudad Esmalte."
+        },
+        {
+          "area": "Festival Nexo (Zona Nexo)",
+          "detail": "A la venta en la Misión Festival «Regateo sin concesiones» (C-Gear → Zona Nexo, participando mediante conexión inalámbrica con un anfitrión de Pokémon Negro 2 tras superar la Liga Pokémon). Restaurable en el Museo de Ciudad Esmalte."
         }
       ]
     }
@@ -5445,6 +6249,20 @@
           "area": "Festival Nexo (Zona Nexo)",
           "detail": "A la venta (5%) en la Misión Festival «¡Bueno, bonito y barato!» (C-Gear → Zona Nexo, participando mediante conexión inalámbrica con un anfitrión de Pokémon Blanco 2 tras superar la Liga Pokémon). Restaurable en el Museo de Ciudad Esmalte."
         }
+      ],
+      "white-2": [
+        {
+          "area": "Monte Tuerca (Post-Liga)",
+          "detail": "Un obrero en el interior del Monte Tuerca entrega aleatoriamente un fósil clásico al día (entre los 7 de Gen 1–4, incluido Fósil Garra). Restaurable en el Museo de Ciudad Esmalte."
+        },
+        {
+          "area": "Galería Unión (Anticuario • Tipo 1 / Tipo 3)",
+          "detail": "Obtenible aleatoriamente al tasar rocas (Roca áspera, Roca rugosa, Roca rasposa o Roca lisa) en un Anticuario de Tipo 1 (Pokémon Ranger ♀ Annetta / amigo de Blanco) o Tipo 3 (Damas parasol Jane o Jody, Criadora Ágata / amigo de Blanco 2) tras superar la Liga Pokémon y alcanzar el Rango 15 de la Galería Unión. Restaurable en el Museo de Ciudad Esmalte."
+        },
+        {
+          "area": "Festival Nexo (Zona Nexo)",
+          "detail": "A la venta (5%) en la Misión Festival «¡Bueno, bonito y barato!» (C-Gear → Zona Nexo, post-Liga en Blanco 2). Restaurable en el Museo de Ciudad Esmalte."
+        }
       ]
     }
   },
@@ -5520,6 +6338,20 @@
         {
           "area": "Festival Nexo (Zona Nexo)",
           "detail": "A la venta en la Misión Festival «Regateo sin concesiones» (C-Gear → Zona Nexo, post-Liga en Negro 2). Restaurable en el Museo de Ciudad Esmalte."
+        }
+      ],
+      "white-2": [
+        {
+          "area": "Monte Tuerca (Post-Liga)",
+          "detail": "Un obrero en el interior del Monte Tuerca entrega aleatoriamente un fósil clásico al día (entre los 7 de Gen 1–4, incluido Fósil Cráneo). Restaurable en el Museo de Ciudad Esmalte."
+        },
+        {
+          "area": "Galería Unión (Anticuario • Tipo 1 / Tipo 3)",
+          "detail": "Obtenible aleatoriamente al tasar rocas (Roca áspera, Roca rugosa, Roca rasposa o Roca lisa) en un Anticuario de Tipo 1 (Pokémon Ranger ♀ Annetta / amigo de Blanco) o Tipo 3 (Damas parasol Jane o Jody, Criadora Ágata / amigo de Blanco 2) tras superar la Liga Pokémon y alcanzar el Rango 15 de la Galería Unión. Restaurable en el Museo de Ciudad Esmalte."
+        },
+        {
+          "area": "Festival Nexo (Zona Nexo)",
+          "detail": "A la venta en la Misión Festival «Regateo sin concesiones» (C-Gear → Zona Nexo, participando mediante conexión inalámbrica con un anfitrión de Pokémon Negro 2 tras superar la Liga Pokémon). Restaurable en el Museo de Ciudad Esmalte."
         }
       ]
     }
@@ -5597,6 +6429,20 @@
           "area": "Festival Nexo (Zona Nexo)",
           "detail": "A la venta (5%) en la Misión Festival «¡Bueno, bonito y barato!» (C-Gear → Zona Nexo, participando mediante conexión inalámbrica con un anfitrión de Pokémon Blanco 2 tras superar la Liga Pokémon). Restaurable en el Museo de Ciudad Esmalte."
         }
+      ],
+      "white-2": [
+        {
+          "area": "Monte Tuerca (Post-Liga)",
+          "detail": "Un obrero en el interior del Monte Tuerca entrega aleatoriamente un fósil clásico al día (entre los 7 de Gen 1–4, incluido Fósil Coraza). Restaurable en el Museo de Ciudad Esmalte."
+        },
+        {
+          "area": "Galería Unión (Anticuario • Tipo 2 / Tipo 4)",
+          "detail": "Obtenible aleatoriamente al tasar rocas (Roca áspera, Roca rugosa, Roca rasposa o Roca lisa) en un Anticuario de Tipo 2 (Pokémon Ranger ♂ Atilio / amigo de Negro) o Tipo 4 (Montañero Jules, Criador Amando / amigo de Negro 2) tras superar la Liga Pokémon y alcanzar el Rango 15 de la Galería Unión. Restaurable en el Museo de Ciudad Esmalte."
+        },
+        {
+          "area": "Festival Nexo (Zona Nexo)",
+          "detail": "A la venta (5%) en la Misión Festival «¡Bueno, bonito y barato!» (C-Gear → Zona Nexo, post-Liga en Blanco 2). Restaurable en el Museo de Ciudad Esmalte."
+        }
       ]
     }
   },
@@ -5638,6 +6484,20 @@
           "area": "Festival Nexo (Zona Nexo)",
           "detail": "En puntos brillantes de «Objetos Perdidos... en el olvido» (10%) y a la venta en «Regateo sin concesiones» (C-Gear → Zona Nexo, post-Liga en Negro 2)."
         }
+      ],
+      "white-2": [
+        {
+          "area": "Museo de Ciudad Esmalte (Post-Liga)",
+          "detail": "Aloe te regala a elegir entre el Fósil Tapa (Tirtouga) o el Fósil Pluma (Archen) al visitarla en el Museo tras superar la Liga Pokémon. Restaurable en el mostrador del mismo museo."
+        },
+        {
+          "area": "Galería Unión (Anticuario • Tipo 1 / Tipo 3)",
+          "detail": "Obtenible aleatoriamente al tasar rocas (Roca áspera, Roca rugosa, Roca rasposa o Roca lisa) en un Anticuario de Tipo 1 (Pokémon Ranger ♀ Annetta / amigo de Blanco) o Tipo 3 (Damas parasol Jane o Jody, Criadora Ágata / amigo de Blanco 2) tras superar la Liga Pokémon y alcanzar el Rango 15 de la Galería Unión. Restaurable en el Museo de Ciudad Esmalte."
+        },
+        {
+          "area": "Festival Nexo (Zona Nexo)",
+          "detail": "En puntos brillantes de «Objetos Perdidos... en el olvido» (10%) y a la venta en «Regateo sin concesiones» (C-Gear → Zona Nexo, participando mediante conexión inalámbrica con un anfitrión de Pokémon Negro 2 tras superar la Liga Pokémon). Restaurable en el Museo de Ciudad Esmalte."
+        }
       ]
     }
   },
@@ -5678,6 +6538,20 @@
         {
           "area": "Festival Nexo (Zona Nexo)",
           "detail": "En puntos brillantes de «Objetos Perdidos sin encontrar» (10%) y a la venta (1%) en «¡Bueno, bonito y barato!» (C-Gear → Zona Nexo, participando mediante conexión inalámbrica con un anfitrión de Pokémon Blanco 2 tras superar la Liga Pokémon). Restaurable en el Museo de Ciudad Esmalte."
+        }
+      ],
+      "white-2": [
+        {
+          "area": "Museo de Ciudad Esmalte (Post-Liga)",
+          "detail": "Aloe te regala a elegir entre el Fósil Pluma (Archen) o el Fósil Tapa (Tirtouga) al visitarla en el Museo tras superar la Liga Pokémon. Restaurable en el mostrador del mismo museo."
+        },
+        {
+          "area": "Galería Unión (Anticuario • Tipo 1 / Tipo 3)",
+          "detail": "Obtenible aleatoriamente al tasar rocas (Roca áspera, Roca rugosa, Roca rasposa o Roca lisa) en un Anticuario de Tipo 1 (Pokémon Ranger ♀ Annetta / amigo de Blanco) o Tipo 3 (Damas parasol Jane o Jody, Criadora Ágata / amigo de Blanco 2) tras superar la Liga Pokémon y alcanzar el Rango 15 de la Galería Unión. Restaurable en el Museo de Ciudad Esmalte."
+        },
+        {
+          "area": "Festival Nexo (Zona Nexo)",
+          "detail": "En puntos brillantes de «Objetos Perdidos sin encontrar» (10%) y a la venta (1%) en «¡Bueno, bonito y barato!» (C-Gear → Zona Nexo, post-Liga en Blanco 2). Restaurable en el Museo de Ciudad Esmalte."
         }
       ]
     }

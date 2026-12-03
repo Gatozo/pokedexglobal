@@ -47,6 +47,7 @@ GAME_SPRITE_CONFIG: Dict[str, Dict[str, Any]] = {
     "black":      {"gen": 5, "static_dir": "black",      "anim_dir": "black_animated",      "anim_ext": ".gif", "has_animated_back": True,  "back_modal_mode": "animated"},
     "white":      {"gen": 5, "static_dir": "white",      "anim_dir": "white_animated",      "anim_ext": ".gif", "has_animated_back": True,  "back_modal_mode": "animated"},
     "black-2":    {"gen": 5, "static_dir": "black-2",    "anim_dir": "black-2_animated",    "anim_ext": ".gif", "has_animated_back": True,  "back_modal_mode": "animated"},
+    "white-2":    {"gen": 5, "static_dir": "white-2",    "anim_dir": "white-2_animated",    "anim_ext": ".gif", "has_animated_back": True,  "back_modal_mode": "animated"},
 }
 
 GEN2_FORM_GAMES = {s for s, cfg in GAME_SPRITE_CONFIG.items() if cfg["gen"] == 2}
@@ -2173,7 +2174,11 @@ def get_kyurem_forms(game_slug: str = "black-2") -> List[Dict[str, Any]]:
             "notes": [
                 {
                     "title": "Boquete Gigante (Post-Liga)",
-                    "text": "Capturable al Nv. 70 en la cueva central del Boquete Gigante tras atrapar a Zekrom en la Torre Duodraco. Al capturarlo o derrotarlo deja caer la Punta ADN.",
+                    "text": (
+                        "Capturable al Nv. 70 en la cueva central del Boquete Gigante tras atrapar a Zekrom en la Torre Duodraco. Al capturarlo o derrotarlo deja caer la Punta ADN."
+                        if is_black2 else
+                        "Capturable al Nv. 70 en la cueva central del Boquete Gigante tras atrapar a Reshiram en la Torre Duodraco. Al capturarlo o derrotarlo deja caer la Punta ADN."
+                    ),
                     "tag": "Punta ADN",
                     "icon": "/media/items/dna-splicers.png",
                 }
