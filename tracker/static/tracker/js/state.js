@@ -70,6 +70,40 @@ export const state = {
     }
 };
 
+export function syncPokedexModeState(meta = {}) {
+    if (typeof meta.isNational === 'boolean') {
+        config.isNational = meta.isNational;
+        if (window.POKEDEX_CONFIG) {
+            window.POKEDEX_CONFIG.isNational = meta.isNational;
+        }
+    }
+    if (meta.pokedexSlug && window.POKEDEX_CONFIG) {
+        config.pokedexSlug = meta.pokedexSlug;
+        window.POKEDEX_CONFIG.pokedexSlug = meta.pokedexSlug;
+    }
+    if (meta.normalStats) {
+        state.normalStats.caught = parseInt(meta.normalStats.caught ?? 0, 10) || 0;
+        state.normalStats.percent = parseFloat(meta.normalStats.percent ?? 0) || 0;
+    }
+    if (meta.shinyStats) {
+        state.shinyStats.caught = parseInt(meta.shinyStats.caught ?? 0, 10) || 0;
+        state.shinyStats.percent = parseFloat(meta.shinyStats.percent ?? 0) || 0;
+    }
+    if (meta.unownStats) {
+        state.unownStats = {
+            normal: {
+                caught: parseInt(meta.unownStats.normal?.caught ?? 0, 10) || 0,
+                percent: parseFloat(meta.unownStats.normal?.percent ?? 0) || 0,
+            },
+            shiny: {
+                caught: parseInt(meta.unownStats.shiny?.caught ?? 0, 10) || 0,
+                percent: parseFloat(meta.unownStats.shiny?.percent ?? 0) || 0,
+            },
+        };
+    }
+    state.activeModalEntryId = null;
+}
+
 export function getActiveSeasonFormKey() {
     if (!state.activeSeasonOrder || state.activeSeasonOrder.length === 0) {
         return null;

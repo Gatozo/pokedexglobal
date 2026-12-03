@@ -102,6 +102,31 @@ function applyFilterPanelUI(isOpen) {
     }
 }
 
+export function resetFilterStateMemory() {
+    _isRestoringFilters = true;
+    try {
+        const searchInput = document.getElementById('search-input');
+        if (searchInput) {
+            searchInput.value = '';
+        }
+        state.currentStatusFilter = 'all';
+        state.selectedFilterTags.clear();
+        state.selectedFilterTypes.clear();
+        if (state.activeSeasonOrder.length > 0) {
+            state.activeSeasonOrder = [];
+            state.seasonFilterRevision++;
+        }
+        state.isFilterPanelOpen = false;
+        if (typeof setManualRegionLock === 'function') {
+            setManualRegionLock(false);
+        }
+        applyStatusFilterUI('all');
+        applyFilterPanelUI(false);
+    } finally {
+        _isRestoringFilters = false;
+    }
+}
+
 export function restoreFilterState() {
     let raw = null;
     try {

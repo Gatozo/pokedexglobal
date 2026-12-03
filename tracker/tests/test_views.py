@@ -1468,6 +1468,50 @@ class GameSelectorClassificationTests(TestCase):
         self.assertTrue(catch_rec.is_caught)
         self.assertEqual(len(catch_rec.unown_forms_caught.get("normal", [])), 28)
 
+    def test_spa_pokedex_mode_partial_switch_contract(self):
+        """Verifica el endpoint SPA ?partial=pokedex_mode y los contenedores del switcher Regional <-> Nacional."""
+        resp_full = self.client.get(reverse("tracker:pokedex_default", kwargs={"game_slug": "white-2"}))
+        self.assertEqual(resp_full.status_code, 200)
+        full_html = resp_full.content.decode("utf-8")
+        self.assertIn('id="pokedex-hero-shell"', full_html)
+        self.assertIn('id="pokedex-mode-modals"', full_html)
+        self.assertIn('id="pokedex-loading-label"', full_html)
+        self.assertIn("pokedex-switching-mode", full_html)
+        self.assertIn("window.switchPokedexMode =", full_html)
+        self.assertIn("tracker/js/pokedex_mode.js", full_html)
+
+        # Parcial Nacional (?partial=pokedex_mode)
+        url_nat = reverse("tracker:pokedex_detail", kwargs={"game_slug": "white-2", "pokedex_slug": "national"})
+        r_nat = self.client.get(url_nat, {"partial": "pokedex_mode"}, HTTP_X_REQUESTED_WITH="XMLHttpRequest")
+        self.assertEqual(r_nat.status_code, 200)
+        data_nat = json.loads(r_nat.content)
+        self.assertEqual(data_nat["gameSlug"], "white-2")
+        self.assertEqual(data_nat["pokedexSlug"], "national")
+        self.assertTrue(data_nat["isNational"])
+        self.assertIn('id="btn-transfers"', data_nat["heroHtml"])
+        self.assertIn('id="national-generation-bar"', data_nat["heroHtml"])
+        self.assertIn('data-tag="swarm"', data_nat["heroHtml"])
+        self.assertIn('id="transfers-modal"', data_nat["modalsHtml"])
+        self.assertIn('id="unown-modal"', data_nat["modalsHtml"])
+        self.assertIn('id="exclusives-modal"', data_nat["modalsHtml"])
+        self.assertIn("pokemon-card", data_nat["gridHtml"])
+
+        # Parcial Regional (?partial=pokedex_mode)
+        url_reg = reverse("tracker:pokedex_detail", kwargs={"game_slug": "white-2", "pokedex_slug": "unova"})
+        r_reg = self.client.get(url_reg, {"partial": "pokedex_mode"}, HTTP_X_REQUESTED_WITH="XMLHttpRequest")
+        self.assertEqual(r_reg.status_code, 200)
+        data_reg = json.loads(r_reg.content)
+        self.assertEqual(data_reg["gameSlug"], "white-2")
+        self.assertEqual(data_reg["pokedexSlug"], "unova")
+        self.assertFalse(data_reg["isNational"])
+        self.assertNotIn('id="national-generation-bar"', data_reg["heroHtml"])
+        self.assertNotIn('id="btn-transfers"', data_reg["heroHtml"])
+        self.assertIn('id="exclusives-modal"', data_reg["modalsHtml"])
+        self.assertNotIn('id="transfers-modal"', data_reg["modalsHtml"])
+        self.assertNotIn('id="unown-modal"', data_reg["modalsHtml"])
+        self.assertIn("#000", data_reg["gridHtml"])
+
+
 
 
 

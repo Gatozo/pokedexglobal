@@ -492,6 +492,23 @@ export async function switchNationalRegion(slug, event = null, pushState = true)
     }
 }
 
+export function destroyNationalGenerationBar() {
+    if (_activeAbortController) {
+        _activeAbortController.abort();
+        _activeAbortController = null;
+    }
+    if (_gridObserver) {
+        _gridObserver.disconnect();
+        _gridObserver = null;
+    }
+    _currentActiveSlug = null;
+    _isGlobalFilterActive = false;
+    _savedActiveSlug = null;
+    _isManualRegionLock = false;
+    _regionCache.clear();
+    _allRegionsPrefetchPromise = null;
+}
+
 /**
  * Inicialización al cargar el DOM.
  */

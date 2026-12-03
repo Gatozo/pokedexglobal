@@ -24,8 +24,9 @@
     <!-- Estilos Principales y Componentes Cómic (Cacheados en Navegador) -->
     <link rel="stylesheet" href="{% static 'tracker/css/pokedex.css' %}?v=20261203_platform_comic">
     <style>
-        html.pokedex-restoring-filters #pokemon-grid { display: none !important; }
-        html:not(.pokedex-restoring-filters) #filter-restoring-indicator { display: none !important; }
+        html.pokedex-restoring-filters #pokemon-grid,
+        html.pokedex-switching-mode #pokemon-grid { display: none !important; }
+        html:not(.pokedex-restoring-filters):not(.pokedex-switching-mode) #filter-restoring-indicator { display: none !important; }
         @keyframes pokedexGridFadeIn {
             from { opacity: 0; }
             to { opacity: 1; }
@@ -54,18 +55,19 @@
         })();
     </script>
     <!-- Preload prioritario de módulos JavaScript para interactividad instantánea -->
-    <link rel="modulepreload" href="{% static 'tracker/js/main.js' %}?v=20261130_stones_b2w2">
-    <link rel="modulepreload" href="{% static 'tracker/js/state.js' %}?v=20261203_white2_red_grad">
+    <link rel="modulepreload" href="{% static 'tracker/js/main.js' %}?v=20261203_spa_mode">
+    <link rel="modulepreload" href="{% static 'tracker/js/state.js' %}?v=20261203_spa_mode">
     <link rel="modulepreload" href="{% static 'tracker/js/api.js' %}?v=20261126_black2">
     <link rel="modulepreload" href="{% static 'tracker/js/audio.js' %}?v=20261126_black2">
-    <link rel="modulepreload" href="{% static 'tracker/js/cards.js' %}?v=20261203_white2_red_grad">
-    <link rel="modulepreload" href="{% static 'tracker/js/filters.js' %}?v=20261130_clearfilters">
+    <link rel="modulepreload" href="{% static 'tracker/js/cards.js' %}?v=20261203_spa_mode">
+    <link rel="modulepreload" href="{% static 'tracker/js/filters.js' %}?v=20261203_spa_mode">
     <link rel="modulepreload" href="{% static 'tracker/js/modal_comic.js' %}?v=20261126_black2">
     <link rel="modulepreload" href="{% static 'tracker/js/modal_stones.js' %}?v=20261130_stones_b2w2">
     <link rel="modulepreload" href="{% static 'tracker/js/modal_exclusives.js' %}?v=20261203_white2_red_grad">
     <link rel="modulepreload" href="{% static 'tracker/js/modal_transfers.js' %}?v=20261126_black2">
-    <link rel="modulepreload" href="{% static 'tracker/js/modal_unown.js' %}?v=20261126_black2">
-    <link rel="modulepreload" href="{% static 'tracker/js/national_bar.js' %}?v=20261126_black2">
+    <link rel="modulepreload" href="{% static 'tracker/js/modal_unown.js' %}?v=20261203_spa_mode">
+    <link rel="modulepreload" href="{% static 'tracker/js/national_bar.js' %}?v=20261203_spa_mode">
+    <link rel="modulepreload" href="{% static 'tracker/js/pokedex_mode.js' %}?v=20261203_spa_mode">
     <link rel="modulepreload" href="{% static 'tracker/js/url_sync.js' %}?v=20261126_black2">
     <link rel="modulepreload" href="{% static 'tracker/js/game_config.js' %}?v=20261126_black2">
     <link rel="modulepreload" href="{% static 'tracker/js/feebas_calculator.js' %}?v=20261126_black2">
@@ -89,17 +91,15 @@
     <!-- Modals (Disponibles inmediatamente antes del renderizado de tarjetas para interacción instantánea) -->
     {% include 'tracker/components/_modal_comic.html' %}
     {% include 'tracker/components/_modal_stones.html' %}
-    {% include 'tracker/components/_modal_exclusives.html' %}
-    {% include 'tracker/components/_modal_transfers.html' %}
+    <div id="pokedex-mode-modals">
+        {% include 'tracker/components/_pokedex_mode_modals.html' %}
+    </div>
     {% include 'tracker/components/_modal_game_config.html' %}
     {% if game.slug in 'ruby,sapphire,emerald,diamond,pearl,platinum' %}
     {% include 'tracker/components/_modal_feebas_map.html' %}
     {% endif %}
     {% if game.slug == 'white' %}
     {% include 'tracker/components/_modal_white_forest.html' %}
-    {% endif %}
-    {% if unown_catalog %}
-    {% include 'tracker/components/_unown_modal.html' %}
     {% endif %}
 
     <!-- Interacciones y Controladores Modularizados (Definidos antes de los componentes para máxima prioridad y respuesta instantánea) -->
@@ -127,18 +127,14 @@
     <!-- Main Container -->
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
         <!-- Hero & Progress Banner Container (Estilo Panel de Cómic / Pokédex Física) -->
-        <div class="bg-[#fffef5] border-4 border-slate-950 rounded-2xl mb-8 shadow-[6px_6px_0px_0px_#0f172a] overflow-hidden">
-            {% include 'tracker/components/_hero_banner.html' %}
-            {% include 'tracker/components/_toolbar.html' %}
-            {% if national_regions_ctx %}
-                {% include 'tracker/components/_national_generation_bar.html' %}
-            {% endif %}
+        <div id="pokedex-hero-shell" class="bg-[#fffef5] border-4 border-slate-950 rounded-2xl mb-8 shadow-[6px_6px_0px_0px_#0f172a] overflow-hidden">
+            {% include 'tracker/components/_pokedex_hero_shell.html' %}
         </div>
 
-        <!-- Indicador ligero mientras se reaplican filtros guardados al recargar -->
+        <!-- Indicador ligero mientras se reaplican filtros o cambia de Pokédex -->
         <div id="filter-restoring-indicator" class="w-full py-12 flex flex-col items-center justify-center gap-3 text-slate-600">
             <div class="w-8 h-8 rounded-full border-4 border-slate-300 border-t-slate-900 animate-spin"></div>
-            <span class="text-xs font-black uppercase tracking-wider">Aplicando filtros...</span>
+            <span id="pokedex-loading-label" class="text-xs font-black uppercase tracking-wider">Aplicando filtros...</span>
         </div>
 
         <!-- Pokemon Cards Grid (Mosaico Coleccionable Cómic) -->

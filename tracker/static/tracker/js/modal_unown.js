@@ -13,6 +13,7 @@ import {
     registerModalClose
 } from './url_sync.js';
 import { updateCardUI, updateProgressBarUI } from './cards.js';
+import { invalidatePokedexModeCache } from './pokedex_mode.js';
 import { openPokemonModalDirect, closePokemonModal } from './modal_comic.js';
 
 export function openUnownModal(updateHistory = true) {
@@ -271,6 +272,7 @@ export async function toggleUnownFormCatch(letter) {
         state.shinyStats.caught = res.global_shiny_caught;
         state.shinyStats.percent = res.global_shiny_percent;
         updateProgressBarUI();
+        invalidatePokedexModeCache();
 
     } catch (e) {
         console.error("Error al conmutar captura de Unown:", e);

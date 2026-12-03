@@ -11,6 +11,7 @@ import { updateExclusivesCardStatus, updateExclusivesModalUI } from './modal_exc
 import { updateTransfersCardStatus } from './modal_transfers.js';
 import { updateUnownModalUI } from './modal_unown.js';
 import { invalidateNationalRegionCache } from './national_bar.js';
+import { invalidatePokedexModeCache } from './pokedex_mode.js';
 
 export function toggleShinydexMode() {
     state.isShinydexMode = !state.isShinydexMode;
@@ -170,7 +171,7 @@ export function applyAllSeasonalCardSprites() {
     });
 }
 
-export function applyShinydexMode(active) {
+export function applyShinydexMode(active, options = {}) {
     const btnToggle = document.getElementById('btn-toggle-shinydex');
     const icon = document.getElementById('shinydex-icon');
     const title = document.getElementById('progress-card-title');
@@ -226,8 +227,10 @@ export function applyShinydexMode(active) {
         updateModalSpriteDisplay();
     }
 
-    // Reevaluar filtro activo de estado
-    filterCards();
+    // Reevaluar filtro activo de estado (salvo cuando el orquestador de modo ya lo hará explícitamente)
+    if (!options.skipFilter) {
+        filterCards();
+    }
 
     updateUnownModalUI();
     updateExclusivesModalUI();
@@ -355,6 +358,7 @@ export async function toggleCatch(entryId) {
                 updateNationalRegionsBadgeUI(natNum, data.is_caught);
             }
             invalidateNationalRegionCache();
+            invalidatePokedexModeCache();
 
             // Actualizar métricas globales de la barra activa
             if (state.isShinydexMode) {

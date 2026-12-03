@@ -20,6 +20,11 @@ import {
     updateBarButtonsUI, 
     initNationalGenerationBar 
 } from './national_bar.js';
+import {
+    switchPokedexMode,
+    initPokedexModeSwitcher,
+    getActivePokedexPathname
+} from './pokedex_mode.js';
 import { 
     setStatusFilter, 
     normalizeSearchText, 
@@ -144,6 +149,7 @@ window.setSpriteStyle = setSpriteStyle;
 window.toggleCatch = toggleCatch;
 window.updateNationalRegionsBadgeUI = updateNationalRegionsBadgeUI;
 window.switchNationalRegion = switchNationalRegion;
+window.switchPokedexMode = switchPokedexMode;
 window.updateBarButtonsUI = updateBarButtonsUI;
 
 window.setStatusFilter = setStatusFilter;
@@ -342,10 +348,13 @@ document.addEventListener('click', (e) => {
     }
 }, { capture: true, passive: false });
 
-// Navegación con historial del navegador (Atrás / Adelante con deep links y cambio de región)
-window.addEventListener('popstate', () => {
-    syncModalFromUrlHash();
+// Navegación con historial del navegador (Atrás / Adelante con cambio de Pokédex, región y deep links)
+window.addEventListener('popstate', async () => {
     const url = new URL(window.location.href);
+    if (url.pathname !== getActivePokedexPathname()) {
+        await switchPokedexMode(window.location.href, null, false);
+    }
+    syncModalFromUrlHash();
     const gen = url.searchParams.get('gen');
     if (gen && typeof window.switchNationalRegion === 'function') {
         window.switchNationalRegion(gen, null, false);
@@ -403,6 +412,10 @@ onDOMReady(async () => {
 
     try {
         initNationalGenerationBar();
+    } catch (e) {}
+
+    try {
+        initPokedexModeSwitcher();
     } catch (e) {}
 
     try {

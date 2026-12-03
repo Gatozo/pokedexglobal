@@ -3,6 +3,7 @@
 <script id="pokedex-server-config">
     window.POKEDEX_CONFIG = {
         gameSlug: "{{ game.slug }}",
+        pokedexSlug: "{{ pokedex.slug }}",
         isNational: {% if pokedex.is_national %}true{% else %}false{% endif %},
         gameDisplayName: "{{ game.display_name|escapejs }}",
         gameGeneration: {{ game.generation|default:1 }},
@@ -37,6 +38,7 @@
     window.__pokedexReady = false;
     window.__pokedexActionQueue = [];
     window.__earlyModalOpenId = null;
+    window.switchPokedexMode = function() { return true; };
 
     function queueOrRun(fnName, args, immediateFallback) {
         if (window.__pokedexReady && typeof window[fnName] === 'function') {
@@ -738,4 +740,4 @@
 </script>
 
 <!-- Controlador Modular de Interacciones y Modales (ES Modules con carga asíncrona prioritaria) -->
-<script type="module" async src="{% static 'tracker/js/main.js' %}?v=20261130_stones_b2w2"></script>
+<script type="module" async src="{% static 'tracker/js/main.js' %}?v=20261203_spa_mode"></script>

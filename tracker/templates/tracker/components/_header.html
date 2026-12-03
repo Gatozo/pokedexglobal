@@ -50,6 +50,9 @@
                 {% for p in game_pokedexes|dictsort:"is_national" %}
                     <a
                         href="{% url 'tracker:pokedex_detail' game_slug=game.slug pokedex_slug=p.slug %}"
+                        data-pokedex-slug="{{ p.slug }}"
+                        data-is-national="{% if p.is_national %}true{% else %}false{% endif %}"
+                        onclick="return switchPokedexMode(this.href, event)"
                         title="{{ p.name }}"
                         class="h-full px-3 rounded-lg text-xs font-black uppercase tracking-wide flex items-center justify-center transition-all select-none {% if p.slug == pokedex.slug %}bg-amber-400 text-slate-950 shadow-xs{% else %}text-slate-300 hover:text-white hover:bg-slate-700/70{% endif %}"
                         {% if p.slug == pokedex.slug %}aria-current="page"{% endif %}

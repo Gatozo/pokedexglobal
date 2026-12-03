@@ -5,6 +5,7 @@ import re
 from django.conf import settings
 from django.shortcuts import render, get_object_or_404, redirect
 from django.http import JsonResponse
+from django.template.loader import render_to_string
 from django.views.decorators.http import require_POST
 from django.utils import timezone
 from django.utils.http import url_has_allowed_host_and_scheme
@@ -1156,6 +1157,29 @@ def pokedex_view(request, game_slug="red", pokedex_slug=None):
         "unown_shiny_count": len(unown_shiny_caught),
         "unown_shiny_percent": round((len(unown_shiny_caught) / (len(unown_catalog) if unown_catalog else 26) * 100), 1) if unown_catalog else 0,
     }
+    if request.GET.get("partial") == "pokedex_mode":
+        return JsonResponse({
+            "title": f"{pokedex.name} - {game.display_name} | Pokédex Global",
+            "gameSlug": game.slug,
+            "pokedexSlug": pokedex.slug,
+            "isNational": bool(is_national),
+            "normalStats": {"caught": caught_count, "percent": caught_percent},
+            "shinyStats": {"caught": shiny_caught_count, "percent": shiny_caught_percent},
+            "unownStats": {
+                "normal": {
+                    "caught": context["unown_normal_count"],
+                    "percent": context["unown_normal_percent"],
+                },
+                "shiny": {
+                    "caught": context["unown_shiny_count"],
+                    "percent": context["unown_shiny_percent"],
+                },
+            },
+            "heroHtml": render_to_string("tracker/components/_pokedex_hero_shell.html", context, request=request),
+            "modalsHtml": render_to_string("tracker/components/_pokedex_mode_modals.html", context, request=request),
+            "gridHtml": render_to_string("tracker/components/_pokemon_grid_partial.html", context, request=request),
+        })
+
     if request.headers.get("x-requested-with") == "XMLHttpRequest" or request.GET.get("partial") == "grid":
         response = render(request, "tracker/components/_pokemon_grid_partial.html", context)
         if national_regions_ctx:
