@@ -1431,6 +1431,9 @@ class GameSelectorClassificationTests(TestCase):
         self.assertIn('id="comic-modal"', html_reg)
         self.assertIn('id="stone-location-modal"', html_reg)
         self.assertIn('id="exclusives-modal"', html_reg)
+        self.assertIn('id="pokedex-mode-switch"', html_reg)
+        self.assertIn("Regional", html_reg)
+        self.assertIn("Nacional", html_reg)
         self.assertIn("bg-gradient-to-r from-[#f8fafc] via-[#fee2e2] to-[#b91c1c] text-red-950", html_reg)
 
         # Pokédex Nacional de Blanco 2 (649 entradas, incluye Manadas y modales Transferencias / Unown)

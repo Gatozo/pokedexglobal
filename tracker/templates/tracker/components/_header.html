@@ -1,7 +1,8 @@
 <!-- Top Navigation -->
 <header class="border-b-4 border-slate-950 bg-slate-900 sticky top-0 z-40 shadow-md">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
-        <div class="flex items-center space-x-3">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap lg:flex-nowrap items-center justify-between gap-x-6 gap-y-2.5">
+        <!-- Zona 1: Marca / Identidad -->
+        <div class="flex items-center shrink-0">
             <a href="{% url 'tracker:home' %}" class="flex items-center space-x-3 group" title="Ir al Portal de Inicio">
                 <div class="w-10 h-10 rounded-full {% if game.slug == 'blue' %}bg-blue-600{% elif game.slug == 'yellow' %}bg-amber-400{% elif game.slug == 'gold' %}bg-[#c59b27]{% elif game.slug == 'silver' %}bg-slate-400{% elif game.slug == 'crystal' %}bg-sky-400{% elif game.slug == 'ruby' %}bg-rose-900 border-slate-400{% elif game.slug == 'sapphire' %}bg-[#0f3870] border-sky-400{% elif game.slug == 'emerald' %}bg-[#059669] border-emerald-400{% elif game.slug == 'firered' %}bg-[#ea580c] border-orange-400{% elif game.slug == 'leafgreen' %}bg-[#16a34a] border-emerald-400{% elif game.slug == 'diamond' %}bg-[#1e40af] border-blue-400{% elif game.slug == 'pearl' %}bg-[#be185d] border-pink-400{% elif game.slug == 'platinum' %}bg-[#475569] border-slate-400{% elif game.slug == 'heartgold' %}bg-[#b45309] border-amber-400{% elif game.slug == 'soulsilver' %}bg-[#64748b] border-slate-400{% elif game.slug == 'black' %}bg-slate-900 border-slate-700{% elif game.slug == 'white' %}bg-white border-slate-300{% elif game.slug == 'black-2' %}bg-[#0f172a] border-sky-400{% elif game.slug == 'white-2' %}bg-gradient-to-br from-[#f8fafc] to-[#fecaca] border-red-500{% else %}bg-red-600{% endif %} border-2 border-slate-950 shadow-[2px_2px_0px_#0f172a] flex items-center justify-center group-hover:scale-105 transition-transform">
                     <div class="w-3.5 h-3.5 rounded-full bg-white border-2 border-slate-950"></div>
@@ -15,138 +16,143 @@
             </a>
         </div>
 
-        <!-- Controls: Selector & Auth Widget -->
-        <div class="flex items-center">
-            <!-- Game Selector & Mode Switcher (Estilo Cartucho Game Boy) -->
-            <div class="flex items-center space-x-2 sm:space-x-2.5">
-                <a 
-                    href="{% url 'tracker:game_selector' %}" 
-                    class="flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-amber-300 border-2 border-slate-950 font-black text-xs uppercase px-2.5 py-1.5 rounded-xl shadow-[2px_2px_0px_#0f172a] active:translate-x-0.5 active:translate-y-0.5 transition-all"
-                    title="Ir al Selector de Juegos"
+        <!-- Zona 2: Contexto de Partida (Selector de Juego + Switch de Pokédex) -->
+        <div class="order-3 lg:order-2 w-full lg:w-auto flex flex-wrap sm:flex-nowrap items-center justify-center gap-2.5 sm:gap-3 pt-2 lg:pt-0 border-t border-slate-800/80 lg:border-t-0">
+            <a 
+                href="{% url 'tracker:game_selector' %}" 
+                class="h-9 flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-amber-300 border-2 border-slate-950 font-black text-xs uppercase px-3 rounded-xl shadow-[2px_2px_0px_#0f172a] active:translate-x-0.5 active:translate-y-0.5 transition-all shrink-0"
+                title="Ir al Selector de Juegos"
+            >
+                <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24">
+                    <path d="M4 4h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zM4 10h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zM4 16h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4z"/>
+                </svg>
+                <span class="hidden sm:inline">Juegos</span>
+            </a>
+
+            <div class="relative shrink-0">
+                <select 
+                    id="game-select" 
+                    aria-label="Cambiar cartucho de juego"
+                    title="Cambiar cartucho de juego"
+                    onchange="window.location.href='/' + this.value + '/'" 
+                    class="h-9 {% if game.slug == 'blue' %}bg-blue-600 hover:bg-blue-500 text-white{% elif game.slug == 'yellow' %}bg-amber-400 hover:bg-amber-300 text-slate-950 font-black{% elif game.slug == 'gold' %}bg-[#c59b27] hover:bg-[#b38819] text-slate-950 font-black{% elif game.slug == 'silver' %}bg-slate-500 hover:bg-slate-400 text-white font-black{% elif game.slug == 'crystal' %}bg-sky-500 hover:bg-sky-400 text-slate-950 font-black{% elif game.slug == 'ruby' %}bg-rose-900 hover:bg-rose-800 text-rose-100 border-slate-500 shadow-[2px_2px_0px_#475569] font-black{% elif game.slug == 'sapphire' %}bg-[#0f3870] hover:bg-[#0a254a] text-sky-100 border-sky-600 shadow-[2px_2px_0px_#071a33] font-black{% elif game.slug == 'emerald' %}bg-[#059669] hover:bg-[#047857] text-emerald-100 border-emerald-500 shadow-[2px_2px_0px_#064e3b] font-black{% elif game.slug == 'firered' %}bg-[#ea580c] hover:bg-[#c2410c] text-white border-orange-700 shadow-[2px_2px_0px_#7c2d12] font-black{% elif game.slug == 'leafgreen' %}bg-[#16a34a] hover:bg-[#15803d] text-white border-emerald-700 shadow-[2px_2px_0px_#14532d] font-black{% elif game.slug == 'diamond' %}bg-[#1e40af] hover:bg-[#1d4ed8] text-white border-blue-700 shadow-[2px_2px_0px_#172554] font-black{% elif game.slug == 'pearl' %}bg-[#be185d] hover:bg-[#9d174d] text-white border-pink-700 shadow-[2px_2px_0px_#831843] font-black{% elif game.slug == 'platinum' %}bg-[#475569] hover:bg-[#334155] text-white border-slate-700 shadow-[2px_2px_0px_#1e293b] font-black{% elif game.slug == 'heartgold' %}bg-[#b45309] hover:bg-[#92400e] text-white border-amber-700 shadow-[2px_2px_0px_#78350f] font-black{% elif game.slug == 'black' %}bg-slate-900 hover:bg-slate-800 text-white border-slate-700 shadow-[2px_2px_0px_#020617] font-black{% elif game.slug == 'white' %}bg-slate-100 hover:bg-white text-slate-950 border-slate-950 shadow-[2px_2px_0px_#020617] font-black{% elif game.slug == 'black-2' %}bg-[#0f172a] hover:bg-slate-800 text-sky-200 border-sky-400 shadow-[2px_2px_0px_#0284c7] font-black{% elif game.slug == 'white-2' %}bg-gradient-to-r from-[#f8fafc] to-[#fee2e2] hover:from-white hover:to-[#fecaca] text-red-950 border-red-500 shadow-[2px_2px_0px_#b91c1c] font-black{% else %}bg-red-600 hover:bg-red-500 text-white{% endif %} border-2 border-slate-950 text-xs sm:text-sm font-black uppercase rounded-xl px-3 shadow-[2px_2px_0px_#0f172a] focus:outline-none cursor-pointer"
                 >
-                    <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
-                        <path d="M4 4h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zM4 10h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zM4 16h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4z"/>
-                    </svg>
-                    <span class="hidden md:inline">Juegos</span>
-                </a>
-                <label for="game-select" class="text-xs font-black uppercase tracking-wider hidden sm:inline-block {% if game.slug == 'blue' %}text-blue-400{% elif game.slug == 'yellow' %}text-amber-400{% elif game.slug == 'gold' %}text-[#c59b27]{% elif game.slug == 'silver' %}text-slate-300{% elif game.slug == 'crystal' %}text-sky-300{% elif game.slug == 'ruby' %}text-rose-400{% elif game.slug == 'sapphire' %}text-sky-300{% elif game.slug == 'emerald' %}text-emerald-400{% elif game.slug == 'firered' %}text-orange-400{% elif game.slug == 'leafgreen' %}text-emerald-400{% elif game.slug == 'diamond' %}text-blue-400{% elif game.slug == 'pearl' %}text-pink-400{% elif game.slug == 'platinum' %}text-slate-300{% elif game.slug == 'heartgold' %}text-amber-400{% elif game.slug == 'black' %}text-slate-300{% elif game.slug == 'white' %}text-slate-200{% elif game.slug == 'black-2' %}text-sky-300{% elif game.slug == 'white-2' %}text-red-300{% else %}text-red-400{% endif %}">
-                    Cartucho:
-                </label>
-                <div class="relative">
-                    <select 
-                        id="game-select" 
-                        onchange="window.location.href='/' + this.value + '/'" 
-                        class="{% if game.slug == 'blue' %}bg-blue-600 hover:bg-blue-500 text-white{% elif game.slug == 'yellow' %}bg-amber-400 hover:bg-amber-300 text-slate-950 font-black{% elif game.slug == 'gold' %}bg-[#c59b27] hover:bg-[#b38819] text-slate-950 font-black{% elif game.slug == 'silver' %}bg-slate-500 hover:bg-slate-400 text-white font-black{% elif game.slug == 'crystal' %}bg-sky-500 hover:bg-sky-400 text-slate-950 font-black{% elif game.slug == 'ruby' %}bg-rose-900 hover:bg-rose-800 text-rose-100 border-slate-500 shadow-[2px_2px_0px_#475569] font-black{% elif game.slug == 'sapphire' %}bg-[#0f3870] hover:bg-[#0a254a] text-sky-100 border-sky-600 shadow-[2px_2px_0px_#071a33] font-black{% elif game.slug == 'emerald' %}bg-[#059669] hover:bg-[#047857] text-emerald-100 border-emerald-500 shadow-[2px_2px_0px_#064e3b] font-black{% elif game.slug == 'firered' %}bg-[#ea580c] hover:bg-[#c2410c] text-white border-orange-700 shadow-[2px_2px_0px_#7c2d12] font-black{% elif game.slug == 'leafgreen' %}bg-[#16a34a] hover:bg-[#15803d] text-white border-emerald-700 shadow-[2px_2px_0px_#14532d] font-black{% elif game.slug == 'diamond' %}bg-[#1e40af] hover:bg-[#1d4ed8] text-white border-blue-700 shadow-[2px_2px_0px_#172554] font-black{% elif game.slug == 'pearl' %}bg-[#be185d] hover:bg-[#9d174d] text-white border-pink-700 shadow-[2px_2px_0px_#831843] font-black{% elif game.slug == 'platinum' %}bg-[#475569] hover:bg-[#334155] text-white border-slate-700 shadow-[2px_2px_0px_#1e293b] font-black{% elif game.slug == 'heartgold' %}bg-[#b45309] hover:bg-[#92400e] text-white border-amber-700 shadow-[2px_2px_0px_#78350f] font-black{% elif game.slug == 'black' %}bg-slate-900 hover:bg-slate-800 text-white border-slate-700 shadow-[2px_2px_0px_#020617] font-black{% elif game.slug == 'white' %}bg-slate-100 hover:bg-white text-slate-950 border-slate-950 shadow-[2px_2px_0px_#020617] font-black{% elif game.slug == 'black-2' %}bg-[#0f172a] hover:bg-slate-800 text-sky-200 border-sky-400 shadow-[2px_2px_0px_#0284c7] font-black{% elif game.slug == 'white-2' %}bg-gradient-to-r from-[#f8fafc] to-[#fee2e2] hover:from-white hover:to-[#fecaca] text-red-950 border-red-500 shadow-[2px_2px_0px_#b91c1c] font-black{% else %}bg-red-600 hover:bg-red-500 text-white{% endif %} border-2 border-slate-950 text-xs sm:text-sm font-black uppercase rounded-xl px-3 py-1.5 shadow-[2px_2px_0px_#0f172a] focus:outline-none cursor-pointer"
+                    {% for g in all_games %}
+                        <option value="{{ g.slug }}" class="bg-white text-slate-950 font-bold py-1" {% if g.slug == game.slug %}selected{% endif %}>
+                            {{ g.display_name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            {% if game_pokedexes|length == 2 %}
+            <nav aria-label="Modo de Pokédex" id="pokedex-mode-switch" class="inline-flex h-9 items-center rounded-xl border-2 border-slate-950 bg-slate-800 p-0.5 shadow-[2px_2px_0px_#0f172a] shrink-0">
+                {% for p in game_pokedexes|dictsort:"is_national" %}
+                    <a
+                        href="{% url 'tracker:pokedex_detail' game_slug=game.slug pokedex_slug=p.slug %}"
+                        title="{{ p.name }}"
+                        class="h-full px-3 rounded-lg text-xs font-black uppercase tracking-wide flex items-center justify-center transition-all select-none {% if p.slug == pokedex.slug %}bg-amber-400 text-slate-950 shadow-xs{% else %}text-slate-300 hover:text-white hover:bg-slate-700/70{% endif %}"
+                        {% if p.slug == pokedex.slug %}aria-current="page"{% endif %}
                     >
-                        {% for g in all_games %}
-                            <option value="{{ g.slug }}" class="bg-white text-slate-950 font-bold py-1" {% if g.slug == game.slug %}selected{% endif %}>
-                                {{ g.display_name }} (Gen {{ g.generation }})
-                            </option>
-                        {% endfor %}
-                    </select>
-                </div>
-
-                {% if game_pokedexes|length > 1 %}
-                <div class="flex items-center space-x-1.5 ml-1 sm:ml-2">
-                    <label for="pokedex-select" class="text-xs font-black uppercase tracking-wider hidden md:inline-block text-slate-300">
-                        Pokédex:
-                    </label>
-                    <div class="relative">
-                        <select 
-                            id="pokedex-select" 
-                            onchange="window.location.href='/' + '{{ game.slug }}' + '/' + this.value + '/'" 
-                            class="bg-white hover:bg-slate-50 text-slate-950 border-2 border-slate-950 text-xs sm:text-sm font-black rounded-xl px-2.5 py-1.5 shadow-[2.5px_2.5px_0px_#0f172a] focus:outline-none cursor-pointer"
-                        >
-                            {% for p in game_pokedexes %}
-                                <option value="{{ p.slug }}" class="bg-white text-slate-950 font-bold py-1" {% if p.slug == pokedex.slug %}selected{% endif %}>
-                                    {{ p.name }}
-                                </option>
-                            {% endfor %}
-                        </select>
-                    </div>
-                </div>
-                {% endif %}
-            </div>
-
-            <!-- Trainer Profile / Auth Widget -->
-            <div class="flex items-center space-x-2 ml-2.5 sm:ml-3.5 pl-2.5 sm:pl-3.5 border-l-2 border-slate-700">
-                {% if request.user.is_authenticated %}
-                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-slate-800 text-emerald-400 border-2 border-slate-950 rounded-xl text-xs font-black shadow-[2px_2px_0px_#0f172a]" title="Sesión activa">
-                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                        <span class="hidden md:inline text-slate-300 font-bold">Entrenador:</span> {{ request.user.username }}
-                    </span>
-
-                    <!-- Botón de Notificaciones con Dropdown -->
-                    <div class="relative" id="notifications-widget">
-                        <button 
-                            id="notifications-btn" 
-                            type="button" 
-                            onclick="toggleNotificationsDropdown(event)" 
-                            class="relative p-1.5 sm:px-2.5 sm:py-1.5 bg-slate-800 hover:bg-slate-700 text-amber-400 border-2 border-slate-950 rounded-xl text-xs font-black shadow-[2px_2px_0px_#0f172a] transition-all active:translate-x-0.5 active:translate-y-0.5 flex items-center justify-center cursor-pointer group"
-                            title="Avisos y Notificaciones"
-                            aria-expanded="false"
-                        >
-                            <svg class="w-4 h-4 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" />
-                            </svg>
-                            <!-- Puntito indicador (Dot) cuando hay nueva notificación -->
-                            <span 
-                                id="notifications-dot" 
-                                class="hidden absolute -top-1 -right-1 w-3 h-3 bg-rose-500 border-2 border-slate-950 rounded-full animate-bounce shadow-[1px_1px_0px_#0f172a]"
-                            ></span>
-                        </button>
-
-                        <!-- Dropdown Panel (Estilo Cómic / Pokédex) -->
-                        <div 
-                            id="notifications-dropdown" 
-                            class="hidden absolute right-0 top-full mt-2.5 w-72 sm:w-88 md:w-96 bg-[#fffef5] border-3 border-slate-950 rounded-2xl shadow-[5px_5px_0px_0px_#0f172a] z-50 overflow-hidden"
-                            style="border-width: 3px;"
-                        >
-                            <!-- Cabecera del Panel -->
-                            <div class="bg-slate-900 px-3.5 py-2.5 border-b-2 border-slate-950 flex items-center justify-between text-white">
-                                <div class="flex items-center space-x-2">
-                                    <svg class="w-4 h-4 text-amber-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" />
-                                    </svg>
-                                    <h3 class="text-xs font-black uppercase tracking-wider text-slate-100">Bandeja de Avisos</h3>
-                                </div>
-                                <button 
-                                    type="button" 
-                                    onclick="clearAllNotifications(event)" 
-                                    class="text-[10px] font-bold text-slate-400 hover:text-amber-300 underline uppercase tracking-wider cursor-pointer"
-                                >
-                                    Limpiar avisos
-                                </button>
-                            </div>
-
-                            <!-- Lista Dinámica de Notificaciones -->
-                            <div id="notifications-list" class="max-h-72 overflow-y-auto p-3 space-y-2.5">
-                                <!-- Contenido inyectado por JavaScript -->
-                            </div>
-
-                            <!-- Pie del Dropdown -->
-                            <div class="bg-slate-100 px-3 py-1.5 border-t-2 border-slate-950 text-center">
-                                <p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">
-                                    Pokédex Global • Entrenador {{ request.user.username }}
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <a href="{% url 'tracker:logout' %}" class="px-2.5 py-1.5 bg-rose-600 hover:bg-rose-500 text-white text-xs font-black uppercase rounded-xl border-2 border-slate-950 shadow-[2px_2px_0px_#0f172a] transition-transform active:translate-x-0.5 active:translate-y-0.5" title="Cerrar Sesión">
-                        Salir
+                        {% if p.is_national %}Nacional{% else %}Regional{% endif %}
                     </a>
-                {% else %}
-                    <span class="hidden md:inline-flex items-center gap-1 px-2 py-1 bg-slate-800 text-amber-300 border-2 border-slate-950 rounded-xl text-[11px] font-bold shadow-[2px_2px_0px_#0f172a]">
-                        Invitado
-                    </span>
-                    <a href="{% url 'tracker:login' %}" class="px-2.5 py-1.5 bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black uppercase rounded-xl border-2 border-slate-950 shadow-[2px_2px_0px_#0f172a] transition-transform active:translate-x-0.5 active:translate-y-0.5 whitespace-nowrap">
-                        Iniciar Sesión
-                    </a>
-                {% endif %}
+                {% endfor %}
+            </nav>
+            {% elif game_pokedexes|length > 2 %}
+            <div class="relative shrink-0">
+                <select 
+                    id="pokedex-select" 
+                    aria-label="Cambiar Pokédex"
+                    onchange="window.location.href='/' + '{{ game.slug }}' + '/' + this.value + '/'" 
+                    class="h-9 bg-white hover:bg-slate-50 text-slate-950 border-2 border-slate-950 text-xs sm:text-sm font-black rounded-xl px-2.5 shadow-[2px_2px_0px_#0f172a] focus:outline-none cursor-pointer"
+                >
+                    {% for p in game_pokedexes %}
+                        <option value="{{ p.slug }}" class="bg-white text-slate-950 font-bold py-1" {% if p.slug == pokedex.slug %}selected{% endif %}>
+                            {{ p.name }}
+                        </option>
+                    {% endfor %}
+                </select>
             </div>
+            {% endif %}
         </div>
 
+        <!-- Zona 3: Perfil de Entrenador / Sesión -->
+        <div class="order-2 lg:order-3 flex items-center gap-2.5 shrink-0">
+            {% if request.user.is_authenticated %}
+                <span class="h-9 inline-flex items-center gap-1.5 px-3 bg-slate-800 text-emerald-400 border-2 border-slate-950 rounded-xl text-xs font-black shadow-[2px_2px_0px_#0f172a]" title="Sesión activa">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span class="hidden md:inline text-slate-300 font-bold">Entrenador:</span> {{ request.user.username }}
+                </span>
+
+                <!-- Botón de Notificaciones con Dropdown -->
+                <div class="relative" id="notifications-widget">
+                    <button 
+                        id="notifications-btn" 
+                        type="button" 
+                        onclick="toggleNotificationsDropdown(event)" 
+                        class="relative h-9 px-2.5 bg-slate-800 hover:bg-slate-700 text-amber-400 border-2 border-slate-950 rounded-xl text-xs font-black shadow-[2px_2px_0px_#0f172a] transition-all active:translate-x-0.5 active:translate-y-0.5 flex items-center justify-center cursor-pointer group"
+                        title="Avisos y Notificaciones"
+                        aria-expanded="false"
+                    >
+                        <svg class="w-4 h-4 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" />
+                        </svg>
+                        <!-- Puntito indicador (Dot) cuando hay nueva notificación -->
+                        <span 
+                            id="notifications-dot" 
+                            class="hidden absolute -top-1 -right-1 w-3 h-3 bg-rose-500 border-2 border-slate-950 rounded-full animate-bounce shadow-[1px_1px_0px_#0f172a]"
+                        ></span>
+                    </button>
+
+                    <!-- Dropdown Panel (Estilo Cómic / Pokédex) -->
+                    <div 
+                        id="notifications-dropdown" 
+                        class="hidden absolute right-0 top-full mt-2.5 w-72 sm:w-88 md:w-96 bg-[#fffef5] border-3 border-slate-950 rounded-2xl shadow-[5px_5px_0px_0px_#0f172a] z-50 overflow-hidden"
+                        style="border-width: 3px;"
+                    >
+                        <!-- Cabecera del Panel -->
+                        <div class="bg-slate-900 px-3.5 py-2.5 border-b-2 border-slate-950 flex items-center justify-between text-white">
+                            <div class="flex items-center space-x-2">
+                                <svg class="w-4 h-4 text-amber-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" />
+                                </svg>
+                                <h3 class="text-xs font-black uppercase tracking-wider text-slate-100">Bandeja de Avisos</h3>
+                            </div>
+                            <button 
+                                type="button" 
+                                onclick="clearAllNotifications(event)" 
+                                class="text-[10px] font-bold text-slate-400 hover:text-amber-300 underline uppercase tracking-wider cursor-pointer"
+                            >
+                                Limpiar avisos
+                            </button>
+                        </div>
+
+                        <!-- Lista Dinámica de Notificaciones -->
+                        <div id="notifications-list" class="max-h-72 overflow-y-auto p-3 space-y-2.5">
+                            <!-- Contenido inyectado por JavaScript -->
+                        </div>
+
+                        <!-- Pie del Dropdown -->
+                        <div class="bg-slate-100 px-3 py-1.5 border-t-2 border-slate-950 text-center">
+                            <p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">
+                                Pokédex Global • Entrenador {{ request.user.username }}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="{% url 'tracker:logout' %}" class="h-9 px-3 bg-rose-600 hover:bg-rose-500 text-white text-xs font-black uppercase rounded-xl border-2 border-slate-950 shadow-[2px_2px_0px_#0f172a] inline-flex items-center justify-center transition-transform active:translate-x-0.5 active:translate-y-0.5" title="Cerrar Sesión">
+                    Salir
+                </a>
+            {% else %}
+                <span class="hidden md:inline-flex h-9 items-center gap-1 px-2.5 bg-slate-800 text-amber-300 border-2 border-slate-950 rounded-xl text-[11px] font-bold shadow-[2px_2px_0px_#0f172a]">
+                    Invitado
+                </span>
+                <a href="{% url 'tracker:login' %}" class="h-9 px-3 bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black uppercase rounded-xl border-2 border-slate-950 shadow-[2px_2px_0px_#0f172a] inline-flex items-center justify-center transition-transform active:translate-x-0.5 active:translate-y-0.5 whitespace-nowrap">
+                    Iniciar Sesión
+                </a>
+            {% endif %}
+        </div>
     </div>
 
     <!-- Script Controlador del Widget de Notificaciones -->
