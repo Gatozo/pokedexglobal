@@ -1339,9 +1339,9 @@ class GameSelectorClassificationTests(TestCase):
         self.assertEqual(resp_nat.status_code, 200)
         html_nat = resp_nat.content.decode("utf-8")
 
-        # Exclusivos de Blanco 2 visto desde Negro 2: cabecera plateada (#cbd5e1) + texto carmesí, acordeón propio sin azul por defecto
+        # Exclusivos de Blanco 2 visto desde Negro 2: degradado blanco->rojo + texto carmesí oscuro, acordeón propio sin azul por defecto
         self.assertIn('data-own-theme="black2"', html_nat)
-        self.assertIn("bg-[#cbd5e1] text-rose-950 border-b-4", html_nat)
+        self.assertIn("bg-gradient-to-r from-[#f8fafc] via-[#fee2e2] to-[#b91c1c] text-red-950 border-b-4", html_nat)
         self.assertNotIn("bg-rose-700 text-white", html_nat)
         self.assertNotIn('id="exclusives-own-accordion" class="border-2 border-slate-950 rounded-xl overflow-hidden shadow-[2px_2px_0px_0px_#0f172a] bg-blue-50"', html_nat)
 
@@ -1353,8 +1353,8 @@ class GameSelectorClassificationTests(TestCase):
         # Blanco 2 en modales cómic, piedras, unown, banner y transferir
         game_w2 = Game(slug="white-2", name="Pokémon Blanco 2", generation=5)
         w2_theme = _get_game_modal_theme("white-2")
-        self.assertEqual(w2_theme["header_bg"], "bg-[#cbd5e1] text-rose-950")
-        self.assertEqual(w2_theme["progress_bar"], "bg-rose-500")
+        self.assertEqual(w2_theme["header_bg"], "bg-gradient-to-r from-[#f8fafc] via-[#fee2e2] to-[#b91c1c] text-red-950")
+        self.assertEqual(w2_theme["progress_bar"], "bg-red-600")
 
         for tpl_name in (
             "tracker/components/_modal_comic.html",
@@ -1366,9 +1366,9 @@ class GameSelectorClassificationTests(TestCase):
                 tpl_name,
                 {"game": game_w2, "pokedex": {"name": "Pokédex de Teselia"}, "unown_total_forms": 28, "is_unova": True},
             )
-            self.assertIn("bg-[#cbd5e1]", rendered, tpl_name)
-            self.assertIn("text-rose-950", rendered, tpl_name)
-            self.assertNotIn("bg-red-600", rendered, tpl_name)
+            self.assertIn("bg-gradient-to-r from-[#f8fafc] via-[#fee2e2] to-[#b91c1c]", rendered, tpl_name)
+            self.assertIn("text-red-950", rendered, tpl_name)
+            self.assertNotIn("bg-red-600 text-white", rendered, tpl_name)
 
         excl_w2_html = render_to_string(
             "tracker/components/_modal_exclusives.html",
@@ -1395,7 +1395,7 @@ class GameSelectorClassificationTests(TestCase):
         )
         self.assertIn("bg-[#0f172a] text-sky-200", excl_w2_html)
         self.assertIn("bg-slate-900 text-sky-200 border-slate-950", excl_w2_html)
-        self.assertIn("bg-slate-200 text-rose-900 border-rose-700", excl_w2_html)
+        self.assertIn("bg-red-50 text-red-900 border-red-700", excl_w2_html)
         self.assertNotIn("bg-blue-100 text-blue-900 border-blue-950", excl_w2_html)
 
     def test_white2_toolbar_hidden_grottos_themes_and_unown_toggle(self):
@@ -1406,6 +1406,7 @@ class GameSelectorClassificationTests(TestCase):
         games_html = resp_games.content.decode("utf-8")
         self.assertIn("Pokémon Blanco 2", games_html)
         self.assertIn("/white-2/", games_html)
+        self.assertIn("bg-gradient-to-r from-[#f8fafc] via-[#fee2e2] to-[#b91c1c]", games_html)
 
         # Pokédex Regional de Blanco 2 (301 entradas: #000 Victini + Teselia)
         resp_reg = self.client.get(reverse("tracker:pokedex_default", kwargs={"game_slug": "white-2"}))
@@ -1428,7 +1429,7 @@ class GameSelectorClassificationTests(TestCase):
         self.assertIn('id="comic-modal"', html_reg)
         self.assertIn('id="stone-location-modal"', html_reg)
         self.assertIn('id="exclusives-modal"', html_reg)
-        self.assertIn("bg-[#cbd5e1] text-rose-950", html_reg)
+        self.assertIn("bg-gradient-to-r from-[#f8fafc] via-[#fee2e2] to-[#b91c1c] text-red-950", html_reg)
 
         # Pokédex Nacional de Blanco 2 (649 entradas, incluye Manadas y modales Transferencias / Unown)
         resp_nat = self.client.get(

@@ -63,7 +63,7 @@ const EXCLUSIVES_TAB_ACTIVE_THEME = {
     ruby_sapphire: 'bg-gradient-to-r from-rose-300 to-sky-300 text-slate-950',
     diamond_pearl: 'bg-gradient-to-r from-blue-200 to-pink-200 text-slate-950',
     white: 'bg-slate-200 text-slate-950',
-    white2: 'bg-[#cbd5e1] text-rose-950',
+    white2: 'bg-gradient-to-r from-[#f8fafc] to-[#fee2e2] text-red-950',
     black2: 'bg-sky-200 text-slate-950',
     black: 'bg-slate-900 text-white',
     blue: 'bg-blue-600 text-white',
@@ -97,7 +97,7 @@ export function switchExclusivesTab(tab) {
         ((counterpartTheme === 'ruby_sapphire') ? 'bg-gradient-to-r from-rose-300 to-sky-300 text-slate-950' :
         ((counterpartTheme === 'diamond_pearl') ? 'bg-gradient-to-r from-blue-200 to-pink-200 text-slate-950' :
         ((counterpartTheme === 'white') ? 'bg-slate-200 text-slate-950' :
-        ((counterpartTheme === 'white2') ? 'bg-[#cbd5e1] text-rose-950' :
+        ((counterpartTheme === 'white2') ? 'bg-gradient-to-r from-[#f8fafc] to-[#fee2e2] text-red-950' :
         ((counterpartTheme === 'black2') ? 'bg-sky-200 text-slate-950' : 'bg-amber-400 text-slate-950')))));
     const ownActiveClasses = EXCLUSIVES_TAB_ACTIVE_THEME[ownTheme] || 'bg-amber-400 text-slate-950';
 
@@ -143,7 +143,7 @@ export function updateExclusivesProgressUI() {
         ((counterpartTheme === 'gold_silver') ? 'text-amber-700' :
         ((counterpartTheme === 'white') ? 'text-slate-900' :
         ((counterpartTheme === 'black') ? 'text-slate-900' :
-        ((counterpartTheme === 'white2') ? 'text-rose-700' :
+        ((counterpartTheme === 'white2') ? 'text-red-700' :
         ((counterpartTheme === 'black2') ? 'text-sky-700' :
         ((counterpartTheme === 'crystal') ? 'text-sky-600' : 'text-red-600'))))))))));
     const themeBarClass = (counterpartTheme === 'blue' || counterpartTheme === 'diamond') ? 'bg-blue-600' :
@@ -154,7 +154,7 @@ export function updateExclusivesProgressUI() {
         ((counterpartTheme === 'gold_silver') ? 'bg-gradient-to-r from-[#c59b27] to-[#94a3b8]' :
         ((counterpartTheme === 'white') ? 'bg-slate-300' :
         ((counterpartTheme === 'black') ? 'bg-slate-900' :
-        ((counterpartTheme === 'white2') ? 'bg-rose-500' :
+        ((counterpartTheme === 'white2') ? 'bg-red-600' :
         ((counterpartTheme === 'black2') ? 'bg-sky-600' :
         ((counterpartTheme === 'crystal') ? 'bg-sky-500' : 'bg-red-600'))))))))));
 

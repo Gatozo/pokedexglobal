@@ -40,7 +40,7 @@ const PROGRESS_BAR_THEME = {
     black: 'bg-slate-900',
     white: 'bg-slate-400',
     'black-2': 'bg-sky-600',
-    'white-2': 'bg-rose-500',
+    'white-2': 'bg-red-600',
 };
 
 const PROGRESS_DOT_THEME = {
@@ -62,7 +62,7 @@ const PROGRESS_DOT_THEME = {
     black: 'bg-slate-900',
     white: 'bg-slate-300 border border-slate-950',
     'black-2': 'bg-sky-500',
-    'white-2': 'bg-rose-500',
+    'white-2': 'bg-red-600',
 };
 
 export function updateProgressBarUI() {

@@ -206,8 +206,8 @@ body[data-game="black-2"] {
     background-size: 16px 16px;
 }
 body[data-game="white-2"] {
-    background-color: #f1f5f9;
-    background-image: radial-gradient(rgba(225, 29, 72, 0.14) 1.5px, transparent 1.5px);
+    background-color: #f8fafc;
+    background-image: radial-gradient(rgba(185, 28, 28, 0.14) 1.5px, transparent 1.5px);
     background-size: 16px 16px;
 }
 body,
@@ -712,13 +712,15 @@ body[data-game="black-2"] .comic-header-pattern {
     );
 }
 body[data-game="black-2"] #exclusives-modal .comic-header-pattern {
-    background: repeating-linear-gradient(
-        -45deg,
-        #cbd5e1,
-        #cbd5e1 12px,
-        #e2e8f0 12px,
-        #e2e8f0 24px
-    );
+    background:
+        repeating-linear-gradient(
+            -45deg,
+            rgba(255, 255, 255, 0.24) 0px,
+            rgba(255, 255, 255, 0.24) 12px,
+            rgba(185, 28, 28, 0.06) 12px,
+            rgba(185, 28, 28, 0.06) 24px
+        ),
+        linear-gradient(90deg, #f8fafc 0%, #fee2e2 48%, #b91c1c 100%);
 }
 body[data-game="black-2"] .pokemon-card.caught-card {
     background-color: #f0f9ff !important;
@@ -733,13 +735,15 @@ body[data-game="black-2"] .status-caught-active {
 
 /* White 2 (Kyurem Blanco) */
 body[data-game="white-2"] .comic-header-pattern {
-    background: repeating-linear-gradient(
-        -45deg,
-        #cbd5e1,
-        #cbd5e1 12px,
-        #e2e8f0 12px,
-        #e2e8f0 24px
-    );
+    background:
+        repeating-linear-gradient(
+            -45deg,
+            rgba(255, 255, 255, 0.24) 0px,
+            rgba(255, 255, 255, 0.24) 12px,
+            rgba(185, 28, 28, 0.06) 12px,
+            rgba(185, 28, 28, 0.06) 24px
+        ),
+        linear-gradient(90deg, #f8fafc 0%, #fee2e2 48%, #b91c1c 100%);
 }
 body[data-game="white-2"] #exclusives-modal .comic-header-pattern {
     background: repeating-linear-gradient(
@@ -751,14 +755,14 @@ body[data-game="white-2"] #exclusives-modal .comic-header-pattern {
     );
 }
 body[data-game="white-2"] .pokemon-card.caught-card {
-    background-color: #f8fafc !important;
-    border-color: #be123c !important;
-    box-shadow: 3px 3px 0px 0px #9f1239;
+    background-color: #fef2f2 !important;
+    border-color: #b91c1c !important;
+    box-shadow: 3px 3px 0px 0px #0f172a;
 }
 body[data-game="white-2"] .status-caught-active {
-    background-color: #e2e8f0 !important;
-    color: #881337 !important;
-    border-color: #be123c !important;
+    background-color: #fef2f2 !important;
+    color: #991b1b !important;
+    border-color: #dc2626 !important;
 }
 
 /* Default / Red */

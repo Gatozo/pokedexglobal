@@ -28,7 +28,7 @@ const THEME_ACTIVE_BTN_MAP = {
     black: 'bg-slate-900 text-white font-black',
     white: 'bg-slate-200 text-slate-950 font-black',
     'black-2': 'bg-[#0f172a] text-sky-300 font-black',
-    'white-2': 'bg-[#cbd5e1] text-rose-950 font-black',
+    'white-2': 'bg-gradient-to-r from-[#f8fafc] to-[#fee2e2] text-red-950 font-black',
 };
 
 export const THEME_ACTIVE_BTN = THEME_ACTIVE_BTN_MAP[currentGameSlug] || 'bg-red-600 text-white font-black';
