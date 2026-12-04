@@ -1764,8 +1764,9 @@ def get_darmanitan_forms(game_slug: str = "black") -> List[Dict[str, Any]]:
     is_b2w2 = clean_slug in B2W2_FORM_GAMES
     zen_text = (
         "Adquiere el tipo Fuego/Psíquico y altas defensas y Ataque Especial al caer sus PS por debajo del 50%. "
-        "En Pokémon Negro 2 y Blanco 2 ya no aparecen las estatuas del Castillo Ancestral de BW1; se obtiene "
-        "intercambiando o criando a partir de un Darmanitan con Modo Daruma de Pokémon Negro/Blanco."
+        "En Pokémon Negro 2 y Blanco 2 ya no aparecen las estatuas del Castillo Ancestral de BW1, pero puedes conseguir "
+        "esta habilidad oculta capturando al Darmanitan de N mediante el Nexo Recuerdo, o intercambiando y criando "
+        "desde Pokémon Negro o Blanco."
         if is_b2w2 else
         "Adquiere el tipo Fuego/Psíquico y altas defensas y Ataque Especial al caer sus PS por debajo del 50%. "
         "En el exterior del Castillo Ancestral hay 5 estatuas de Darmanitan que despiertan con esta habilidad al entregarles un Caramelo Furia."

@@ -36,6 +36,7 @@ from tracker.scripts.build_black2_catalog import (
     OUTDOOR_GRASS_RAW_AREAS,
     is_indoor_or_cave,
     format_wild_method,
+    apply_n_memory_link_b2w2,
 )
 
 CACHE_DIR = BASE_DIR / "tracker" / "data" / "cache"
@@ -1239,6 +1240,7 @@ def main():
                 "tag": "RAdar Pokémon",
                 "icon": _DREAM_RADAR_ICON,
             })
+        apply_n_memory_link_b2w2(nat_id, obt_info, entry_notes, "Pokémon Blanco 2")
 
         unown_suffix = "-f" if nat_id == 201 else ""
         home_shiny_url = f"/media/pokemon/home/shiny/{nat_id}{unown_suffix}.png"

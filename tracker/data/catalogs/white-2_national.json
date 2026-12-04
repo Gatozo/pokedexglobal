@@ -35689,7 +35689,7 @@
       "type": "wild",
       "badge_label": "Salvaje",
       "badge_color": "emerald",
-      "summary": "Salvaje en Ruta 3, Ruta 19 y Ruta 20. También obtenible mediante crianza en la Guardería de la Ruta 3.",
+      "summary": "Salvaje en Ruta 3, Ruta 19 y Ruta 20. También obtenible mediante crianza en la Guardería de la Ruta 3. También aparece en Ruta 2 mediante Nexo Recuerdo (Purrloin de N, Nv. 7).",
       "locations": [
         {
           "area": "Ruta 3",
@@ -35704,13 +35704,24 @@
           "method": "Hierba alta, Hierba oscura (Combates dobles)"
         },
         {
+          "area": "Ruta 2",
+          "method": "Nexo Recuerdo (Purrloin de N, Nv. 7 • Nat. Miedosa • 1%)"
+        },
+        {
           "area": "Ruta 3 (Guardería Pokémon)",
           "method": "Crianza de huevo"
         }
       ]
     },
     "evolution_stone": null,
-    "notes": [],
+    "notes": [
+      {
+        "title": "Nexo Recuerdo • Pokémon de N",
+        "text": "Función permanente de Pokémon Blanco 2 que sigue activa hoy sin necesidad de internet conectando dos consolas DS o 3DS:\n• En el menú principal de este juego, entra en Nexo Teselia → Nexo Recuerdo y elige la conexión inalámbrica entre consolas.\n• En la otra consola (con Pokémon Negro o Blanco insertado, tras derrotar a N y Ghechis), abre la aplicación Descarga DS desde el menú de la consola para enlazar ambas partidas.\n• Carga tu partida y habla con el Criapokémon junto al PC de cualquier Centro Pokémon para ver el recuerdo «Amigos que vienen y van».\nTras estos pasos, los antiguos Pokémon de N aparecen salvajes (1%) en sus zonas con un destello especial, EO N, ID 00002, naturaleza fija y 30 IVs en todas las estadísticas (no pueden salir variocolor ni cambiarles el mote).",
+        "tag": "Nexo Recuerdo",
+        "icon": "/media/items/linking-cord.png"
+      }
+    ],
     "game_data": {
       "generation": 5,
       "game_slug": "white-2",
@@ -36633,7 +36644,7 @@
       "type": "wild",
       "badge_label": "Salvaje",
       "badge_color": "emerald",
-      "summary": "Salvaje en Ciudad Porcelana, Rancho Ocre, Polígono Hormigón (Exterior) y Ruta 20. También obtenible mediante crianza en la Guardería de la Ruta 3.",
+      "summary": "Salvaje en Ciudad Porcelana, Rancho Ocre, Polígono Hormigón (Exterior) y Ruta 20. También obtenible mediante crianza en la Guardería de la Ruta 3. También aparece salvaje en Bosque Azulejo (Exterior) al Nv. 13 mediante Nexo Recuerdo (Pidove de N).",
       "locations": [
         {
           "area": "Ciudad Porcelana",
@@ -36652,13 +36663,24 @@
           "method": "Hierba alta, Hierba oscura (Combates dobles)"
         },
         {
+          "area": "Bosque Azulejo (Exterior)",
+          "method": "Nexo Recuerdo (Pidove de N, Nv. 13 • Nat. Grosera • 1%)"
+        },
+        {
           "area": "Ruta 3 (Guardería Pokémon)",
           "method": "Crianza de huevo"
         }
       ]
     },
     "evolution_stone": null,
-    "notes": [],
+    "notes": [
+      {
+        "title": "Nexo Recuerdo • Pokémon de N",
+        "text": "Función permanente de Pokémon Blanco 2 que sigue activa hoy sin necesidad de internet conectando dos consolas DS o 3DS:\n• En el menú principal de este juego, entra en Nexo Teselia → Nexo Recuerdo y elige la conexión inalámbrica entre consolas.\n• En la otra consola (con Pokémon Negro o Blanco insertado, tras derrotar a N y Ghechis), abre la aplicación Descarga DS desde el menú de la consola para enlazar ambas partidas.\n• Carga tu partida y habla con el Criapokémon junto al PC de cualquier Centro Pokémon para ver el recuerdo «Amigos que vienen y van».\nTras estos pasos, los antiguos Pokémon de N aparecen salvajes (1%) en sus zonas con un destello especial, EO N, ID 00002, naturaleza fija y 30 IVs en todas las estadísticas (no pueden salir variocolor ni cambiarles el mote).",
+        "tag": "Nexo Recuerdo",
+        "icon": "/media/items/linking-cord.png"
+      }
+    ],
     "game_data": {
       "generation": 5,
       "game_slug": "white-2",
@@ -37095,19 +37117,19 @@
       "type": "wild",
       "badge_label": "Salvaje",
       "badge_color": "emerald",
-      "summary": "Salvaje en múltiples zonas de Teselia, incluyendo Cueva Electrorroca (P1), Cueva Electrorroca (S1) y Cueva Electrorroca (S2).",
+      "summary": "Salvaje en múltiples zonas de Teselia, incluyendo Cueva Electrorroca (P1), Cueva Electrorroca (S1) y Cueva Electrorroca (S2). También aparece en Cueva Electrorroca (todas las plantas) mediante Nexo Recuerdo (Boldore de N, Nv. 28).",
       "locations": [
         {
           "area": "Cueva Electrorroca (P1)",
-          "method": "Caminando"
+          "method": "Caminando, Nexo Recuerdo (Boldore de N, Nv. 28 • Nat. Ingenua • 1%)"
         },
         {
           "area": "Cueva Electrorroca (S1)",
-          "method": "Caminando"
+          "method": "Caminando, Nexo Recuerdo (Boldore de N, Nv. 28 • Nat. Ingenua • 1%)"
         },
         {
           "area": "Cueva Electrorroca (S2)",
-          "method": "Caminando"
+          "method": "Caminando, Nexo Recuerdo (Boldore de N, Nv. 28 • Nat. Ingenua • 1%)"
         },
         {
           "area": "Monte Tuerca",
@@ -37179,7 +37201,14 @@
       }
     },
     "evolution_stone": null,
-    "notes": [],
+    "notes": [
+      {
+        "title": "Nexo Recuerdo • Pokémon de N",
+        "text": "Función permanente de Pokémon Blanco 2 que sigue activa hoy sin necesidad de internet conectando dos consolas DS o 3DS:\n• En el menú principal de este juego, entra en Nexo Teselia → Nexo Recuerdo y elige la conexión inalámbrica entre consolas.\n• En la otra consola (con Pokémon Negro o Blanco insertado, tras derrotar a N y Ghechis), abre la aplicación Descarga DS desde el menú de la consola para enlazar ambas partidas.\n• Carga tu partida y habla con el Criapokémon junto al PC de cualquier Centro Pokémon para ver el recuerdo «Amigos que vienen y van».\nTras estos pasos, los antiguos Pokémon de N aparecen salvajes (1%) en sus zonas con un destello especial, EO N, ID 00002, naturaleza fija y 30 IVs en todas las estadísticas (no pueden salir variocolor ni cambiarles el mote).",
+        "tag": "Nexo Recuerdo",
+        "icon": "/media/items/linking-cord.png"
+      }
+    ],
     "game_data": {
       "generation": 5,
       "game_slug": "white-2",
@@ -37293,7 +37322,7 @@
       "type": "wild",
       "badge_label": "Salvaje",
       "badge_color": "emerald",
-      "summary": "Salvaje en múltiples zonas de Teselia, incluyendo Monte Tuerca, Cueva Manantial y Cueva Loza. También obtenible mediante crianza en la Guardería de la Ruta 3.",
+      "summary": "Salvaje en múltiples zonas de Teselia, incluyendo Monte Tuerca, Cueva Manantial y Cueva Loza. También obtenible mediante crianza en la Guardería de la Ruta 3. También aparece en Cueva Manantial mediante Nexo Recuerdo (Woobat de N, Nv. 55).",
       "locations": [
         {
           "area": "Monte Tuerca",
@@ -37301,7 +37330,7 @@
         },
         {
           "area": "Cueva Manantial",
-          "method": "Caminando"
+          "method": "Caminando, Nexo Recuerdo (Woobat de N, Nv. 55 • Nat. Plácida • 1%)"
         },
         {
           "area": "Cueva Loza",
@@ -37376,6 +37405,12 @@
         "text": "Los Claros Ocultos tienen un 5% de probabilidad de regenerarse cada 256 pasos (20% Pokémon con Habilidad Oculta garantizada, 40% objeto visible y 40% objeto oculto). Algunos claros de Teselia 2 requieren Surf o Cascada para alcanzar su entrada.",
         "tag": "Claro Oculto",
         "icon": "/media/items/growth-mulch.png"
+      },
+      {
+        "title": "Nexo Recuerdo • Pokémon de N",
+        "text": "Función permanente de Pokémon Blanco 2 que sigue activa hoy sin necesidad de internet conectando dos consolas DS o 3DS:\n• En el menú principal de este juego, entra en Nexo Teselia → Nexo Recuerdo y elige la conexión inalámbrica entre consolas.\n• En la otra consola (con Pokémon Negro o Blanco insertado, tras derrotar a N y Ghechis), abre la aplicación Descarga DS desde el menú de la consola para enlazar ambas partidas.\n• Carga tu partida y habla con el Criapokémon junto al PC de cualquier Centro Pokémon para ver el recuerdo «Amigos que vienen y van».\nTras estos pasos, los antiguos Pokémon de N aparecen salvajes (1%) en sus zonas con un destello especial, EO N, ID 00002, naturaleza fija y 30 IVs en todas las estadísticas (no pueden salir variocolor ni cambiarles el mote).",
+        "tag": "Nexo Recuerdo",
+        "icon": "/media/items/linking-cord.png"
       }
     ],
     "game_data": {
@@ -37888,11 +37923,15 @@
       "type": "wild",
       "badge_label": "Salvaje",
       "badge_color": "emerald",
-      "summary": "Salvaje en Pasadizo Ancestral (Cloacas Porcelana). También obtenible mediante crianza en la Guardería de la Ruta 3.",
+      "summary": "Salvaje en Pasadizo Ancestral (Cloacas Porcelana). También obtenible mediante crianza en la Guardería de la Ruta 3. También aparece salvaje en Bosque Azulejo (Exterior) al Nv. 13 mediante Nexo Recuerdo (Timburr de N).",
       "locations": [
         {
           "area": "Pasadizo Ancestral (Cloacas Porcelana)",
           "method": "Caminando"
+        },
+        {
+          "area": "Bosque Azulejo (Exterior)",
+          "method": "Nexo Recuerdo (Timburr de N, Nv. 13 • Nat. Alocada • 1%)"
         },
         {
           "area": "Ruta 3 (Guardería Pokémon)",
@@ -37901,7 +37940,14 @@
       ]
     },
     "evolution_stone": null,
-    "notes": [],
+    "notes": [
+      {
+        "title": "Nexo Recuerdo • Pokémon de N",
+        "text": "Función permanente de Pokémon Blanco 2 que sigue activa hoy sin necesidad de internet conectando dos consolas DS o 3DS:\n• En el menú principal de este juego, entra en Nexo Teselia → Nexo Recuerdo y elige la conexión inalámbrica entre consolas.\n• En la otra consola (con Pokémon Negro o Blanco insertado, tras derrotar a N y Ghechis), abre la aplicación Descarga DS desde el menú de la consola para enlazar ambas partidas.\n• Carga tu partida y habla con el Criapokémon junto al PC de cualquier Centro Pokémon para ver el recuerdo «Amigos que vienen y van».\nTras estos pasos, los antiguos Pokémon de N aparecen salvajes (1%) en sus zonas con un destello especial, EO N, ID 00002, naturaleza fija y 30 IVs en todas las estadísticas (no pueden salir variocolor ni cambiarles el mote).",
+        "tag": "Nexo Recuerdo",
+        "icon": "/media/items/linking-cord.png"
+      }
+    ],
     "game_data": {
       "generation": 5,
       "game_slug": "white-2",
@@ -38089,11 +38135,15 @@
     "cry_url": "/media/pokemon/cries/legacy/535.ogg",
     "flavor_text": "Emite sonidos imperceptibles para los humanos con la vibración de sus mejillas y advierte de algún peligro a los suyos.",
     "obtaining_info": {
-      "type": "other",
-      "badge_label": "Crianza",
-      "badge_color": "zinc",
-      "summary": "Inaccesible en estado salvaje; se obtiene mediante crianza de Palpitoad o Seismitoad (salvajes en Ciudad Teja, Ruta 8 y Pantano Teja) en la Guardería de la Ruta 3.",
+      "type": "wild",
+      "badge_label": "Salvaje / Crianza",
+      "badge_color": "emerald",
+      "summary": "Salvaje en Bosque Azulejo (Exterior) al Nv. 13 mediante Nexo Recuerdo (Tympole de N, 1%). Sin Nexo Recuerdo, se obtiene mediante crianza de Palpitoad o Seismitoad (salvajes en Ciudad Teja, Ruta 8 y Pantano Teja) en la Guardería de la Ruta 3.",
       "locations": [
+        {
+          "area": "Bosque Azulejo (Exterior)",
+          "method": "Nexo Recuerdo (Tympole de N, Nv. 13 • Nat. Modesta • 1%)"
+        },
         {
           "area": "Ruta 3 (Guardería Pokémon)",
           "method": "Crianza de huevo (Palpitoad / Seismitoad)"
@@ -38101,7 +38151,14 @@
       ]
     },
     "evolution_stone": null,
-    "notes": [],
+    "notes": [
+      {
+        "title": "Nexo Recuerdo • Pokémon de N",
+        "text": "Función permanente de Pokémon Blanco 2 que sigue activa hoy sin necesidad de internet conectando dos consolas DS o 3DS:\n• En el menú principal de este juego, entra en Nexo Teselia → Nexo Recuerdo y elige la conexión inalámbrica entre consolas.\n• En la otra consola (con Pokémon Negro o Blanco insertado, tras derrotar a N y Ghechis), abre la aplicación Descarga DS desde el menú de la consola para enlazar ambas partidas.\n• Carga tu partida y habla con el Criapokémon junto al PC de cualquier Centro Pokémon para ver el recuerdo «Amigos que vienen y van».\nTras estos pasos, los antiguos Pokémon de N aparecen salvajes (1%) en sus zonas con un destello especial, EO N, ID 00002, naturaleza fija y 30 IVs en todas las estadísticas (no pueden salir variocolor ni cambiarles el mote).",
+        "tag": "Nexo Recuerdo",
+        "icon": "/media/items/linking-cord.png"
+      }
+    ],
     "game_data": {
       "generation": 5,
       "game_slug": "white-2",
@@ -39456,7 +39513,7 @@
       "type": "wild",
       "badge_label": "Salvaje",
       "badge_color": "emerald",
-      "summary": "Salvaje en múltiples zonas de Teselia, incluyendo Zona Desierto (Entrada), Zona Desierto y Castillo Ancestral (P1). También obtenible mediante crianza en la Guardería de la Ruta 3.",
+      "summary": "Salvaje en múltiples zonas de Teselia, incluyendo Zona Desierto (Entrada), Zona Desierto y Castillo Ancestral (P1). También obtenible mediante crianza en la Guardería de la Ruta 3. También aparece en Zona Desierto mediante Nexo Recuerdo (Sandile de N, Nv. 22).",
       "locations": [
         {
           "area": "Zona Desierto (Entrada)",
@@ -39464,7 +39521,7 @@
         },
         {
           "area": "Zona Desierto",
-          "method": "Caminando en la arena"
+          "method": "Caminando en la arena, Nexo Recuerdo (Sandile de N, Nv. 22 • Nat. Pícara • 1%)"
         },
         {
           "area": "Castillo Ancestral (P1)",
@@ -39485,7 +39542,14 @@
       ]
     },
     "evolution_stone": null,
-    "notes": [],
+    "notes": [
+      {
+        "title": "Nexo Recuerdo • Pokémon de N",
+        "text": "Función permanente de Pokémon Blanco 2 que sigue activa hoy sin necesidad de internet conectando dos consolas DS o 3DS:\n• En el menú principal de este juego, entra en Nexo Teselia → Nexo Recuerdo y elige la conexión inalámbrica entre consolas.\n• En la otra consola (con Pokémon Negro o Blanco insertado, tras derrotar a N y Ghechis), abre la aplicación Descarga DS desde el menú de la consola para enlazar ambas partidas.\n• Carga tu partida y habla con el Criapokémon junto al PC de cualquier Centro Pokémon para ver el recuerdo «Amigos que vienen y van».\nTras estos pasos, los antiguos Pokémon de N aparecen salvajes (1%) en sus zonas con un destello especial, EO N, ID 00002, naturaleza fija y 30 IVs en todas las estadísticas (no pueden salir variocolor ni cambiarles el mote).",
+        "tag": "Nexo Recuerdo",
+        "icon": "/media/items/linking-cord.png"
+      }
+    ],
     "game_data": {
       "generation": 5,
       "game_slug": "white-2",
@@ -39660,7 +39724,7 @@
       "type": "wild",
       "badge_label": "Salvaje",
       "badge_color": "emerald",
-      "summary": "Salvaje en Zona Desierto (Entrada), Zona Desierto y Ruta 4. También obtenible mediante crianza en la Guardería de la Ruta 3.",
+      "summary": "Salvaje en Zona Desierto (Entrada), Zona Desierto y Ruta 4. También obtenible mediante crianza en la Guardería de la Ruta 3. También aparece en Zona Desierto mediante Nexo Recuerdo (Darumaka de N, Nv. 22).",
       "locations": [
         {
           "area": "Zona Desierto (Entrada)",
@@ -39668,7 +39732,7 @@
         },
         {
           "area": "Zona Desierto",
-          "method": "Caminando en la arena"
+          "method": "Caminando en la arena, Nexo Recuerdo (Darumaka de N, Nv. 22 • Nat. Cuidadosa • 1%)"
         },
         {
           "area": "Ruta 4",
@@ -39681,7 +39745,14 @@
       ]
     },
     "evolution_stone": null,
-    "notes": [],
+    "notes": [
+      {
+        "title": "Nexo Recuerdo • Pokémon de N",
+        "text": "Función permanente de Pokémon Blanco 2 que sigue activa hoy sin necesidad de internet conectando dos consolas DS o 3DS:\n• En el menú principal de este juego, entra en Nexo Teselia → Nexo Recuerdo y elige la conexión inalámbrica entre consolas.\n• En la otra consola (con Pokémon Negro o Blanco insertado, tras derrotar a N y Ghechis), abre la aplicación Descarga DS desde el menú de la consola para enlazar ambas partidas.\n• Carga tu partida y habla con el Criapokémon junto al PC de cualquier Centro Pokémon para ver el recuerdo «Amigos que vienen y van».\nTras estos pasos, los antiguos Pokémon de N aparecen salvajes (1%) en sus zonas con un destello especial, EO N, ID 00002, naturaleza fija y 30 IVs en todas las estadísticas (no pueden salir variocolor ni cambiarles el mote).",
+        "tag": "Nexo Recuerdo",
+        "icon": "/media/items/linking-cord.png"
+      }
+    ],
     "game_data": {
       "generation": 5,
       "game_slug": "white-2",
@@ -39727,11 +39798,16 @@
     "cry_url": "/media/pokemon/cries/legacy/555.ogg",
     "flavor_text": "Cuando resulta gravemente herido, se endurece como una piedra y medita para agudizar la mente.",
     "obtaining_info": {
-      "type": "evolution",
-      "badge_label": "Evolución",
-      "badge_color": "purple",
-      "summary": "Evoluciona de Darumaka (Nivel 35).",
-      "locations": [],
+      "type": "wild",
+      "badge_label": "Evolución / Salvaje",
+      "badge_color": "amber",
+      "summary": "Evoluciona de Darumaka (Nivel 35). Además, mediante Nexo Recuerdo aparece salvaje en la Zona Desierto al Nv. 35 (Darmanitan de N, con habilidad oculta Modo Daruma).",
+      "locations": [
+        {
+          "area": "Zona Desierto",
+          "method": "Nexo Recuerdo (Darmanitan de N, Nv. 35 • Nat. Serena • Modo Daruma • 1%)"
+        }
+      ],
       "item_slug": null,
       "evolution_info": {
         "from": "Darumaka",
@@ -39742,7 +39818,14 @@
       }
     },
     "evolution_stone": null,
-    "notes": [],
+    "notes": [
+      {
+        "title": "Nexo Recuerdo • Pokémon de N",
+        "text": "Función permanente de Pokémon Blanco 2 que sigue activa hoy sin necesidad de internet conectando dos consolas DS o 3DS:\n• En el menú principal de este juego, entra en Nexo Teselia → Nexo Recuerdo y elige la conexión inalámbrica entre consolas.\n• En la otra consola (con Pokémon Negro o Blanco insertado, tras derrotar a N y Ghechis), abre la aplicación Descarga DS desde el menú de la consola para enlazar ambas partidas.\n• Carga tu partida y habla con el Criapokémon junto al PC de cualquier Centro Pokémon para ver el recuerdo «Amigos que vienen y van».\nTras estos pasos, los antiguos Pokémon de N aparecen salvajes (1%) en sus zonas con un destello especial, EO N, ID 00002, naturaleza fija y 30 IVs en todas las estadísticas (no pueden salir variocolor ni cambiarles el mote).",
+        "tag": "Nexo Recuerdo",
+        "icon": "/media/items/linking-cord.png"
+      }
+    ],
     "game_data": {
       "generation": 5,
       "game_slug": "white-2",
@@ -39992,7 +40075,7 @@
       "type": "wild",
       "badge_label": "Salvaje",
       "badge_color": "emerald",
-      "summary": "Salvaje en Zona Desierto (Entrada) y Ruta 4. También obtenible mediante crianza en la Guardería de la Ruta 3.",
+      "summary": "Salvaje en Zona Desierto (Entrada) y Ruta 4. También obtenible mediante crianza en la Guardería de la Ruta 3. También aparece en Zona Desierto mediante Nexo Recuerdo (Scraggy de N, Nv. 22).",
       "locations": [
         {
           "area": "Zona Desierto (Entrada)",
@@ -40003,13 +40086,24 @@
           "method": "Caminando en la arena"
         },
         {
+          "area": "Zona Desierto",
+          "method": "Nexo Recuerdo (Scraggy de N, Nv. 22 • Nat. Fuerte • 1%)"
+        },
+        {
           "area": "Ruta 3 (Guardería Pokémon)",
           "method": "Crianza de huevo"
         }
       ]
     },
     "evolution_stone": null,
-    "notes": [],
+    "notes": [
+      {
+        "title": "Nexo Recuerdo • Pokémon de N",
+        "text": "Función permanente de Pokémon Blanco 2 que sigue activa hoy sin necesidad de internet conectando dos consolas DS o 3DS:\n• En el menú principal de este juego, entra en Nexo Teselia → Nexo Recuerdo y elige la conexión inalámbrica entre consolas.\n• En la otra consola (con Pokémon Negro o Blanco insertado, tras derrotar a N y Ghechis), abre la aplicación Descarga DS desde el menú de la consola para enlazar ambas partidas.\n• Carga tu partida y habla con el Criapokémon junto al PC de cualquier Centro Pokémon para ver el recuerdo «Amigos que vienen y van».\nTras estos pasos, los antiguos Pokémon de N aparecen salvajes (1%) en sus zonas con un destello especial, EO N, ID 00002, naturaleza fija y 30 IVs en todas las estadísticas (no pueden salir variocolor ni cambiarles el mote).",
+        "tag": "Nexo Recuerdo",
+        "icon": "/media/items/linking-cord.png"
+      }
+    ],
     "game_data": {
       "generation": 5,
       "game_slug": "white-2",
@@ -40135,11 +40229,11 @@
       "type": "wild",
       "badge_label": "Salvaje",
       "badge_color": "emerald",
-      "summary": "Salvaje en Zona Desierto. También obtenible mediante crianza en la Guardería de la Ruta 3.",
+      "summary": "Salvaje en Zona Desierto. También obtenible mediante crianza en la Guardería de la Ruta 3. También aparece en Zona Desierto mediante Nexo Recuerdo (Sigilyph de N, Nv. 22).",
       "locations": [
         {
           "area": "Zona Desierto",
-          "method": "Caminando en la arena"
+          "method": "Caminando en la arena, Nexo Recuerdo (Sigilyph de N, Nv. 22 • Nat. Afable • 1%)"
         },
         {
           "area": "Ruta 3 (Guardería Pokémon)",
@@ -40158,6 +40252,12 @@
         "text": "Disponible desde el inicio en RAdar Pokémon (Nintendo 3DS) en nubes de gotas oníricas rosas y verdes. Incluye habilidad oculta Cromolente.",
         "tag": "RAdar Pokémon",
         "icon": "/media/items/reveal-glass.png"
+      },
+      {
+        "title": "Nexo Recuerdo • Pokémon de N",
+        "text": "Función permanente de Pokémon Blanco 2 que sigue activa hoy sin necesidad de internet conectando dos consolas DS o 3DS:\n• En el menú principal de este juego, entra en Nexo Teselia → Nexo Recuerdo y elige la conexión inalámbrica entre consolas.\n• En la otra consola (con Pokémon Negro o Blanco insertado, tras derrotar a N y Ghechis), abre la aplicación Descarga DS desde el menú de la consola para enlazar ambas partidas.\n• Carga tu partida y habla con el Criapokémon junto al PC de cualquier Centro Pokémon para ver el recuerdo «Amigos que vienen y van».\nTras estos pasos, los antiguos Pokémon de N aparecen salvajes (1%) en sus zonas con un destello especial, EO N, ID 00002, naturaleza fija y 30 IVs en todas las estadísticas (no pueden salir variocolor ni cambiarles el mote).",
+        "tag": "Nexo Recuerdo",
+        "icon": "/media/items/linking-cord.png"
       }
     ],
     "game_data": {
@@ -42739,19 +42839,19 @@
       "type": "wild",
       "badge_label": "Salvaje",
       "badge_color": "emerald",
-      "summary": "Salvaje en Cueva Electrorroca (P1), Cueva Electrorroca (S1) y Cueva Electrorroca (S2). También obtenible mediante crianza en la Guardería de la Ruta 3.",
+      "summary": "Salvaje en Cueva Electrorroca (P1), Cueva Electrorroca (S1) y Cueva Electrorroca (S2). También obtenible mediante crianza en la Guardería de la Ruta 3. También aparece en Cueva Electrorroca (todas las plantas) mediante Nexo Recuerdo (Joltik de N, Nv. 28).",
       "locations": [
         {
           "area": "Cueva Electrorroca (P1)",
-          "method": "Caminando"
+          "method": "Caminando, Nexo Recuerdo (Joltik de N, Nv. 28 • Nat. Dócil • 1%)"
         },
         {
           "area": "Cueva Electrorroca (S1)",
-          "method": "Caminando"
+          "method": "Caminando, Nexo Recuerdo (Joltik de N, Nv. 28 • Nat. Dócil • 1%)"
         },
         {
           "area": "Cueva Electrorroca (S2)",
-          "method": "Caminando"
+          "method": "Caminando, Nexo Recuerdo (Joltik de N, Nv. 28 • Nat. Dócil • 1%)"
         },
         {
           "area": "Ruta 3 (Guardería Pokémon)",
@@ -42760,7 +42860,14 @@
       ]
     },
     "evolution_stone": null,
-    "notes": [],
+    "notes": [
+      {
+        "title": "Nexo Recuerdo • Pokémon de N",
+        "text": "Función permanente de Pokémon Blanco 2 que sigue activa hoy sin necesidad de internet conectando dos consolas DS o 3DS:\n• En el menú principal de este juego, entra en Nexo Teselia → Nexo Recuerdo y elige la conexión inalámbrica entre consolas.\n• En la otra consola (con Pokémon Negro o Blanco insertado, tras derrotar a N y Ghechis), abre la aplicación Descarga DS desde el menú de la consola para enlazar ambas partidas.\n• Carga tu partida y habla con el Criapokémon junto al PC de cualquier Centro Pokémon para ver el recuerdo «Amigos que vienen y van».\nTras estos pasos, los antiguos Pokémon de N aparecen salvajes (1%) en sus zonas con un destello especial, EO N, ID 00002, naturaleza fija y 30 IVs en todas las estadísticas (no pueden salir variocolor ni cambiarles el mote).",
+        "tag": "Nexo Recuerdo",
+        "icon": "/media/items/linking-cord.png"
+      }
+    ],
     "game_data": {
       "generation": 5,
       "game_slug": "white-2",
@@ -42870,19 +42977,19 @@
       "type": "wild",
       "badge_label": "Salvaje",
       "badge_color": "emerald",
-      "summary": "Salvaje en Cueva Electrorroca (P1), Cueva Electrorroca (S1) y Cueva Electrorroca (S2). También obtenible mediante crianza en la Guardería de la Ruta 3.",
+      "summary": "Salvaje en Cueva Electrorroca (P1), Cueva Electrorroca (S1) y Cueva Electrorroca (S2). También obtenible mediante crianza en la Guardería de la Ruta 3. También aparece en Cueva Electrorroca (todas las plantas) mediante Nexo Recuerdo (Ferroseed de N, Nv. 28).",
       "locations": [
         {
           "area": "Cueva Electrorroca (P1)",
-          "method": "Caminando"
+          "method": "Caminando, Nexo Recuerdo (Ferroseed de N, Nv. 28 • Nat. Tímida • 1%)"
         },
         {
           "area": "Cueva Electrorroca (S1)",
-          "method": "Caminando"
+          "method": "Caminando, Nexo Recuerdo (Ferroseed de N, Nv. 28 • Nat. Tímida • 1%)"
         },
         {
           "area": "Cueva Electrorroca (S2)",
-          "method": "Caminando"
+          "method": "Caminando, Nexo Recuerdo (Ferroseed de N, Nv. 28 • Nat. Tímida • 1%)"
         },
         {
           "area": "Ruta 3 (Guardería Pokémon)",
@@ -42891,7 +42998,14 @@
       ]
     },
     "evolution_stone": null,
-    "notes": [],
+    "notes": [
+      {
+        "title": "Nexo Recuerdo • Pokémon de N",
+        "text": "Función permanente de Pokémon Blanco 2 que sigue activa hoy sin necesidad de internet conectando dos consolas DS o 3DS:\n• En el menú principal de este juego, entra en Nexo Teselia → Nexo Recuerdo y elige la conexión inalámbrica entre consolas.\n• En la otra consola (con Pokémon Negro o Blanco insertado, tras derrotar a N y Ghechis), abre la aplicación Descarga DS desde el menú de la consola para enlazar ambas partidas.\n• Carga tu partida y habla con el Criapokémon junto al PC de cualquier Centro Pokémon para ver el recuerdo «Amigos que vienen y van».\nTras estos pasos, los antiguos Pokémon de N aparecen salvajes (1%) en sus zonas con un destello especial, EO N, ID 00002, naturaleza fija y 30 IVs en todas las estadísticas (no pueden salir variocolor ni cambiarles el mote).",
+        "tag": "Nexo Recuerdo",
+        "icon": "/media/items/linking-cord.png"
+      }
+    ],
     "game_data": {
       "generation": 5,
       "game_slug": "white-2",
@@ -43001,19 +43115,19 @@
       "type": "wild",
       "badge_label": "Salvaje",
       "badge_color": "emerald",
-      "summary": "Salvaje en Cueva Electrorroca (P1), Cueva Electrorroca (S1) y Cueva Electrorroca (S2). También obtenible mediante crianza en la Guardería de la Ruta 3.",
+      "summary": "Salvaje en Cueva Electrorroca (P1), Cueva Electrorroca (S1) y Cueva Electrorroca (S2). También obtenible mediante crianza en la Guardería de la Ruta 3. También aparece en Cueva Electrorroca (todas las plantas) mediante Nexo Recuerdo (Klink de N, Nv. 28).",
       "locations": [
         {
           "area": "Cueva Electrorroca (P1)",
-          "method": "Caminando"
+          "method": "Caminando, Nexo Recuerdo (Klink de N, Nv. 28 • Nat. Alocada • 1%)"
         },
         {
           "area": "Cueva Electrorroca (S1)",
-          "method": "Caminando"
+          "method": "Caminando, Nexo Recuerdo (Klink de N, Nv. 28 • Nat. Alocada • 1%)"
         },
         {
           "area": "Cueva Electrorroca (S2)",
-          "method": "Caminando"
+          "method": "Caminando, Nexo Recuerdo (Klink de N, Nv. 28 • Nat. Alocada • 1%)"
         },
         {
           "area": "Ruta 3 (Guardería Pokémon)",
@@ -43022,7 +43136,14 @@
       ]
     },
     "evolution_stone": null,
-    "notes": [],
+    "notes": [
+      {
+        "title": "Nexo Recuerdo • Pokémon de N",
+        "text": "Función permanente de Pokémon Blanco 2 que sigue activa hoy sin necesidad de internet conectando dos consolas DS o 3DS:\n• En el menú principal de este juego, entra en Nexo Teselia → Nexo Recuerdo y elige la conexión inalámbrica entre consolas.\n• En la otra consola (con Pokémon Negro o Blanco insertado, tras derrotar a N y Ghechis), abre la aplicación Descarga DS desde el menú de la consola para enlazar ambas partidas.\n• Carga tu partida y habla con el Criapokémon junto al PC de cualquier Centro Pokémon para ver el recuerdo «Amigos que vienen y van».\nTras estos pasos, los antiguos Pokémon de N aparecen salvajes (1%) en sus zonas con un destello especial, EO N, ID 00002, naturaleza fija y 30 IVs en todas las estadísticas (no pueden salir variocolor ni cambiarles el mote).",
+        "tag": "Nexo Recuerdo",
+        "icon": "/media/items/linking-cord.png"
+      }
+    ],
     "game_data": {
       "generation": 5,
       "game_slug": "white-2",

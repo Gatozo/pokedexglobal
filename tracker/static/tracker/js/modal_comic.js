@@ -1869,7 +1869,7 @@ export function renderModalNotes(data, activeForm = null) {
                     <span class="text-xs font-black uppercase text-slate-900 tracking-tight">${note.title || 'Nota'}</span>
                     ${tagHtml}
                 </div>
-                <p class="text-xs font-semibold text-slate-700 leading-snug">${note.text}</p>
+                <p class="text-xs font-semibold text-slate-700 leading-snug whitespace-pre-line">${note.text}</p>
             </div>
         `;
         content.appendChild(card);

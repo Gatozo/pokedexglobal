@@ -1139,6 +1139,195 @@ HIDDEN_GROTTO_NOTE = {
     "icon": "/media/items/growth-mulch.png",
 }
 
+_NEXO_RECUERDO_ICON = "/media/items/linking-cord.png"
+N_MEMORY_LINK_POKEMON_B2W2 = {
+    509: {
+        "name": "Purrloin",
+        "level": 7,
+        "nature": "Miedosa",
+        "areas": ["Ruta 2"],
+        "area_label": "Ruta 2",
+        "extra": "",
+    },
+    519: {
+        "name": "Pidove",
+        "level": 13,
+        "nature": "Grosera",
+        "areas": ["Bosque Azulejo (Exterior)"],
+        "area_label": "Bosque Azulejo (Exterior)",
+        "extra": "",
+    },
+    532: {
+        "name": "Timburr",
+        "level": 13,
+        "nature": "Alocada",
+        "areas": ["Bosque Azulejo (Exterior)"],
+        "area_label": "Bosque Azulejo (Exterior)",
+        "extra": "",
+    },
+    535: {
+        "name": "Tympole",
+        "level": 13,
+        "nature": "Modesta",
+        "areas": ["Bosque Azulejo (Exterior)"],
+        "area_label": "Bosque Azulejo (Exterior)",
+        "extra": "",
+    },
+    527: {
+        "name": "Woobat",
+        "level": 55,
+        "nature": "Plácida",
+        "areas": ["Cueva Manantial"],
+        "area_label": "Cueva Manantial",
+        "extra": "",
+    },
+    551: {
+        "name": "Sandile",
+        "level": 22,
+        "nature": "Pícara",
+        "areas": ["Zona Desierto"],
+        "area_label": "Zona Desierto",
+        "extra": "",
+    },
+    554: {
+        "name": "Darumaka",
+        "level": 22,
+        "nature": "Cuidadosa",
+        "areas": ["Zona Desierto"],
+        "area_label": "Zona Desierto",
+        "extra": "",
+    },
+    555: {
+        "name": "Darmanitan",
+        "level": 35,
+        "nature": "Serena",
+        "areas": ["Zona Desierto"],
+        "area_label": "Zona Desierto",
+        "extra": " con habilidad oculta Modo Daruma",
+        "method_extra": " • Modo Daruma",
+    },
+    559: {
+        "name": "Scraggy",
+        "level": 22,
+        "nature": "Fuerte",
+        "areas": ["Zona Desierto"],
+        "area_label": "Zona Desierto",
+        "extra": "",
+    },
+    561: {
+        "name": "Sigilyph",
+        "level": 22,
+        "nature": "Afable",
+        "areas": ["Zona Desierto"],
+        "area_label": "Zona Desierto",
+        "extra": "",
+    },
+    525: {
+        "name": "Boldore",
+        "level": 28,
+        "nature": "Ingenua",
+        "areas": ["Cueva Electrorroca (P1)", "Cueva Electrorroca (S1)", "Cueva Electrorroca (S2)"],
+        "area_label": "Cueva Electrorroca (todas las plantas)",
+        "extra": "",
+    },
+    595: {
+        "name": "Joltik",
+        "level": 28,
+        "nature": "Dócil",
+        "areas": ["Cueva Electrorroca (P1)", "Cueva Electrorroca (S1)", "Cueva Electrorroca (S2)"],
+        "area_label": "Cueva Electrorroca (todas las plantas)",
+        "extra": "",
+    },
+    597: {
+        "name": "Ferroseed",
+        "level": 28,
+        "nature": "Tímida",
+        "areas": ["Cueva Electrorroca (P1)", "Cueva Electrorroca (S1)", "Cueva Electrorroca (S2)"],
+        "area_label": "Cueva Electrorroca (todas las plantas)",
+        "extra": "",
+    },
+    599: {
+        "name": "Klink",
+        "level": 28,
+        "nature": "Alocada",
+        "areas": ["Cueva Electrorroca (P1)", "Cueva Electrorroca (S1)", "Cueva Electrorroca (S2)"],
+        "area_label": "Cueva Electrorroca (todas las plantas)",
+        "extra": "",
+    },
+}
+
+
+def apply_n_memory_link_b2w2(nat_id: int, obt_info: dict, entry_notes: list, game_label: str) -> None:
+    """Añade el método de encuentro salvaje y la nota explicativa de Nexo Recuerdo (Pokémon de N) en B2W2."""
+    n_info = N_MEMORY_LINK_POKEMON_B2W2.get(nat_id)
+    if not n_info:
+        return
+
+    name = n_info["name"]
+    level = n_info["level"]
+    nature = n_info["nature"]
+    areas = n_info["areas"]
+    area_label = n_info["area_label"]
+    method_extra = n_info.get("method_extra", "")
+    new_method = f"Nexo Recuerdo ({name} de N, Nv. {level} • Nat. {nature}{method_extra} • 1%)"
+
+    locs = obt_info.setdefault("locations", [])
+    if nat_id == 535:
+        obt_info["type"] = "wild"
+        obt_info["badge_label"] = "Salvaje / Crianza"
+        obt_info["badge_color"] = "emerald"
+        obt_info["summary"] = (
+            f"Salvaje en {area_label} al Nv. {level} mediante Nexo Recuerdo ({name} de N, 1%). "
+            "Sin Nexo Recuerdo, se obtiene mediante crianza de Palpitoad o Seismitoad "
+            "(salvajes en Ciudad Teja, Ruta 8 y Pantano Teja) en la Guardería de la Ruta 3."
+        )
+        if not any(loc.get("area") == areas[0] for loc in locs):
+            locs.insert(0, {"area": areas[0], "method": new_method})
+    elif nat_id == 555:
+        obt_info["type"] = "wild"
+        obt_info["badge_label"] = "Evolución / Salvaje"
+        obt_info["badge_color"] = "amber"
+        obt_info["summary"] = (
+            "Evoluciona de Darumaka (Nivel 35). Además, mediante Nexo Recuerdo aparece salvaje en la "
+            f"{area_label} al Nv. {level} ({name} de N, con habilidad oculta Modo Daruma)."
+        )
+        if not any(loc.get("area") == areas[0] for loc in locs):
+            locs.insert(0, {"area": areas[0], "method": new_method})
+    else:
+        existing_by_area = {loc.get("area"): loc for loc in locs}
+        insert_idx = next(
+            (idx for idx, loc in enumerate(locs) if "Guardería" in loc.get("area", "") or "RAdar" in loc.get("area", "")),
+            len(locs),
+        )
+        for area in areas:
+            if area in existing_by_area:
+                cur_m = existing_by_area[area].get("method", "")
+                if "nexo recuerdo" not in cur_m.lower():
+                    existing_by_area[area]["method"] = f"{cur_m}, {new_method}" if cur_m else new_method
+            else:
+                locs.insert(insert_idx, {"area": area, "method": new_method})
+                insert_idx += 1
+
+        cur_summary = obt_info.get("summary", "")
+        if "nexo recuerdo" not in cur_summary.lower():
+            if area_label.lower() in cur_summary.lower() or ("cueva electrorroca" in area_label.lower() and "cueva electrorroca" in cur_summary.lower()):
+                obt_info["summary"] = f"{cur_summary} También aparece en {area_label} mediante Nexo Recuerdo ({name} de N, Nv. {level})."
+            else:
+                obt_info["summary"] = f"{cur_summary} También aparece salvaje en {area_label} al Nv. {level} mediante Nexo Recuerdo ({name} de N)."
+
+    entry_notes.append({
+        "title": "Nexo Recuerdo • Pokémon de N",
+        "text": (
+            f"Función permanente de {game_label} que sigue activa hoy sin necesidad de internet conectando dos consolas DS o 3DS:\n"
+            "• En el menú principal de este juego, entra en Nexo Teselia → Nexo Recuerdo y elige la conexión inalámbrica entre consolas.\n"
+            "• En la otra consola (con Pokémon Negro o Blanco insertado, tras derrotar a N y Ghechis), abre la aplicación Descarga DS desde el menú de la consola para enlazar ambas partidas.\n"
+            "• Carga tu partida y habla con el Criapokémon junto al PC de cualquier Centro Pokémon para ver el recuerdo «Amigos que vienen y van».\n"
+            "Tras estos pasos, los antiguos Pokémon de N aparecen salvajes (1%) en sus zonas con un destello especial, EO N, ID 00002, naturaleza fija y 30 IVs en todas las estadísticas (no pueden salir variocolor ni cambiarles el mote)."
+        ),
+        "tag": "Nexo Recuerdo",
+        "icon": _NEXO_RECUERDO_ICON,
+    })
+
 
 OUTDOOR_GRASS_RAW_AREAS = {
     'giant-chasm-forest',
@@ -1569,6 +1758,7 @@ def main():
                 "tag": "RAdar Pokémon",
                 "icon": _DREAM_RADAR_ICON,
             })
+        apply_n_memory_link_b2w2(nat_id, obt_info, entry_notes, "Pokémon Negro 2")
 
         unown_suffix = "-f" if nat_id == 201 else ""
         home_shiny_url = f"/media/pokemon/home/shiny/{nat_id}{unown_suffix}.png"

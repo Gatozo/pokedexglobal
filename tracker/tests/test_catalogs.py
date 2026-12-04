@@ -6269,6 +6269,47 @@ class PokemonWhite2Gen5Tests(TestCase):
         self.assertTrue(any("Bosque Blanco (Mercado)" in loc["area"] and not loc.get("is_note") for loc in scale_locs))
         self.assertFalse(any("Ciudad Negra (Mercado)" in loc["area"] and not loc.get("is_note") for loc in scale_locs))
 
+    def test_b2w2_n_memory_link_pokemon_and_darmanitan_zen(self):
+        from tracker.catalog_service import get_compiled_catalog
+        from tracker.pokemon_forms import get_pokemon_forms
+
+        n_wild_ids = (509, 519, 532, 535, 527, 551, 554, 555, 559, 561, 525, 595, 597, 599)
+
+        for slug in ("black-2", "white-2"):
+            darmanitan_zen = next(f for f in get_pokemon_forms(555, slug) if f["form_key"] == "zen")
+            zen_note_text = darmanitan_zen["notes"][0]["text"]
+            self.assertIn("Nexo Recuerdo", zen_note_text)
+            self.assertIn("Darmanitan de N", zen_note_text)
+
+            for is_nat in (False, True):
+                by_nid = {e.pokemon.national_number: e for e in get_compiled_catalog(slug, force_reload=True, is_national=is_nat)}
+                for nid in n_wild_ids:
+                    entry = by_nid[nid]
+                    self.assertIn("Nexo Recuerdo", entry.obtaining_info["summary"])
+                    self.assertTrue(
+                        any("Nexo Recuerdo" in loc.get("method", "") for loc in entry.obtaining_info["locations"]),
+                        f"Falta ubicación de Nexo Recuerdo en #{nid} ({slug}, nat={is_nat})",
+                    )
+                    n_note = next((n for n in entry.notes if n.get("tag") == "Nexo Recuerdo"), None)
+                    self.assertIsNotNone(n_note, f"Falta nota de Nexo Recuerdo en #{nid} ({slug}, nat={is_nat})")
+                    self.assertIn("Descarga DS", n_note["text"])
+                    self.assertIn("sin necesidad de internet", n_note["text"])
+                    self.assertIn("00002", n_note["text"])
+
+                # Tympole deja de figurar como inaccesible salvaje y Darmanitan conserva evolución + captura
+                tympole = by_nid[535]
+                self.assertEqual(tympole.obtaining_info["type"], "wild")
+                self.assertNotIn("Inaccesible", tympole.obtaining_info["summary"])
+                self.assertIn("bosque azulejo (exterior)", tympole.filter_locations.lower())
+
+                darmanitan = by_nid[555]
+                self.assertEqual(darmanitan.obtaining_info["type"], "wild")
+                self.assertEqual(darmanitan.obtaining_info["evolution_info"]["from"], "Darumaka")
+                self.assertIn("Modo Daruma", darmanitan.obtaining_info["summary"])
+                self.assertIn("zona desierto", darmanitan.filter_locations.lower())
+                self.assertNotIn("surf", darmanitan.filter_tags.split())
+                self.assertNotIn("hidden_grotto", darmanitan.filter_tags.split())
+
 
 
 
