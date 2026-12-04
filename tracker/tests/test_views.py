@@ -1511,6 +1511,75 @@ class GameSelectorClassificationTests(TestCase):
         self.assertNotIn('id="unown-modal"', data_reg["modalsHtml"])
         self.assertIn("#000", data_reg["gridHtml"])
 
+    def test_header_game_selector_grouped_by_generation_and_logical_order(self):
+        """Verifica orden cronológico lógico y agrupación por generación (sin consolas ni remakes) en el header."""
+        from django.core.cache import cache
+        from tracker.views import _get_cached_all_games
+
+        sample_games = [
+            ("Pokémon Yellow", "yellow", 1),
+            ("Pokémon Blue", "blue", 1),
+            ("Pokémon Red", "red", 1),
+            ("Pokémon Crystal", "crystal", 2),
+            ("Pokémon Silver", "silver", 2),
+            ("Pokémon Gold", "gold", 2),
+            ("Pokémon LeafGreen", "leafgreen", 3),
+            ("Pokémon FireRed", "firered", 3),
+            ("Pokémon Emerald", "emerald", 3),
+            ("Pokémon Sapphire", "sapphire", 3),
+            ("Pokémon Ruby", "ruby", 3),
+            ("Pokémon SoulSilver", "soulsilver", 4),
+            ("Pokémon HeartGold", "heartgold", 4),
+            ("Pokémon Platinum", "platinum", 4),
+            ("Pokémon Pearl", "pearl", 4),
+            ("Pokémon Diamond", "diamond", 4),
+            ("Pokémon Black 2", "black-2", 5),
+            ("Pokémon White", "white", 5),
+            ("Pokémon Black", "black", 5),
+        ]
+        for g_name, g_slug, g_gen in sample_games:
+            Game.objects.get_or_create(slug=g_slug, defaults={"name": g_name, "generation": g_gen})
+
+        cache.delete("all_games_catalog")
+        ordered_slugs = [g.slug for g in _get_cached_all_games()]
+        expected_order = [
+            "red", "blue", "yellow",
+            "gold", "silver", "crystal",
+            "ruby", "sapphire", "emerald", "firered", "leafgreen",
+            "diamond", "pearl", "platinum", "heartgold", "soulsilver",
+            "black", "white", "black-2", "white-2",
+        ]
+        self.assertEqual(ordered_slugs, expected_order)
+
+        resp = self.client.get(reverse("tracker:pokedex_default", kwargs={"game_slug": "white-2"}))
+        self.assertEqual(resp.status_code, 200)
+        html = resp.content.decode("utf-8")
+
+        self.assertIn('id="game-select-widget"', html)
+        self.assertIn('id="game-select-btn"', html)
+        self.assertIn('id="game-select-dropdown"', html)
+        self.assertIn("window.toggleGameSelectDropdown =", html)
+        self.assertIn("window.toggleGameSelectGen =", html)
+
+        # Extraer el bloque del dropdown para validar etiquetas, acordeón inicial y orden exacto
+        start_idx = html.find('id="game-select-dropdown"')
+        end_idx = html.find('id="pokedex-mode-switch"', start_idx)
+        dropdown_html = html[start_idx:end_idx]
+
+        for gen in range(1, 6):
+            self.assertIn(f"Generación {gen}", dropdown_html)
+            self.assertIn(f'data-game-gen-btn="{gen}"', dropdown_html)
+            self.assertIn(f'id="game-select-gen-panel-{gen}"', dropdown_html)
+        # Solo la generación activa (Gen 5 para white-2) inicia desplegada
+        self.assertIn('data-game-gen-btn="5"\n                                aria-expanded="true"', dropdown_html)
+        self.assertIn('data-game-gen-btn="1"\n                                aria-expanded="false"', dropdown_html)
+        for forbidden in ("Remake", "Game Boy", "Nintendo DS", "Secuelas"):
+            self.assertNotIn(forbidden, dropdown_html)
+
+        positions = [dropdown_html.find(f'data-game-option="{s}"') for s in expected_order]
+        self.assertTrue(all(p != -1 for p in positions))
+        self.assertEqual(positions, sorted(positions))
+
 
 
 

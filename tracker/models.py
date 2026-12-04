@@ -98,6 +98,12 @@ class Game(models.Model):
             game_translations_map=GAME_NAMES_ES
         )
 
+    @property
+    def swatch_class(self):
+        """Devuelve la clase Tailwind de color representativo del cartucho para selectores."""
+        from .game_hub_data import GAME_SWATCH_CLASSES
+        return GAME_SWATCH_CLASSES.get(self.slug, "bg-red-600")
+
     def __str__(self):
         return f"{self.display_name} (Gen {self.generation})"
 

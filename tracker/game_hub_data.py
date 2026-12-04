@@ -594,6 +594,18 @@ for _g in MAIN_SERIES_GAMES:
     _g["mascot_home_id"] = MASCOT_HOME_IDS.get(_g["slug"], _g["mascot_num"])
     _g["mascot_home_sprite"] = f"/media/pokemon/home/{_g['mascot_home_id']}.png"
 
+MAIN_SERIES_ORDER_MAP = {item["slug"]: idx for idx, item in enumerate(MAIN_SERIES_GAMES)}
+
+GAME_SWATCH_CLASSES = {
+    item["slug"]: (
+        "bg-white" if item["slug"] == "white"
+        else "bg-gradient-to-br from-slate-900 to-sky-500" if item["slug"] == "black-2"
+        else "bg-gradient-to-br from-white to-red-500" if item["slug"] == "white-2"
+        else item["progress_color"]
+    )
+    for item in MAIN_SERIES_GAMES
+}
+
 GENERATIONS_METADATA = [
     {
         "generation": 1,

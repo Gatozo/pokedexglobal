@@ -29,20 +29,83 @@
                 <span class="hidden sm:inline">Juegos</span>
             </a>
 
-            <div class="relative shrink-0">
-                <select 
-                    id="game-select" 
+            <div class="relative shrink-0" id="game-select-widget">
+                <button
+                    type="button"
+                    id="game-select-btn"
+                    onclick="toggleGameSelectDropdown(event)"
+                    aria-haspopup="listbox"
+                    aria-expanded="false"
+                    aria-controls="game-select-dropdown"
                     aria-label="Cambiar cartucho de juego"
                     title="Cambiar cartucho de juego"
-                    onchange="window.location.href='/' + this.value + '/'" 
-                    class="h-9 {% if game.slug == 'blue' %}bg-blue-600 hover:bg-blue-500 text-white{% elif game.slug == 'yellow' %}bg-amber-400 hover:bg-amber-300 text-slate-950 font-black{% elif game.slug == 'gold' %}bg-[#c59b27] hover:bg-[#b38819] text-slate-950 font-black{% elif game.slug == 'silver' %}bg-slate-500 hover:bg-slate-400 text-white font-black{% elif game.slug == 'crystal' %}bg-sky-500 hover:bg-sky-400 text-slate-950 font-black{% elif game.slug == 'ruby' %}bg-rose-900 hover:bg-rose-800 text-rose-100 border-slate-500 shadow-[2px_2px_0px_#475569] font-black{% elif game.slug == 'sapphire' %}bg-[#0f3870] hover:bg-[#0a254a] text-sky-100 border-sky-600 shadow-[2px_2px_0px_#071a33] font-black{% elif game.slug == 'emerald' %}bg-[#059669] hover:bg-[#047857] text-emerald-100 border-emerald-500 shadow-[2px_2px_0px_#064e3b] font-black{% elif game.slug == 'firered' %}bg-[#ea580c] hover:bg-[#c2410c] text-white border-orange-700 shadow-[2px_2px_0px_#7c2d12] font-black{% elif game.slug == 'leafgreen' %}bg-[#16a34a] hover:bg-[#15803d] text-white border-emerald-700 shadow-[2px_2px_0px_#14532d] font-black{% elif game.slug == 'diamond' %}bg-[#1e40af] hover:bg-[#1d4ed8] text-white border-blue-700 shadow-[2px_2px_0px_#172554] font-black{% elif game.slug == 'pearl' %}bg-[#be185d] hover:bg-[#9d174d] text-white border-pink-700 shadow-[2px_2px_0px_#831843] font-black{% elif game.slug == 'platinum' %}bg-[#475569] hover:bg-[#334155] text-white border-slate-700 shadow-[2px_2px_0px_#1e293b] font-black{% elif game.slug == 'heartgold' %}bg-[#b45309] hover:bg-[#92400e] text-white border-amber-700 shadow-[2px_2px_0px_#78350f] font-black{% elif game.slug == 'black' %}bg-slate-900 hover:bg-slate-800 text-white border-slate-700 shadow-[2px_2px_0px_#020617] font-black{% elif game.slug == 'white' %}bg-slate-100 hover:bg-white text-slate-950 border-slate-950 shadow-[2px_2px_0px_#020617] font-black{% elif game.slug == 'black-2' %}bg-[#0f172a] hover:bg-slate-800 text-sky-200 border-sky-400 shadow-[2px_2px_0px_#0284c7] font-black{% elif game.slug == 'white-2' %}bg-gradient-to-r from-[#f8fafc] to-[#fee2e2] hover:from-white hover:to-[#fecaca] text-red-950 border-red-500 shadow-[2px_2px_0px_#b91c1c] font-black{% else %}bg-red-600 hover:bg-red-500 text-white{% endif %} border-2 border-slate-950 text-xs sm:text-sm font-black uppercase rounded-xl px-3 shadow-[2px_2px_0px_#0f172a] focus:outline-none cursor-pointer"
+                    class="h-9 {% if game.slug == 'blue' %}bg-blue-600 hover:bg-blue-500 text-white{% elif game.slug == 'yellow' %}bg-amber-400 hover:bg-amber-300 text-slate-950 font-black{% elif game.slug == 'gold' %}bg-[#c59b27] hover:bg-[#b38819] text-slate-950 font-black{% elif game.slug == 'silver' %}bg-slate-500 hover:bg-slate-400 text-white font-black{% elif game.slug == 'crystal' %}bg-sky-500 hover:bg-sky-400 text-slate-950 font-black{% elif game.slug == 'ruby' %}bg-rose-900 hover:bg-rose-800 text-rose-100 border-slate-500 shadow-[2px_2px_0px_#475569] font-black{% elif game.slug == 'sapphire' %}bg-[#0f3870] hover:bg-[#0a254a] text-sky-100 border-sky-600 shadow-[2px_2px_0px_#071a33] font-black{% elif game.slug == 'emerald' %}bg-[#059669] hover:bg-[#047857] text-emerald-100 border-emerald-500 shadow-[2px_2px_0px_#064e3b] font-black{% elif game.slug == 'firered' %}bg-[#ea580c] hover:bg-[#c2410c] text-white border-orange-700 shadow-[2px_2px_0px_#7c2d12] font-black{% elif game.slug == 'leafgreen' %}bg-[#16a34a] hover:bg-[#15803d] text-white border-emerald-700 shadow-[2px_2px_0px_#14532d] font-black{% elif game.slug == 'diamond' %}bg-[#1e40af] hover:bg-[#1d4ed8] text-white border-blue-700 shadow-[2px_2px_0px_#172554] font-black{% elif game.slug == 'pearl' %}bg-[#be185d] hover:bg-[#9d174d] text-white border-pink-700 shadow-[2px_2px_0px_#831843] font-black{% elif game.slug == 'platinum' %}bg-[#475569] hover:bg-[#334155] text-white border-slate-700 shadow-[2px_2px_0px_#1e293b] font-black{% elif game.slug == 'heartgold' %}bg-[#b45309] hover:bg-[#92400e] text-white border-amber-700 shadow-[2px_2px_0px_#78350f] font-black{% elif game.slug == 'soulsilver' %}bg-[#64748b] hover:bg-[#475569] text-white border-slate-700 shadow-[2px_2px_0px_#1e293b] font-black{% elif game.slug == 'black' %}bg-slate-900 hover:bg-slate-800 text-white border-slate-700 shadow-[2px_2px_0px_#020617] font-black{% elif game.slug == 'white' %}bg-slate-100 hover:bg-white text-slate-950 border-slate-950 shadow-[2px_2px_0px_#020617] font-black{% elif game.slug == 'black-2' %}bg-[#0f172a] hover:bg-slate-800 text-sky-200 border-sky-400 shadow-[2px_2px_0px_#0284c7] font-black{% elif game.slug == 'white-2' %}bg-gradient-to-r from-[#f8fafc] to-[#fee2e2] hover:from-white hover:to-[#fecaca] text-red-950 border-red-500 shadow-[2px_2px_0px_#b91c1c] font-black{% else %}bg-red-600 hover:bg-red-500 text-white{% endif %} border-2 border-slate-950 text-xs sm:text-sm font-black uppercase rounded-xl px-3 shadow-[2px_2px_0px_#0f172a] active:translate-x-0.5 active:translate-y-0.5 transition-all focus:outline-none cursor-pointer inline-flex items-center gap-2 select-none"
                 >
-                    {% for g in all_games %}
-                        <option value="{{ g.slug }}" class="bg-white text-slate-950 font-bold py-1" {% if g.slug == game.slug %}selected{% endif %}>
-                            {{ g.display_name }}
-                        </option>
-                    {% endfor %}
-                </select>
+                    <span class="w-2.5 h-2.5 rounded-full border border-slate-950 shrink-0 {{ game.swatch_class }}"></span>
+                    <span class="truncate max-w-[165px] sm:max-w-none">{{ game.display_name }}</span>
+                    <svg id="game-select-chevron" class="w-4 h-4 shrink-0 transition-transform duration-150" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                        <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+                    </svg>
+                </button>
+
+                <!-- Dropdown Estilo Cómic Agrupado por Generación -->
+                <div
+                    id="game-select-dropdown"
+                    role="listbox"
+                    aria-label="Seleccionar edición por generación"
+                    class="hidden absolute left-1/2 -translate-x-1/2 sm:left-0 sm:translate-x-0 top-full mt-2.5 w-64 sm:w-72 bg-[#fffef5] border-3 border-slate-950 rounded-2xl shadow-[5px_5px_0px_0px_#0f172a] z-50 overflow-hidden"
+                    style="border-width: 3px;"
+                >
+                    {% regroup all_games by generation as games_by_gen %}
+                    <div class="max-h-[70vh] overflow-y-auto divide-y-2 divide-slate-950">
+                        {% for gen_group in games_by_gen %}
+                        <div class="game-select-gen-group" data-game-gen="{{ gen_group.grouper }}">
+                            <button
+                                type="button"
+                                onclick="toggleGameSelectGen(event, this)"
+                                data-game-gen-btn="{{ gen_group.grouper }}"
+                                aria-expanded="{% if gen_group.grouper == game.generation %}true{% else %}false{% endif %}"
+                                aria-controls="game-select-gen-panel-{{ gen_group.grouper }}"
+                                class="game-select-gen-btn w-full bg-slate-900 hover:bg-slate-800 px-3 py-2 flex items-center justify-between gap-2 select-none cursor-pointer transition-colors focus:outline-none focus-visible:bg-slate-800"
+                            >
+                                <span class="flex items-center gap-1.5 min-w-0">
+                                    <img src="/media/items/poke-ball.png" alt="" class="w-4 h-4 object-contain pixel-art shrink-0">
+                                    <span class="text-[10px] font-black uppercase tracking-widest text-amber-300">
+                                        Generación {{ gen_group.grouper }}
+                                    </span>
+                                    <span class="text-[10px] font-bold text-slate-400">({{ gen_group.list|length }})</span>
+                                </span>
+                                <svg class="game-select-gen-chevron w-4 h-4 text-amber-300 shrink-0 transition-transform duration-150 {% if gen_group.grouper == game.generation %}rotate-180{% endif %}" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                    <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+                                </svg>
+                            </button>
+                            <div
+                                id="game-select-gen-panel-{{ gen_group.grouper }}"
+                                data-game-gen-panel="{{ gen_group.grouper }}"
+                                class="p-1.5 space-y-1 bg-[#fffef5] border-t-2 border-slate-950 {% if gen_group.grouper != game.generation %}hidden{% endif %}"
+                            >
+                                {% for g in gen_group.list %}
+                                <a
+                                    href="{% url 'tracker:pokedex_default' game_slug=g.slug %}"
+                                    role="option"
+                                    data-game-option="{{ g.slug }}"
+                                    aria-selected="{% if g.slug == game.slug %}true{% else %}false{% endif %}"
+                                    class="game-select-option flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl border-2 text-xs font-black uppercase tracking-wide transition-all {% if g.slug == game.slug %}bg-amber-300 text-slate-950 border-slate-950 shadow-[2px_2px_0px_#0f172a]{% else %}bg-white hover:bg-amber-100 text-slate-900 border-transparent hover:border-slate-950{% endif %}"
+                                >
+                                    <span class="flex items-center gap-2 min-w-0">
+                                        <span class="w-3 h-3 rounded-full border-2 border-slate-950 shrink-0 {{ g.swatch_class }}"></span>
+                                        <span class="truncate">{{ g.display_name }}</span>
+                                    </span>
+                                    {% if g.slug == game.slug %}
+                                    <span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-slate-950 text-amber-300 shrink-0">✓</span>
+                                    {% endif %}
+                                </a>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
             </div>
 
             {% if game_pokedexes|length == 2 %}
@@ -309,6 +372,9 @@
 
                 const isHidden = dropdown.classList.contains('hidden');
                 if (isHidden) {
+                    if (typeof window.closeGameSelectDropdown === 'function') {
+                        window.closeGameSelectDropdown();
+                    }
                     dropdown.classList.remove('hidden');
                     btn.setAttribute('aria-expanded', 'true');
                     window.renderNotificationsList();
@@ -358,4 +424,123 @@
     })();
     </script>
     {% endif %}
+
+    <!-- Selector de Cartucho Estilo Cómic (para invitados y usuarios autenticados) -->
+    <script>
+    (function() {
+        function getEls() {
+            return {
+                widget: document.getElementById('game-select-widget'),
+                btn: document.getElementById('game-select-btn'),
+                dropdown: document.getElementById('game-select-dropdown'),
+                chevron: document.getElementById('game-select-chevron')
+            };
+        }
+
+        function setGenExpanded(dropdown, targetGen) {
+            if (!dropdown) return;
+            dropdown.querySelectorAll('.game-select-gen-group').forEach(function(group) {
+                const genVal = group.dataset.gameGen;
+                const gBtn = group.querySelector('.game-select-gen-btn');
+                const panel = group.querySelector('[data-game-gen-panel]');
+                const gChev = group.querySelector('.game-select-gen-chevron');
+                const isOpen = String(genVal) === String(targetGen);
+                if (panel) panel.classList.toggle('hidden', !isOpen);
+                if (gBtn) gBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+                if (gChev) gChev.classList.toggle('rotate-180', isOpen);
+            });
+        }
+
+        window.toggleGameSelectGen = function(event, btnEl) {
+            if (event) {
+                event.preventDefault();
+                event.stopPropagation();
+            }
+            const { dropdown } = getEls();
+            if (!dropdown || !btnEl) return;
+            const targetGen = btnEl.dataset.gameGenBtn;
+            const wasOpen = btnEl.getAttribute('aria-expanded') === 'true';
+            setGenExpanded(dropdown, wasOpen ? null : targetGen);
+        };
+
+        window.closeGameSelectDropdown = function(returnFocus) {
+            const { btn, dropdown, chevron } = getEls();
+            if (!dropdown || dropdown.classList.contains('hidden')) return;
+            dropdown.classList.add('hidden');
+            if (btn) {
+                btn.setAttribute('aria-expanded', 'false');
+                if (returnFocus) btn.focus();
+            }
+            if (chevron) chevron.classList.remove('rotate-180');
+        };
+
+        window.toggleGameSelectDropdown = function(event) {
+            if (event) {
+                event.preventDefault();
+                event.stopPropagation();
+            }
+            const { btn, dropdown, chevron } = getEls();
+            if (!dropdown || !btn) return;
+
+            const isHidden = dropdown.classList.contains('hidden');
+            if (isHidden) {
+                const notifDropdown = document.getElementById('notifications-dropdown');
+                const notifBtn = document.getElementById('notifications-btn');
+                if (notifDropdown && !notifDropdown.classList.contains('hidden')) {
+                    notifDropdown.classList.add('hidden');
+                    if (notifBtn) notifBtn.setAttribute('aria-expanded', 'false');
+                }
+
+                setGenExpanded(dropdown, '{{ game.generation }}');
+                dropdown.classList.remove('hidden');
+                btn.setAttribute('aria-expanded', 'true');
+                if (chevron) chevron.classList.add('rotate-180');
+
+                const selectedOpt = dropdown.querySelector('.game-select-option[aria-selected="true"]');
+                if (selectedOpt) {
+                    requestAnimationFrame(function() {
+                        selectedOpt.scrollIntoView({ block: 'nearest' });
+                    });
+                }
+            } else {
+                window.closeGameSelectDropdown();
+            }
+        };
+
+        document.addEventListener('click', function(e) {
+            const { widget } = getEls();
+            if (widget && !widget.contains(e.target)) {
+                window.closeGameSelectDropdown();
+            }
+        });
+
+        document.addEventListener('keydown', function(e) {
+            const { widget, dropdown } = getEls();
+            if (!dropdown || dropdown.classList.contains('hidden')) return;
+
+            if (e.key === 'Escape') {
+                e.preventDefault();
+                window.closeGameSelectDropdown(true);
+                return;
+            }
+
+            if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                if (!widget || (!widget.contains(document.activeElement))) return;
+                const focusables = Array.from(
+                    dropdown.querySelectorAll('.game-select-gen-btn, .game-select-option')
+                ).filter(function(el) {
+                    const panel = el.closest('[data-game-gen-panel]');
+                    return !panel || !panel.classList.contains('hidden');
+                });
+                if (!focusables.length) return;
+                e.preventDefault();
+                const currentIdx = focusables.indexOf(document.activeElement);
+                const nextIdx = (currentIdx === -1)
+                    ? (e.key === 'ArrowDown' ? 0 : focusables.length - 1)
+                    : (currentIdx + (e.key === 'ArrowDown' ? 1 : -1) + focusables.length) % focusables.length;
+                focusables[nextIdx].focus();
+            }
+        });
+    })();
+    </script>
 </header>

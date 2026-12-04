@@ -18,7 +18,7 @@ from .models import Game, Pokedex, UserPokemonCatch
 from .forms import HybridLoginForm, UserRegisterForm
 from .catalog_service import get_compiled_catalog, get_catalog_entry_by_id
 from .exclusives import get_version_exclusives_context, get_version_transfers_context
-from .game_hub_data import MAIN_SERIES_GAMES, GENERATIONS_METADATA, AVAILABLE_CONSOLES
+from .game_hub_data import MAIN_SERIES_GAMES, MAIN_SERIES_ORDER_MAP, GENERATIONS_METADATA, AVAILABLE_CONSOLES
 from .security import check_username_rate_limit
 
 
@@ -605,10 +605,13 @@ def _get_user_or_session(request):
 
 
 def _get_cached_all_games():
-    """Retorna el catálogo de juegos desde la caché en memoria."""
+    """Retorna el catálogo de juegos ordenado por generación y orden cronológico lógico desde caché."""
     games = cache.get("all_games_catalog")
     if games is None:
-        games = list(Game.objects.all())
+        games = sorted(
+            Game.objects.all(),
+            key=lambda g: (g.generation, MAIN_SERIES_ORDER_MAP.get(g.slug, 9999), g.name),
+        )
         timeout = 60 if getattr(settings, "DEBUG", False) else 86400
         cache.set("all_games_catalog", games, timeout=timeout)
     return games
