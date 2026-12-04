@@ -145,9 +145,12 @@
         <!-- Zona 3: Perfil de Entrenador / Sesión -->
         <div class="order-2 lg:order-3 flex items-center gap-2.5 shrink-0">
             {% if request.user.is_authenticated %}
-                <span class="h-9 inline-flex items-center gap-1.5 px-3 bg-slate-800 text-emerald-400 border-2 border-slate-950 rounded-xl text-xs font-black shadow-[2px_2px_0px_#0f172a]" title="Sesión activa">
-                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                    <span class="hidden md:inline text-slate-300 font-bold">Entrenador:</span> {{ request.user.username }}
+                <span class="h-9 inline-flex items-center gap-2 px-3 bg-slate-800 border-2 border-slate-950 rounded-xl text-xs shadow-[2px_2px_0px_#0f172a]" title="Sesión activa">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+                    <span class="inline-flex items-center gap-1.5">
+                        <span class="hidden md:inline text-slate-300 font-bold tracking-wide">Entrenador:</span>
+                        <strong class="text-amber-300 font-black tracking-wide">{{ request.user.username }}</strong>
+                    </span>
                 </span>
 
                 <!-- Botón de Notificaciones con Dropdown -->

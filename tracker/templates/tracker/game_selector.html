@@ -49,24 +49,30 @@
             <!-- User Auth Widget -->
             <div class="flex items-center space-x-3">
                 {% if user.is_authenticated %}
-                <div class="hidden sm:flex items-center gap-2 bg-slate-800 border-2 border-slate-950 rounded-xl px-3 py-1 text-xs font-black shadow-[1.5px_1.5px_0px_#0f172a]">
-                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                    <span class="text-slate-200">Entrenador: <strong class="text-amber-300">{{ user.username }}</strong></span>
+                <div class="hidden sm:flex h-9 items-center gap-2 bg-slate-800 border-2 border-slate-950 rounded-xl px-3.5 text-xs shadow-[1.5px_1.5px_0px_#0f172a]" title="Sesión activa">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+                    <span class="inline-flex items-center gap-1.5">
+                        <span class="text-slate-300 font-bold tracking-wide">Entrenador:</span>
+                        <strong class="text-amber-300 font-black tracking-wide">{{ user.username }}</strong>
+                    </span>
                 </div>
                 <form method="post" action="{% url 'tracker:logout' %}" class="inline">
                     {% csrf_token %}
                     <button 
                         type="submit"
-                        class="bg-rose-600 hover:bg-rose-500 text-white border-2 border-slate-950 font-black text-xs uppercase px-3 py-1.5 rounded-xl shadow-[2px_2px_0px_#0f172a] active:translate-x-0.5 active:translate-y-0.5 transition-all cursor-pointer"
+                        class="h-9 bg-rose-600 hover:bg-rose-500 text-white border-2 border-slate-950 font-black text-xs uppercase px-3 rounded-xl shadow-[2px_2px_0px_#0f172a] active:translate-x-0.5 active:translate-y-0.5 transition-all cursor-pointer inline-flex items-center justify-center"
                         title="Cerrar sesión"
                     >
                         Salir
                     </button>
                 </form>
                 {% else %}
-                <div class="hidden sm:flex items-center gap-2 bg-slate-800 border-2 border-slate-950 rounded-xl px-3 py-1 text-xs font-black shadow-[1.5px_1.5px_0px_#0f172a]">
-                    <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-                    <span class="text-slate-300">Modo <strong class="text-amber-300">Invitado</strong></span>
+                <div class="hidden sm:flex h-9 items-center gap-2 bg-slate-800 border-2 border-slate-950 rounded-xl px-3.5 text-xs shadow-[1.5px_1.5px_0px_#0f172a]">
+                    <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
+                    <span class="inline-flex items-center gap-1.5">
+                        <span class="text-slate-300 font-bold tracking-wide">Modo</span>
+                        <strong class="text-amber-300 font-black tracking-wide">Invitado</strong>
+                    </span>
                 </div>
                 <a 
                     href="{% url 'tracker:login' %}" 
