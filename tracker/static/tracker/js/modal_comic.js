@@ -88,15 +88,22 @@ export function updateRotateButtonUI() {
     }
 }
 
+const GEN5_CROPPED_ANIM_RE = /\/(black|white|black-2|white-2)_animated(_shiny)?\//;
+let _modalSpriteRequestToken = 0;
+
+function isCroppedGen5AnimSrc(src) {
+    return GEN5_CROPPED_ANIM_RE.test(src || '');
+}
+
 /**
  * Ajusta el tamaño del sprite en el modal para los GIFs animados de Gen 5
- * (black_animated / white_animated), que vienen recortados al bounding box
- * en lugar de usar un lienzo fijo de 96x96.
+ * (black_animated / white_animated / black-2_animated / white-2_animated y sus variantes _shiny),
+ * que vienen recortados al bounding box en lugar de usar un lienzo fijo de 96x96.
  */
 function syncModalSpriteScale(modalImg) {
     if (!modalImg) return;
     const src = modalImg.currentSrc || modalImg.src || '';
-    const isCroppedGen5Anim = /\/(black|white|black-2|white-2)_animated\//.test(src);
+    const isCroppedGen5Anim = isCroppedGen5AnimSrc(src);
 
     if (!isCroppedGen5Anim || !modalImg.naturalWidth || !modalImg.naturalHeight) {
         modalImg.style.width = '';
@@ -200,8 +207,20 @@ export function updateModalSpriteDisplay() {
     }
 
     if (targetSrc) {
+        const requestToken = ++_modalSpriteRequestToken;
+        const needsPreScale = isCroppedGen5AnimSrc(targetSrc);
+        const currentAttrSrc = modalImg.getAttribute('src') || '';
+        const isSameAlreadyReady = (currentAttrSrc === targetSrc) && modalImg.complete && modalImg.naturalWidth > 0;
+
+        const revealModalSprite = () => {
+            if (requestToken !== _modalSpriteRequestToken) return;
+            syncModalSpriteScale(modalImg);
+            modalImg.style.opacity = '';
+        };
+
         modalImg.onerror = () => {
             modalImg.onerror = null;
+            if (requestToken !== _modalSpriteRequestToken) return;
             const isFemale = (activeModalGender === 'female');
             const femaleSprites = (isFemale && data.gender_info && data.gender_info.female_sprites) ? data.gender_info.female_sprites : null;
             let fallback;
@@ -222,16 +241,43 @@ export function updateModalSpriteDisplay() {
             } else {
                 fallback = (femaleSprites && (femaleSprites.retro_static || femaleSprites.retro)) || data.sprite_modern || data.sprite_retro;
             }
-            if (fallback && modalImg.src !== fallback) {
+            if (fallback && fallback === targetSrc) {
+                fallback = isModalBackView
+                    ? (state.isShinydexMode ? (data.sprite_retro_shiny_back || data.sprite_retro_shiny) : (data.sprite_retro_back || data.sprite_retro))
+                    : (state.isShinydexMode ? (data.sprite_retro_shiny || data.sprite_modern_shiny) : (data.sprite_retro || data.sprite_modern));
+            }
+            if (fallback && modalImg.getAttribute('src') !== fallback && modalImg.src !== fallback) {
+                if (!isCroppedGen5AnimSrc(fallback)) {
+                    modalImg.style.width = '';
+                    modalImg.style.height = '';
+                }
+                modalImg.onload = revealModalSprite;
                 modalImg.src = fallback;
+                if (modalImg.complete && modalImg.naturalWidth > 0) {
+                    revealModalSprite();
+                } else if (!isCroppedGen5AnimSrc(fallback)) {
+                    modalImg.style.opacity = '';
+                }
+            } else {
+                modalImg.style.width = '';
+                modalImg.style.height = '';
+                modalImg.style.opacity = '';
             }
         };
-        modalImg.style.width = '';
-        modalImg.style.height = '';
-        modalImg.onload = () => syncModalSpriteScale(modalImg);
-        modalImg.src = targetSrc;
-        if (modalImg.complete && modalImg.naturalWidth > 0) {
-            syncModalSpriteScale(modalImg);
+
+        if (isSameAlreadyReady) {
+            revealModalSprite();
+        } else {
+            // Ocultar temporalmente los GIFs recortados de Gen 5 hasta conocer naturalWidth/naturalHeight
+            // para evitar que se pinten estirados a 128x128 antes de ajustar la escala.
+            modalImg.style.width = '';
+            modalImg.style.height = '';
+            modalImg.style.opacity = needsPreScale ? '0' : '';
+            modalImg.onload = revealModalSprite;
+            modalImg.src = targetSrc;
+            if (modalImg.complete && modalImg.naturalWidth > 0) {
+                revealModalSprite();
+            }
         }
     }
 
@@ -2152,8 +2198,16 @@ export function closePokemonModal(syncUrl = true) {
         modal.style.display = 'none';
         registerModalClose(modal);
     }
+    ++_modalSpriteRequestToken;
     const modalImg = document.getElementById('modal-pokemon-img');
-    if (modalImg) modalImg.src = '';
+    if (modalImg) {
+        modalImg.onload = null;
+        modalImg.onerror = null;
+        modalImg.src = '';
+        modalImg.style.width = '';
+        modalImg.style.height = '';
+        modalImg.style.opacity = '';
+    }
     const detailsContainer = document.getElementById('modal-obtaining-details');
     if (detailsContainer) detailsContainer.innerHTML = '';
     if (modalCard) {

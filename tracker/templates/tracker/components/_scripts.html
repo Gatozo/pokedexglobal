@@ -120,10 +120,45 @@
                 if (weightEl) weightEl.textContent = data.weight ? ((data.weight / 10).toFixed(1) + ' kg') : '--';
                 if (imgEl) {
                     const isShiny = window.POKEDEX_CONFIG?.isShinydexActive;
-                    const src = isShiny ? (data.sprite_retro_shiny || data.sprite_modern_shiny) : (data.sprite_retro || data.sprite_modern);
+                    const isModern = window.POKEDEX_CONFIG?.isModernActive;
+                    const src = isModern
+                        ? (isShiny ? (data.sprite_modern_shiny || data.sprite_retro_shiny) : (data.sprite_modern || data.sprite_retro))
+                        : (isShiny ? (data.sprite_retro_shiny || data.sprite_modern_shiny) : (data.sprite_retro || data.sprite_modern));
                     if (src) {
+                        const isCroppedGen5Anim = /\/(black|white|black-2|white-2)_animated(_shiny)?\//.test(src);
+                        const applyEarlyScale = function() {
+                            if (isCroppedGen5Anim && imgEl.naturalWidth && imgEl.naturalHeight) {
+                                const maxBox = window.innerWidth >= 640 ? 128 : 112;
+                                const scale = maxBox / 96;
+                                let targetW = Math.round(imgEl.naturalWidth * scale);
+                                let targetH = Math.round(imgEl.naturalHeight * scale);
+                                if (targetW > maxBox || targetH > maxBox) {
+                                    const clamp = Math.min(maxBox / targetW, maxBox / targetH);
+                                    targetW = Math.round(targetW * clamp);
+                                    targetH = Math.round(targetH * clamp);
+                                }
+                                imgEl.style.width = targetW + 'px';
+                                imgEl.style.height = targetH + 'px';
+                            } else {
+                                imgEl.style.width = '';
+                                imgEl.style.height = '';
+                            }
+                            imgEl.style.opacity = '';
+                        };
+                        imgEl.style.width = '';
+                        imgEl.style.height = '';
+                        imgEl.style.opacity = isCroppedGen5Anim ? '0' : '';
+                        imgEl.onload = applyEarlyScale;
+                        imgEl.onerror = function() { imgEl.style.opacity = ''; };
                         imgEl.src = src;
-                        imgEl.classList.add('pixel-art');
+                        if (imgEl.complete && imgEl.naturalWidth > 0) {
+                            applyEarlyScale();
+                        }
+                        if (!isModern || src.indexOf('/home/') === -1) {
+                            imgEl.classList.add('pixel-art');
+                        } else {
+                            imgEl.classList.remove('pixel-art');
+                        }
                     }
                 }
             } else if (card) {
@@ -165,7 +200,14 @@
                 cardPanel.classList.add('scale-95');
             }
             const modalImg = document.getElementById('modal-pokemon-img');
-            if (modalImg) modalImg.src = '';
+            if (modalImg) {
+                modalImg.onload = null;
+                modalImg.onerror = null;
+                modalImg.src = '';
+                modalImg.style.width = '';
+                modalImg.style.height = '';
+                modalImg.style.opacity = '';
+            }
             const detailsContainer = document.getElementById('modal-obtaining-details');
             if (detailsContainer) detailsContainer.innerHTML = '';
             earlyReleaseScroll();
