@@ -1186,11 +1186,12 @@ def profile_view(request):
     user = request.user
     profile = get_user_profile(user)
 
-    username_form = UpdateUsernameForm(user=user, initial={"username": user.username})
-    email_form = UpdateEmailForm(user=user, initial={"email": user.email})
+    username_form = UpdateUsernameForm(user=user)
+    email_form = UpdateEmailForm(user=user)
     password_form = TrainerPasswordChangeForm(user=user)
     tfa_activation_form = TwoFactorActivationForm(user=user)
     tfa_manage_form = TwoFactorManageForm(user=user)
+    error_section = None
 
     if request.method == "POST":
         action = request.POST.get("action", "")
@@ -1207,6 +1208,7 @@ def profile_view(request):
                     extra_tags="portal",
                 )
                 return redirect(f"{reverse('tracker:profile')}#cuenta-nombre")
+            error_section = "cuenta-nombre"
 
         elif action == "update_email":
             email_form = UpdateEmailForm(request.POST, user=user)
@@ -1223,6 +1225,7 @@ def profile_view(request):
                     extra_tags="portal",
                 )
                 return redirect(f"{reverse('tracker:profile')}#cuenta-correo")
+            error_section = "cuenta-correo"
 
         elif action == "update_password":
             password_form = TrainerPasswordChangeForm(request.POST, user=user)
@@ -1236,6 +1239,7 @@ def profile_view(request):
                     extra_tags="portal",
                 )
                 return redirect(f"{reverse('tracker:profile')}#seguridad-password")
+            error_section = "seguridad-password"
 
         elif action == "start_2fa":
             if not profile.two_factor_enabled:
@@ -1345,6 +1349,9 @@ def profile_view(request):
                         record_failed_2fa(request, user.pk)
                         tfa_manage_form.add_error("code", "Código 2FA o de respaldo inválido.")
 
+        if action in ("confirm_2fa", "regenerate_backup_codes", "disable_2fa"):
+            error_section = "seguridad-2fa"
+
     setup_secret = request.session.get("setup_2fa_secret") if not profile.two_factor_enabled else None
     totp_qr_data_uri = ""
     totp_uri = ""
@@ -1368,6 +1375,7 @@ def profile_view(request):
         "generated_backup_codes": generated_backup_codes,
         "remaining_backup_codes_count": len(profile.backup_codes or []),
         "last_game_slug": last_game_slug,
+        "error_section": error_section,
     }
     return render(request, "tracker/profile.html", context)
 

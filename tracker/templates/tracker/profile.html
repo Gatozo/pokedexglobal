@@ -1,6 +1,6 @@
 {% load static %}
 <!DOCTYPE html>
-<html lang="es" class="h-full">
+<html lang="es" class="h-full scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -28,7 +28,7 @@
 
     <!-- Top Navigation Header -->
     <header class="border-b-4 border-slate-950 bg-slate-900 sticky top-0 z-40 shadow-md">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center space-x-3">
                 <a href="{% url 'tracker:game_selector' %}" class="flex items-center space-x-3 group" title="Volver al Selector de Juegos">
                     <div class="w-10 h-10 rounded-full bg-red-600 border-2 border-slate-950 shadow-[2px_2px_0px_#0f172a] flex items-center justify-center group-hover:scale-105 transition-transform">
@@ -78,7 +78,7 @@
     </header>
 
     <!-- Main Container -->
-    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
 
         <!-- Cabecera de Perfil -->
         <section class="bg-slate-900 border-4 border-slate-950 rounded-2xl shadow-[6px_6px_0px_0px_#0f172a] overflow-hidden comic-header-neutral p-5 sm:p-7">
@@ -90,7 +90,7 @@
                     <div class="min-w-0">
                         <div class="flex flex-wrap items-center gap-2">
                             <span class="px-2 py-0.5 rounded-md bg-amber-400 text-slate-950 border border-slate-950 text-[10px] font-black uppercase tracking-wider">
-                                Perfil de Cuenta
+                                Perfil de Entrenador
                             </span>
                             {% if profile.two_factor_enabled %}
                             <span class="px-2 py-0.5 rounded-md bg-emerald-500 text-white border border-slate-950 text-[10px] font-black uppercase tracking-wider">
@@ -113,23 +113,124 @@
             </div>
         </section>
 
-        <!-- Mensajes del Sistema -->
-        {% if messages %}
-        <div class="space-y-2.5">
-            {% for message in messages %}
-            <div class="border-3 border-slate-950 rounded-2xl p-3.5 text-xs sm:text-sm font-bold flex items-start gap-2.5 shadow-[4px_4px_0px_#0f172a] {% if 'success' in message.tags %}bg-emerald-100 text-emerald-950{% elif 'error' in message.tags %}bg-rose-100 text-rose-950{% else %}bg-sky-100 text-sky-950{% endif %}">
-                <img src="/media/items/{% if 'success' in message.tags %}poke-ball.png{% elif 'error' in message.tags %}potion.png{% else %}town-map.png{% endif %}" alt="" class="w-5 h-5 object-contain pixel-art shrink-0 mt-0.5">
-                <span class="flex-1 leading-relaxed">{{ message }}</span>
+        <!-- Banda Centrada de Apartados del Perfil (Botones Cuadrados) -->
+        <nav aria-label="Apartados del perfil" class="bg-[#fffef5] border-4 border-slate-950 rounded-2xl shadow-[5px_5px_0px_0px_#0f172a] p-4 sm:p-5">
+            <div class="grid grid-cols-2 sm:flex sm:flex-wrap sm:justify-center gap-3 sm:gap-4">
+                <!-- 1. Cuenta (Activo) -->
+                <button
+                    type="button"
+                    id="profile-nav-account"
+                    aria-current="page"
+                    class="relative w-full sm:w-32 h-28 sm:h-32 rounded-2xl border-3 border-slate-950 bg-amber-400 text-slate-950 shadow-[4px_4px_0px_#0f172a] flex flex-col items-center justify-center gap-2 p-2.5 cursor-pointer transition-transform active:translate-x-0.5 active:translate-y-0.5"
+                >
+                    <span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded bg-slate-950 text-amber-300 text-[8px] font-black uppercase tracking-wider">
+                        Activo
+                    </span>
+                    <div class="w-10 h-10 rounded-xl bg-white border-2 border-slate-950 flex items-center justify-center shadow-[1.5px_1.5px_0px_#0f172a]">
+                        <svg class="w-5 h-5 text-slate-950" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+                        </svg>
+                    </div>
+                    <span class="text-xs font-black uppercase tracking-wider leading-tight">Cuenta</span>
+                </button>
+
+                <!-- 2. Preferencias (Deshabilitado por ahora) -->
+                <button
+                    type="button"
+                    id="profile-nav-preferences"
+                    disabled
+                    aria-disabled="true"
+                    title="Sonido, modo oscuro y ajustes visuales (Próximamente)"
+                    class="relative w-full sm:w-32 h-28 sm:h-32 rounded-2xl border-2 border-dashed border-slate-400 bg-slate-100 text-slate-500 flex flex-col items-center justify-center gap-2 p-2.5 opacity-80 cursor-not-allowed select-none"
+                >
+                    <span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded bg-slate-200 border border-slate-400 text-slate-600 text-[8px] font-black uppercase tracking-wider">
+                        Pronto
+                    </span>
+                    <div class="w-10 h-10 rounded-xl bg-white/80 border-2 border-slate-300 flex items-center justify-center">
+                        <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75" />
+                        </svg>
+                    </div>
+                    <span class="text-xs font-black uppercase tracking-wider leading-tight">Preferencias</span>
+                </button>
+
+                <!-- 3. Pokédex (Deshabilitado por ahora) -->
+                <button
+                    type="button"
+                    id="profile-nav-pokedex"
+                    disabled
+                    aria-disabled="true"
+                    title="Ocultar juegos específicos y gestión de filtros (Próximamente)"
+                    class="relative w-full sm:w-32 h-28 sm:h-32 rounded-2xl border-2 border-dashed border-slate-400 bg-slate-100 text-slate-500 flex flex-col items-center justify-center gap-2 p-2.5 opacity-80 cursor-not-allowed select-none"
+                >
+                    <span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded bg-slate-200 border border-slate-400 text-slate-600 text-[8px] font-black uppercase tracking-wider">
+                        Pronto
+                    </span>
+                    <div class="w-10 h-10 rounded-xl bg-white/80 border-2 border-slate-300 flex items-center justify-center">
+                        <svg class="w-5 h-5 text-slate-400" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2a10 10 0 0 0-10 10c0 5.18 3.95 9.45 9 9.95V14.83a3.5 3.5 0 0 1-2.5-3.33 3.5 3.5 0 0 1 2.5-3.33V2.05C11.34 2.02 11.67 2 12 2m1 0c.33 0 .66.02 1 .05v6.12a3.5 3.5 0 0 1 2.5 3.33 3.5 3.5 0 0 1-2.5 3.33v7.12c5.05-.5 9-4.77 9-9.95A10 10 0 0 0 13 2m-1 8a2 2 0 0 0-2 2 2 2 0 0 0 2 2 2 2 0 0 0 2-2 2 2 0 0 0-2-2z"/>
+                        </svg>
+                    </div>
+                    <span class="text-xs font-black uppercase tracking-wider leading-tight">Pokédex</span>
+                </button>
+
+                <!-- 4. Eliminar Cuenta (Último a la derecha, deshabilitado por ahora) -->
+                <button
+                    type="button"
+                    id="profile-nav-delete-account"
+                    disabled
+                    aria-disabled="true"
+                    title="Eliminación permanente de cuenta (Próximamente)"
+                    class="relative w-full sm:w-32 h-28 sm:h-32 rounded-2xl border-2 border-dashed border-rose-300 bg-rose-50/70 text-rose-400 flex flex-col items-center justify-center gap-2 p-2.5 opacity-85 cursor-not-allowed select-none"
+                >
+                    <span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded bg-rose-100 border border-rose-300 text-rose-500 text-[8px] font-black uppercase tracking-wider">
+                        Pronto
+                    </span>
+                    <div class="w-10 h-10 rounded-xl bg-white/80 border-2 border-rose-200 flex items-center justify-center">
+                        <svg class="w-5 h-5 text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
+                        </svg>
+                    </div>
+                    <span class="text-[11px] font-black uppercase tracking-wider leading-tight text-center">Eliminar Cuenta</span>
+                </button>
             </div>
+        </nav>
+
+        <!-- Mensajes del Sistema (Excluye avisos de la bandeja de notificaciones de la Pokédex) -->
+        {% if messages %}
+        <div class="max-w-2xl mx-auto space-y-2.5">
+            {% for message in messages %}
+                {% if 'notification' not in message.tags %}
+                <div class="border-3 border-slate-950 rounded-2xl p-3.5 text-xs sm:text-sm font-bold flex items-start gap-2.5 shadow-[4px_4px_0px_#0f172a] {% if 'success' in message.tags %}bg-emerald-100 text-emerald-950{% elif 'error' in message.tags %}bg-rose-100 text-rose-950{% else %}bg-sky-100 text-sky-950{% endif %}">
+                    <img src="/media/items/{% if 'success' in message.tags %}poke-ball.png{% elif 'error' in message.tags %}potion.png{% else %}town-map.png{% endif %}" alt="" class="w-5 h-5 object-contain pixel-art shrink-0 mt-0.5">
+                    <span class="flex-1 leading-relaxed">{{ message }}</span>
+                </div>
+                {% endif %}
             {% endfor %}
         </div>
         {% endif %}
 
-        <!-- Grid de Opciones de Cuenta y Seguridad -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+        <!-- Apartado Activo: Cuenta (Columna Vertical Centrada) -->
+        <div class="max-w-2xl mx-auto space-y-6">
+
+            <!-- Anclas rápidas dentro de Cuenta -->
+            <div class="flex flex-wrap items-center justify-center gap-2">
+                <a href="#cuenta-nombre" class="px-3 py-1.5 rounded-xl bg-white hover:bg-amber-100 border-2 border-slate-950 text-[11px] font-black uppercase tracking-wider text-slate-900 shadow-[2px_2px_0px_#0f172a] transition-colors">
+                    Nombre
+                </a>
+                <a href="#cuenta-correo" class="px-3 py-1.5 rounded-xl bg-white hover:bg-sky-100 border-2 border-slate-950 text-[11px] font-black uppercase tracking-wider text-slate-900 shadow-[2px_2px_0px_#0f172a] transition-colors">
+                    Correo
+                </a>
+                <a href="#seguridad-password" class="px-3 py-1.5 rounded-xl bg-white hover:bg-rose-100 border-2 border-slate-950 text-[11px] font-black uppercase tracking-wider text-slate-900 shadow-[2px_2px_0px_#0f172a] transition-colors">
+                    Contraseña
+                </a>
+                <a href="#seguridad-2fa" class="px-3 py-1.5 rounded-xl bg-white hover:bg-emerald-100 border-2 border-slate-950 text-[11px] font-black uppercase tracking-wider text-slate-900 shadow-[2px_2px_0px_#0f172a] transition-colors">
+                    Doble Factor (2FA)
+                </a>
+            </div>
 
             <!-- 1. Cambiar Nombre de Entrenador -->
-            <section id="cuenta-nombre" class="bg-[#fffef5] border-4 border-slate-950 rounded-2xl shadow-[6px_6px_0px_0px_#0f172a] overflow-hidden">
+            <section id="cuenta-nombre" class="scroll-mt-24 bg-[#fffef5] border-4 border-slate-950 rounded-2xl shadow-[6px_6px_0px_0px_#0f172a] overflow-hidden">
                 <div class="bg-amber-400 border-b-4 border-slate-950 px-5 py-3.5 flex items-center justify-between gap-2">
                     <div>
                         <h3 class="text-base font-black uppercase tracking-wide text-slate-950">Nombre de Entrenador</h3>
@@ -181,7 +282,7 @@
             </section>
 
             <!-- 2. Cambiar Correo Electrónico -->
-            <section id="cuenta-correo" class="bg-[#fffef5] border-4 border-slate-950 rounded-2xl shadow-[6px_6px_0px_0px_#0f172a] overflow-hidden">
+            <section id="cuenta-correo" class="scroll-mt-24 bg-[#fffef5] border-4 border-slate-950 rounded-2xl shadow-[6px_6px_0px_0px_#0f172a] overflow-hidden">
                 <div class="bg-sky-500 border-b-4 border-slate-950 px-5 py-3.5 flex items-center justify-between gap-2 text-white">
                     <div>
                         <h3 class="text-base font-black uppercase tracking-wide [text-shadow:1px_1px_0px_#0f172a]">Correo Electrónico</h3>
@@ -258,7 +359,7 @@
             </section>
 
             <!-- 3. Cambiar Contraseña -->
-            <section id="seguridad-password" class="bg-[#fffef5] border-4 border-slate-950 rounded-2xl shadow-[6px_6px_0px_0px_#0f172a] overflow-hidden">
+            <section id="seguridad-password" class="scroll-mt-24 bg-[#fffef5] border-4 border-slate-950 rounded-2xl shadow-[6px_6px_0px_0px_#0f172a] overflow-hidden">
                 <div class="bg-red-600 border-b-4 border-slate-950 px-5 py-3.5 flex items-center justify-between gap-2 text-white">
                     <div>
                         <h3 class="text-base font-black uppercase tracking-wide [text-shadow:1px_1px_0px_#0f172a]">Cambiar Contraseña</h3>
@@ -347,7 +448,7 @@
             </section>
 
             <!-- 4. Seguridad de Doble Factor (2FA TOTP) -->
-            <section id="seguridad-2fa" class="bg-[#fffef5] border-4 border-slate-950 rounded-2xl shadow-[6px_6px_0px_0px_#0f172a] overflow-hidden">
+            <section id="seguridad-2fa" class="scroll-mt-24 bg-[#fffef5] border-4 border-slate-950 rounded-2xl shadow-[6px_6px_0px_0px_#0f172a] overflow-hidden">
                 <div class="bg-emerald-600 border-b-4 border-slate-950 px-5 py-3.5 flex items-center justify-between gap-2 text-white">
                     <div>
                         <h3 class="text-base font-black uppercase tracking-wide [text-shadow:1px_1px_0px_#0f172a]">Doble Factor (2FA TOTP)</h3>
@@ -527,6 +628,19 @@
     </footer>
 
     <script>
+        // 0. Auto-scroll al apartado con error tras un POST inválido
+        (function() {
+            const errorSection = "{{ error_section|default:''|escapejs }}";
+            if (errorSection) {
+                const target = document.getElementById(errorSection);
+                if (target) {
+                    requestAnimationFrame(() => {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    });
+                }
+            }
+        })();
+
         // 1. Comprobador en vivo de disponibilidad de nombre de entrenador
         (function() {
             const input = document.getElementById('id_profile_username');

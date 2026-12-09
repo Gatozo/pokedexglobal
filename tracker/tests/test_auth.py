@@ -700,5 +700,38 @@ class ProfileAndTwoFactorTests(TestCase):
         self.assertIn("Demasiados intentos fallidos de verificación 2FA", locked_res.content.decode("utf-8"))
         cache.clear()
 
+    def test_profile_square_nav_and_notification_filtering(self):
+        # Iniciar sesión vía POST genera mensaje con tag 'notification welcome'
+        self.client.post(reverse("tracker:home"), {
+            "action": "login",
+            "identifier": "Gatoz",
+            "password": "TrainerPassword123!",
+        })
+        res = self.client.get(reverse("tracker:profile"))
+        self.assertEqual(res.status_code, 200)
+        html = res.content.decode("utf-8")
+
+        # Banda centrada con los 4 botones cuadrados
+        self.assertIn('id="profile-nav-account"', html)
+        self.assertIn('id="profile-nav-preferences"', html)
+        self.assertIn('id="profile-nav-pokedex"', html)
+        self.assertIn('id="profile-nav-delete-account"', html)
+
+        # El mensaje de campanita ('notification') no debe renderizarse en el perfil
+        self.assertNotIn("¡Bienvenido, Entrenador Gatoz!", html)
+
+        # Campos de nuevo nombre y nuevo correo deben iniciar vacíos (sin initial)
+        self.assertNotIn('value="Gatoz"', html)
+        self.assertNotIn('value="gatoz@example.com"', html)
+
+        # Un fallo en formulario define error_section para auto-scroll
+        bad_res = self.client.post(reverse("tracker:profile"), {
+            "action": "update_username",
+            "username": "brockpewter",
+            "current_password": "TrainerPassword123!",
+        })
+        self.assertEqual(bad_res.status_code, 200)
+        self.assertEqual(bad_res.context["error_section"], "cuenta-nombre")
+
 
 
