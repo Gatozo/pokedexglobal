@@ -388,7 +388,7 @@ class TwoFactorManageForm(_CurrentPasswordCheckMixin, forms.Form):
         label="Código TOTP o de Respaldo",
         max_length=16,
         widget=forms.TextInput(attrs={
-            "placeholder": "123456 o ABCD-EFGH",
+            "placeholder": "123456",
             "autocomplete": "one-time-code",
             "class": COMIC_INPUT_CLASS + " font-mono uppercase tracking-wider text-center",
         }),
@@ -417,7 +417,7 @@ class TwoFactorLoginVerifyForm(forms.Form):
         max_length=16,
         widget=forms.TextInput(attrs={
             "id": "id_login_2fa_code",
-            "placeholder": "123456 o ABCD-EFGH",
+            "placeholder": "123456",
             "autocomplete": "one-time-code",
             "autofocus": "autofocus",
             "class": COMIC_INPUT_CLASS + " font-mono uppercase tracking-[0.2em] text-center text-base",

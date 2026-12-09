@@ -820,7 +820,7 @@ def auth_portal_view(request):
                 _clear_pending_2fa_session(request.session)
                 messages.error(
                     request,
-                    "La verificación de doble factor expiró. Por favor vuelve a ingresar tus credenciales.",
+                    "La sesión temporal de verificación 2FA expiró (límite de 5 minutos desde que ingresaste tu contraseña). Por seguridad, vuelve a iniciar sesión.",
                     extra_tags="portal",
                 )
                 return redirect("tracker:login")
@@ -860,7 +860,7 @@ def auth_portal_view(request):
                     record_failed_2fa(request, pending_user.pk)
                     tfa_form.add_error(
                         "code",
-                        "Código inválido o expirado. Verifica tu app autenticadora o ingresa un código de respaldo.",
+                        "Código inválido o expirado (en tu app cambia cada 30 s). Verifica tu código actual o usa un código de respaldo.",
                     )
         elif action == "login":
             active_tab = "login"
@@ -906,7 +906,7 @@ def auth_portal_view(request):
             _clear_pending_2fa_session(request.session)
             messages.error(
                 request,
-                "La sesión de verificación 2FA ha expirado. Inicia sesión nuevamente.",
+                "La sesión temporal de verificación 2FA expiró (límite de 5 minutos). Inicia sesión nuevamente.",
                 extra_tags="portal",
             )
             return redirect("tracker:login")

@@ -149,8 +149,8 @@
                         <h2 class="text-sm font-black text-slate-950 truncate">Entrenador: {{ pending_2fa_username }}</h2>
                     </div>
                 </div>
-                <p class="text-xs font-bold text-slate-700 mt-2.5 leading-relaxed">
-                    Ingresa el código de 6 dígitos de tu aplicación autenticadora o uno de tus códigos de respaldo de un solo uso.
+                <p class="text-xs font-bold text-slate-700 mt-2.5 leading-relaxed text-pretty">
+                    Ingresa el código de 6 dígitos de tu app autenticadora. Por seguridad, este paso expira en 5 minutos.
                 </p>
             </div>
 
@@ -171,6 +171,9 @@
                         {{ tfa_form.code.label }}
                     </label>
                     {{ tfa_form.code }}
+                    <p class="text-[11px] font-bold text-slate-500 mt-1.5 text-center">
+                        ¿Sin tu app? Usa un código de respaldo (<span class="font-mono">XXXX-XXXX</span>).
+                    </p>
                     {% if tfa_form.code.errors %}
                     <p class="text-xs text-rose-600 font-black mt-1">{{ tfa_form.code.errors.0 }}</p>
                     {% endif %}

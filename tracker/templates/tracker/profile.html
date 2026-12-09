@@ -489,6 +489,9 @@
                                     {{ tfa_manage_form.code.label }}
                                 </label>
                                 {{ tfa_manage_form.code }}
+                                <p class="text-[11px] font-bold text-slate-500 mt-1 text-center">
+                                    ¿Sin tu app? Usa un código de respaldo (<span class="font-mono">XXXX-XXXX</span>).
+                                </p>
                                 {% if tfa_manage_form.code.errors %}
                                 <p class="text-xs text-rose-600 font-black mt-1">{{ tfa_manage_form.code.errors.0 }}</p>
                                 {% endif %}
