@@ -11,15 +11,38 @@ from django.utils import timezone
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.db import transaction
 from django.core.cache import cache
-from django.contrib.auth import login, logout
+from django.contrib.auth import login, logout, update_session_auth_hash, get_user_model
+from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.urls import reverse
-from .models import Game, Pokedex, UserPokemonCatch
-from .forms import HybridLoginForm, UserRegisterForm
+from .models import Game, Pokedex, UserPokemonCatch, get_user_profile
+from .forms import (
+    HybridLoginForm,
+    UserRegisterForm,
+    UpdateUsernameForm,
+    UpdateEmailForm,
+    TrainerPasswordChangeForm,
+    TwoFactorActivationForm,
+    TwoFactorManageForm,
+    TwoFactorLoginVerifyForm,
+)
 from .catalog_service import get_compiled_catalog, get_catalog_entry_by_id
 from .exclusives import get_version_exclusives_context, get_version_transfers_context
 from .game_hub_data import MAIN_SERIES_GAMES, MAIN_SERIES_ORDER_MAP, GENERATIONS_METADATA, AVAILABLE_CONSOLES
-from .security import check_username_rate_limit
+from .security import (
+    check_username_rate_limit,
+    is_2fa_locked_out,
+    record_failed_2fa,
+    reset_2fa_attempts,
+    generate_totp_secret,
+    get_totp_provisioning_uri,
+    generate_totp_qr_svg_data_uri,
+    verify_totp_code,
+    encrypt_totp_secret,
+    decrypt_totp_secret,
+    generate_backup_codes,
+    consume_backup_code,
+)
 
 
 
@@ -708,50 +731,154 @@ def merge_session_catches_to_user(session_key, user):
     return transferred_count
 
 
+def _sanitize_next_url(request, raw_url):
+    """Valida que una URL de redirección interna sea segura contra open redirect."""
+    if not raw_url:
+        return None
+    next_url = str(raw_url).strip()
+    if "\\" not in next_url and not next_url.startswith("//"):
+        allowed_hosts = {request.get_host()}
+        if url_has_allowed_host_and_scheme(url=next_url, allowed_hosts=allowed_hosts, require_https=request.is_secure()):
+            if not next_url.startswith("/login") and next_url != "/":
+                return next_url
+    return None
+
+
 def get_target_pokedex_url(request):
     """
     Determina la URL de destino adecuada tras autenticación o acceso de invitado:
     1. Si hay un parámetro 'next' seguro (que no sea login o portal), lo usa.
     2. Por defecto, redirige al selector de juegos central (/games/).
     """
-    next_url = request.GET.get("next") or request.POST.get("next")
+    next_url = _sanitize_next_url(request, request.GET.get("next") or request.POST.get("next"))
     if next_url:
-        next_url = next_url.strip()
-        # Rechazar URLs con barras invertidas o que inicien con doble barra para evitar redirección abierta
-        if "\\" not in next_url and not next_url.startswith("//"):
-            allowed_hosts = {request.get_host()}
-            if url_has_allowed_host_and_scheme(url=next_url, allowed_hosts=allowed_hosts, require_https=request.is_secure()):
-                if not next_url.startswith("/login") and next_url != "/":
-                    return next_url
+        return next_url
 
     return reverse("tracker:game_selector")
+
+
+PENDING_2FA_SESSION_KEYS = (
+    "pending_2fa_user_id",
+    "pending_2fa_backend",
+    "pending_2fa_expires_at",
+    "pending_2fa_prev_session_key",
+    "pending_2fa_next",
+)
+
+
+def _clear_pending_2fa_session(session):
+    for key in PENDING_2FA_SESSION_KEYS:
+        session.pop(key, None)
+
+
+def _complete_user_login(request, user, prev_session_key, backend=None):
+    """Ejecuta el inicio de sesión definitivo, fusiona capturas de invitado y emite aviso de bienvenida."""
+    if backend:
+        login(request, user, backend=backend)
+    else:
+        login(request, user)
+    migrated = merge_session_catches_to_user(prev_session_key, user)
+    if migrated > 0:
+        messages.success(
+            request,
+            f"¡Bienvenido de vuelta, {user.username}! Se transfirieron {migrated} capturas realizadas en esta sesión a tu cuenta.",
+            extra_tags="notification catch_transfer",
+        )
+    else:
+        messages.success(
+            request,
+            f"¡Bienvenido, Entrenador {user.username}!",
+            extra_tags="notification welcome",
+        )
 
 
 def auth_portal_view(request):
     """
     Portal de bienvenida, login y registro inicial en '/'.
-    Permite iniciar sesión con usuario o correo, registrarse o continuar como invitado.
+    Permite iniciar sesión con usuario o correo (con soporte 2FA TOTP), registrarse o continuar como invitado.
     """
     target_url = get_target_pokedex_url(request)
     active_tab = request.GET.get("tab", "login")
+    User = get_user_model()
 
     login_form = HybridLoginForm(request=request)
     register_form = UserRegisterForm()
+    tfa_form = TwoFactorLoginVerifyForm()
+    pending_2fa = False
+    pending_2fa_username = None
 
     if request.method == "POST":
         action = request.POST.get("action", "login")
         prev_session_key = request.session.session_key
-        if action == "login":
+        if action == "cancel_2fa":
+            _clear_pending_2fa_session(request.session)
+            return redirect("tracker:login")
+        elif action == "verify_2fa":
+            pending_user_id = request.session.get("pending_2fa_user_id")
+            expires_at = request.session.get("pending_2fa_expires_at")
+            if not pending_user_id or timezone.now().timestamp() > float(expires_at or 0):
+                _clear_pending_2fa_session(request.session)
+                messages.error(
+                    request,
+                    "La verificación de doble factor expiró. Por favor vuelve a ingresar tus credenciales.",
+                    extra_tags="portal",
+                )
+                return redirect("tracker:login")
+
+            pending_user = User.objects.filter(pk=pending_user_id, is_active=True).first()
+            if not pending_user:
+                _clear_pending_2fa_session(request.session)
+                return redirect("tracker:login")
+
+            pending_2fa = True
+            pending_2fa_username = pending_user.username
+            pending_profile = get_user_profile(pending_user)
+            tfa_form = TwoFactorLoginVerifyForm(request.POST)
+
+            if is_2fa_locked_out(request, pending_user.pk):
+                tfa_form.add_error(
+                    None,
+                    "Demasiados intentos fallidos de verificación 2FA. Por seguridad, espera 10 minutos antes de volver a intentarlo.",
+                )
+            elif tfa_form.is_valid():
+                code = tfa_form.cleaned_data["code"]
+                secret = ""
+                try:
+                    secret = decrypt_totp_secret(pending_profile.totp_secret)
+                except ValueError:
+                    secret = ""
+
+                if verify_totp_code(secret, code) or consume_backup_code(pending_profile, code):
+                    reset_2fa_attempts(request, pending_user.pk)
+                    backend = request.session.get("pending_2fa_backend", "tracker.backends.EmailOrUsernameModelBackend")
+                    saved_prev_key = request.session.get("pending_2fa_prev_session_key")
+                    saved_next = _sanitize_next_url(request, request.session.get("pending_2fa_next")) or reverse("tracker:game_selector")
+                    _clear_pending_2fa_session(request.session)
+                    _complete_user_login(request, pending_user, saved_prev_key, backend=backend)
+                    return redirect(saved_next)
+                else:
+                    record_failed_2fa(request, pending_user.pk)
+                    tfa_form.add_error(
+                        "code",
+                        "Código inválido o expirado. Verifica tu app autenticadora o ingresa un código de respaldo.",
+                    )
+        elif action == "login":
             active_tab = "login"
             login_form = HybridLoginForm(request.POST, request=request)
             if login_form.is_valid():
                 user = login_form.get_user()
-                login(request, user)
-                migrated = merge_session_catches_to_user(prev_session_key, user)
-                if migrated > 0:
-                    messages.success(request, f"¡Bienvenido de vuelta, {user.username}! Se transfirieron {migrated} capturas realizadas en esta sesión a tu cuenta.", extra_tags="notification catch_transfer")
-                else:
-                    messages.success(request, f"¡Bienvenido, Entrenador {user.username}!", extra_tags="notification welcome")
+                profile = get_user_profile(user)
+                if profile.two_factor_enabled and profile.totp_secret:
+                    request.session["pending_2fa_user_id"] = user.pk
+                    request.session["pending_2fa_backend"] = getattr(
+                        user, "backend", "tracker.backends.EmailOrUsernameModelBackend"
+                    )
+                    request.session["pending_2fa_expires_at"] = timezone.now().timestamp() + 300
+                    request.session["pending_2fa_prev_session_key"] = prev_session_key
+                    request.session["pending_2fa_next"] = target_url
+                    return redirect(f"{reverse('tracker:login')}?step=2fa")
+
+                _complete_user_login(request, user, prev_session_key)
                 return redirect(target_url)
         elif action == "register":
             active_tab = "register"
@@ -765,11 +892,32 @@ def auth_portal_view(request):
                 else:
                     messages.success(request, f"¡Bienvenido a Pokédex Global, Entrenador {user.username}! Tu progreso se guardará de forma personal e independiente.", extra_tags="notification welcome")
                 return redirect(target_url)
+    elif request.GET.get("step") == "2fa":
+        pending_user_id = request.session.get("pending_2fa_user_id")
+        expires_at = request.session.get("pending_2fa_expires_at")
+        if pending_user_id and timezone.now().timestamp() <= float(expires_at or 0):
+            pending_user = User.objects.filter(pk=pending_user_id, is_active=True).first()
+            if pending_user:
+                pending_2fa = True
+                pending_2fa_username = pending_user.username
+            else:
+                _clear_pending_2fa_session(request.session)
+        else:
+            _clear_pending_2fa_session(request.session)
+            messages.error(
+                request,
+                "La sesión de verificación 2FA ha expirado. Inicia sesión nuevamente.",
+                extra_tags="portal",
+            )
+            return redirect("tracker:login")
 
     last_game_slug = request.session.get("last_game_slug", "red")
     context = {
         "login_form": login_form,
         "register_form": register_form,
+        "tfa_form": tfa_form,
+        "pending_2fa": pending_2fa,
+        "pending_2fa_username": pending_2fa_username,
         "active_tab": active_tab,
         "target_url": target_url,
         "last_game_slug": last_game_slug,
@@ -983,7 +1131,25 @@ def check_username(request):
             "message": "Solo se permiten letras, números y guiones bajos (_)."
         })
 
-    exists = User.objects.filter(username__iexact=raw_username).exists()
+    qs = User.objects.filter(username__iexact=raw_username)
+    if request.user.is_authenticated:
+        if raw_username == request.user.username:
+            return JsonResponse({
+                "available": False,
+                "valid_format": True,
+                "is_current": True,
+                "message": "Este es tu nombre de entrenador actual."
+            })
+        if raw_username.lower() == request.user.username.lower():
+            return JsonResponse({
+                "available": True,
+                "valid_format": True,
+                "is_current": True,
+                "message": "Disponible (actualización de mayúsculas/minúsculas de tu nombre)."
+            })
+        qs = qs.exclude(pk=request.user.pk)
+
+    exists = qs.exists()
     if exists:
         return JsonResponse({
             "available": False,
@@ -996,6 +1162,214 @@ def check_username(request):
         "valid_format": True,
         "message": "¡Nombre de entrenador disponible!"
     })
+
+
+def _verify_active_2fa_code(profile, raw_code: str) -> bool:
+    """Verifica un código TOTP de 6 dígitos o consume un código de respaldo del usuario."""
+    secret = ""
+    try:
+        secret = decrypt_totp_secret(profile.totp_secret)
+    except ValueError:
+        secret = ""
+    return verify_totp_code(secret, raw_code) or consume_backup_code(profile, raw_code)
+
+
+@login_required
+def profile_view(request):
+    """
+    Página de Perfil de Entrenador (/profile/) enfocada en la gestión de cuenta y seguridad:
+    - Cambio de nombre de entrenador (con validación de disponibilidad).
+    - Cambio de correo electrónico (modo directo validando contraseña; apartado de verificación por dominio bloqueado).
+    - Cambio de contraseña manteniendo la sesión activa.
+    - Seguridad de doble factor (2FA) mediante app autenticadora TOTP y códigos de respaldo.
+    """
+    user = request.user
+    profile = get_user_profile(user)
+
+    username_form = UpdateUsernameForm(user=user, initial={"username": user.username})
+    email_form = UpdateEmailForm(user=user, initial={"email": user.email})
+    password_form = TrainerPasswordChangeForm(user=user)
+    tfa_activation_form = TwoFactorActivationForm(user=user)
+    tfa_manage_form = TwoFactorManageForm(user=user)
+
+    if request.method == "POST":
+        action = request.POST.get("action", "")
+
+        if action == "update_username":
+            username_form = UpdateUsernameForm(request.POST, user=user)
+            if username_form.is_valid():
+                new_username = username_form.cleaned_data["username"]
+                user.username = new_username
+                user.save(update_fields=["username"])
+                messages.success(
+                    request,
+                    f"Tu nombre de entrenador se actualizó a '{new_username}'.",
+                    extra_tags="portal",
+                )
+                return redirect(f"{reverse('tracker:profile')}#cuenta-nombre")
+
+        elif action == "update_email":
+            email_form = UpdateEmailForm(request.POST, user=user)
+            if email_form.is_valid():
+                new_email = email_form.cleaned_data["email"]
+                user.email = new_email
+                user.save(update_fields=["email"])
+                profile.email_verified = False
+                profile.pending_email = ""
+                profile.save(update_fields=["email_verified", "pending_email", "updated_at"])
+                messages.success(
+                    request,
+                    f"Correo electrónico actualizado a {new_email}.",
+                    extra_tags="portal",
+                )
+                return redirect(f"{reverse('tracker:profile')}#cuenta-correo")
+
+        elif action == "update_password":
+            password_form = TrainerPasswordChangeForm(request.POST, user=user)
+            if password_form.is_valid():
+                user.set_password(password_form.cleaned_data["new_password"])
+                user.save(update_fields=["password"])
+                update_session_auth_hash(request, user)
+                messages.success(
+                    request,
+                    "Tu contraseña se actualizó correctamente y tu sesión permanece activa.",
+                    extra_tags="portal",
+                )
+                return redirect(f"{reverse('tracker:profile')}#seguridad-password")
+
+        elif action == "start_2fa":
+            if not profile.two_factor_enabled:
+                request.session["setup_2fa_secret"] = generate_totp_secret()
+                messages.info(
+                    request,
+                    "Escanea el código QR con tu aplicación autenticadora e ingresa el código de 6 dígitos para activar 2FA.",
+                    extra_tags="portal",
+                )
+            return redirect(f"{reverse('tracker:profile')}#seguridad-2fa")
+
+        elif action == "cancel_2fa_setup":
+            request.session.pop("setup_2fa_secret", None)
+            return redirect(f"{reverse('tracker:profile')}#seguridad-2fa")
+
+        elif action == "confirm_2fa":
+            setup_secret = request.session.get("setup_2fa_secret")
+            if not setup_secret:
+                messages.error(
+                    request,
+                    "No hay una configuración de 2FA activa. Inicia el asistente nuevamente.",
+                    extra_tags="portal",
+                )
+                return redirect(f"{reverse('tracker:profile')}#seguridad-2fa")
+
+            tfa_activation_form = TwoFactorActivationForm(request.POST, user=user)
+            if is_2fa_locked_out(request, user.pk):
+                tfa_activation_form.add_error(
+                    None,
+                    "Demasiados intentos fallidos. Espera 10 minutos antes de volver a intentarlo.",
+                )
+            elif tfa_activation_form.is_valid():
+                code = tfa_activation_form.cleaned_data["code"]
+                if verify_totp_code(setup_secret, code):
+                    reset_2fa_attempts(request, user.pk)
+                    plain_codes, hashed_codes = generate_backup_codes(8)
+                    profile.totp_secret = encrypt_totp_secret(setup_secret)
+                    profile.two_factor_enabled = True
+                    profile.backup_codes = hashed_codes
+                    profile.save(update_fields=["totp_secret", "two_factor_enabled", "backup_codes", "updated_at"])
+                    request.session.pop("setup_2fa_secret", None)
+                    request.session["just_generated_backup_codes"] = plain_codes
+                    messages.success(
+                        request,
+                        "¡Doble factor (2FA TOTP) activado! Guarda tus códigos de respaldo en un lugar seguro.",
+                        extra_tags="portal",
+                    )
+                    return redirect(f"{reverse('tracker:profile')}#seguridad-2fa")
+                else:
+                    record_failed_2fa(request, user.pk)
+                    tfa_activation_form.add_error(
+                        "code",
+                        "El código de 6 dígitos no coincide. Verifica la hora de tu dispositivo e inténtalo nuevamente.",
+                    )
+
+        elif action == "regenerate_backup_codes":
+            if profile.two_factor_enabled:
+                tfa_manage_form = TwoFactorManageForm(request.POST, user=user)
+                if is_2fa_locked_out(request, user.pk):
+                    tfa_manage_form.add_error(
+                        None,
+                        "Demasiados intentos fallidos de 2FA. Espera 10 minutos antes de volver a intentarlo.",
+                    )
+                elif tfa_manage_form.is_valid():
+                    code = tfa_manage_form.cleaned_data["code"]
+                    if _verify_active_2fa_code(profile, code):
+                        reset_2fa_attempts(request, user.pk)
+                        plain_codes, hashed_codes = generate_backup_codes(8)
+                        profile.backup_codes = hashed_codes
+                        profile.save(update_fields=["backup_codes", "updated_at"])
+                        request.session["just_generated_backup_codes"] = plain_codes
+                        messages.success(
+                            request,
+                            "Se generaron 8 nuevos códigos de respaldo. Los códigos anteriores quedaron invalidados.",
+                            extra_tags="portal",
+                        )
+                        return redirect(f"{reverse('tracker:profile')}#seguridad-2fa")
+                    else:
+                        record_failed_2fa(request, user.pk)
+                        tfa_manage_form.add_error("code", "Código 2FA o de respaldo inválido.")
+
+        elif action == "disable_2fa":
+            if profile.two_factor_enabled:
+                tfa_manage_form = TwoFactorManageForm(request.POST, user=user)
+                if is_2fa_locked_out(request, user.pk):
+                    tfa_manage_form.add_error(
+                        None,
+                        "Demasiados intentos fallidos de 2FA. Espera 10 minutos antes de volver a intentarlo.",
+                    )
+                elif tfa_manage_form.is_valid():
+                    code = tfa_manage_form.cleaned_data["code"]
+                    if _verify_active_2fa_code(profile, code):
+                        reset_2fa_attempts(request, user.pk)
+                        profile.two_factor_enabled = False
+                        profile.totp_secret = ""
+                        profile.backup_codes = []
+                        profile.save(update_fields=["two_factor_enabled", "totp_secret", "backup_codes", "updated_at"])
+                        request.session.pop("setup_2fa_secret", None)
+                        request.session.pop("just_generated_backup_codes", None)
+                        messages.info(
+                            request,
+                            "La seguridad de doble factor (2FA TOTP) fue desactivada.",
+                            extra_tags="portal",
+                        )
+                        return redirect(f"{reverse('tracker:profile')}#seguridad-2fa")
+                    else:
+                        record_failed_2fa(request, user.pk)
+                        tfa_manage_form.add_error("code", "Código 2FA o de respaldo inválido.")
+
+    setup_secret = request.session.get("setup_2fa_secret") if not profile.two_factor_enabled else None
+    totp_qr_data_uri = ""
+    totp_uri = ""
+    if setup_secret:
+        totp_uri = get_totp_provisioning_uri(setup_secret, user.username)
+        totp_qr_data_uri = generate_totp_qr_svg_data_uri(totp_uri)
+
+    generated_backup_codes = request.session.pop("just_generated_backup_codes", None)
+    last_game_slug = request.session.get("last_game_slug")
+
+    context = {
+        "profile": profile,
+        "username_form": username_form,
+        "email_form": email_form,
+        "password_form": password_form,
+        "tfa_activation_form": tfa_activation_form,
+        "tfa_manage_form": tfa_manage_form,
+        "setup_secret": setup_secret,
+        "totp_uri": totp_uri,
+        "totp_qr_data_uri": totp_qr_data_uri,
+        "generated_backup_codes": generated_backup_codes,
+        "remaining_backup_codes_count": len(profile.backup_codes or []),
+        "last_game_slug": last_game_slug,
+    }
+    return render(request, "tracker/profile.html", context)
 
 
 

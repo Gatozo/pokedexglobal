@@ -1,0 +1,714 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil de Entrenador | Pokédex Global</title>
+    <link rel="icon" type="image/png" href="{% static 'tracker/img/favicon.png' %}">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        pokeRed: '#EE1515',
+                        pokeDark: '#1E2328',
+                    },
+                    borderWidth: {
+                        '3': '3px',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="{% static 'tracker/css/pokedex.css' %}?v=20261203_platform_comic">
+</head>
+<body data-page="trainer-profile" class="game-hub-page min-h-full flex flex-col font-sans text-slate-900 selection:bg-amber-400 selection:text-slate-950">
+
+    <!-- Top Navigation Header -->
+    <header class="border-b-4 border-slate-950 bg-slate-900 sticky top-0 z-40 shadow-md">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center space-x-3">
+                <a href="{% url 'tracker:game_selector' %}" class="flex items-center space-x-3 group" title="Volver al Selector de Juegos">
+                    <div class="w-10 h-10 rounded-full bg-red-600 border-2 border-slate-950 shadow-[2px_2px_0px_#0f172a] flex items-center justify-center group-hover:scale-105 transition-transform">
+                        <div class="w-3.5 h-3.5 rounded-full bg-white border-2 border-slate-950"></div>
+                    </div>
+                    <div>
+                        <h1 class="text-xl sm:text-2xl font-black tracking-wider uppercase text-white flex items-center gap-1.5 antialiased [text-shadow:2px_2px_0px_#0f172a]">
+                            Pokédex <span class="text-amber-400">Global</span>
+                        </h1>
+                        <p class="text-[11px] font-bold text-slate-400 uppercase tracking-widest">Cuenta de Entrenador</p>
+                    </div>
+                </a>
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+                <a
+                    href="{% url 'tracker:game_selector' %}"
+                    class="h-9 inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-amber-300 border-2 border-slate-950 font-black text-xs uppercase px-3 rounded-xl shadow-[2px_2px_0px_#0f172a] active:translate-x-0.5 active:translate-y-0.5 transition-all"
+                >
+                    <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24">
+                        <path d="M4 4h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zM4 10h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zM4 16h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4z"/>
+                    </svg>
+                    <span>Juegos</span>
+                </a>
+
+                {% if last_game_slug %}
+                <a
+                    href="{% url 'tracker:pokedex_default' game_slug=last_game_slug %}"
+                    class="hidden sm:inline-flex h-9 items-center gap-1.5 bg-amber-400 hover:bg-amber-300 text-slate-950 border-2 border-slate-950 font-black text-xs uppercase px-3 rounded-xl shadow-[2px_2px_0px_#0f172a] active:translate-x-0.5 active:translate-y-0.5 transition-all"
+                >
+                    <span>Volver a Pokédex</span>
+                </a>
+                {% endif %}
+
+                <form method="post" action="{% url 'tracker:logout' %}" class="inline">
+                    {% csrf_token %}
+                    <button
+                        type="submit"
+                        class="h-9 bg-rose-600 hover:bg-rose-500 text-white border-2 border-slate-950 font-black text-xs uppercase px-3 rounded-xl shadow-[2px_2px_0px_#0f172a] active:translate-x-0.5 active:translate-y-0.5 transition-all cursor-pointer inline-flex items-center justify-center"
+                        title="Cerrar sesión"
+                    >
+                        Salir
+                    </button>
+                </form>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+        <!-- Cabecera de Perfil -->
+        <section class="bg-slate-900 border-4 border-slate-950 rounded-2xl shadow-[6px_6px_0px_0px_#0f172a] overflow-hidden comic-header-neutral p-5 sm:p-7">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                    <div class="w-16 h-16 rounded-2xl bg-red-600 border-3 border-slate-950 shadow-[3px_3px_0px_#000] flex items-center justify-center text-white text-2xl font-black shrink-0">
+                        {{ request.user.username|make_list|first|upper }}
+                    </div>
+                    <div class="min-w-0">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-2 py-0.5 rounded-md bg-amber-400 text-slate-950 border border-slate-950 text-[10px] font-black uppercase tracking-wider">
+                                Perfil de Cuenta
+                            </span>
+                            {% if profile.two_factor_enabled %}
+                            <span class="px-2 py-0.5 rounded-md bg-emerald-500 text-white border border-slate-950 text-[10px] font-black uppercase tracking-wider">
+                                2FA TOTP Activo
+                            </span>
+                            {% else %}
+                            <span class="px-2 py-0.5 rounded-md bg-slate-700 text-slate-200 border border-slate-950 text-[10px] font-black uppercase tracking-wider">
+                                2FA Inactivo
+                            </span>
+                            {% endif %}
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-black uppercase tracking-wide text-white [text-shadow:2px_2px_0px_#000] mt-1 truncate">
+                            Entrenador: <span class="text-amber-300">{{ request.user.username }}</span>
+                        </h2>
+                        <p class="text-xs sm:text-sm font-bold text-slate-300 truncate">
+                            {{ request.user.email|default:"Sin correo electrónico registrado" }}
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mensajes del Sistema -->
+        {% if messages %}
+        <div class="space-y-2.5">
+            {% for message in messages %}
+            <div class="border-3 border-slate-950 rounded-2xl p-3.5 text-xs sm:text-sm font-bold flex items-start gap-2.5 shadow-[4px_4px_0px_#0f172a] {% if 'success' in message.tags %}bg-emerald-100 text-emerald-950{% elif 'error' in message.tags %}bg-rose-100 text-rose-950{% else %}bg-sky-100 text-sky-950{% endif %}">
+                <img src="/media/items/{% if 'success' in message.tags %}poke-ball.png{% elif 'error' in message.tags %}potion.png{% else %}town-map.png{% endif %}" alt="" class="w-5 h-5 object-contain pixel-art shrink-0 mt-0.5">
+                <span class="flex-1 leading-relaxed">{{ message }}</span>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- Grid de Opciones de Cuenta y Seguridad -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+
+            <!-- 1. Cambiar Nombre de Entrenador -->
+            <section id="cuenta-nombre" class="bg-[#fffef5] border-4 border-slate-950 rounded-2xl shadow-[6px_6px_0px_0px_#0f172a] overflow-hidden">
+                <div class="bg-amber-400 border-b-4 border-slate-950 px-5 py-3.5 flex items-center justify-between gap-2">
+                    <div>
+                        <h3 class="text-base font-black uppercase tracking-wide text-slate-950">Nombre de Entrenador</h3>
+                        <p class="text-[11px] font-bold text-slate-800">Actualiza tu alias visible siempre que esté disponible.</p>
+                    </div>
+                    <span class="px-2 py-1 rounded-lg bg-white border-2 border-slate-950 text-[10px] font-black uppercase text-slate-900 shadow-[1.5px_1.5px_0px_#0f172a]">
+                        Identidad
+                    </span>
+                </div>
+
+                <form method="post" action="{% url 'tracker:profile' %}" class="p-5 space-y-4">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="update_username">
+
+                    <div class="bg-slate-100 border-2 border-slate-950 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2">
+                        <span class="text-xs font-black uppercase text-slate-600">Nombre actual</span>
+                        <span class="text-sm font-black text-slate-950">{{ request.user.username }}</span>
+                    </div>
+
+                    <div>
+                        <label for="{{ username_form.username.id_for_label }}" class="block text-xs font-black uppercase tracking-wider text-slate-800 mb-1">
+                            {{ username_form.username.label }}
+                        </label>
+                        {{ username_form.username }}
+                        <p class="text-[11px] text-slate-500 font-semibold mt-1">{{ username_form.username.help_text }}</p>
+                        <div id="profile-username-feedback" class="hidden mt-1.5 flex items-center gap-1.5 text-xs font-black">
+                            <span id="profile-username-icon"></span>
+                            <span id="profile-username-message"></span>
+                        </div>
+                        {% if username_form.username.errors %}
+                        <p class="text-xs text-rose-600 font-black mt-1">{{ username_form.username.errors.0 }}</p>
+                        {% endif %}
+                    </div>
+
+                    <div>
+                        <label for="{{ username_form.current_password.id_for_label }}" class="block text-xs font-black uppercase tracking-wider text-slate-800 mb-1">
+                            {{ username_form.current_password.label }}
+                        </label>
+                        {{ username_form.current_password }}
+                        {% if username_form.current_password.errors %}
+                        <p class="text-xs text-rose-600 font-black mt-1">{{ username_form.current_password.errors.0 }}</p>
+                        {% endif %}
+                    </div>
+
+                    <button type="submit" class="w-full py-2.5 bg-slate-950 hover:bg-slate-800 text-amber-300 font-black text-xs sm:text-sm uppercase tracking-wider rounded-xl border-2 border-slate-950 shadow-[3px_3px_0px_#0f172a] active:translate-x-0.5 active:translate-y-0.5 transition-all cursor-pointer">
+                        Guardar Nuevo Nombre
+                    </button>
+                </form>
+            </section>
+
+            <!-- 2. Cambiar Correo Electrónico -->
+            <section id="cuenta-correo" class="bg-[#fffef5] border-4 border-slate-950 rounded-2xl shadow-[6px_6px_0px_0px_#0f172a] overflow-hidden">
+                <div class="bg-sky-500 border-b-4 border-slate-950 px-5 py-3.5 flex items-center justify-between gap-2 text-white">
+                    <div>
+                        <h3 class="text-base font-black uppercase tracking-wide [text-shadow:1px_1px_0px_#0f172a]">Correo Electrónico</h3>
+                        <p class="text-[11px] font-bold text-sky-50">Usado para iniciar sesión en la Pokédex.</p>
+                    </div>
+                    <span class="px-2 py-1 rounded-lg bg-white border-2 border-slate-950 text-[10px] font-black uppercase text-slate-900 shadow-[1.5px_1.5px_0px_#0f172a]">
+                        Contacto
+                    </span>
+                </div>
+
+                <div class="p-5 space-y-5">
+                    <form method="post" action="{% url 'tracker:profile' %}" class="space-y-4">
+                        {% csrf_token %}
+                        <input type="hidden" name="action" value="update_email">
+
+                        <div class="bg-slate-100 border-2 border-slate-950 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2">
+                            <span class="text-xs font-black uppercase text-slate-600">Correo actual</span>
+                            <span class="text-xs sm:text-sm font-black text-slate-950 truncate">{{ request.user.email|default:"No configurado" }}</span>
+                        </div>
+
+                        <div>
+                            <label for="{{ email_form.email.id_for_label }}" class="block text-xs font-black uppercase tracking-wider text-slate-800 mb-1">
+                                {{ email_form.email.label }}
+                            </label>
+                            {{ email_form.email }}
+                            {% if email_form.email.errors %}
+                            <p class="text-xs text-rose-600 font-black mt-1">{{ email_form.email.errors.0 }}</p>
+                            {% endif %}
+                        </div>
+
+                        <div>
+                            <label for="{{ email_form.current_password.id_for_label }}" class="block text-xs font-black uppercase tracking-wider text-slate-800 mb-1">
+                                {{ email_form.current_password.label }}
+                            </label>
+                            {{ email_form.current_password }}
+                            {% if email_form.current_password.errors %}
+                            <p class="text-xs text-rose-600 font-black mt-1">{{ email_form.current_password.errors.0 }}</p>
+                            {% endif %}
+                        </div>
+
+                        <button type="submit" class="w-full py-2.5 bg-sky-600 hover:bg-sky-500 text-white font-black text-xs sm:text-sm uppercase tracking-wider rounded-xl border-2 border-slate-950 shadow-[3px_3px_0px_#0f172a] active:translate-x-0.5 active:translate-y-0.5 transition-all cursor-pointer">
+                            Actualizar Correo Directamente
+                        </button>
+                    </form>
+
+                    <!-- Apartado preparado pero bloqueado: Verificación por dominio / SMTP -->
+                    <div id="email-domain-verification-locked" class="border-2 border-dashed border-slate-400 bg-slate-100/90 rounded-xl p-3.5 opacity-80 select-none">
+                        <div class="flex items-start justify-between gap-2 mb-1.5">
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-md bg-slate-800 text-amber-300 border border-slate-950 flex items-center justify-center shrink-0" aria-hidden="true">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+                                    </svg>
+                                </span>
+                                <h4 class="text-xs font-black uppercase text-slate-800">Verificación de Correo por Dominio</h4>
+                            </div>
+                            <span class="px-2 py-0.5 rounded bg-amber-200 text-amber-950 border border-slate-950 text-[9px] font-black uppercase shrink-0">
+                                Bloqueado
+                            </span>
+                        </div>
+                        <p class="text-[11px] font-bold text-slate-600 leading-relaxed mb-3">
+                            El envío de enlaces de confirmación al nuevo correo está creado pero deshabilitado hasta disponer de un dominio propio y servidor SMTP configurado.
+                        </p>
+                        <button
+                            type="button"
+                            disabled
+                            aria-disabled="true"
+                            class="w-full py-2 rounded-lg border-2 border-slate-400 bg-slate-200 text-slate-500 text-xs font-black uppercase tracking-wider cursor-not-allowed flex items-center justify-center gap-1.5"
+                        >
+                            <span>Enviar Enlace de Verificación (Requiere Dominio)</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. Cambiar Contraseña -->
+            <section id="seguridad-password" class="bg-[#fffef5] border-4 border-slate-950 rounded-2xl shadow-[6px_6px_0px_0px_#0f172a] overflow-hidden">
+                <div class="bg-red-600 border-b-4 border-slate-950 px-5 py-3.5 flex items-center justify-between gap-2 text-white">
+                    <div>
+                        <h3 class="text-base font-black uppercase tracking-wide [text-shadow:1px_1px_0px_#0f172a]">Cambiar Contraseña</h3>
+                        <p class="text-[11px] font-bold text-red-100">Mantén tu cuenta protegida sin cerrar tu sesión actual.</p>
+                    </div>
+                    <span class="px-2 py-1 rounded-lg bg-white border-2 border-slate-950 text-[10px] font-black uppercase text-slate-900 shadow-[1.5px_1.5px_0px_#0f172a]">
+                        Acceso
+                    </span>
+                </div>
+
+                <form method="post" action="{% url 'tracker:profile' %}" class="p-5 space-y-4">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="update_password">
+
+                    <div>
+                        <label for="{{ password_form.current_password.id_for_label }}" class="block text-xs font-black uppercase tracking-wider text-slate-800 mb-1">
+                            {{ password_form.current_password.label }}
+                        </label>
+                        {{ password_form.current_password }}
+                        {% if password_form.current_password.errors %}
+                        <p class="text-xs text-rose-600 font-black mt-1">{{ password_form.current_password.errors.0 }}</p>
+                        {% endif %}
+                    </div>
+
+                    <div>
+                        <label for="{{ password_form.new_password.id_for_label }}" class="block text-xs font-black uppercase tracking-wider text-slate-800 mb-1">
+                            {{ password_form.new_password.label }}
+                        </label>
+                        {{ password_form.new_password }}
+
+                        <!-- Barra de Fortaleza -->
+                        <div class="mt-2 space-y-1.5">
+                            <div class="flex items-center justify-between text-[11px] font-black">
+                                <span class="text-slate-600 uppercase">Seguridad:</span>
+                                <span id="profile-password-strength-text" class="text-slate-400 uppercase">Sin ingresar</span>
+                            </div>
+                            <div class="h-2 w-full bg-slate-200 border border-slate-950 rounded-full overflow-hidden flex gap-0.5 p-0.5">
+                                <div id="profile-strength-seg-1" class="h-full rounded-full transition-all duration-300 bg-transparent flex-1"></div>
+                                <div id="profile-strength-seg-2" class="h-full rounded-full transition-all duration-300 bg-transparent flex-1"></div>
+                                <div id="profile-strength-seg-3" class="h-full rounded-full transition-all duration-300 bg-transparent flex-1"></div>
+                                <div id="profile-strength-seg-4" class="h-full rounded-full transition-all duration-300 bg-transparent flex-1"></div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-1 pt-0.5">
+                                <div id="profile-crit-length" class="flex items-center gap-1.5 text-[10px] font-bold text-slate-500">
+                                    <span class="crit-bullet w-3.5 h-3.5 rounded-full border border-slate-950 bg-slate-300 text-slate-700 flex items-center justify-center text-[8px] font-black">✕</span>
+                                    <span>8 a 32 caracteres</span>
+                                </div>
+                                <div id="profile-crit-upper" class="flex items-center gap-1.5 text-[10px] font-bold text-slate-500">
+                                    <span class="crit-bullet w-3.5 h-3.5 rounded-full border border-slate-950 bg-slate-300 text-slate-700 flex items-center justify-center text-[8px] font-black">✕</span>
+                                    <span>Mayúscula (A-Z)</span>
+                                </div>
+                                <div id="profile-crit-number" class="flex items-center gap-1.5 text-[10px] font-bold text-slate-500">
+                                    <span class="crit-bullet w-3.5 h-3.5 rounded-full border border-slate-950 bg-slate-300 text-slate-700 flex items-center justify-center text-[8px] font-black">✕</span>
+                                    <span>Número (0-9)</span>
+                                </div>
+                                <div id="profile-crit-symbol" class="flex items-center gap-1.5 text-[10px] font-bold text-slate-500">
+                                    <span class="crit-bullet w-3.5 h-3.5 rounded-full border border-slate-950 bg-slate-300 text-slate-700 flex items-center justify-center text-[8px] font-black">✕</span>
+                                    <span>Símbolo (!@#$...)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        {% if password_form.new_password.errors %}
+                        <p class="text-xs text-rose-600 font-black mt-1">{{ password_form.new_password.errors.0 }}</p>
+                        {% endif %}
+                    </div>
+
+                    <div>
+                        <label for="{{ password_form.new_password_confirm.id_for_label }}" class="block text-xs font-black uppercase tracking-wider text-slate-800 mb-1">
+                            {{ password_form.new_password_confirm.label }}
+                        </label>
+                        {{ password_form.new_password_confirm }}
+                        <div id="profile-password-match-feedback" class="hidden mt-1.5 flex items-center gap-1.5 text-xs font-black">
+                            <span id="profile-match-icon"></span>
+                            <span id="profile-match-message"></span>
+                        </div>
+                        {% if password_form.new_password_confirm.errors %}
+                        <p class="text-xs text-rose-600 font-black mt-1">{{ password_form.new_password_confirm.errors.0 }}</p>
+                        {% endif %}
+                    </div>
+
+                    <button type="submit" class="w-full py-2.5 bg-red-600 hover:bg-red-500 text-white font-black text-xs sm:text-sm uppercase tracking-wider rounded-xl border-2 border-slate-950 shadow-[3px_3px_0px_#0f172a] active:translate-x-0.5 active:translate-y-0.5 transition-all cursor-pointer">
+                        Actualizar Contraseña
+                    </button>
+                </form>
+            </section>
+
+            <!-- 4. Seguridad de Doble Factor (2FA TOTP) -->
+            <section id="seguridad-2fa" class="bg-[#fffef5] border-4 border-slate-950 rounded-2xl shadow-[6px_6px_0px_0px_#0f172a] overflow-hidden">
+                <div class="bg-emerald-600 border-b-4 border-slate-950 px-5 py-3.5 flex items-center justify-between gap-2 text-white">
+                    <div>
+                        <h3 class="text-base font-black uppercase tracking-wide [text-shadow:1px_1px_0px_#0f172a]">Doble Factor (2FA TOTP)</h3>
+                        <p class="text-[11px] font-bold text-emerald-100">App autenticadora (Google Authenticator, Authy, 1Password).</p>
+                    </div>
+                    <span class="px-2 py-1 rounded-lg border-2 border-slate-950 text-[10px] font-black uppercase shadow-[1.5px_1.5px_0px_#0f172a] {% if profile.two_factor_enabled %}bg-amber-300 text-slate-950{% else %}bg-white text-slate-900{% endif %}">
+                        {% if profile.two_factor_enabled %}Activo{% else %}Desactivado{% endif %}
+                    </span>
+                </div>
+
+                <div class="p-5 space-y-4">
+                    {% if generated_backup_codes %}
+                    <div class="border-3 border-slate-950 bg-amber-50 rounded-2xl p-4 shadow-[3px_3px_0px_#0f172a] space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <h4 class="text-xs font-black uppercase text-amber-950">Códigos de Respaldo (Guárdalos ahora)</h4>
+                            <button type="button" onclick="copyBackupCodes()" class="px-2.5 py-1 rounded-lg bg-slate-950 text-amber-300 text-[10px] font-black uppercase cursor-pointer">
+                                Copiar todos
+                            </button>
+                        </div>
+                        <p class="text-[11px] font-bold text-amber-900 leading-snug">
+                            Cada código funciona una sola vez si pierdes acceso a tu app autenticadora. Por seguridad, no volverán a mostrarse al recargar la página.
+                        </p>
+                        <div id="backup-codes-grid" class="grid grid-cols-2 gap-2 font-mono text-xs font-black text-slate-950">
+                            {% for bcode in generated_backup_codes %}
+                            <div class="bg-white border-2 border-slate-950 rounded-lg px-2.5 py-1.5 text-center select-all">{{ bcode }}</div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    {% if not profile.two_factor_enabled %}
+                        {% if not setup_secret %}
+                        <div class="bg-slate-100 border-2 border-slate-950 rounded-xl p-4 space-y-3">
+                            <p class="text-xs font-bold text-slate-700 leading-relaxed">
+                                Al activar la verificación en dos pasos, además de tu contraseña necesitarás un código temporal de 6 dígitos generado por tu app autenticadora cada vez que inicies sesión.
+                            </p>
+                            <form method="post" action="{% url 'tracker:profile' %}">
+                                {% csrf_token %}
+                                <input type="hidden" name="action" value="start_2fa">
+                                <button type="submit" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs sm:text-sm uppercase tracking-wider rounded-xl border-2 border-slate-950 shadow-[3px_3px_0px_#0f172a] active:translate-x-0.5 active:translate-y-0.5 transition-all cursor-pointer">
+                                    Configurar 2FA con App Autenticadora
+                                </button>
+                            </form>
+                        </div>
+                        {% else %}
+                        <!-- Asistente de activación TOTP -->
+                        <div class="space-y-4">
+                            <div class="bg-white border-2 border-slate-950 rounded-xl p-4 text-center space-y-3 shadow-[2px_2px_0px_#0f172a]">
+                                <p class="text-xs font-black uppercase text-slate-800">1. Escanea este código QR</p>
+                                <div class="inline-block p-2.5 bg-white border-2 border-slate-950 rounded-xl">
+                                    <img src="{{ totp_qr_data_uri }}" alt="Código QR 2FA TOTP" class="w-44 h-44 mx-auto">
+                                </div>
+                                <div class="text-left bg-slate-100 border-2 border-slate-950 rounded-xl p-3">
+                                    <p class="text-[10px] font-black uppercase text-slate-500 mb-1">O ingresa la clave secreta manualmente:</p>
+                                    <div class="flex items-center justify-between gap-2">
+                                        <code id="totp-manual-secret" class="text-xs font-mono font-black text-slate-950 break-all select-all">{{ setup_secret }}</code>
+                                        <button type="button" onclick="copyManualSecret()" class="px-2 py-1 rounded-md bg-slate-900 text-amber-300 text-[10px] font-black uppercase shrink-0 cursor-pointer">
+                                            Copiar
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <form method="post" action="{% url 'tracker:profile' %}" class="space-y-3">
+                                {% csrf_token %}
+                                <input type="hidden" name="action" value="confirm_2fa">
+
+                                {% if tfa_activation_form.non_field_errors %}
+                                <div class="border-2 border-slate-950 bg-rose-50 text-rose-900 rounded-xl p-3 text-xs font-bold">
+                                    {% for err in tfa_activation_form.non_field_errors %}
+                                        <p>{{ err }}</p>
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+
+                                <div>
+                                    <label for="{{ tfa_activation_form.code.id_for_label }}" class="block text-xs font-black uppercase tracking-wider text-slate-800 mb-1">
+                                        2. {{ tfa_activation_form.code.label }}
+                                    </label>
+                                    {{ tfa_activation_form.code }}
+                                    {% if tfa_activation_form.code.errors %}
+                                    <p class="text-xs text-rose-600 font-black mt-1">{{ tfa_activation_form.code.errors.0 }}</p>
+                                    {% endif %}
+                                </div>
+
+                                <div>
+                                    <label for="{{ tfa_activation_form.current_password.id_for_label }}" class="block text-xs font-black uppercase tracking-wider text-slate-800 mb-1">
+                                        {{ tfa_activation_form.current_password.label }}
+                                    </label>
+                                    {{ tfa_activation_form.current_password }}
+                                    {% if tfa_activation_form.current_password.errors %}
+                                    <p class="text-xs text-rose-600 font-black mt-1">{{ tfa_activation_form.current_password.errors.0 }}</p>
+                                    {% endif %}
+                                </div>
+
+                                <button type="submit" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs sm:text-sm uppercase tracking-wider rounded-xl border-2 border-slate-950 shadow-[3px_3px_0px_#0f172a] cursor-pointer">
+                                    Verificar y Activar 2FA
+                                </button>
+                            </form>
+
+                            <form method="post" action="{% url 'tracker:profile' %}">
+                                {% csrf_token %}
+                                <input type="hidden" name="action" value="cancel_2fa_setup">
+                                <button type="submit" class="w-full py-2 bg-slate-200 hover:bg-slate-300 text-slate-800 font-black text-xs uppercase tracking-wider rounded-xl border-2 border-slate-950 cursor-pointer">
+                                    Cancelar Configuración
+                                </button>
+                            </form>
+                        </div>
+                        {% endif %}
+                    {% else %}
+                        <!-- 2FA Activo: Gestión -->
+                        <div class="bg-emerald-50 border-2 border-slate-950 rounded-xl p-3.5 flex items-center justify-between gap-2">
+                            <div>
+                                <p class="text-xs font-black uppercase text-emerald-950">Protección TOTP Activa</p>
+                                <p class="text-[11px] font-bold text-emerald-800">
+                                    Códigos de respaldo restantes: <strong>{{ remaining_backup_codes_count }}</strong>
+                                </p>
+                            </div>
+                            <span class="w-8 h-8 rounded-full bg-emerald-500 text-white border-2 border-slate-950 flex items-center justify-center font-black text-sm">✓</span>
+                        </div>
+
+                        {% if tfa_manage_form.non_field_errors %}
+                        <div class="border-2 border-slate-950 bg-rose-50 text-rose-900 rounded-xl p-3 text-xs font-bold">
+                            {% for err in tfa_manage_form.non_field_errors %}
+                                <p>{{ err }}</p>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+
+                        <form method="post" action="{% url 'tracker:profile' %}" class="space-y-3 border-2 border-slate-950 rounded-xl p-4 bg-white">
+                            {% csrf_token %}
+                            <h4 class="text-xs font-black uppercase text-slate-900">Administrar 2FA Activo</h4>
+                            <p class="text-[11px] font-bold text-slate-600">
+                                Para regenerar tus códigos de respaldo o desactivar el 2FA, confirma tu contraseña actual y un código válido.
+                            </p>
+
+                            <div>
+                                <label class="block text-xs font-black uppercase tracking-wider text-slate-800 mb-1">
+                                    {{ tfa_manage_form.code.label }}
+                                </label>
+                                {{ tfa_manage_form.code }}
+                                {% if tfa_manage_form.code.errors %}
+                                <p class="text-xs text-rose-600 font-black mt-1">{{ tfa_manage_form.code.errors.0 }}</p>
+                                {% endif %}
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-black uppercase tracking-wider text-slate-800 mb-1">
+                                    {{ tfa_manage_form.current_password.label }}
+                                </label>
+                                {{ tfa_manage_form.current_password }}
+                                {% if tfa_manage_form.current_password.errors %}
+                                <p class="text-xs text-rose-600 font-black mt-1">{{ tfa_manage_form.current_password.errors.0 }}</p>
+                                {% endif %}
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                                <button type="submit" name="action" value="regenerate_backup_codes" class="py-2.5 px-3 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs uppercase tracking-wider rounded-xl border-2 border-slate-950 shadow-[2px_2px_0px_#0f172a] cursor-pointer">
+                                    Regenerar Códigos
+                                </button>
+                                <button type="submit" name="action" value="disable_2fa" class="py-2.5 px-3 bg-rose-600 hover:bg-rose-500 text-white font-black text-xs uppercase tracking-wider rounded-xl border-2 border-slate-950 shadow-[2px_2px_0px_#0f172a] cursor-pointer">
+                                    Desactivar 2FA
+                                </button>
+                            </div>
+                        </form>
+                    {% endif %}
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="border-t-2 border-slate-950/15 py-6 text-center text-xs font-bold text-slate-600">
+        Pokédex Global • Perfil de Entrenador y Seguridad de Cuenta
+    </footer>
+
+    <script>
+        // 1. Comprobador en vivo de disponibilidad de nombre de entrenador
+        (function() {
+            const input = document.getElementById('id_profile_username');
+            const feedback = document.getElementById('profile-username-feedback');
+            const icon = document.getElementById('profile-username-icon');
+            const msg = document.getElementById('profile-username-message');
+            const currentUsername = "{{ request.user.username|escapejs }}";
+            let timer = null;
+
+            if (!input || !feedback) return;
+
+            function checkName() {
+                clearTimeout(timer);
+                const val = input.value.trim();
+                if (!val || val === currentUsername) {
+                    feedback.classList.add('hidden');
+                    input.classList.remove('border-rose-500', 'border-emerald-500', 'border-amber-500');
+                    input.classList.add('border-slate-950');
+                    return;
+                }
+                if (val.length < 3) {
+                    feedback.classList.remove('hidden');
+                    feedback.className = "mt-1.5 flex items-center gap-1.5 text-xs font-black text-amber-600";
+                    icon.textContent = "⚠️";
+                    msg.textContent = "Mínimo 3 caracteres requeridos.";
+                    return;
+                }
+                timer = setTimeout(() => {
+                    feedback.classList.remove('hidden');
+                    feedback.className = "mt-1.5 flex items-center gap-1.5 text-xs font-bold text-slate-500";
+                    icon.textContent = "⏳";
+                    msg.textContent = "Comprobando disponibilidad...";
+
+                    fetch(`/api/auth/check-username/?username=${encodeURIComponent(val)}`)
+                        .then(res => res.status === 429 ? { valid_format: false, available: false, message: "Demasiadas consultas. Espera un momento." } : res.json())
+                        .then(data => {
+                            if (!data.valid_format) {
+                                feedback.className = "mt-1.5 flex items-center gap-1.5 text-xs font-black text-amber-600";
+                                icon.textContent = "⚠️";
+                                msg.textContent = data.message;
+                                input.classList.remove('border-emerald-500', 'border-rose-500');
+                                input.classList.add('border-amber-500');
+                            } else if (data.available) {
+                                feedback.className = "mt-1.5 flex items-center gap-1.5 text-xs font-black text-emerald-600";
+                                icon.textContent = "✓";
+                                msg.textContent = data.message;
+                                input.classList.remove('border-rose-500', 'border-amber-500');
+                                input.classList.add('border-emerald-500');
+                            } else {
+                                feedback.className = "mt-1.5 flex items-center gap-1.5 text-xs font-black text-rose-600";
+                                icon.textContent = "✕";
+                                msg.textContent = data.message;
+                                input.classList.remove('border-emerald-500', 'border-amber-500');
+                                input.classList.add('border-rose-500');
+                            }
+                        })
+                        .catch(() => feedback.classList.add('hidden'));
+                }, 400);
+            }
+
+            ['input', 'change', 'paste'].forEach(evt => input.addEventListener(evt, checkName));
+        })();
+
+        // 2. Medidor de fortaleza y coincidencia de nueva contraseña
+        (function() {
+            const pwdInput = document.getElementById('id_profile_new_password');
+            const confirmInput = document.getElementById('id_profile_new_password_confirm');
+            const strengthText = document.getElementById('profile-password-strength-text');
+            const segs = [1, 2, 3, 4].map(i => document.getElementById('profile-strength-seg-' + i));
+            const crits = {
+                length: document.getElementById('profile-crit-length'),
+                upper: document.getElementById('profile-crit-upper'),
+                number: document.getElementById('profile-crit-number'),
+                symbol: document.getElementById('profile-crit-symbol'),
+            };
+            const matchBox = document.getElementById('profile-password-match-feedback');
+            const matchIcon = document.getElementById('profile-match-icon');
+            const matchMsg = document.getElementById('profile-match-message');
+
+            function updateCrit(el, ok) {
+                if (!el) return;
+                const bullet = el.querySelector('.crit-bullet');
+                if (ok) {
+                    bullet.textContent = "✓";
+                    bullet.className = "crit-bullet w-3.5 h-3.5 rounded-full border border-emerald-950 bg-emerald-500 text-white flex items-center justify-center text-[8px] font-black";
+                    el.classList.remove('text-slate-500');
+                    el.classList.add('text-emerald-700', 'font-black');
+                } else {
+                    bullet.textContent = "✕";
+                    bullet.className = "crit-bullet w-3.5 h-3.5 rounded-full border border-slate-950 bg-slate-300 text-slate-700 flex items-center justify-center text-[8px] font-black";
+                    el.classList.remove('text-emerald-700', 'font-black');
+                    el.classList.add('text-slate-500');
+                }
+            }
+
+            function updateStrength() {
+                if (!pwdInput) return;
+                const pwd = pwdInput.value;
+                if (!pwd) {
+                    Object.values(crits).forEach(el => updateCrit(el, false));
+                    if (strengthText) {
+                        strengthText.textContent = "Sin ingresar";
+                        strengthText.className = "text-slate-400 uppercase";
+                    }
+                    segs.forEach(s => { if (s) s.className = "h-full rounded-full transition-all duration-300 bg-transparent flex-1"; });
+                    checkMatch();
+                    return;
+                }
+
+                const hasLength = pwd.length >= 8 && pwd.length <= 32;
+                const hasUpper = /[A-Z]/.test(pwd);
+                const hasLower = /[a-z]/.test(pwd);
+                const hasNumber = /[0-9]/.test(pwd);
+                const hasSymbol = /[^A-Za-z0-9]/.test(pwd);
+
+                updateCrit(crits.length, hasLength);
+                updateCrit(crits.upper, hasUpper);
+                updateCrit(crits.number, hasNumber);
+                updateCrit(crits.symbol, hasSymbol);
+
+                let score = 0;
+                if (hasLength) score += 1;
+                if (hasUpper && hasLower) score += 1;
+                if (hasNumber) score += 1;
+                if (hasSymbol) score += 1;
+                if (pwd.length >= 12 && score >= 3) score = 4;
+
+                const levels = {
+                    0: { label: "Muy Corta", bg: "bg-rose-500", text: "text-rose-600" },
+                    1: { label: "Muy Débil", bg: "bg-rose-500", text: "text-rose-600" },
+                    2: { label: "Aceptable", bg: "bg-amber-500", text: "text-amber-600" },
+                    3: { label: "Fuerte / Segura", bg: "bg-emerald-500", text: "text-emerald-600" },
+                    4: { label: "¡Excelente!", bg: "bg-indigo-600", text: "text-indigo-600" },
+                };
+                const lvl = levels[score] || levels[0];
+                if (strengthText) {
+                    strengthText.textContent = lvl.label;
+                    strengthText.className = `uppercase ${lvl.text}`;
+                }
+                segs.forEach((s, idx) => {
+                    if (!s) return;
+                    s.className = idx < score
+                        ? `h-full rounded-full transition-all duration-300 flex-1 ${lvl.bg}`
+                        : "h-full rounded-full transition-all duration-300 bg-transparent flex-1";
+                });
+                checkMatch();
+            }
+
+            function checkMatch() {
+                if (!pwdInput || !confirmInput || !matchBox) return;
+                const c = confirmInput.value;
+                if (!c) {
+                    matchBox.classList.add('hidden');
+                    return;
+                }
+                matchBox.classList.remove('hidden');
+                if (pwdInput.value === c) {
+                    matchBox.className = "mt-1.5 flex items-center gap-1.5 text-xs font-black text-emerald-600";
+                    matchIcon.textContent = "✓";
+                    matchMsg.textContent = "Las contraseñas coinciden.";
+                } else {
+                    matchBox.className = "mt-1.5 flex items-center gap-1.5 text-xs font-black text-rose-600";
+                    matchIcon.textContent = "✕";
+                    matchMsg.textContent = "Las contraseñas no coinciden.";
+                }
+            }
+
+            if (pwdInput) ['input', 'change', 'paste'].forEach(e => pwdInput.addEventListener(e, () => setTimeout(updateStrength, 0)));
+            if (confirmInput) ['input', 'change', 'paste'].forEach(e => confirmInput.addEventListener(e, () => setTimeout(checkMatch, 0)));
+        })();
+
+        // 3. Utilidades de copia para 2FA
+        window.copyManualSecret = function() {
+            const el = document.getElementById('totp-manual-secret');
+            if (el && navigator.clipboard) {
+                navigator.clipboard.writeText(el.textContent.trim()).catch(() => {});
+            }
+        };
+        window.copyBackupCodes = function() {
+            const grid = document.getElementById('backup-codes-grid');
+            if (grid && navigator.clipboard) {
+                const codes = Array.from(grid.children).map(c => c.textContent.trim()).join('\n');
+                navigator.clipboard.writeText(codes).catch(() => {});
+            }
+        };
+    </script>
+</body>
+</html>

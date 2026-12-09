@@ -323,9 +323,41 @@ class UserPokemonCatch(models.Model):
         self.save(update_fields=['is_caught', 'caught_at'])
 
 
+class UserProfile(models.Model):
+    """Perfil de cuenta y seguridad del entrenador (2FA TOTP, estado de verificación de correo)."""
+
+    user = models.OneToOneField(User, on_delete=models.CASCADE, related_name="profile")
+    two_factor_enabled = models.BooleanField(default=False)
+    totp_secret = models.CharField(max_length=255, blank=True, default="")
+    backup_codes = models.JSONField(default=list, blank=True)
+    email_verified = models.BooleanField(default=False)
+    pending_email = models.EmailField(max_length=254, blank=True, default="")
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = "Perfil de Entrenador"
+        verbose_name_plural = "Perfiles de Entrenadores"
+
+    def __str__(self):
+        return f"Perfil de {self.user.username}"
+
+
+def get_user_profile(user):
+    """Obtiene o crea de forma segura el UserProfile asociado a un usuario autenticado."""
+    profile, _ = UserProfile.objects.get_or_create(user=user)
+    return profile
+
+
 from django.db.models.signals import post_save, post_delete
 from django.dispatch import receiver
 from django.core.cache import cache
+
+
+@receiver(post_save, sender=User)
+def _ensure_user_profile(sender, instance, created, raw=False, **kwargs):
+    if created and not raw:
+        UserProfile.objects.get_or_create(user=instance)
 
 
 @receiver([post_save, post_delete], sender=Game)

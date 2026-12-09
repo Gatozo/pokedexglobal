@@ -3,3 +3,5 @@ psycopg[binary]==3.3.6
 python-dotenv==1.2.3
 requests==2.34.2
 Pillow==12.3.0
+pyotp==2.12.4
+qrcode==8.2

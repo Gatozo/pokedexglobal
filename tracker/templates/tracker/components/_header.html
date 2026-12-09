@@ -145,13 +145,17 @@
         <!-- Zona 3: Perfil de Entrenador / Sesión -->
         <div class="order-2 lg:order-3 flex items-center gap-2.5 shrink-0">
             {% if request.user.is_authenticated %}
-                <span class="h-9 inline-flex items-center gap-2 px-3 bg-slate-800 border-2 border-slate-950 rounded-xl text-xs shadow-[2px_2px_0px_#0f172a]" title="Sesión activa">
+                <a
+                    href="{% url 'tracker:profile' %}"
+                    class="h-9 inline-flex items-center gap-2 px-3 bg-slate-800 hover:bg-slate-700 border-2 border-slate-950 hover:border-amber-400 rounded-xl text-xs shadow-[2px_2px_0px_#0f172a] active:translate-x-0.5 active:translate-y-0.5 transition-all cursor-pointer group"
+                    title="Ir a Mi Perfil de Entrenador ({{ request.user.username }})"
+                >
                     <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
-                    <span class="inline-flex items-center gap-1.5">
+                    <span class="inline-flex items-center gap-1.5 max-w-[130px] sm:max-w-none min-w-0">
                         <span class="hidden md:inline text-slate-300 font-bold tracking-wide">Entrenador:</span>
-                        <strong class="text-amber-300 font-black tracking-wide">{{ request.user.username }}</strong>
+                        <strong class="text-amber-300 group-hover:text-amber-200 font-black tracking-wide truncate">{{ request.user.username }}</strong>
                     </span>
-                </span>
+                </a>
 
                 <!-- Botón de Notificaciones con Dropdown -->
                 <div class="relative" id="notifications-widget">
@@ -210,9 +214,12 @@
                     </div>
                 </div>
 
-                <a href="{% url 'tracker:logout' %}" class="h-9 px-3 bg-rose-600 hover:bg-rose-500 text-white text-xs font-black uppercase rounded-xl border-2 border-slate-950 shadow-[2px_2px_0px_#0f172a] inline-flex items-center justify-center transition-transform active:translate-x-0.5 active:translate-y-0.5" title="Cerrar Sesión">
-                    Salir
-                </a>
+                <form method="post" action="{% url 'tracker:logout' %}" class="inline">
+                    {% csrf_token %}
+                    <button type="submit" class="h-9 px-3 bg-rose-600 hover:bg-rose-500 text-white text-xs font-black uppercase rounded-xl border-2 border-slate-950 shadow-[2px_2px_0px_#0f172a] inline-flex items-center justify-center transition-transform active:translate-x-0.5 active:translate-y-0.5 cursor-pointer" title="Cerrar Sesión">
+                        Salir
+                    </button>
+                </form>
             {% else %}
                 <span class="hidden md:inline-flex h-9 items-center gap-1 px-2.5 bg-slate-800 text-amber-300 border-2 border-slate-950 rounded-xl text-[11px] font-bold shadow-[2px_2px_0px_#0f172a]">
                     Invitado
@@ -229,11 +236,26 @@
     <script>
     (function() {
         function initNotifications() {
+            const CURRENT_USER_ID = "{{ request.user.id }}";
             const CURRENT_USER = "{{ request.user.username|escapejs }}";
-            if (!CURRENT_USER) return;
+            if (!CURRENT_USER_ID) return;
 
-            const STORAGE_KEY = 'pokedex_notifications_' + CURRENT_USER;
-            const UNREAD_KEY = 'pokedex_notifications_unread_' + CURRENT_USER;
+            const STORAGE_KEY = 'pokedex_notifications_uid_' + CURRENT_USER_ID;
+            const UNREAD_KEY = 'pokedex_notifications_unread_uid_' + CURRENT_USER_ID;
+            const LEGACY_STORAGE_KEY = CURRENT_USER ? ('pokedex_notifications_' + CURRENT_USER) : '';
+            const LEGACY_UNREAD_KEY = CURRENT_USER ? ('pokedex_notifications_unread_' + CURRENT_USER) : '';
+
+            // Migración transparente desde claves legacy basadas en username hacia user.id
+            try {
+                if (LEGACY_STORAGE_KEY && !localStorage.getItem(STORAGE_KEY) && localStorage.getItem(LEGACY_STORAGE_KEY)) {
+                    localStorage.setItem(STORAGE_KEY, localStorage.getItem(LEGACY_STORAGE_KEY));
+                    localStorage.removeItem(LEGACY_STORAGE_KEY);
+                }
+                if (LEGACY_UNREAD_KEY && localStorage.getItem(UNREAD_KEY) === null && localStorage.getItem(LEGACY_UNREAD_KEY) !== null) {
+                    localStorage.setItem(UNREAD_KEY, localStorage.getItem(LEGACY_UNREAD_KEY));
+                    localStorage.removeItem(LEGACY_UNREAD_KEY);
+                }
+            } catch (e) {}
 
             function getStoredNotifications() {
                 try {

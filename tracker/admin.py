@@ -2,7 +2,7 @@ from django.contrib import admin
 from django.contrib import messages
 from django.shortcuts import redirect
 from django.urls import path
-from .models import Game, Pokedex, UserPokemonCatch
+from .models import Game, Pokedex, UserPokemonCatch, UserProfile
 from .fixtures_util import export_tracker_fixtures, get_fixture_info
 
 
@@ -26,6 +26,15 @@ class UserPokemonCatchAdmin(admin.ModelAdmin):
     list_display = ('id', 'user', 'session_key', 'game_slug', 'entry_number', 'entry_id', 'is_caught', 'is_shiny', 'caught_at')
     list_filter = ('is_caught', 'is_shiny', 'game_slug')
     search_fields = ('user__username', 'session_key', 'game_slug', 'entry_number')
+
+
+@admin.register(UserProfile)
+class UserProfileAdmin(admin.ModelAdmin):
+    list_display = ('id', 'user', 'two_factor_enabled', 'email_verified', 'updated_at')
+    list_filter = ('two_factor_enabled', 'email_verified')
+    search_fields = ('user__username', 'user__email')
+    readonly_fields = ('created_at', 'updated_at')
+    exclude = ('totp_secret', 'backup_codes')
 
 
 def export_fixtures_admin_view(request):

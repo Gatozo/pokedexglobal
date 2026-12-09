@@ -425,4 +425,280 @@ class ViewsAndFlowTests(TestCase):
         cache.clear()
 
 
+class ProfileAndTwoFactorTests(TestCase):
+    def setUp(self):
+        from django.core.cache import cache
+        cache.clear()
+        self.client = Client()
+        self.game_red, _ = Game.objects.get_or_create(slug="red", defaults={"name": "Pokémon Red", "generation": 1})
+        self.pokedex_red, _ = Pokedex.objects.get_or_create(game=self.game_red, slug="kanto", defaults={"name": "Kanto"})
+        self.user = User.objects.create_user(
+            username="Gatoz",
+            email="gatoz@example.com",
+            password="TrainerPassword123!",
+        )
+        self.other_user = User.objects.create_user(
+            username="BrockPewter",
+            email="brock@example.com",
+            password="OtherPassword123!",
+        )
+
+    def test_profile_requires_login(self):
+        res = self.client.get(reverse("tracker:profile"))
+        self.assertRedirects(res, f"{reverse('tracker:login')}?next={reverse('tracker:profile')}")
+
+    def test_header_and_game_selector_link_to_profile_and_use_uid_storage(self):
+        self.client.login(username="Gatoz", password="TrainerPassword123!")
+
+        hub_res = self.client.get(reverse("tracker:game_selector"))
+        self.assertEqual(hub_res.status_code, 200)
+        hub_html = hub_res.content.decode("utf-8")
+        self.assertIn(f'href="{reverse("tracker:profile")}"', hub_html)
+        self.assertNotIn('hidden sm:flex h-9 items-center gap-2 bg-slate-800', hub_html)
+
+        dex_res = self.client.get(reverse("tracker:pokedex_default", kwargs={"game_slug": "red"}))
+        self.assertEqual(dex_res.status_code, 200)
+        dex_html = dex_res.content.decode("utf-8")
+        self.assertIn(f'href="{reverse("tracker:profile")}"', dex_html)
+        self.assertIn("pokedex_notifications_uid_", dex_html)
+
+    def test_update_username_success_and_preserves_catches(self):
+        UserPokemonCatch.objects.create(
+            user=self.user,
+            game_slug="red",
+            entry_number=25,
+            entry_id=25,
+            is_caught=True,
+        )
+        self.client.login(username="Gatoz", password="TrainerPassword123!")
+
+        res_same = self.client.get(reverse("tracker:check_username"), {"username": "Gatoz"})
+        self.assertFalse(res_same.json()["available"])
+        self.assertTrue(res_same.json().get("is_current"))
+
+        res_case = self.client.get(reverse("tracker:check_username"), {"username": "gatoz"})
+        self.assertTrue(res_case.json()["available"])
+
+        res = self.client.post(reverse("tracker:profile"), {
+            "action": "update_username",
+            "username": "Gatoz_Champion",
+            "current_password": "TrainerPassword123!",
+        })
+        self.assertRedirects(res, f"{reverse('tracker:profile')}#cuenta-nombre")
+
+        self.user.refresh_from_db()
+        self.assertEqual(self.user.username, "Gatoz_Champion")
+        self.assertTrue(
+            UserPokemonCatch.objects.filter(user=self.user, game_slug="red", entry_number=25, is_caught=True).exists()
+        )
+
+    def test_update_username_rejects_taken_or_wrong_password(self):
+        self.client.login(username="Gatoz", password="TrainerPassword123!")
+
+        res_taken = self.client.post(reverse("tracker:profile"), {
+            "action": "update_username",
+            "username": "brockpewter",
+            "current_password": "TrainerPassword123!",
+        })
+        self.assertEqual(res_taken.status_code, 200)
+        self.assertIn("ya está registrado por otro usuario", res_taken.content.decode("utf-8"))
+        self.user.refresh_from_db()
+        self.assertEqual(self.user.username, "Gatoz")
+
+        res_bad_pwd = self.client.post(reverse("tracker:profile"), {
+            "action": "update_username",
+            "username": "NewValidName",
+            "current_password": "WrongPassword!",
+        })
+        self.assertEqual(res_bad_pwd.status_code, 200)
+        self.assertIn("contraseña actual ingresada es incorrecta", res_bad_pwd.content.decode("utf-8"))
+
+    def test_update_email_direct_and_locked_domain_section(self):
+        self.client.login(username="Gatoz", password="TrainerPassword123!")
+
+        page = self.client.get(reverse("tracker:profile"))
+        page_html = page.content.decode("utf-8")
+        self.assertIn("Verificación de Correo por Dominio", page_html)
+        self.assertIn('aria-disabled="true"', page_html)
+
+        res_dup = self.client.post(reverse("tracker:profile"), {
+            "action": "update_email",
+            "email": "BROCK@example.com",
+            "current_password": "TrainerPassword123!",
+        })
+        self.assertEqual(res_dup.status_code, 200)
+        self.assertIn("Ya existe otra cuenta registrada con este correo", res_dup.content.decode("utf-8"))
+
+        res_ok = self.client.post(reverse("tracker:profile"), {
+            "action": "update_email",
+            "email": "nuevo_gatoz@example.com",
+            "current_password": "TrainerPassword123!",
+        })
+        self.assertRedirects(res_ok, f"{reverse('tracker:profile')}#cuenta-correo")
+        self.user.refresh_from_db()
+        self.assertEqual(self.user.email, "nuevo_gatoz@example.com")
+
+        self.client.logout()
+        login_res = self.client.post(reverse("tracker:home"), {
+            "action": "login",
+            "identifier": "nuevo_gatoz@example.com",
+            "password": "TrainerPassword123!",
+        })
+        self.assertRedirects(login_res, reverse("tracker:game_selector"))
+
+    def test_update_password_keeps_session_active(self):
+        self.client.login(username="Gatoz", password="TrainerPassword123!")
+
+        res = self.client.post(reverse("tracker:profile"), {
+            "action": "update_password",
+            "current_password": "TrainerPassword123!",
+            "new_password": "NewChampion99!",
+            "new_password_confirm": "NewChampion99!",
+        })
+        self.assertRedirects(res, f"{reverse('tracker:profile')}#seguridad-password")
+        self.assertEqual(int(self.client.session["_auth_user_id"]), self.user.pk)
+
+        self.user.refresh_from_db()
+        self.assertTrue(self.user.check_password("NewChampion99!"))
+
+    def test_totp_setup_login_backup_code_and_disable_flow(self):
+        import pyotp
+        from tracker.models import get_user_profile
+        from tracker.security import decrypt_totp_secret
+
+        self.client.login(username="Gatoz", password="TrainerPassword123!")
+
+        start_res = self.client.post(reverse("tracker:profile"), {"action": "start_2fa"})
+        self.assertRedirects(start_res, f"{reverse('tracker:profile')}#seguridad-2fa")
+        setup_secret = self.client.session.get("setup_2fa_secret")
+        self.assertTrue(setup_secret)
+
+        setup_page = self.client.get(reverse("tracker:profile"))
+        self.assertIn("data:image/svg+xml;base64,", setup_page.content.decode("utf-8"))
+
+        totp = pyotp.TOTP(setup_secret)
+        confirm_res = self.client.post(reverse("tracker:profile"), {
+            "action": "confirm_2fa",
+            "code": totp.now(),
+            "current_password": "TrainerPassword123!",
+        }, follow=True)
+        self.assertRedirects(confirm_res, f"{reverse('tracker:profile')}#seguridad-2fa")
+
+        profile = get_user_profile(self.user)
+        self.assertTrue(profile.two_factor_enabled)
+        self.assertTrue(profile.totp_secret.startswith("enc1:"))
+        self.assertEqual(decrypt_totp_secret(profile.totp_secret), setup_secret)
+        self.assertEqual(len(profile.backup_codes), 8)
+
+        # Códigos de respaldo visibles una sola vez tras activación, ocultos al recargar
+        self.assertIn("Códigos de Respaldo", confirm_res.content.decode("utf-8"))
+        self.assertIn('id="backup-codes-grid"', confirm_res.content.decode("utf-8"))
+        after_enable_page = self.client.get(reverse("tracker:profile"))
+        self.assertNotIn('id="backup-codes-grid"', after_enable_page.content.decode("utf-8"))
+
+        regen_res = self.client.post(reverse("tracker:profile"), {
+            "action": "regenerate_backup_codes",
+            "code": totp.now(),
+            "current_password": "TrainerPassword123!",
+        })
+        self.assertRedirects(regen_res, f"{reverse('tracker:profile')}#seguridad-2fa", fetch_redirect_response=False)
+        plain_backup_codes = list(self.client.session.get("just_generated_backup_codes", []))
+        self.assertEqual(len(plain_backup_codes), 8)
+
+        self.client.logout()
+        self.client.get(reverse("tracker:pokedex_default", kwargs={"game_slug": "red"}))
+        guest_skey = self.client.session.session_key
+        UserPokemonCatch.objects.create(
+            session_key=guest_skey,
+            game_slug="red",
+            entry_number=7,
+            entry_id=7,
+            is_caught=True,
+        )
+
+        step1 = self.client.post(reverse("tracker:home"), {
+            "action": "login",
+            "identifier": "Gatoz",
+            "password": "TrainerPassword123!",
+        })
+        self.assertRedirects(step1, f"{reverse('tracker:login')}?step=2fa")
+        self.assertNotIn("_auth_user_id", self.client.session)
+        self.assertEqual(self.client.session.get("pending_2fa_user_id"), self.user.pk)
+
+        used_backup = plain_backup_codes[0]
+        step2 = self.client.post(reverse("tracker:home"), {
+            "action": "verify_2fa",
+            "code": used_backup,
+        })
+        self.assertRedirects(step2, reverse("tracker:game_selector"))
+        self.assertEqual(int(self.client.session["_auth_user_id"]), self.user.pk)
+
+        self.assertTrue(
+            UserPokemonCatch.objects.filter(user=self.user, game_slug="red", entry_number=7, is_caught=True).exists()
+        )
+        profile.refresh_from_db()
+        self.assertEqual(len(profile.backup_codes), 7)
+
+        self.client.logout()
+        self.client.post(reverse("tracker:home"), {
+            "action": "login",
+            "identifier": "Gatoz",
+            "password": "TrainerPassword123!",
+        })
+        reuse_res = self.client.post(reverse("tracker:home"), {
+            "action": "verify_2fa",
+            "code": used_backup,
+        })
+        self.assertEqual(reuse_res.status_code, 200)
+        self.assertIn("Código inválido o expirado", reuse_res.content.decode("utf-8"))
+
+        ok_res = self.client.post(reverse("tracker:home"), {
+            "action": "verify_2fa",
+            "code": totp.now(),
+        })
+        self.assertRedirects(ok_res, reverse("tracker:game_selector"))
+
+        disable_res = self.client.post(reverse("tracker:profile"), {
+            "action": "disable_2fa",
+            "code": totp.now(),
+            "current_password": "TrainerPassword123!",
+        })
+        self.assertRedirects(disable_res, f"{reverse('tracker:profile')}#seguridad-2fa")
+        profile.refresh_from_db()
+        self.assertFalse(profile.two_factor_enabled)
+        self.assertEqual(profile.totp_secret, "")
+        self.assertEqual(profile.backup_codes, [])
+
+    def test_2fa_bruteforce_lockout(self):
+        from django.core.cache import cache
+        from tracker.models import get_user_profile
+        from tracker.security import encrypt_totp_secret, generate_totp_secret
+
+        cache.clear()
+        profile = get_user_profile(self.user)
+        profile.totp_secret = encrypt_totp_secret(generate_totp_secret())
+        profile.two_factor_enabled = True
+        profile.save()
+
+        self.client.post(reverse("tracker:home"), {
+            "action": "login",
+            "identifier": "Gatoz",
+            "password": "TrainerPassword123!",
+        })
+
+        for _ in range(5):
+            self.client.post(reverse("tracker:home"), {
+                "action": "verify_2fa",
+                "code": "000000",
+            })
+
+        locked_res = self.client.post(reverse("tracker:home"), {
+            "action": "verify_2fa",
+            "code": "000000",
+        })
+        self.assertEqual(locked_res.status_code, 200)
+        self.assertIn("Demasiados intentos fallidos de verificación 2FA", locked_res.content.decode("utf-8"))
+        cache.clear()
+
+
 

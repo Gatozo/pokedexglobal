@@ -120,6 +120,9 @@
                     <a href="{{ target_url }}" class="block w-full py-3 bg-red-600 hover:bg-red-500 text-white font-black text-sm uppercase tracking-wider rounded-xl comic-border-sm comic-shadow-btn transition-transform text-center">
                         Continuar a la Pokédex &rarr;
                     </a>
+                    <a href="{% url 'tracker:profile' %}" class="block w-full py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs uppercase tracking-wider rounded-xl comic-border-sm comic-shadow-btn transition-transform text-center">
+                        Mi Perfil y Seguridad
+                    </a>
                     <form method="post" action="{% url 'tracker:logout' %}" class="w-full">
                         {% csrf_token %}
                         <button type="submit" class="block w-full py-2 bg-slate-200 hover:bg-slate-300 text-slate-800 font-black text-xs uppercase tracking-wider rounded-xl comic-border-sm transition-colors text-center cursor-pointer">
@@ -131,6 +134,62 @@
         </div>
         {% endif %}
 
+        {% if pending_2fa %}
+        <!-- Paso 2 de Login: Verificación de Doble Factor (2FA TOTP) -->
+        <div class="p-6">
+            <div class="comic-border-sm bg-amber-50 rounded-2xl p-4 mb-5 shadow-[3px_3px_0px_#0f172a]">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-slate-950 text-amber-400 flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+                        </svg>
+                    </div>
+                    <div class="min-w-0">
+                        <p class="text-[10px] font-black uppercase tracking-widest text-amber-800">Seguridad de Doble Factor</p>
+                        <h2 class="text-sm font-black text-slate-950 truncate">Entrenador: {{ pending_2fa_username }}</h2>
+                    </div>
+                </div>
+                <p class="text-xs font-bold text-slate-700 mt-2.5 leading-relaxed">
+                    Ingresa el código de 6 dígitos de tu aplicación autenticadora o uno de tus códigos de respaldo de un solo uso.
+                </p>
+            </div>
+
+            <form method="post" action="{% url 'tracker:home' %}" class="space-y-4">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="verify_2fa">
+
+                {% if tfa_form.non_field_errors %}
+                <div class="comic-border-sm bg-rose-50 text-rose-900 rounded-xl p-3 text-xs font-bold shadow-[2px_2px_0px_#0f172a]">
+                    {% for err in tfa_form.non_field_errors %}
+                        <p>{{ err }}</p>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                <div>
+                    <label for="{{ tfa_form.code.id_for_label }}" class="block text-xs font-black uppercase tracking-wider text-slate-800 mb-1">
+                        {{ tfa_form.code.label }}
+                    </label>
+                    {{ tfa_form.code }}
+                    {% if tfa_form.code.errors %}
+                    <p class="text-xs text-rose-600 font-black mt-1">{{ tfa_form.code.errors.0 }}</p>
+                    {% endif %}
+                </div>
+
+                <button type="submit" class="w-full py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-black text-sm uppercase tracking-wider rounded-xl comic-border-sm comic-shadow-btn transition-transform cursor-pointer">
+                    Verificar y Entrar &rarr;
+                </button>
+            </form>
+
+            <form method="post" action="{% url 'tracker:home' %}" class="mt-3">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="cancel_2fa">
+                <button type="submit" class="w-full py-2 bg-slate-200 hover:bg-slate-300 text-slate-800 font-black text-xs uppercase tracking-wider rounded-xl comic-border-sm transition-colors cursor-pointer">
+                    Cancelar / Usar otra cuenta
+                </button>
+            </form>
+        </div>
+        {% else %}
         <!-- Pestañas Interactivas (Tabs) -->
         <div class="p-6">
             <div class="flex border-b-4 border-slate-950 mb-6 bg-slate-100 rounded-2xl p-1 comic-border-sm">
@@ -330,6 +389,7 @@
             </div>
 
         </div>
+        {% endif %}
 
         <!-- Footer Card -->
         <div class="px-6 py-3.5 bg-slate-100 border-t-4 border-slate-950 text-center">

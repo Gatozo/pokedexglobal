@@ -179,3 +179,253 @@ class UserRegisterForm(forms.Form):
             password=password
         )
         return user
+
+
+COMIC_INPUT_CLASS = (
+    "w-full px-3.5 py-2.5 text-sm font-bold text-slate-900 bg-white border-2 "
+    "border-slate-950 rounded-xl shadow-[2.5px_2.5px_0px_#0f172a] focus:outline-none "
+    "focus:border-red-600 focus:ring-2 focus:ring-red-400/50 transition-all "
+    "placeholder:text-slate-400 font-sans"
+)
+
+USERNAME_FORMAT_REGEX = re.compile(r"^[a-zA-Z0-9_]+$")
+
+
+class _CurrentPasswordCheckMixin:
+    """Mixin para validar la contraseña actual del usuario en cambios sensibles de cuenta."""
+
+    def __init__(self, *args, user=None, **kwargs):
+        self.user = user
+        super().__init__(*args, **kwargs)
+
+    def clean_current_password(self):
+        pwd = self.cleaned_data.get("current_password") or ""
+        if not self.user or not self.user.check_password(pwd):
+            raise ValidationError(
+                "La contraseña actual ingresada es incorrecta.",
+                code="invalid_current_password",
+            )
+        return pwd
+
+
+class UpdateUsernameForm(_CurrentPasswordCheckMixin, forms.Form):
+    """Formulario para cambiar el nombre de entrenador validando formato y disponibilidad."""
+
+    username = forms.CharField(
+        label="Nuevo Nombre de Entrenador",
+        min_length=3,
+        max_length=25,
+        widget=forms.TextInput(attrs={
+            "id": "id_profile_username",
+            "placeholder": "Ej. RedKanto, Cynthia_Sinnoh",
+            "autocomplete": "username",
+            "class": COMIC_INPUT_CLASS,
+        }),
+        help_text="Entre 3 y 25 caracteres. Letras, números y guiones bajos (_).",
+    )
+    current_password = forms.CharField(
+        label="Contraseña Actual",
+        widget=forms.PasswordInput(attrs={
+            "id": "id_username_current_password",
+            "placeholder": "••••••••",
+            "autocomplete": "current-password",
+            "class": COMIC_INPUT_CLASS,
+        }),
+    )
+
+    def clean_username(self):
+        username = (self.cleaned_data.get("username") or "").strip()
+        if not USERNAME_FORMAT_REGEX.match(username):
+            raise ValidationError(
+                "El nombre de usuario solo puede contener letras, números y guiones bajos (_), sin espacios ni símbolos especiales.",
+                code="invalid_username",
+            )
+        if self.user and username == self.user.username:
+            raise ValidationError(
+                "Ese ya es tu nombre de entrenador actual.",
+                code="unchanged_username",
+            )
+        qs = User.objects.filter(username__iexact=username)
+        if self.user:
+            qs = qs.exclude(pk=self.user.pk)
+        if qs.exists():
+            raise ValidationError(
+                "Ese nombre de entrenador ya está registrado por otro usuario. Elige uno diferente.",
+                code="username_taken",
+            )
+        return username
+
+
+class UpdateEmailForm(_CurrentPasswordCheckMixin, forms.Form):
+    """Formulario para actualizar directamente el correo electrónico validando contraseña actual."""
+
+    email = forms.EmailField(
+        label="Nuevo Correo Electrónico",
+        max_length=254,
+        widget=forms.EmailInput(attrs={
+            "id": "id_profile_email",
+            "placeholder": "nuevo_correo@ejemplo.com",
+            "autocomplete": "email",
+            "class": COMIC_INPUT_CLASS,
+        }),
+    )
+    current_password = forms.CharField(
+        label="Contraseña Actual",
+        widget=forms.PasswordInput(attrs={
+            "id": "id_email_current_password",
+            "placeholder": "••••••••",
+            "autocomplete": "current-password",
+            "class": COMIC_INPUT_CLASS,
+        }),
+    )
+
+    def clean_email(self):
+        email = (self.cleaned_data.get("email") or "").strip().lower()
+        if not email:
+            raise ValidationError("El correo electrónico es obligatorio.", code="required")
+        if self.user and email == (self.user.email or "").strip().lower():
+            raise ValidationError(
+                "Ese ya es tu correo electrónico actual.",
+                code="unchanged_email",
+            )
+        qs = User.objects.filter(email__iexact=email)
+        if self.user:
+            qs = qs.exclude(pk=self.user.pk)
+        if qs.exists():
+            raise ValidationError(
+                "Ya existe otra cuenta registrada con este correo electrónico.",
+                code="email_taken",
+            )
+        return email
+
+
+class TrainerPasswordChangeForm(_CurrentPasswordCheckMixin, forms.Form):
+    """Formulario para cambiar la contraseña del entrenador bajo la política de 8-32 caracteres."""
+
+    current_password = forms.CharField(
+        label="Contraseña Actual",
+        widget=forms.PasswordInput(attrs={
+            "id": "id_pwd_current_password",
+            "placeholder": "••••••••",
+            "autocomplete": "current-password",
+            "class": COMIC_INPUT_CLASS,
+        }),
+    )
+    new_password = forms.CharField(
+        label="Nueva Contraseña",
+        min_length=8,
+        max_length=32,
+        widget=forms.PasswordInput(attrs={
+            "id": "id_profile_new_password",
+            "maxlength": "32",
+            "placeholder": "••••••••",
+            "autocomplete": "new-password",
+            "class": COMIC_INPUT_CLASS,
+        }),
+        help_text="Entre 8 y 32 caracteres.",
+    )
+    new_password_confirm = forms.CharField(
+        label="Confirmar Nueva Contraseña",
+        max_length=32,
+        widget=forms.PasswordInput(attrs={
+            "id": "id_profile_new_password_confirm",
+            "maxlength": "32",
+            "placeholder": "••••••••",
+            "autocomplete": "new-password",
+            "class": COMIC_INPUT_CLASS,
+        }),
+    )
+
+    def clean(self):
+        cleaned_data = super().clean()
+        current_pwd = cleaned_data.get("current_password")
+        new_pwd = cleaned_data.get("new_password")
+        confirm_pwd = cleaned_data.get("new_password_confirm")
+
+        if new_pwd and confirm_pwd and new_pwd != confirm_pwd:
+            self.add_error("new_password_confirm", "Las contraseñas nuevas no coinciden. Por favor verifícalas.")
+        if current_pwd and new_pwd and current_pwd == new_pwd:
+            self.add_error("new_password", "La nueva contraseña debe ser distinta a tu contraseña actual.")
+        return cleaned_data
+
+
+class TwoFactorActivationForm(_CurrentPasswordCheckMixin, forms.Form):
+    """Confirma la activación de 2FA TOTP validando un código de 6 dígitos y la contraseña actual."""
+
+    code = forms.CharField(
+        label="Código de Verificación (6 dígitos)",
+        max_length=12,
+        widget=forms.TextInput(attrs={
+            "id": "id_2fa_setup_code",
+            "inputmode": "numeric",
+            "autocomplete": "one-time-code",
+            "placeholder": "123456",
+            "class": COMIC_INPUT_CLASS + " font-mono tracking-[0.25em] text-center",
+        }),
+    )
+    current_password = forms.CharField(
+        label="Contraseña Actual",
+        widget=forms.PasswordInput(attrs={
+            "id": "id_2fa_setup_password",
+            "placeholder": "••••••••",
+            "autocomplete": "current-password",
+            "class": COMIC_INPUT_CLASS,
+        }),
+    )
+
+    def clean_code(self):
+        raw = (self.cleaned_data.get("code") or "").strip()
+        digits = "".join(ch for ch in raw if ch.isdigit())
+        if len(digits) != 6:
+            raise ValidationError("Ingresa el código numérico de 6 dígitos de tu app autenticadora.")
+        return digits
+
+
+class TwoFactorManageForm(_CurrentPasswordCheckMixin, forms.Form):
+    """Valida contraseña actual + código TOTP o de respaldo para regenerar códigos o desactivar 2FA."""
+
+    code = forms.CharField(
+        label="Código TOTP o de Respaldo",
+        max_length=16,
+        widget=forms.TextInput(attrs={
+            "placeholder": "123456 o ABCD-EFGH",
+            "autocomplete": "one-time-code",
+            "class": COMIC_INPUT_CLASS + " font-mono uppercase tracking-wider text-center",
+        }),
+    )
+    current_password = forms.CharField(
+        label="Contraseña Actual",
+        widget=forms.PasswordInput(attrs={
+            "placeholder": "••••••••",
+            "autocomplete": "current-password",
+            "class": COMIC_INPUT_CLASS,
+        }),
+    )
+
+    def clean_code(self):
+        code = (self.cleaned_data.get("code") or "").strip()
+        if not code:
+            raise ValidationError("Ingresa un código de tu app autenticadora o un código de respaldo.")
+        return code
+
+
+class TwoFactorLoginVerifyForm(forms.Form):
+    """Formulario del segundo paso de inicio de sesión para código TOTP o de respaldo."""
+
+    code = forms.CharField(
+        label="Código de Doble Factor (2FA)",
+        max_length=16,
+        widget=forms.TextInput(attrs={
+            "id": "id_login_2fa_code",
+            "placeholder": "123456 o ABCD-EFGH",
+            "autocomplete": "one-time-code",
+            "autofocus": "autofocus",
+            "class": COMIC_INPUT_CLASS + " font-mono uppercase tracking-[0.2em] text-center text-base",
+        }),
+    )
+
+    def clean_code(self):
+        code = (self.cleaned_data.get("code") or "").strip()
+        if not code:
+            raise ValidationError("Ingresa el código de 6 dígitos o un código de respaldo.")
+        return code
