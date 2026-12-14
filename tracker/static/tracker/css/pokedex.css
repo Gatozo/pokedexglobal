@@ -1132,7 +1132,7 @@ html.dark .text-red-800 {
 
 /* Proteger texto oscuro dentro de botones y badges de colores claros/brillantes (sin pisar tipografía cómic blanca) */
 html.dark :is(.bg-amber-300, .bg-amber-400, .bg-amber-200, .bg-yellow-300, .bg-yellow-400, .bg-sky-200, .bg-sky-300, .bg-sky-400, .bg-emerald-200, .bg-emerald-300, .bg-emerald-400, .bg-pink-200, .bg-pink-300, .bg-pink-400, .bg-slate-300, [class*="bg-[#c59b27]"], .keep-dark-text):is(.text-slate-950, .text-slate-900, .text-slate-800, .text-amber-950, .text-sky-950, .text-emerald-950, .text-pink-950),
-html.dark :is(.bg-amber-300, .bg-amber-400, .bg-amber-200, .bg-yellow-300, .bg-yellow-400, .bg-sky-200, .bg-sky-300, .bg-sky-400, .bg-emerald-200, .bg-emerald-300, .bg-emerald-400, .bg-pink-200, .bg-pink-300, .bg-pink-400, .bg-slate-300, [class*="bg-[#c59b27]"], .keep-dark-text) :is(.text-slate-950, .text-slate-900, .text-slate-800, .text-amber-950, .text-sky-950, .text-emerald-950, .text-pink-950, svg):not(.game-title-comic):not(.game-platform-comic):not(.game-gen-badge-comic),
+html.dark :is(.bg-amber-300, .bg-amber-400, .bg-amber-200, .bg-yellow-300, .bg-yellow-400, .bg-sky-200, .bg-sky-300, .bg-sky-400, .bg-emerald-200, .bg-emerald-300, .bg-emerald-400, .bg-pink-200, .bg-pink-300, .bg-pink-400, .bg-slate-300, [class*="bg-[#c59b27]"], .keep-dark-text) :is(.text-slate-950, .text-slate-900, .text-slate-800, .text-amber-950, .text-sky-950, .text-emerald-950, .text-pink-950, svg):not(.bg-white):not(.game-title-comic):not(.game-platform-comic):not(.game-gen-badge-comic),
 html.dark :is(a, button):is(.bg-amber-300, .bg-amber-400, .bg-amber-200, .bg-yellow-300, .bg-yellow-400, .bg-sky-200, .bg-sky-300, .bg-sky-400, .bg-emerald-200, .bg-emerald-300, .bg-emerald-400, .bg-pink-200, .bg-pink-300, .bg-pink-400, .bg-slate-300, [class*="bg-[#c59b27]"], .keep-dark-text):not(.text-red-950) > span:not(.bg-slate-950):not(.game-title-comic):not(.game-platform-comic):not(.game-gen-badge-comic),
 html.dark #modal-notes-title {
     color: #0f172a !important;
@@ -1143,7 +1143,7 @@ html.dark .keep-dark-text.text-red-950 > span {
     color: #7f1d1d !important;
 }
 
-html.dark [class*="bg-amber-200"].text-amber-950,
+html.dark .bg-amber-200.text-amber-950,
 html.dark .bg-amber-300.text-slate-950,
 html.dark .bg-amber-400.text-slate-950 {
     background-color: #fbbf24 !important;
@@ -1434,6 +1434,17 @@ html.dark .game-card .bg-white\/80 {
 /* Mantener caja de icono nítida dentro del botón activo ámbar en Perfil */
 html.dark .bg-amber-400 [data-icon-box] {
     background-color: #ffffff !important;
+}
+
+/* Mantener iconos y botón cerrar claros sobre cajas oscuras en cabeceras de modales */
+html.dark :is(#game-config-modal-card, #feebas-map-modal-card, #white-forest-modal-card) .comic-header-pattern .bg-white:not([data-icon-box]),
+html.dark :is(#game-config-modal-card, #feebas-map-modal-card, #white-forest-modal-card) .comic-header-pattern .bg-white:not([data-icon-box]) svg,
+html.dark :is(#game-config-modal-card, #feebas-map-modal-card, #white-forest-modal-card) .comic-header-pattern .bg-white:not([data-icon-box]) :is(.text-slate-950, .text-slate-900, .text-slate-800) {
+    color: #f1f5f9 !important;
+}
+html.dark :is(#game-config-modal-card, #feebas-map-modal-card, #white-forest-modal-card) .comic-header-pattern button.bg-white:hover {
+    background-color: #f43f5e !important;
+    color: #ffffff !important;
 }
 
 /* Proteger texto oscuro en botones/cabeceras brillantes adicionales (Crystal, gradientes White 2, etc.) */
