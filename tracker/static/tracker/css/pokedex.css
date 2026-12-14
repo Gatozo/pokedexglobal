@@ -1009,17 +1009,20 @@ html.dark .bg-rose-50,
 html.dark .bg-rose-50\/70,
 html.dark .bg-rose-50\/80,
 html.dark .bg-rose-100,
+html.dark .bg-rose-100\/60,
 html.dark .bg-rose-100\/90 {
     background-color: rgba(136, 19, 55, 0.32) !important;
 }
 html.dark .bg-pink-50,
 html.dark .bg-pink-50\/80,
 html.dark .bg-pink-100,
+html.dark .bg-pink-100\/60,
 html.dark .bg-pink-100\/90 {
     background-color: rgba(131, 24, 67, 0.34) !important;
 }
 html.dark .bg-purple-50,
-html.dark .bg-purple-100 {
+html.dark .bg-purple-100,
+html.dark .bg-violet-100 {
     background-color: rgba(88, 28, 135, 0.34) !important;
 }
 html.dark .bg-orange-50,
@@ -1029,7 +1032,10 @@ html.dark .bg-orange-100\/90 {
     background-color: rgba(124, 45, 18, 0.32) !important;
 }
 html.dark .bg-teal-50,
-html.dark .bg-teal-100 {
+html.dark .bg-teal-100,
+html.dark .bg-teal-100\/50,
+html.dark .bg-teal-100\/60,
+html.dark .bg-teal-100\/80 {
     background-color: rgba(19, 78, 74, 0.34) !important;
 }
 html.dark .bg-red-50,
@@ -1103,7 +1109,9 @@ html.dark .text-pink-800 {
     color: #fbcfe8 !important;
 }
 html.dark .text-purple-950,
-html.dark .text-purple-900 {
+html.dark .text-purple-900,
+html.dark .text-violet-950,
+html.dark .text-violet-900 {
     color: #e9d5ff !important;
 }
 html.dark .text-orange-950,
@@ -1123,9 +1131,9 @@ html.dark .text-red-800 {
 }
 
 /* Proteger texto oscuro dentro de botones y badges de colores claros/brillantes (sin pisar tipografía cómic blanca) */
-html.dark :is(.bg-amber-300, .bg-amber-400, .bg-amber-200, .bg-yellow-300, .bg-yellow-400, .bg-sky-200, .bg-sky-300, .bg-sky-400, .bg-emerald-300, .bg-emerald-400, .bg-slate-300, [class*="bg-[#c59b27]"], .keep-dark-text):is(.text-slate-950, .text-slate-900, .text-slate-800, .text-amber-950),
-html.dark :is(.bg-amber-300, .bg-amber-400, .bg-amber-200, .bg-yellow-300, .bg-yellow-400, .bg-sky-200, .bg-sky-300, .bg-sky-400, .bg-emerald-300, .bg-emerald-400, .bg-slate-300, [class*="bg-[#c59b27]"], .keep-dark-text) :is(.text-slate-950, .text-slate-900, .text-slate-800, .text-amber-950, svg):not(.game-title-comic):not(.game-platform-comic):not(.game-gen-badge-comic),
-html.dark :is(a, button):is(.bg-amber-300, .bg-amber-400, .bg-amber-200, .bg-yellow-300, .bg-yellow-400, .bg-sky-200, .bg-sky-300, .bg-sky-400, .bg-emerald-300, .bg-emerald-400, .bg-slate-300, [class*="bg-[#c59b27]"], .keep-dark-text):not(.text-red-950) > span:not(.bg-slate-950):not(.game-title-comic):not(.game-platform-comic):not(.game-gen-badge-comic),
+html.dark :is(.bg-amber-300, .bg-amber-400, .bg-amber-200, .bg-yellow-300, .bg-yellow-400, .bg-sky-200, .bg-sky-300, .bg-sky-400, .bg-emerald-200, .bg-emerald-300, .bg-emerald-400, .bg-pink-200, .bg-pink-300, .bg-pink-400, .bg-slate-300, [class*="bg-[#c59b27]"], .keep-dark-text):is(.text-slate-950, .text-slate-900, .text-slate-800, .text-amber-950, .text-sky-950, .text-emerald-950, .text-pink-950),
+html.dark :is(.bg-amber-300, .bg-amber-400, .bg-amber-200, .bg-yellow-300, .bg-yellow-400, .bg-sky-200, .bg-sky-300, .bg-sky-400, .bg-emerald-200, .bg-emerald-300, .bg-emerald-400, .bg-pink-200, .bg-pink-300, .bg-pink-400, .bg-slate-300, [class*="bg-[#c59b27]"], .keep-dark-text) :is(.text-slate-950, .text-slate-900, .text-slate-800, .text-amber-950, .text-sky-950, .text-emerald-950, .text-pink-950, svg):not(.game-title-comic):not(.game-platform-comic):not(.game-gen-badge-comic),
+html.dark :is(a, button):is(.bg-amber-300, .bg-amber-400, .bg-amber-200, .bg-yellow-300, .bg-yellow-400, .bg-sky-200, .bg-sky-300, .bg-sky-400, .bg-emerald-200, .bg-emerald-300, .bg-emerald-400, .bg-pink-200, .bg-pink-300, .bg-pink-400, .bg-slate-300, [class*="bg-[#c59b27]"], .keep-dark-text):not(.text-red-950) > span:not(.bg-slate-950):not(.game-title-comic):not(.game-platform-comic):not(.game-gen-badge-comic),
 html.dark #modal-notes-title {
     color: #0f172a !important;
 }
@@ -1142,18 +1150,36 @@ html.dark .bg-amber-400.text-slate-950 {
     color: #0f172a !important;
 }
 
-/* Armonizar etiquetas pastel de la ficha cómic en modo oscuro manteniendo alto contraste */
+/* Armonizar etiquetas pastel de los modales en modo oscuro manteniendo alto contraste */
 html.dark .bg-yellow-300.text-slate-950,
 html.dark #modal-pokemon-category {
     background-color: #facc15 !important;
+    color: #0f172a !important;
+}
+html.dark .bg-sky-200.text-sky-950,
+html.dark .bg-sky-200.text-slate-900 {
+    background-color: #7dd3fc !important;
     color: #0f172a !important;
 }
 html.dark .bg-sky-300.text-slate-950 {
     background-color: #38bdf8 !important;
     color: #0f172a !important;
 }
+html.dark .bg-emerald-200.text-emerald-950 {
+    background-color: #6ee7b7 !important;
+    color: #0f172a !important;
+}
 html.dark .bg-emerald-300.text-slate-950 {
     background-color: #34d399 !important;
+    color: #0f172a !important;
+}
+html.dark .bg-pink-200.text-pink-950,
+html.dark .bg-pink-300.text-pink-950 {
+    background-color: #f9a8d4 !important;
+    color: #0f172a !important;
+}
+html.dark .bg-pink-400.text-slate-950 {
+    background-color: #f472b6 !important;
     color: #0f172a !important;
 }
 html.dark .bg-slate-300.text-slate-900 {
@@ -1170,10 +1196,12 @@ html.dark .border-red-950,
 html.dark .border-rose-950,
 html.dark .border-sky-950,
 html.dark .border-emerald-950,
+html.dark .border-teal-950,
 html.dark .border-orange-950,
 html.dark .border-pink-950,
 html.dark .border-indigo-950,
 html.dark .border-purple-950,
+html.dark .border-violet-950,
 html.dark .comic-border,
 html.dark .comic-border-sm {
     border-color: #334155 !important;
