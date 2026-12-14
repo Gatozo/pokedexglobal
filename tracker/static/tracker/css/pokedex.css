@@ -1514,3 +1514,75 @@ html.dark .peer:checked ~ .theme-choice-card {
     box-shadow: 3px 3px 0px #020617 !important;
 }
 
+/* Barra de regiones del Modo Nacional (#national-generation-bar) */
+html.dark [class*="bg-[#f8f9fa]"],
+html.dark #national-generation-bar {
+    background-color: #0f172a !important;
+    border-top-color: #334155 !important;
+}
+html.dark #national-generation-bar > div:first-child {
+    background-color: #182238 !important;
+    border-color: #475569 !important;
+    box-shadow: 2px 2px 0px #020617 !important;
+}
+html.dark #national-generation-bar a[data-active="false"] {
+    background-color: #1e293b !important;
+    color: #e2e8f0 !important;
+    border-color: #334155 !important;
+    box-shadow: 2px 2px 0px #020617 !important;
+}
+html.dark #national-generation-bar a[data-active="false"]:hover {
+    background-color: #263349 !important;
+    color: #f8fafc !important;
+}
+html.dark #national-generation-bar a[data-active="false"] [id^="nat-reg-badge-"] {
+    background-color: #0f172a !important;
+    color: #cbd5e1 !important;
+    border-color: #475569 !important;
+}
+
+/* Botón de región activo: destacar versiones oscuras/claras sobre la barra nocturna */
+html.dark #national-generation-bar a[data-active="true"].bg-slate-900 {
+    background-color: #fbbf24 !important;
+    color: #0f172a !important;
+    border-color: #f59e0b !important;
+    box-shadow: 2px 2px 0px #020617 !important;
+}
+html.dark #national-generation-bar a[data-active="true"].bg-slate-900 [id^="nat-reg-badge-"] {
+    background-color: rgba(15, 23, 42, 0.14) !important;
+    color: #0f172a !important;
+    border-color: rgba(15, 23, 42, 0.35) !important;
+}
+html.dark #national-generation-bar[data-game-slug="black-2"] a[data-active="true"] {
+    background-color: #0369a1 !important;
+    color: #f0f9ff !important;
+    border-color: #38bdf8 !important;
+    box-shadow: 2px 2px 0px #0284c7 !important;
+}
+html.dark #national-generation-bar[data-game-slug="black-2"] a[data-active="true"] [id^="nat-reg-badge-"] {
+    background-color: rgba(15, 23, 42, 0.45) !important;
+    color: #bae6fd !important;
+    border-color: rgba(56, 189, 248, 0.65) !important;
+}
+html.dark #national-generation-bar[data-game-slug="white"] a[data-active="true"] {
+    background-color: #e2e8f0 !important;
+    color: #0f172a !important;
+    border-color: #94a3b8 !important;
+    box-shadow: 2px 2px 0px #020617 !important;
+}
+html.dark #national-generation-bar[data-game-slug="white"] a[data-active="true"] [id^="nat-reg-badge-"] {
+    background-color: rgba(15, 23, 42, 0.12) !important;
+    color: #0f172a !important;
+    border-color: #64748b !important;
+}
+html.dark #national-generation-bar[data-game-slug="white-2"] a[data-active="true"],
+html.dark #national-generation-bar[data-game-slug="white-2"] a[data-active="true"] [id^="nat-reg-badge-"] {
+    color: #7f1d1d !important;
+}
+html.dark #national-generation-bar[data-game-slug="white-2"] a[data-active="true"] {
+    border-color: #dc2626 !important;
+}
+html.dark #national-generation-bar:is([data-game-slug="platinum"], [data-game-slug="soulsilver"]) a[data-active="true"] {
+    border-color: #94a3b8 !important;
+}
+
