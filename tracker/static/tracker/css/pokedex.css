@@ -1,5 +1,25 @@
 /* Pokédex Global - Estilos Principales y Componentes Cómic */
 
+:root {
+    color-scheme: light dark;
+    --pg-canvas: #f1f5f9;
+    --pg-surface: #fffef5;
+    --pg-surface-alt: #ffffff;
+    --pg-surface-muted: #f1f5f9;
+    --pg-text: #0f172a;
+    --pg-text-muted: #475569;
+    --pg-border-ink: #0f172a;
+    --pg-shadow-ink: #0f172a;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+}
+
 html {
     overflow-y: scroll;
     scrollbar-gutter: stable;
@@ -837,5 +857,528 @@ body[data-page="game-hub"] {
         #0f172a 12px,
         #0f172a 24px
     ) !important;
+}
+
+/* ==========================================================================
+   Modo Oscuro Nocturno Cómic (Pizarra Nocturna: #0b1120 / #131c2e)
+   ========================================================================== */
+
+html.dark {
+    color-scheme: dark;
+    --pg-canvas: #0b1120;
+    --pg-surface: #131c2e;
+    --pg-surface-alt: #182238;
+    --pg-surface-muted: #1e293b;
+    --pg-text: #f1f5f9;
+    --pg-text-muted: #94a3b8;
+    --pg-border-ink: #334155;
+    --pg-shadow-ink: #020617;
+    scrollbar-color: #475569 #0b1120;
+}
+
+html.dark body,
+html.dark body[data-game],
+html.dark body.game-hub-page,
+html.dark body[data-page="game-hub"],
+html.dark body[data-page="trainer-profile"],
+html.dark body[data-page="auth"] {
+    background-color: #0b1120 !important;
+    background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1.5px, transparent 1.5px) !important;
+    background-size: 16px 16px !important;
+    color: #f1f5f9;
+}
+
+/* Puntos temáticos sutiles por juego sobre pizarra nocturna */
+html.dark body[data-game="red"] { background-image: radial-gradient(rgba(244, 63, 94, 0.18) 1.5px, transparent 1.5px) !important; }
+html.dark body[data-game="blue"] { background-image: radial-gradient(rgba(59, 130, 246, 0.18) 1.5px, transparent 1.5px) !important; }
+html.dark body[data-game="yellow"] { background-image: radial-gradient(rgba(245, 158, 11, 0.16) 1.5px, transparent 1.5px) !important; }
+html.dark body[data-game="gold"],
+html.dark body[data-game="heartgold"] { background-image: radial-gradient(rgba(217, 119, 6, 0.18) 1.5px, transparent 1.5px) !important; }
+html.dark body[data-game="crystal"],
+html.dark body[data-game="black-2"] { background-image: radial-gradient(rgba(56, 189, 248, 0.18) 1.5px, transparent 1.5px) !important; }
+html.dark body[data-game="emerald"],
+html.dark body[data-game="leafgreen"] { background-image: radial-gradient(rgba(16, 185, 129, 0.18) 1.5px, transparent 1.5px) !important; }
+html.dark body[data-game="firered"] { background-image: radial-gradient(rgba(249, 115, 22, 0.18) 1.5px, transparent 1.5px) !important; }
+html.dark body[data-game="pearl"] { background-image: radial-gradient(rgba(236, 72, 153, 0.18) 1.5px, transparent 1.5px) !important; }
+html.dark body[data-game="white-2"] { background-image: radial-gradient(rgba(239, 68, 68, 0.16) 1.5px, transparent 1.5px) !important; }
+
+/* Superficies principales y paneles cómic */
+html.dark [class*="bg-[#fffef5]"],
+html.dark [class*="bg-[#fffef9]"],
+html.dark [class*="bg-[#fffdf5]"],
+html.dark [class*="bg-[#faf0e6]"] {
+    background-color: #131c2e !important;
+    color: #f1f5f9 !important;
+}
+
+html.dark .bg-white:not(.keep-light),
+html.dark .bg-white\/90:not(.keep-light),
+html.dark .bg-white\/80:not(.keep-light) {
+    background-color: #162033 !important;
+    color: #f1f5f9;
+}
+
+html.dark .hover\:bg-white:not(.keep-light):hover {
+    background-color: #1e293b !important;
+}
+
+html.dark .bg-slate-50,
+html.dark .bg-slate-50\/70,
+html.dark .bg-slate-50\/80 {
+    background-color: #19243a !important;
+}
+
+html.dark .bg-slate-100,
+html.dark .bg-slate-100\/80,
+html.dark .bg-slate-100\/90 {
+    background-color: #1e293b !important;
+}
+
+html.dark .bg-slate-200,
+html.dark .bg-slate-200\/70 {
+    background-color: #263349 !important;
+}
+
+html.dark .hover\:bg-slate-50:hover,
+html.dark .hover\:bg-slate-100:hover {
+    background-color: #22304a !important;
+}
+
+html.dark .hover\:bg-slate-200:hover,
+html.dark .hover\:bg-slate-300:hover {
+    background-color: #334155 !important;
+}
+
+html.dark .hover\:bg-amber-50:hover,
+html.dark .hover\:bg-amber-50\/70:hover,
+html.dark .hover\:bg-amber-100:hover,
+html.dark .hover\:bg-sky-100:hover,
+html.dark .hover\:bg-rose-100:hover,
+html.dark .hover\:bg-emerald-100:hover {
+    background-color: #24334d !important;
+}
+
+html.dark .hover\:bg-amber-200:hover {
+    background-color: #2a3a57 !important;
+}
+
+/* Cajas suaves de estado y avisos (-50 / -100) */
+html.dark .bg-amber-50,
+html.dark .bg-amber-50\/70,
+html.dark .bg-amber-50\/90,
+html.dark .bg-amber-100 {
+    background-color: rgba(120, 53, 15, 0.28) !important;
+}
+html.dark .bg-emerald-50,
+html.dark .bg-emerald-50\/70,
+html.dark .bg-emerald-50\/80,
+html.dark .bg-emerald-100 {
+    background-color: rgba(6, 78, 59, 0.34) !important;
+}
+html.dark .bg-sky-50,
+html.dark .bg-sky-50\/70,
+html.dark .bg-sky-100 {
+    background-color: rgba(12, 74, 110, 0.36) !important;
+}
+html.dark .bg-indigo-50,
+html.dark .bg-indigo-50\/90,
+html.dark .bg-indigo-100 {
+    background-color: rgba(49, 46, 129, 0.36) !important;
+}
+html.dark .bg-rose-50,
+html.dark .bg-rose-50\/70,
+html.dark .bg-rose-100 {
+    background-color: rgba(136, 19, 55, 0.32) !important;
+}
+html.dark .bg-purple-50,
+html.dark .bg-purple-100 {
+    background-color: rgba(88, 28, 135, 0.34) !important;
+}
+html.dark .bg-orange-50,
+html.dark .bg-orange-100 {
+    background-color: rgba(124, 45, 18, 0.32) !important;
+}
+html.dark .bg-teal-50,
+html.dark .bg-teal-100 {
+    background-color: rgba(19, 78, 74, 0.34) !important;
+}
+html.dark .bg-red-50,
+html.dark .bg-red-100 {
+    background-color: rgba(127, 29, 29, 0.32) !important;
+}
+html.dark .bg-blue-50,
+html.dark .bg-blue-100 {
+    background-color: rgba(30, 58, 138, 0.34) !important;
+}
+
+/* Textos neutros y pasteles oscuros adaptados para alto contraste */
+html.dark .text-slate-950,
+html.dark .text-slate-900,
+html.dark .text-slate-800 {
+    color: #f1f5f9 !important;
+}
+html.dark .text-slate-700,
+html.dark .text-slate-600 {
+    color: #cbd5e1 !important;
+}
+html.dark .text-slate-500,
+html.dark .text-slate-400 {
+    color: #94a3b8 !important;
+}
+
+html.dark .text-amber-950,
+html.dark .text-amber-900,
+html.dark .text-amber-800 {
+    color: #fde68a !important;
+}
+html.dark .text-emerald-950,
+html.dark .text-emerald-900,
+html.dark .text-emerald-800 {
+    color: #a7f3d0 !important;
+}
+html.dark .text-sky-950,
+html.dark .text-sky-900,
+html.dark .text-sky-800,
+html.dark .text-sky-700 {
+    color: #bae6fd !important;
+}
+html.dark .text-indigo-950,
+html.dark .text-indigo-900,
+html.dark .text-indigo-800 {
+    color: #c7d2fe !important;
+}
+html.dark .text-rose-950,
+html.dark .text-rose-900,
+html.dark .text-rose-800 {
+    color: #fecdd3 !important;
+}
+html.dark .text-purple-950,
+html.dark .text-purple-900 {
+    color: #e9d5ff !important;
+}
+html.dark .text-red-950,
+html.dark .text-red-900 {
+    color: #fecaca !important;
+}
+
+/* Proteger texto oscuro dentro de botones y badges de colores claros/brillantes */
+html.dark .bg-amber-300,
+html.dark .bg-amber-400,
+html.dark .bg-amber-200,
+html.dark .bg-yellow-300,
+html.dark .bg-yellow-400,
+html.dark [class*="bg-[#c59b27]"],
+html.dark .keep-dark-text,
+html.dark .bg-amber-300 *,
+html.dark .bg-amber-400 *,
+html.dark .bg-amber-200 *,
+html.dark .bg-yellow-300 *,
+html.dark .bg-yellow-400 *,
+html.dark [class*="bg-[#c59b27]"] *,
+html.dark .keep-dark-text * {
+    color: #0f172a !important;
+}
+
+html.dark [class*="bg-amber-200"].text-amber-950,
+html.dark .bg-amber-300.text-slate-950,
+html.dark .bg-amber-400.text-slate-950 {
+    background-color: #fbbf24 !important;
+    color: #0f172a !important;
+}
+
+/* Bordes y sombras cómic en pizarra nocturna */
+html.dark .border-slate-950,
+html.dark .comic-border,
+html.dark .comic-border-sm {
+    border-color: #334155 !important;
+}
+html.dark .border-slate-200,
+html.dark .border-slate-300,
+html.dark .border-slate-400 {
+    border-color: #475569 !important;
+}
+html.dark .divide-slate-950 > :not([hidden]) ~ :not([hidden]) {
+    border-color: #334155 !important;
+}
+
+/* Inputs, selects y textareas nativos */
+html.dark input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),
+html.dark select,
+html.dark textarea {
+    background-color: #0f172a !important;
+    color: #f8fafc !important;
+    border-color: #475569 !important;
+}
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+    color: #64748b !important;
+}
+
+/* Modales, burbujas y tarjetas del hub/perfil */
+html.dark .comic-panel {
+    background-color: #131c2e !important;
+    border-color: #334155 !important;
+    box-shadow: 7px 7px 0px 0px #020617 !important;
+    color: #f1f5f9 !important;
+}
+html.dark .comic-card-inner {
+    border-color: #334155 !important;
+    box-shadow: 3px 3px 0px 0px #020617 !important;
+}
+html.dark .comic-bubble {
+    background: #182238 !important;
+    border-color: #475569 !important;
+    box-shadow: 3px 3px 0px 0px #020617 !important;
+    color: #f1f5f9 !important;
+}
+html.dark .comic-bubble::after {
+    border-color: #475569 transparent !important;
+}
+html.dark .comic-bubble::before {
+    border-color: #182238 transparent !important;
+}
+html.dark .comic-dots {
+    background-image: radial-gradient(rgba(148, 163, 184, 0.16) 1.5px, transparent 1.5px) !important;
+}
+html.dark .game-card-comic-body {
+    background-color: #131c2e !important;
+    background-image: radial-gradient(rgba(148, 163, 184, 0.12) 1.2px, transparent 1.2px) !important;
+}
+html.dark .game-gen-badge-comic {
+    background-color: #1e293b !important;
+    color: #f8fafc !important;
+    border-color: #64748b !important;
+}
+
+/* Tarjetas de Pokémon (No capturadas y círculo de sprite) */
+html.dark .pokemon-card {
+    background-color: #131c2e;
+    border-color: #334155;
+    box-shadow: 3px 3px 0px 0px #020617;
+    color: #f1f5f9;
+}
+html.dark .pokemon-card .bg-slate-100\/80 {
+    background-color: rgba(30, 41, 59, 0.85) !important;
+    border-color: rgba(71, 85, 105, 0.7) !important;
+}
+html.dark .card-status-indicator:not(.status-caught-active) {
+    background-color: #1e293b !important;
+    color: #cbd5e1 !important;
+    border-color: #475569 !important;
+}
+
+/* Tintes nocturnos para tarjetas capturadas por edición */
+html.dark .pokemon-card.caught-card,
+html.dark body[data-game="red"] .pokemon-card.caught-card {
+    background-color: #2b121c !important;
+    border-color: #be123c !important;
+    box-shadow: 3px 3px 0px 0px #020617 !important;
+}
+html.dark body[data-game="blue"] .pokemon-card.caught-card {
+    background-color: #11203b !important;
+    border-color: #2563eb !important;
+    box-shadow: 3px 3px 0px 0px #020617 !important;
+}
+html.dark body[data-game="yellow"] .pokemon-card.caught-card {
+    background-color: #29200d !important;
+    border-color: #d97706 !important;
+    box-shadow: 3px 3px 0px 0px #020617 !important;
+}
+html.dark body[data-game="gold"] .pokemon-card.caught-card {
+    background-color: #29220e !important;
+    border-color: #c59b27 !important;
+    box-shadow: 3px 3px 0px 0px #020617 !important;
+}
+html.dark body[data-game="silver"] .pokemon-card.caught-card {
+    background-color: #1e2634 !important;
+    border-color: #64748b !important;
+    box-shadow: 3px 3px 0px 0px #020617 !important;
+}
+html.dark body[data-game="crystal"] .pokemon-card.caught-card {
+    background-color: #0e2638 !important;
+    border-color: #0284c7 !important;
+    box-shadow: 3px 3px 0px 0px #020617 !important;
+}
+html.dark body[data-game="ruby"] .pokemon-card.caught-card {
+    background-color: #2c131d !important;
+    border-color: #9f1239 !important;
+    box-shadow: 3px 3px 0px 0px #020617 !important;
+}
+html.dark body[data-game="sapphire"] .pokemon-card.caught-card {
+    background-color: #0f213d !important;
+    border-color: #1d4ed8 !important;
+    box-shadow: 3px 3px 0px 0px #020617 !important;
+}
+html.dark body[data-game="emerald"] .pokemon-card.caught-card {
+    background-color: #0d2820 !important;
+    border-color: #059669 !important;
+    box-shadow: 3px 3px 0px 0px #020617 !important;
+}
+html.dark body[data-game="firered"] .pokemon-card.caught-card {
+    background-color: #2e180e !important;
+    border-color: #ea580c !important;
+    box-shadow: 3px 3px 0px 0px #020617 !important;
+}
+html.dark body[data-game="leafgreen"] .pokemon-card.caught-card {
+    background-color: #0f2918 !important;
+    border-color: #16a34a !important;
+    box-shadow: 3px 3px 0px 0px #020617 !important;
+}
+html.dark body[data-game="diamond"] .pokemon-card.caught-card {
+    background-color: #132144 !important;
+    border-color: #3b82f6 !important;
+    box-shadow: 3px 3px 0px 0px #020617 !important;
+}
+html.dark body[data-game="pearl"] .pokemon-card.caught-card {
+    background-color: #2c1425 !important;
+    border-color: #db2777 !important;
+    box-shadow: 3px 3px 0px 0px #020617 !important;
+}
+html.dark body[data-game="platinum"] .pokemon-card.caught-card {
+    background-color: #1c2433 !important;
+    border-color: #64748b !important;
+    box-shadow: 3px 3px 0px 0px #020617 !important;
+}
+html.dark body[data-game="heartgold"] .pokemon-card.caught-card {
+    background-color: #2c1d0c !important;
+    border-color: #d97706 !important;
+    box-shadow: 3px 3px 0px 0px #020617 !important;
+}
+html.dark body[data-game="soulsilver"] .pokemon-card.caught-card {
+    background-color: #1d2534 !important;
+    border-color: #64748b !important;
+    box-shadow: 3px 3px 0px 0px #020617 !important;
+}
+html.dark body[data-game="black"] .pokemon-card.caught-card {
+    background-color: #0f172a !important;
+    border-color: #475569 !important;
+    box-shadow: 3px 3px 0px 0px #020617 !important;
+}
+html.dark body[data-game="white"] .pokemon-card.caught-card {
+    background-color: #1e293b !important;
+    border-color: #94a3b8 !important;
+    box-shadow: 3px 3px 0px 0px #020617 !important;
+}
+html.dark body[data-game="black-2"] .pokemon-card.caught-card {
+    background-color: #0d1d33 !important;
+    border-color: #0284c7 !important;
+    box-shadow: 3px 3px 0px 0px #020617 !important;
+}
+html.dark body[data-game="white-2"] .pokemon-card.caught-card {
+    background-color: #29161b !important;
+    border-color: #dc2626 !important;
+    box-shadow: 3px 3px 0px 0px #020617 !important;
+}
+
+/* Badges de captura con texto oscuro intencional en ediciones claras/doradas */
+html.dark body[data-game="yellow"] .status-caught-active,
+html.dark body[data-game="yellow"] .status-caught-active *,
+html.dark body[data-game="gold"] .status-caught-active,
+html.dark body[data-game="gold"] .status-caught-active *,
+html.dark body[data-game="white"] .status-caught-active,
+html.dark body[data-game="white"] .status-caught-active *,
+html.dark body[data-game="white-2"] .status-caught-active,
+html.dark body[data-game="white-2"] .status-caught-active *,
+html.dark body[data-game="white"] .comic-header-pattern,
+html.dark body[data-game="white"] .comic-header-pattern *,
+html.dark body[data-game="white-2"] .comic-header-pattern,
+html.dark body[data-game="white-2"] .comic-header-pattern * {
+    color: #0f172a !important;
+}
+
+/* Excepción dentro de White 2 modal exclusivos (es tema Black 2) */
+html.dark body[data-game="white-2"] #exclusives-modal .comic-header-pattern,
+html.dark body[data-game="white-2"] #exclusives-modal .comic-header-pattern *,
+html.dark body[data-game="white"] #exclusives-modal .comic-header-pattern,
+html.dark body[data-game="white"] #exclusives-modal .comic-header-pattern * {
+    color: #f8fafc !important;
+}
+
+/* Tarjetas del Game Hub en modo oscuro */
+html.dark .game-card {
+    background-color: #131c2e !important;
+    border-color: #334155 !important;
+    box-shadow: 5px 5px 0px 0px #020617 !important;
+}
+html.dark .game-card .bg-white\/80 {
+    background-color: rgba(15, 23, 42, 0.88) !important;
+    border-color: rgba(71, 85, 105, 0.45) !important;
+}
+
+/* Mantener caja de icono nítida dentro del botón activo ámbar en Perfil */
+html.dark .bg-amber-400 [data-icon-box] {
+    background-color: #ffffff !important;
+}
+
+/* Proteger texto oscuro en botones/cabeceras brillantes adicionales (Crystal, gradientes White 2, etc.) */
+html.dark .bg-sky-500.text-slate-950,
+html.dark .bg-sky-500.text-slate-950 *,
+html.dark .bg-sky-400.text-slate-950,
+html.dark .bg-sky-400.text-slate-950 *,
+html.dark .bg-emerald-400.text-slate-950,
+html.dark .bg-emerald-400.text-slate-950 *,
+html.dark [class*="from-[#f8fafc]"],
+html.dark [class*="from-[#f8fafc]"] * {
+    color: #0f172a !important;
+}
+html.dark [class*="from-[#f8fafc]"].text-red-950,
+html.dark [class*="from-[#f8fafc]"].text-red-950 * {
+    color: #7f1d1d !important;
+}
+
+html.dark footer,
+html.dark .border-slate-950\/10,
+html.dark .border-slate-950\/15 {
+    border-color: rgba(148, 163, 184, 0.2) !important;
+}
+html.dark footer {
+    color: #94a3b8 !important;
+}
+
+/* Botones de exclusivos/transferencias: aclarar textos oscuros sobre superficie #162033 */
+html.dark #btn-exclusives .text-rose-900,
+html.dark #btn-exclusives .text-red-700,
+html.dark #btn-exclusives .text-red-600,
+html.dark #btn-transfers .text-rose-900,
+html.dark #btn-transfers .text-red-700,
+html.dark #btn-transfers .text-red-600 {
+    color: #fca5a5 !important;
+}
+html.dark #btn-exclusives [class*="text-[#0f3870]"],
+html.dark #btn-exclusives .text-blue-600,
+html.dark #btn-exclusives .text-sky-600,
+html.dark #btn-exclusives .text-sky-700,
+html.dark #btn-transfers [class*="text-[#0f3870]"],
+html.dark #btn-transfers .text-blue-600,
+html.dark #btn-transfers .text-sky-700 {
+    color: #7dd3fc !important;
+}
+html.dark #btn-exclusives .text-emerald-700,
+html.dark #btn-transfers .text-emerald-700 {
+    color: #6ee7b7 !important;
+}
+html.dark #btn-exclusives .text-pink-600,
+html.dark #btn-transfers .text-pink-600 {
+    color: #f9a8d4 !important;
+}
+html.dark #btn-exclusives .text-orange-600,
+html.dark #btn-transfers .text-orange-600 {
+    color: #fdba74 !important;
+}
+html.dark #btn-exclusives [class*="text-[#9e7514]"],
+html.dark #btn-exclusives .text-amber-600,
+html.dark #btn-transfers .text-amber-600 {
+    color: #fcd34d !important;
+}
+html.dark #btn-exclusives .text-indigo-600,
+html.dark #btn-transfers .text-indigo-600 {
+    color: #a5b4fc !important;
+}
+
+/* Tarjetas seleccionadas en Preferencias (Modo de color) */
+html.dark .peer:checked ~ .theme-choice-card {
+    background-color: #1e3a5f !important;
+    border-color: #fbbf24 !important;
+    box-shadow: 3px 3px 0px #020617 !important;
 }
 

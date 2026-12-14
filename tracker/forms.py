@@ -481,3 +481,23 @@ class SoundPreferencesForm(forms.Form):
             "invalid": "Ingresa un valor entero válido entre 0 y 100.",
         },
     )
+
+
+class ThemePreferencesForm(forms.Form):
+    """Formulario para elegir el modo de color global de la aplicación."""
+
+    THEME_CHOICES = [
+        ("light", "Claro"),
+        ("dark", "Oscuro"),
+        ("system", "Sistema"),
+    ]
+
+    theme = forms.ChoiceField(
+        label="Modo de Color",
+        choices=THEME_CHOICES,
+        initial="light",
+        error_messages={
+            "required": "Selecciona un modo de color válido.",
+            "invalid_choice": "El modo de color seleccionado no es válido.",
+        },
+    )

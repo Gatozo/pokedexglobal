@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% include 'tracker/components/_theme_head.html' %}
     <title>{{ pokedex.name }} - {{ game.display_name }} | Pokédex Global</title>
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="{% static 'tracker/img/favicon.png' %}">
@@ -11,6 +12,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
+            darkMode: 'class',
             theme: {
                 extend: {
                     colors: {
@@ -22,7 +24,7 @@
         }
     </script>
     <!-- Estilos Principales y Componentes Cómic (Cacheados en Navegador) -->
-    <link rel="stylesheet" href="{% static 'tracker/css/pokedex.css' %}?v=20261203_platform_comic">
+    <link rel="stylesheet" href="{% static 'tracker/css/pokedex.css' %}?v=20261214_dark_mode">
     <style>
         html.pokedex-restoring-filters #pokemon-grid,
         html.pokedex-switching-mode #pokemon-grid { display: none !important; }

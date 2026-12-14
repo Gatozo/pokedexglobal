@@ -1,0 +1,87 @@
+<meta name="color-scheme" content="light dark">
+<script>
+(function() {
+    var THEME_KEY = 'pokedex_theme_pref';
+    var VALID = { light: true, dark: true, system: true };
+    var serverTheme = "{{ user_theme_pref|default:''|escapejs }}";
+
+    function normalize(mode) {
+        return VALID[mode] ? mode : 'light';
+    }
+
+    var mode = 'light';
+    try {
+        if (serverTheme && VALID[serverTheme]) {
+            mode = serverTheme;
+            localStorage.setItem(THEME_KEY, mode);
+        } else {
+            mode = normalize(localStorage.getItem(THEME_KEY));
+        }
+    } catch (e) {
+        mode = (serverTheme && VALID[serverTheme]) ? serverTheme : 'light';
+    }
+
+    var mql = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+    function resolveEffective(m) {
+        if (m === 'system') {
+            return (mql && mql.matches) ? 'dark' : 'light';
+        }
+        return m === 'dark' ? 'dark' : 'light';
+    }
+
+    function applyTheme(m, persist) {
+        var normalized = normalize(m);
+        var effective = resolveEffective(normalized);
+        var root = document.documentElement;
+        var meta = document.querySelector('meta[name="color-scheme"]');
+
+        window.__pokedexThemeMode = normalized;
+        window.__pokedexEffectiveTheme = effective;
+
+        root.classList.toggle('dark', effective === 'dark');
+        root.dataset.themeMode = normalized;
+        root.dataset.effectiveTheme = effective;
+        if (meta) {
+            meta.content = normalized === 'system' ? 'light dark' : normalized;
+        }
+        if (persist) {
+            try { localStorage.setItem(THEME_KEY, normalized); } catch (e) {}
+        }
+        try {
+            window.dispatchEvent(new CustomEvent('pokedex:themechange', {
+                detail: { mode: normalized, effective: effective }
+            }));
+        } catch (e) {}
+    }
+
+    window.__applyPokedexTheme = applyTheme;
+    window.__getSystemResolvedTheme = function() {
+        return (mql && mql.matches) ? 'dark' : 'light';
+    };
+
+    applyTheme(mode, false);
+
+    if (mql) {
+        var onSystemChange = function() {
+            if (window.__pokedexThemeMode === 'system') {
+                applyTheme('system', false);
+            } else {
+                try {
+                    window.dispatchEvent(new CustomEvent('pokedex:themechange', {
+                        detail: { mode: window.__pokedexThemeMode, effective: window.__pokedexEffectiveTheme }
+                    }));
+                } catch (e) {}
+            }
+        };
+        if (mql.addEventListener) mql.addEventListener('change', onSystemChange);
+        else if (mql.addListener) mql.addListener(onSystemChange);
+    }
+
+    window.addEventListener('storage', function(ev) {
+        if (ev.key === THEME_KEY) {
+            applyTheme(ev.newValue || 'light', false);
+        }
+    });
+})();
+</script>

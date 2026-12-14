@@ -16,7 +16,15 @@ from django.contrib.auth import login, logout, update_session_auth_hash, get_use
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.urls import reverse
-from .models import Game, Pokedex, UserPokemonCatch, UserProfile, get_user_profile, normalize_sound_preferences
+from .models import (
+    Game,
+    Pokedex,
+    UserPokemonCatch,
+    UserProfile,
+    get_user_profile,
+    normalize_sound_preferences,
+    normalize_theme_preference,
+)
 from .forms import (
     HybridLoginForm,
     UserRegisterForm,
@@ -27,6 +35,7 @@ from .forms import (
     TwoFactorManageForm,
     TwoFactorLoginVerifyForm,
     SoundPreferencesForm,
+    ThemePreferencesForm,
 )
 from .catalog_service import (
     get_compiled_catalog,
@@ -51,6 +60,18 @@ from .security import (
     consume_backup_code,
 )
 
+
+
+def _get_user_theme_preference(request):
+    """Obtiene el modo de color guardado del usuario autenticado (o None si es invitado)."""
+    if not getattr(request, "user", None) or not request.user.is_authenticated:
+        return None
+    raw_prefs = (
+        UserProfile.objects.filter(user=request.user)
+        .values_list("preferences", flat=True)
+        .first()
+    )
+    return normalize_theme_preference(raw_prefs)
 
 
 def _normalize_legacy_entry_id(game_slug: str, entry_id: int) -> int:
@@ -1094,6 +1115,7 @@ def auth_portal_view(request):
         "target_url": target_url,
         "last_game_slug": last_game_slug,
         "all_games": _get_cached_all_games(),
+        "user_theme_pref": _get_user_theme_preference(request),
     }
     return render(request, "tracker/auth.html", context)
 
@@ -1257,6 +1279,7 @@ def game_selector_view(request):
         "pokemon_search_json": json.dumps(pokemon_search_list),
         "total_active_games": len(available_games),
         "total_main_games": len(MAIN_SERIES_GAMES),
+        "user_theme_pref": _get_user_theme_preference(request),
     }
     return render(request, "tracker/game_selector.html", context)
 
@@ -1352,6 +1375,7 @@ _PROFILE_SECTION_TEMPLATES = {
     "seguridad-password": "tracker/components/_profile_section_password.html",
     "seguridad-2fa": "tracker/components/_profile_section_2fa.html",
     "preferencias-sonido": "tracker/components/_profile_section_sound.html",
+    "preferencias-tema": "tracker/components/_profile_section_theme.html",
 }
 
 
@@ -1381,6 +1405,8 @@ def profile_view(request):
         "master_volume": sound_prefs["master_volume"],
         "cries_volume": sound_prefs["cries_volume"],
     })
+    theme_pref = profile.get_theme_preference()
+    theme_form = ThemePreferencesForm(initial={"theme": theme_pref})
     error_section = None
     ajax_section = None
     ajax_ok = False
@@ -1598,6 +1624,25 @@ def profile_view(request):
             else:
                 error_section = "preferencias-sonido"
 
+        elif action == "update_theme_preferences":
+            ajax_section = "preferencias-tema"
+            theme_form = ThemePreferencesForm(request.POST)
+            if theme_form.is_valid():
+                prefs = dict(profile.preferences) if isinstance(profile.preferences, dict) else {}
+                prefs["theme"] = theme_form.cleaned_data["theme"]
+                profile.preferences = prefs
+                profile.save(update_fields=["preferences", "updated_at"])
+                theme_pref = profile.get_theme_preference()
+                theme_form = ThemePreferencesForm(initial={"theme": theme_pref})
+                msg = "Modo de color actualizado correctamente."
+                if not is_ajax:
+                    messages.success(request, msg, extra_tags="portal")
+                    return redirect(f"{reverse('tracker:profile')}#preferencias-tema")
+                ajax_ok = True
+                ajax_message = msg
+            else:
+                error_section = "preferencias-tema"
+
         if not ajax_ok and action in ("confirm_2fa", "regenerate_backup_codes", "disable_2fa"):
             error_section = "seguridad-2fa"
 
@@ -1625,6 +1670,9 @@ def profile_view(request):
         "tfa_manage_form": tfa_manage_form,
         "sound_form": sound_form,
         "sound_prefs": sound_prefs,
+        "theme_form": theme_form,
+        "theme_pref": theme_pref,
+        "user_theme_pref": theme_pref,
         "initial_profile_tab": initial_profile_tab,
         "setup_secret": setup_secret,
         "totp_uri": totp_uri,
@@ -1653,6 +1701,7 @@ def profile_view(request):
                 "twoFactorEnabled": bool(profile.two_factor_enabled),
             },
             "soundPrefs": sound_prefs,
+            "themePref": theme_pref,
         }, status=200 if ajax_ok else 400)
 
     return render(request, "tracker/profile.html", context)
@@ -1861,6 +1910,7 @@ def pokedex_view(request, game_slug="red", pokedex_slug=None):
             .first()
         )
         context["user_sound_prefs"] = normalize_sound_preferences(raw_user_prefs)
+        context["user_theme_pref"] = normalize_theme_preference(raw_user_prefs)
     if partial_mode == "modal_exclusives":
         if exclusives_info and exclusives_info.get("has_exclusives"):
             return render(request, "tracker/components/_modal_exclusives.html", context)

@@ -331,6 +331,9 @@ DEFAULT_SOUND_PREFERENCES = {
     "sfx_volume": 70,
 }
 
+DEFAULT_THEME_PREFERENCE = "light"
+VALID_THEME_PREFERENCES = ("light", "dark", "system")
+
 
 def _clamp_volume(value, default):
     try:
@@ -354,6 +357,14 @@ def normalize_sound_preferences(raw_prefs):
     }
 
 
+def normalize_theme_preference(raw_prefs):
+    """Normaliza el modo de color del entrenador ('light', 'dark' o 'system')."""
+    if not isinstance(raw_prefs, dict):
+        return DEFAULT_THEME_PREFERENCE
+    theme = str(raw_prefs.get("theme") or DEFAULT_THEME_PREFERENCE).strip().lower()
+    return theme if theme in VALID_THEME_PREFERENCES else DEFAULT_THEME_PREFERENCE
+
+
 class UserProfile(models.Model):
     """Perfil de cuenta y seguridad del entrenador (2FA TOTP, estado de verificación de correo y preferencias)."""
 
@@ -374,6 +385,10 @@ class UserProfile(models.Model):
     def get_sound_preferences(self):
         """Retorna las preferencias de sonido normalizadas del entrenador."""
         return normalize_sound_preferences(self.preferences)
+
+    def get_theme_preference(self):
+        """Retorna el modo de color normalizado del entrenador."""
+        return normalize_theme_preference(self.preferences)
 
     def __str__(self):
         return f"Perfil de {self.user.username}"

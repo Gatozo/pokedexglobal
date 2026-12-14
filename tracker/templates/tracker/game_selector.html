@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% include 'tracker/components/_theme_head.html' %}
     <title>Selección de Juego | Pokédex Global</title>
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="{% static 'tracker/img/favicon.png' %}">
@@ -11,6 +12,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
+            darkMode: 'class',
             theme: {
                 extend: {
                     colors: {
@@ -25,7 +27,7 @@
         }
     </script>
     <!-- Estilos Principales y Componentes Cómic -->
-    <link rel="stylesheet" href="{% static 'tracker/css/pokedex.css' %}?v=20261203_platform_comic">
+    <link rel="stylesheet" href="{% static 'tracker/css/pokedex.css' %}?v=20261214_dark_mode">
 </head>
 <body data-page="game-hub" class="game-hub-page min-h-full flex flex-col font-sans text-slate-900 selection:bg-amber-400 selection:text-slate-950">
 
@@ -35,7 +37,7 @@
             <div class="flex items-center space-x-3">
                 <a href="{% url 'tracker:game_selector' %}" class="flex items-center space-x-3 group" title="Pokédex Global - Hub">
                     <div class="w-10 h-10 rounded-full bg-red-600 border-2 border-slate-950 shadow-[2px_2px_0px_#0f172a] flex items-center justify-center group-hover:scale-105 transition-transform">
-                        <div class="w-3.5 h-3.5 rounded-full bg-white border-2 border-slate-950"></div>
+                        <div class="w-3.5 h-3.5 rounded-full bg-white keep-light border-2 border-slate-950"></div>
                     </div>
                     <div>
                         <h1 class="text-xl sm:text-2xl font-black tracking-wider uppercase text-white flex items-center gap-1.5 antialiased [text-shadow:2px_2px_0px_#0f172a]">

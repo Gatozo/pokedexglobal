@@ -4,11 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% include 'tracker/components/_theme_head.html' %}
     <title>Perfil de Entrenador | Pokédex Global</title>
     <link rel="icon" type="image/png" href="{% static 'tracker/img/favicon.png' %}">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
+            darkMode: 'class',
             theme: {
                 extend: {
                     colors: {
@@ -22,7 +24,7 @@
             }
         }
     </script>
-    <link rel="stylesheet" href="{% static 'tracker/css/pokedex.css' %}?v=20261203_platform_comic">
+    <link rel="stylesheet" href="{% static 'tracker/css/pokedex.css' %}?v=20261214_dark_mode">
 </head>
 <body data-page="trainer-profile" class="game-hub-page min-h-full flex flex-col font-sans text-slate-900 selection:bg-amber-400 selection:text-slate-950">
 
@@ -32,7 +34,7 @@
             <div class="flex items-center space-x-3">
                 <a href="{% url 'tracker:game_selector' %}" class="flex items-center space-x-3 group" title="Volver al Selector de Juegos">
                     <div class="w-10 h-10 rounded-full bg-red-600 border-2 border-slate-950 shadow-[2px_2px_0px_#0f172a] flex items-center justify-center group-hover:scale-105 transition-transform">
-                        <div class="w-3.5 h-3.5 rounded-full bg-white border-2 border-slate-950"></div>
+                        <div class="w-3.5 h-3.5 rounded-full bg-white keep-light border-2 border-slate-950"></div>
                     </div>
                     <div>
                         <h1 class="text-xl sm:text-2xl font-black tracking-wider uppercase text-white flex items-center gap-1.5 antialiased [text-shadow:2px_2px_0px_#0f172a]">
@@ -242,51 +244,8 @@
             <!-- 1. Gestor de Sonido -->
             {% include 'tracker/components/_profile_section_sound.html' %}
 
-            <!-- 2. Modo de Color: Claro, Oscuro y Sistema (Desactivado por ahora) -->
-            <section id="preferencias-tema" aria-disabled="true" class="scroll-mt-24 bg-[#fffef5] border-4 border-slate-950 rounded-2xl shadow-[6px_6px_0px_0px_#0f172a] overflow-hidden opacity-85">
-                <div class="bg-slate-800 border-b-4 border-slate-950 px-5 py-3.5 text-white">
-                    <h3 class="text-base font-black uppercase tracking-wide [text-shadow:1px_1px_0px_#0f172a]">Apariencia y Modo de Color</h3>
-                    <p class="text-[11px] font-bold text-slate-300">Tema global de la web: Claro, Oscuro o según tu sistema.</p>
-                </div>
-
-                <div class="p-5 space-y-4">
-                    <p class="text-xs font-bold text-slate-700 leading-relaxed">
-                        Este selector se habilitará en una próxima actualización para adaptar con cuidado toda la paleta cómic y mantener el contraste de cada edición de Pokédex.
-                    </p>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 select-none">
-                        <button type="button" disabled aria-disabled="true" class="p-3.5 rounded-xl border-2 border-slate-400 bg-amber-50/70 text-slate-700 text-left space-y-1.5 cursor-not-allowed">
-                            <div class="w-8 h-8 rounded-lg bg-white border-2 border-slate-400 flex items-center justify-center">
-                                <svg class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
-                                </svg>
-                            </div>
-                            <p class="text-xs font-black uppercase">Claro</p>
-                            <p class="text-[11px] font-semibold text-slate-500">Tema cómic clásico.</p>
-                        </button>
-
-                        <button type="button" disabled aria-disabled="true" class="p-3.5 rounded-xl border-2 border-dashed border-slate-400 bg-slate-100 text-slate-500 text-left space-y-1.5 cursor-not-allowed">
-                            <div class="w-8 h-8 rounded-lg bg-slate-800 border-2 border-slate-400 flex items-center justify-center">
-                                <svg class="w-4 h-4 text-slate-200" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
-                                </svg>
-                            </div>
-                            <p class="text-xs font-black uppercase">Oscuro</p>
-                            <p class="text-[11px] font-semibold text-slate-500">Descanso visual nocturno.</p>
-                        </button>
-
-                        <button type="button" disabled aria-disabled="true" class="p-3.5 rounded-xl border-2 border-dashed border-slate-400 bg-slate-100 text-slate-500 text-left space-y-1.5 cursor-not-allowed">
-                            <div class="w-8 h-8 rounded-lg bg-white border-2 border-slate-400 flex items-center justify-center">
-                                <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0V12a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 12V5.25" />
-                                </svg>
-                            </div>
-                            <p class="text-xs font-black uppercase">Sistema</p>
-                            <p class="text-[11px] font-semibold text-slate-500">Sigue al dispositivo.</p>
-                        </button>
-                    </div>
-                </div>
-            </section>
+            <!-- 2. Modo de Color: Claro, Oscuro y Sistema -->
+            {% include 'tracker/components/_profile_section_theme.html' %}
         </div>
     </main>
 
@@ -463,6 +422,48 @@
             };
 
             window.initProfileSoundSection();
+        })();
+
+        // 0c. Selector de modo de color (vista previa en vivo + estado del sistema)
+        (function() {
+            function updateSystemResolvedLabel() {
+                const labelEl = document.getElementById('theme-system-resolved-label');
+                if (!labelEl) return;
+                const sys = window.__getSystemResolvedTheme?.() === 'dark' ? 'Oscuro' : 'Claro';
+                labelEl.textContent = `(Ahora: ${sys})`;
+            }
+
+            window.initProfileThemeSection = function(persistedTheme) {
+                if (persistedTheme) {
+                    window.__applyPokedexTheme?.(persistedTheme, true);
+                }
+
+                const formEl = document.getElementById('theme-preferences-form');
+                const resetBtn = document.getElementById('btn-reset-theme-pref');
+                if (!formEl) return;
+
+                const radios = formEl.querySelectorAll('input[name="theme"]');
+                radios.forEach((radio) => {
+                    radio.addEventListener('change', () => {
+                        if (radio.checked) {
+                            window.__applyPokedexTheme?.(radio.value, false);
+                        }
+                    });
+                });
+
+                resetBtn?.addEventListener('click', () => {
+                    const lightRadio = document.getElementById('id_theme_light');
+                    if (lightRadio) {
+                        lightRadio.checked = true;
+                        window.__applyPokedexTheme?.('light', false);
+                    }
+                });
+
+                updateSystemResolvedLabel();
+            };
+
+            window.addEventListener('pokedex:themechange', updateSystemResolvedLabel);
+            window.initProfileThemeSection();
         })();
 
         // 1. Comprobador en vivo de disponibilidad de nombre de entrenador
@@ -865,13 +866,15 @@
                 }
             }
 
-            function reinitSection(sectionId, soundPrefs) {
+            function reinitSection(sectionId, data) {
                 if (sectionId === 'cuenta-nombre') {
                     window.initProfileUsernameChecker?.();
                 } else if (sectionId === 'seguridad-password') {
                     window.initProfilePasswordWidgets?.();
                 } else if (sectionId === 'preferencias-sonido') {
-                    window.initProfileSoundSection?.(soundPrefs);
+                    window.initProfileSoundSection?.(data?.soundPrefs);
+                } else if (sectionId === 'preferencias-tema') {
+                    window.initProfileThemeSection?.(data?.ok ? data?.themePref : null);
                 }
             }
 
@@ -917,7 +920,7 @@
                             const nextSection = temp.content.firstElementChild;
                             if (nextSection) {
                                 currentSection.replaceWith(nextSection);
-                                reinitSection(data.sectionId, data.soundPrefs);
+                                reinitSection(data.sectionId, data);
                             }
                         }
                     }

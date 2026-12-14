@@ -763,11 +763,24 @@ class ProfileAndTwoFactorTests(TestCase):
         self.assertIn('id="btn-test-pokemon-cry"', html)
         self.assertIn("Guardar Cambios", html)
 
-        # Apartado de modo de color visible pero desactivado (Pronto)
+        # Apartado de modo de color activo con Claro, Oscuro y Sistema (Claro por defecto)
         self.assertIn('id="preferencias-tema"', html)
-        self.assertIn('id="preferencias-tema" aria-disabled="true"', html)
+        self.assertIn('id="theme-preferences-form"', html)
+        self.assertIn('id="id_theme_light"', html)
+        self.assertIn('id="id_theme_dark"', html)
+        self.assertIn('id="id_theme_system"', html)
+        self.assertIn('id="btn-reset-theme-pref"', html)
+        self.assertIn('var serverTheme = "light";', html)
 
-        # Guardar preferencias de sonido válidas
+        # Guardar modo oscuro vía POST tradicional
+        theme_save_res = self.client.post(reverse("tracker:profile"), {
+            "action": "update_theme_preferences",
+            "theme": "dark",
+        })
+        self.assertRedirects(theme_save_res, f"{reverse('tracker:profile')}#preferencias-tema")
+        self.assertEqual(get_user_profile(self.user).get_theme_preference(), "dark")
+
+        # Guardar preferencias de sonido válidas (conserva theme="dark")
         save_res = self.client.post(reverse("tracker:profile"), {
             "action": "update_sound_preferences",
             "muted": "on",
@@ -777,6 +790,7 @@ class ProfileAndTwoFactorTests(TestCase):
         self.assertRedirects(save_res, f"{reverse('tracker:profile')}#preferencias-sonido")
 
         profile = get_user_profile(self.user)
+        self.assertEqual(profile.get_theme_preference(), "dark")
         sound_prefs = profile.get_sound_preferences()
         self.assertTrue(sound_prefs["muted"])
         self.assertEqual(sound_prefs["master_volume"], 80)
@@ -784,12 +798,19 @@ class ProfileAndTwoFactorTests(TestCase):
         self.assertEqual(sound_prefs["music_volume"], 50)
         self.assertEqual(sound_prefs["sfx_volume"], 70)
 
-        # Las preferencias de sonido se inyectan en la Pokédex para sincronizar localStorage
+        # Las preferencias de sonido y tema se inyectan en Pokédex, Hub y Login
         dex_res = self.client.get(reverse("tracker:pokedex_default", kwargs={"game_slug": "red"}))
         self.assertEqual(dex_res.status_code, 200)
         dex_html = dex_res.content.decode("utf-8")
         self.assertIn('id="pokedex-user-audio-prefs"', dex_html)
         self.assertIn('"cries_volume": 35', dex_html)
+        self.assertIn('var serverTheme = "dark";', dex_html)
+
+        hub_res = self.client.get(reverse("tracker:game_selector"))
+        self.assertIn('var serverTheme = "dark";', hub_res.content.decode("utf-8"))
+
+        auth_res = self.client.get(reverse("tracker:home"))
+        self.assertIn('var serverTheme = "dark";', auth_res.content.decode("utf-8"))
 
         # Validación de rango inválido mantiene pestaña Preferencias activa
         invalid_res = self.client.post(reverse("tracker:profile"), {
@@ -960,9 +981,33 @@ class ProfileAndTwoFactorTests(TestCase):
         self.assertFalse(ok_sound_data["soundPrefs"]["muted"])
         self.assertEqual(get_user_profile(self.user).get_sound_preferences()["cries_volume"], 45)
 
+        # 6. Modo de color (Claro / Oscuro / Sistema) vía AJAX
+        bad_theme_res = self.client.post(
+            reverse("tracker:profile"),
+            {"action": "update_theme_preferences", "theme": "neon"},
+            **ajax_headers,
+        )
+        self.assertEqual(bad_theme_res.status_code, 400)
+        self.assertFalse(bad_theme_res.json()["ok"])
+        self.assertEqual(bad_theme_res.json()["sectionId"], "preferencias-tema")
+
+        ok_theme_res = self.client.post(
+            reverse("tracker:profile"),
+            {"action": "update_theme_preferences", "theme": "system"},
+            **ajax_headers,
+        )
+        self.assertEqual(ok_theme_res.status_code, 200)
+        ok_theme_data = ok_theme_res.json()
+        self.assertTrue(ok_theme_data["ok"])
+        self.assertEqual(ok_theme_data["sectionId"], "preferencias-tema")
+        self.assertEqual(ok_theme_data["themePref"], "system")
+        self.assertEqual(get_user_profile(self.user).get_theme_preference(), "system")
+        self.assertEqual(get_user_profile(self.user).get_sound_preferences()["cries_volume"], 45)
+
         # Confirmar que no quedaron mensajes flash acumulados tras peticiones AJAX
         get_after = self.client.get(reverse("tracker:profile"))
         self.assertNotIn("Preferencias de sonido guardadas correctamente.", get_after.content.decode("utf-8"))
+        self.assertNotIn("Modo de color actualizado correctamente.", get_after.content.decode("utf-8"))
 
 
 
