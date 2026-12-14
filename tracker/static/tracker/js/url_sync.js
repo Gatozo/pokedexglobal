@@ -4,7 +4,7 @@
  */
 
 import { state } from './state.js';
-import { openExclusivesModal, closeExclusivesModal } from './modal_exclusives.js';
+import { openExclusivesModal, closeExclusivesModal } from './modal_exclusives.js?v=20261214_excl_theme';
 import { openTransfersModal, closeTransfersModal } from './modal_transfers.js';
 import { openUnownModal, closeUnownModal } from './modal_unown.js';
 import { openStoneModal, closeStoneModal } from './modal_stones.js';

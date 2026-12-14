@@ -62,12 +62,12 @@ export function handleExclusivesBackdropClick(e) {
 }
 
 const EXCLUSIVES_TAB_ACTIVE_THEME = {
-    gold_silver: 'bg-gradient-to-r from-amber-400 to-slate-200 text-slate-950',
-    ruby_sapphire: 'bg-gradient-to-r from-rose-300 to-sky-300 text-slate-950',
-    diamond_pearl: 'bg-gradient-to-r from-blue-200 to-pink-200 text-slate-950',
+    gold_silver: 'bg-gradient-to-r from-amber-400 to-slate-200 text-slate-950 keep-dark-text',
+    ruby_sapphire: 'bg-gradient-to-r from-rose-300 to-sky-300 text-slate-950 keep-dark-text',
+    diamond_pearl: 'bg-gradient-to-r from-blue-200 to-pink-200 text-slate-950 keep-dark-text',
     white: 'bg-slate-200 text-slate-950',
-    white2: 'bg-gradient-to-r from-[#f8fafc] to-[#fee2e2] text-red-950',
-    black2: 'bg-sky-200 text-slate-950',
+    white2: 'bg-gradient-to-r from-[#f8fafc] to-[#fee2e2] text-red-950 keep-dark-text',
+    black2: 'bg-sky-200 text-slate-950 keep-dark-text',
     black: 'bg-slate-900 text-white',
     blue: 'bg-blue-600 text-white',
     diamond: 'bg-[#1e40af] text-blue-100',
@@ -78,10 +78,10 @@ const EXCLUSIVES_TAB_ACTIVE_THEME = {
     emerald: 'bg-[#059669] text-emerald-100',
     firered: 'bg-[#ea580c] text-white',
     leafgreen: 'bg-[#16a34a] text-emerald-100',
-    crystal: 'bg-sky-500 text-slate-950',
+    crystal: 'bg-sky-500 text-slate-950 keep-dark-text',
     silver: 'bg-slate-500 text-white',
-    gold: 'bg-[#c59b27] text-slate-950',
-    amber: 'bg-amber-400 text-slate-950',
+    gold: 'bg-[#c59b27] text-slate-950 keep-dark-text',
+    amber: 'bg-amber-400 text-slate-950 keep-dark-text',
     red: 'bg-red-600 text-white',
 };
 
@@ -96,13 +96,8 @@ export function switchExclusivesTab(tab) {
     const modal = document.getElementById('exclusives-modal');
     const counterpartTheme = modal ? modal.dataset.counterpartTheme : 'red';
     const ownTheme = modal ? modal.dataset.ownTheme : 'red';
-    const counterpartActiveClasses = (counterpartTheme === 'gold_silver') ? 'bg-gradient-to-r from-amber-400 to-slate-200 text-slate-950' :
-        ((counterpartTheme === 'ruby_sapphire') ? 'bg-gradient-to-r from-rose-300 to-sky-300 text-slate-950' :
-        ((counterpartTheme === 'diamond_pearl') ? 'bg-gradient-to-r from-blue-200 to-pink-200 text-slate-950' :
-        ((counterpartTheme === 'white') ? 'bg-slate-200 text-slate-950' :
-        ((counterpartTheme === 'white2') ? 'bg-gradient-to-r from-[#f8fafc] to-[#fee2e2] text-red-950' :
-        ((counterpartTheme === 'black2') ? 'bg-sky-200 text-slate-950' : 'bg-amber-400 text-slate-950')))));
-    const ownActiveClasses = EXCLUSIVES_TAB_ACTIVE_THEME[ownTheme] || 'bg-amber-400 text-slate-950';
+    const counterpartActiveClasses = EXCLUSIVES_TAB_ACTIVE_THEME[counterpartTheme] || 'bg-amber-400 text-slate-950 keep-dark-text';
+    const ownActiveClasses = EXCLUSIVES_TAB_ACTIVE_THEME[ownTheme] || 'bg-amber-400 text-slate-950 keep-dark-text';
 
     if (tab === 'counterpart') {
         panelCounterpart.classList.remove('hidden');

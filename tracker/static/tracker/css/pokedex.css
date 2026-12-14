@@ -935,7 +935,9 @@ html.dark .bg-slate-100\/90 {
 }
 
 html.dark .bg-slate-200,
-html.dark .bg-slate-200\/70 {
+html.dark .bg-slate-200\/70,
+html.dark .bg-slate-200\/80,
+html.dark .bg-slate-200\/90 {
     background-color: #263349 !important;
 }
 
@@ -945,6 +947,7 @@ html.dark .hover\:bg-slate-100:hover {
 }
 
 html.dark .hover\:bg-slate-200:hover,
+html.dark .hover\:bg-slate-200\/60:hover,
 html.dark .hover\:bg-slate-300:hover {
     background-color: #334155 !important;
 }
@@ -952,9 +955,14 @@ html.dark .hover\:bg-slate-300:hover {
 html.dark .hover\:bg-amber-50:hover,
 html.dark .hover\:bg-amber-50\/70:hover,
 html.dark .hover\:bg-amber-100:hover,
+html.dark .hover\:bg-blue-100:hover,
 html.dark .hover\:bg-sky-100:hover,
 html.dark .hover\:bg-rose-100:hover,
-html.dark .hover\:bg-emerald-100:hover {
+html.dark .hover\:bg-emerald-100:hover,
+html.dark .hover\:bg-orange-100:hover,
+html.dark .hover\:bg-red-100:hover,
+html.dark .hover\:bg-pink-100:hover,
+html.dark .hover\:bg-indigo-100:hover {
     background-color: #24334d !important;
 }
 
@@ -964,38 +972,60 @@ html.dark .hover\:bg-amber-200:hover {
 
 /* Cajas suaves de estado y avisos (-50 / -100) */
 html.dark .bg-amber-50,
+html.dark .bg-amber-50\/40,
+html.dark .bg-amber-50\/60,
 html.dark .bg-amber-50\/70,
+html.dark .bg-amber-50\/80,
 html.dark .bg-amber-50\/90,
-html.dark .bg-amber-100 {
+html.dark .bg-amber-100,
+html.dark .bg-amber-100\/90 {
     background-color: rgba(120, 53, 15, 0.28) !important;
+}
+html.dark .bg-yellow-100 {
+    background-color: rgba(113, 63, 18, 0.34) !important;
 }
 html.dark .bg-emerald-50,
 html.dark .bg-emerald-50\/70,
 html.dark .bg-emerald-50\/80,
-html.dark .bg-emerald-100 {
+html.dark .bg-emerald-100,
+html.dark .bg-emerald-100\/90 {
     background-color: rgba(6, 78, 59, 0.34) !important;
 }
 html.dark .bg-sky-50,
 html.dark .bg-sky-50\/70,
-html.dark .bg-sky-100 {
+html.dark .bg-sky-50\/80,
+html.dark .bg-sky-50\/90,
+html.dark .bg-sky-100,
+html.dark .bg-sky-100\/90 {
     background-color: rgba(12, 74, 110, 0.36) !important;
 }
 html.dark .bg-indigo-50,
+html.dark .bg-indigo-50\/80,
 html.dark .bg-indigo-50\/90,
 html.dark .bg-indigo-100 {
     background-color: rgba(49, 46, 129, 0.36) !important;
 }
 html.dark .bg-rose-50,
 html.dark .bg-rose-50\/70,
-html.dark .bg-rose-100 {
+html.dark .bg-rose-50\/80,
+html.dark .bg-rose-100,
+html.dark .bg-rose-100\/90 {
     background-color: rgba(136, 19, 55, 0.32) !important;
+}
+html.dark .bg-pink-50,
+html.dark .bg-pink-50\/80,
+html.dark .bg-pink-100,
+html.dark .bg-pink-100\/90 {
+    background-color: rgba(131, 24, 67, 0.34) !important;
 }
 html.dark .bg-purple-50,
 html.dark .bg-purple-100 {
     background-color: rgba(88, 28, 135, 0.34) !important;
 }
 html.dark .bg-orange-50,
-html.dark .bg-orange-100 {
+html.dark .bg-orange-50\/80,
+html.dark .bg-orange-100,
+html.dark .bg-orange-100\/90 {
     background-color: rgba(124, 45, 18, 0.32) !important;
 }
 html.dark .bg-teal-50,
@@ -1003,11 +1033,15 @@ html.dark .bg-teal-100 {
     background-color: rgba(19, 78, 74, 0.34) !important;
 }
 html.dark .bg-red-50,
-html.dark .bg-red-100 {
+html.dark .bg-red-50\/80,
+html.dark .bg-red-100,
+html.dark .bg-red-100\/90 {
     background-color: rgba(127, 29, 29, 0.32) !important;
 }
 html.dark .bg-blue-50,
-html.dark .bg-blue-100 {
+html.dark .bg-blue-50\/80,
+html.dark .bg-blue-100,
+html.dark .bg-blue-100\/90 {
     background-color: rgba(30, 58, 138, 0.34) !important;
 }
 
@@ -1028,8 +1062,13 @@ html.dark .text-slate-400 {
 
 html.dark .text-amber-950,
 html.dark .text-amber-900,
+html.dark .text-amber-900\/80,
 html.dark .text-amber-800 {
     color: #fde68a !important;
+}
+html.dark .text-yellow-950,
+html.dark .text-yellow-900 {
+    color: #fef08a !important;
 }
 html.dark .text-emerald-950,
 html.dark .text-emerald-900,
@@ -1038,9 +1077,15 @@ html.dark .text-emerald-800 {
 }
 html.dark .text-sky-950,
 html.dark .text-sky-900,
+html.dark .text-sky-900\/80,
 html.dark .text-sky-800,
 html.dark .text-sky-700 {
     color: #bae6fd !important;
+}
+html.dark .text-blue-950,
+html.dark .text-blue-900,
+html.dark .text-blue-800 {
+    color: #bfdbfe !important;
 }
 html.dark .text-indigo-950,
 html.dark .text-indigo-900,
@@ -1052,20 +1097,41 @@ html.dark .text-rose-900,
 html.dark .text-rose-800 {
     color: #fecdd3 !important;
 }
+html.dark .text-pink-950,
+html.dark .text-pink-900,
+html.dark .text-pink-800 {
+    color: #fbcfe8 !important;
+}
 html.dark .text-purple-950,
 html.dark .text-purple-900 {
     color: #e9d5ff !important;
 }
+html.dark .text-orange-950,
+html.dark .text-orange-900,
+html.dark .text-orange-800 {
+    color: #fed7aa !important;
+}
+html.dark .text-teal-950,
+html.dark .text-teal-900,
+html.dark .text-teal-800 {
+    color: #99f6e4 !important;
+}
 html.dark .text-red-950,
-html.dark .text-red-900 {
+html.dark .text-red-900,
+html.dark .text-red-800 {
     color: #fecaca !important;
 }
 
 /* Proteger texto oscuro dentro de botones y badges de colores claros/brillantes (sin pisar tipografía cómic blanca) */
-html.dark :is(.bg-amber-300, .bg-amber-400, .bg-amber-200, .bg-yellow-300, .bg-yellow-400, [class*="bg-[#c59b27]"], .keep-dark-text):is(.text-slate-950, .text-slate-900, .text-slate-800, .text-amber-950),
-html.dark :is(.bg-amber-300, .bg-amber-400, .bg-amber-200, .bg-yellow-300, .bg-yellow-400, [class*="bg-[#c59b27]"], .keep-dark-text) :is(.text-slate-950, .text-slate-900, .text-slate-800, .text-amber-950, svg):not(.game-title-comic):not(.game-platform-comic):not(.game-gen-badge-comic),
-html.dark :is(a, button):is(.bg-amber-300, .bg-amber-400, .bg-amber-200, .bg-yellow-300, .bg-yellow-400, [class*="bg-[#c59b27]"]) > span:not(.bg-slate-950):not(.game-title-comic):not(.game-platform-comic):not(.game-gen-badge-comic) {
+html.dark :is(.bg-amber-300, .bg-amber-400, .bg-amber-200, .bg-yellow-300, .bg-yellow-400, .bg-sky-200, .bg-sky-300, [class*="bg-[#c59b27]"], .keep-dark-text):is(.text-slate-950, .text-slate-900, .text-slate-800, .text-amber-950),
+html.dark :is(.bg-amber-300, .bg-amber-400, .bg-amber-200, .bg-yellow-300, .bg-yellow-400, .bg-sky-200, .bg-sky-300, [class*="bg-[#c59b27]"], .keep-dark-text) :is(.text-slate-950, .text-slate-900, .text-slate-800, .text-amber-950, svg):not(.game-title-comic):not(.game-platform-comic):not(.game-gen-badge-comic),
+html.dark :is(a, button):is(.bg-amber-300, .bg-amber-400, .bg-amber-200, .bg-yellow-300, .bg-yellow-400, .bg-sky-200, .bg-sky-300, [class*="bg-[#c59b27]"], .keep-dark-text):not(.text-red-950) > span:not(.bg-slate-950):not(.game-title-comic):not(.game-platform-comic):not(.game-gen-badge-comic) {
     color: #0f172a !important;
+}
+
+html.dark .keep-dark-text.text-red-950,
+html.dark .keep-dark-text.text-red-950 > span {
+    color: #7f1d1d !important;
 }
 
 html.dark [class*="bg-amber-200"].text-amber-950,
@@ -1077,13 +1143,36 @@ html.dark .bg-amber-400.text-slate-950 {
 
 /* Bordes y sombras cómic en pizarra nocturna */
 html.dark .border-slate-950,
+html.dark .border-amber-950,
+html.dark .border-yellow-950,
+html.dark .border-blue-950,
+html.dark .border-red-950,
+html.dark .border-rose-950,
+html.dark .border-sky-950,
+html.dark .border-emerald-950,
+html.dark .border-orange-950,
+html.dark .border-pink-950,
+html.dark .border-indigo-950,
+html.dark .border-purple-950,
 html.dark .comic-border,
 html.dark .comic-border-sm {
     border-color: #334155 !important;
 }
 html.dark .border-slate-200,
 html.dark .border-slate-300,
-html.dark .border-slate-400 {
+html.dark .border-slate-400,
+html.dark .border-amber-200,
+html.dark .border-blue-200,
+html.dark .border-emerald-200,
+html.dark .border-indigo-200,
+html.dark .border-orange-200,
+html.dark .border-pink-200,
+html.dark .border-red-200,
+html.dark .border-red-300,
+html.dark .border-rose-200,
+html.dark .border-rose-300,
+html.dark .border-sky-200,
+html.dark .border-sky-300 {
     border-color: #475569 !important;
 }
 html.dark .divide-slate-950 > :not([hidden]) ~ :not([hidden]) {

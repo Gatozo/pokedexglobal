@@ -3189,11 +3189,46 @@ def _resolve_game_theme_key(slug: str) -> str:
     return 'red'
 
 
+DUAL_COUNTERPART_ACCORDION_THEMES: Dict[str, Dict[str, str]] = {
+    'gold_silver': {
+        'acc_bg': 'bg-amber-50',
+        'acc_btn': 'bg-amber-100/90 hover:bg-amber-100 text-amber-950',
+        'acc_title': 'text-amber-950',
+        'acc_muted': 'text-amber-900',
+        'acc_badge_border': 'border-amber-950',
+        'acc_box': 'bg-amber-50/80 border-amber-200 text-amber-950',
+    },
+    'ruby_sapphire': {
+        'acc_bg': 'bg-slate-100',
+        'acc_btn': 'bg-slate-200/90 hover:bg-slate-200 text-slate-950',
+        'acc_title': 'text-slate-950',
+        'acc_muted': 'text-slate-700',
+        'acc_badge_border': 'border-slate-950',
+        'acc_box': 'bg-slate-100 border-slate-300 text-slate-900',
+    },
+    'diamond_pearl': {
+        'acc_bg': 'bg-slate-100',
+        'acc_btn': 'bg-slate-200/90 hover:bg-slate-200 text-slate-950',
+        'acc_title': 'text-slate-950',
+        'acc_muted': 'text-slate-700',
+        'acc_badge_border': 'border-slate-950',
+        'acc_box': 'bg-slate-100 border-slate-300 text-slate-900',
+    },
+}
+
+
 def _get_game_modal_theme(slug: str) -> Dict[str, str]:
     """Obtiene la paleta de clases UI correspondiente al slug de la edición."""
     if slug in GAME_MODAL_THEMES:
         return GAME_MODAL_THEMES[slug]
     return GAME_MODAL_THEMES.get(_resolve_game_theme_key(slug), GAME_MODAL_THEMES['red'])
+
+
+def _get_counterpart_modal_theme(counterpart_theme: str, counterpart_slug: str) -> Dict[str, str]:
+    """Obtiene las clases UI para notas de la edición contraparte (simple o dual)."""
+    if counterpart_theme in DUAL_COUNTERPART_ACCORDION_THEMES:
+        return DUAL_COUNTERPART_ACCORDION_THEMES[counterpart_theme]
+    return _get_game_modal_theme(counterpart_slug)
 
 
 def get_version_exclusives_context(
@@ -3407,6 +3442,8 @@ def get_version_exclusives_context(
         'counterpart_name': counterpart_name,
 
         'counterpart_theme': counterpart_theme,
+
+        'counterpart_theme_classes': _get_counterpart_modal_theme(counterpart_theme, counterpart_slug),
 
         'own_theme': own_theme,
 
