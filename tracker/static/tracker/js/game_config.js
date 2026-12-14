@@ -1131,7 +1131,7 @@ export function openFeebasMapModal() {
                 <button 
                     type="button" 
                     onclick="highlightFeebasSpot(${idx})"
-                    class="px-2 py-0.5 text-[10px] font-black uppercase rounded border border-slate-950 ${btnBg} text-white shadow-[1px_1px_0px_0px_#0f172a] active:translate-x-0.5 active:translate-y-0.5 cursor-pointer"
+                    class="px-2 py-0.5 text-[10px] font-black uppercase rounded border border-slate-950 ${btnBg} text-white shadow-[1px_1px_0px_0px_#0f172a] cursor-pointer"
                     title="Ir a Casilla #${spot.tileId}"
                 >
                     ${label}

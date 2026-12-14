@@ -53,7 +53,7 @@ import {
     updateExclusivesModalUI, 
     updateExclusivesCardStatus,
     toggleExclusivesAccordion
-} from './modal_exclusives.js?v=20261214_excl_layout';
+} from './modal_exclusives.js?v=20261214_static_btns';
 import { 
     openTransfersModal, 
     closeTransfersModal, 

@@ -83,5 +83,62 @@
             applyTheme(ev.newValue || 'light', false);
         }
     });
+
+    function syncQuickThemeToggles(effectiveTheme) {
+        var isDark = (effectiveTheme || window.__pokedexEffectiveTheme) === 'dark';
+        var buttons = document.querySelectorAll('[data-theme-quick-toggle]');
+        for (var i = 0; i < buttons.length; i++) {
+            buttons[i].setAttribute('aria-checked', isDark ? 'true' : 'false');
+            buttons[i].setAttribute('title', isDark ? 'Cambiar a modo claro (Solrock)' : 'Cambiar a modo oscuro (Lunatone)');
+        }
+    }
+
+    var syncReqSeq = 0;
+    function persistQuickThemePreference(profileUrl, nextTheme) {
+        if (!profileUrl || typeof fetch !== 'function') return;
+        var csrfInput = document.querySelector('input[name="csrfmiddlewaretoken"]');
+        var csrfToken = csrfInput ? csrfInput.value : '';
+        if (!csrfToken) return;
+
+        var seq = ++syncReqSeq;
+        var body = new FormData();
+        body.append('csrfmiddlewaretoken', csrfToken);
+        body.append('action', 'update_theme_preferences');
+        body.append('theme', nextTheme);
+
+        fetch(profileUrl, {
+            method: 'POST',
+            body: body,
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest',
+                'X-CSRFToken': csrfToken
+            },
+            credentials: 'same-origin',
+            keepalive: true
+        }).then(function(resp) {
+            if (seq !== syncReqSeq || !resp.ok) return;
+        }).catch(function() {});
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        syncQuickThemeToggles(window.__pokedexEffectiveTheme);
+    });
+
+    window.addEventListener('pokedex:themechange', function(ev) {
+        syncQuickThemeToggles(ev && ev.detail ? ev.detail.effective : window.__pokedexEffectiveTheme);
+    });
+
+    document.addEventListener('click', function(ev) {
+        var btn = ev.target && ev.target.closest ? ev.target.closest('[data-theme-quick-toggle]') : null;
+        if (!btn) return;
+        var nextTheme = (window.__pokedexEffectiveTheme === 'dark') ? 'light' : 'dark';
+        applyTheme(nextTheme, true);
+
+        var profileRadio = document.getElementById('id_theme_' + nextTheme);
+        if (profileRadio) {
+            profileRadio.checked = true;
+        }
+        persistQuickThemePreference(btn.getAttribute('data-profile-url'), nextTheme);
+    });
 })();
 </script>

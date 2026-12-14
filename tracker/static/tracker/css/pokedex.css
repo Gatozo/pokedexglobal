@@ -1309,9 +1309,6 @@ html.dark .pokemon-card .card-action-btn {
     border-color: #020617 !important;
     box-shadow: 2px 2px 0px 0px #020617 !important;
 }
-html.dark .pokemon-card .card-action-btn:active {
-    box-shadow: none !important;
-}
 html.dark .card-status-indicator:not(.status-caught-active) {
     background-color: #1e293b !important;
     color: #cbd5e1 !important;
@@ -1694,5 +1691,43 @@ html.dark .bg-gradient-to-r.from-red-100.to-blue-100 {
 html.dark .bg-gradient-to-r.from-blue-100.to-pink-100 {
     background-image: linear-gradient(90deg, rgba(30, 58, 138, 0.48), rgba(131, 24, 67, 0.45)) !important;
     color: #f1f5f9 !important;
+}
+
+/* Switch rápido Solrock / Lunatone en cabecera */
+.theme-quick-thumb {
+    background-color: #fbbf24;
+    border-color: #0f172a;
+    transform: translateX(0);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.theme-quick-icon-light {
+    opacity: 1;
+    transform: scale(1.06);
+    filter: drop-shadow(0 1px 1px rgba(15, 23, 42, 0.35));
+}
+.theme-quick-icon-dark {
+    opacity: 0.42;
+    transform: scale(0.88);
+    filter: saturate(0.6);
+}
+html.dark .theme-quick-switch {
+    border-color: #334155 !important;
+    box-shadow: 2px 2px 0px #020617 !important;
+}
+html.dark .theme-quick-thumb {
+    background-color: #1e3a5f !important;
+    border-color: rgba(56, 189, 248, 0.72) !important;
+    transform: translateX(30px);
+    box-shadow: inset 0 1px 0 rgba(125, 211, 252, 0.25);
+}
+html.dark .theme-quick-icon-light {
+    opacity: 0.42;
+    transform: scale(0.88);
+    filter: saturate(0.6);
+}
+html.dark .theme-quick-icon-dark {
+    opacity: 1;
+    transform: scale(1.06);
+    filter: drop-shadow(0 1px 2px rgba(56, 189, 248, 0.5));
 }
 

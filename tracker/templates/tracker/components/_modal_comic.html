@@ -9,7 +9,7 @@
             type="button" 
             id="modal-prev-pokemon-btn"
             onclick="event.stopPropagation(); navigatePokemonModal(-1)" 
-            class="modal-nav-btn absolute left-0 sm:left-1 lg:-left-16 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-11 sm:h-11 md:w-12 md:h-12 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-black border-2 border-slate-950 shadow-[2px_2px_0px_#0f172a] flex items-center justify-center transition-all hover:scale-110 active:scale-95 cursor-pointer disabled:opacity-25 disabled:pointer-events-none select-none"
+            class="modal-nav-btn absolute left-0 sm:left-1 lg:-left-16 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-11 sm:h-11 md:w-12 md:h-12 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-black border-2 border-slate-950 shadow-[2px_2px_0px_#0f172a] flex items-center justify-center transition-all hover:scale-110 cursor-pointer disabled:opacity-25 disabled:pointer-events-none select-none"
             title="Pokémon anterior (Flecha Izquierda ←)"
             aria-label="Pokémon anterior"
         >
@@ -35,7 +35,7 @@
                             id="modal-cry-btn"
                             title="Escuchar sonido retro de Game Boy" 
                             onclick="playModalCry(this)"
-                            class="ml-1 p-1 rounded-md {% if game.slug == 'white' %}text-slate-700 hover:text-slate-950 hover:bg-slate-950/10{% elif game.slug == 'white-2' %}text-red-800 hover:text-red-950 hover:bg-red-950/10{% elif game.slug == 'black-2' %}text-sky-300 hover:text-white hover:bg-slate-950/40{% else %}text-amber-300 hover:text-white hover:bg-slate-950/40{% endif %} transition-all active:scale-90 flex items-center justify-center"
+                            class="ml-1 p-1 rounded-md {% if game.slug == 'white' %}text-slate-700 hover:text-slate-950 hover:bg-slate-950/10{% elif game.slug == 'white-2' %}text-red-800 hover:text-red-950 hover:bg-red-950/10{% elif game.slug == 'black-2' %}text-sky-300 hover:text-white hover:bg-slate-950/40{% else %}text-amber-300 hover:text-white hover:bg-slate-950/40{% endif %} transition-all flex items-center justify-center"
                         >
                             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
                                 <path d="M14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77zm-2.5 0L6.5 7H3v10h3.5l5 3.77V3.23zM16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/>
@@ -50,7 +50,7 @@
                         id="modal-unowndex-header-btn"
                         type="button" 
                         onclick="switchToUnownModal()"
-                        class="hidden py-1 px-2.5 rounded-xl text-xs font-black uppercase tracking-wider border-2 border-slate-950 shadow-[1.5px_1.5px_0px_0px_#0f172a] active:translate-x-0.5 active:translate-y-0.5 bg-amber-400 hover:bg-amber-300 text-slate-950 items-center gap-1.5 transition-all cursor-pointer"
+                        class="hidden py-1 px-2.5 rounded-xl text-xs font-black uppercase tracking-wider border-2 border-slate-950 shadow-[1.5px_1.5px_0px_0px_#0f172a] bg-amber-400 hover:bg-amber-300 text-slate-950 items-center gap-1.5 transition-all cursor-pointer"
                         title="Volver al Bloc de Notas Unown (Unowndex)"
                     >
                         <img src="/media/pokemon/icons/gen2/201-f.png" alt="Unown" class="w-4 h-4 object-contain pixel-art">
@@ -61,7 +61,7 @@
                     <button 
                         type="button" 
                         onclick="closePokemonModal()" 
-                        class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-base sm:text-lg border-2 border-slate-950 shadow-[2px_2px_0px_0px_#0f172a] flex items-center justify-center transition-transform active:translate-x-0.5 active:translate-y-0.5"
+                        class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-base sm:text-lg border-2 border-slate-950 shadow-[2px_2px_0px_0px_#0f172a] flex items-center justify-center transition-transform"
                         title="Cerrar viñeta"
                     >
                         ✕
@@ -93,7 +93,7 @@
                                 type="button" 
                                 id="modal-gender-btn" 
                                 onclick="event.stopPropagation(); toggleModalGender()"
-                                class="w-7 h-7 rounded-lg border-[1.5px] border-slate-950 shadow-[1.5px_1.5px_0px_0px_#0f172a] flex items-center justify-center transition-all select-none cursor-pointer bg-sky-200 text-sky-950 hover:bg-sky-300 active:translate-x-0.5 active:translate-y-0.5 shrink-0"
+                                class="w-7 h-7 rounded-lg border-[1.5px] border-slate-950 shadow-[1.5px_1.5px_0px_0px_#0f172a] flex items-center justify-center transition-all select-none cursor-pointer bg-sky-200 text-sky-950 hover:bg-sky-300 shrink-0"
                                 title="Cambiar género (Macho)"
                                 aria-label="Cambiar género"
                             >
@@ -280,7 +280,7 @@
                     id="modal-unowndex-btn"
                     type="button" 
                     onclick="switchToUnownModal()"
-                    class="hidden py-1.5 px-3 rounded-lg text-xs font-black uppercase tracking-wider border-2 border-slate-950 shadow-[1.5px_1.5px_0px_0px_#0f172a] active:translate-x-0.5 active:translate-y-0.5 bg-amber-400 hover:bg-amber-300 text-slate-950 items-center gap-1.5 transition-all cursor-pointer"
+                    class="hidden py-1.5 px-3 rounded-lg text-xs font-black uppercase tracking-wider border-2 border-slate-950 shadow-[1.5px_1.5px_0px_0px_#0f172a] bg-amber-400 hover:bg-amber-300 text-slate-950 items-center gap-1.5 transition-all cursor-pointer"
                     title="Volver al Bloc de Notas Unown (Unowndex)"
                 >
                     <img src="/media/pokemon/icons/gen2/201-f.png" alt="Unown" class="w-4 h-4 object-contain pixel-art">
@@ -291,7 +291,7 @@
                 id="modal-toggle-catch-btn"
                 type="button" 
                 onclick="modalToggleCatch()" 
-                class="py-1.5 px-4 rounded-lg text-xs font-black uppercase tracking-wider border-2 border-slate-950 shadow-[2px_2px_0px_0px_#0f172a] transition-all active:translate-x-0.5 active:translate-y-0.5 flex items-center gap-1.5"
+                class="py-1.5 px-4 rounded-lg text-xs font-black uppercase tracking-wider border-2 border-slate-950 shadow-[2px_2px_0px_0px_#0f172a] transition-all flex items-center gap-1.5"
             >
                 <!-- Pokeball svg -->
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
@@ -310,7 +310,7 @@
         type="button" 
         id="modal-next-pokemon-btn"
         onclick="event.stopPropagation(); navigatePokemonModal(1)" 
-        class="modal-nav-btn absolute right-0 sm:right-1 lg:-right-16 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-11 sm:h-11 md:w-12 md:h-12 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-black border-2 border-slate-950 shadow-[2px_2px_0px_#0f172a] flex items-center justify-center transition-all hover:scale-110 active:scale-95 cursor-pointer disabled:opacity-25 disabled:pointer-events-none select-none"
+        class="modal-nav-btn absolute right-0 sm:right-1 lg:-right-16 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-11 sm:h-11 md:w-12 md:h-12 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-black border-2 border-slate-950 shadow-[2px_2px_0px_#0f172a] flex items-center justify-center transition-all hover:scale-110 cursor-pointer disabled:opacity-25 disabled:pointer-events-none select-none"
         title="Pokémon siguiente (Flecha Derecha →)"
         aria-label="Pokémon siguiente"
     >

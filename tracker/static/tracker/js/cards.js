@@ -7,7 +7,7 @@ import { state, currentGameSlug, THEME_ACTIVE_BTN, THEME_STATUS_CAUGHT_CLASS, TH
 import { getCsrfToken } from './api.js';
 import { filterCards } from './filters.js';
 import { updateModalCatchStatus, updateModalSpriteDisplay, getEntryData, syncEntryDataCatchStatus } from './modal_comic.js';
-import { updateExclusivesCardStatus, updateExclusivesModalUI } from './modal_exclusives.js?v=20261214_excl_layout';
+import { updateExclusivesCardStatus, updateExclusivesModalUI } from './modal_exclusives.js?v=20261214_static_btns';
 import { updateTransfersCardStatus } from './modal_transfers.js';
 import { updateUnownModalUI } from './modal_unown.js';
 import { invalidateNationalRegionCache } from './national_bar.js';

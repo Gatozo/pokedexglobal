@@ -9,7 +9,7 @@ import { clearLazyModalCache } from './api.js';
 import { setSpriteStyle, applyShinydexMode } from './cards.js';
 import { resetFilterStateMemory, restoreFilterState, updateFilterUI, filterCards } from './filters.js';
 import { initNationalGenerationBar, destroyNationalGenerationBar } from './national_bar.js';
-import { closeExclusivesModal } from './modal_exclusives.js?v=20261214_excl_layout';
+import { closeExclusivesModal } from './modal_exclusives.js?v=20261214_static_btns';
 import { closeTransfersModal } from './modal_transfers.js';
 import { closeUnownModal } from './modal_unown.js';
 import { closePokemonModal } from './modal_comic.js';

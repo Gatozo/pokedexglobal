@@ -60,9 +60,9 @@
 
         document.querySelectorAll('.gen-filter-btn').forEach(btn => {
             if (btn.dataset.gen === String(gen)) {
-                btn.className = 'gen-filter-btn px-2.5 py-1 rounded-lg border-2 border-slate-950 text-xs font-black uppercase tracking-wider bg-amber-400 text-slate-950 shadow-[1.5px_1.5px_0px_#0f172a] transition-all cursor-pointer active:translate-y-0.5';
+                btn.className = 'gen-filter-btn px-2.5 py-1 rounded-lg border-2 border-slate-950 text-xs font-black uppercase tracking-wider bg-amber-400 text-slate-950 shadow-[1.5px_1.5px_0px_#0f172a] transition-all cursor-pointer';
             } else {
-                btn.className = 'gen-filter-btn px-2.5 py-1 rounded-lg border-2 border-slate-950 text-xs font-black uppercase tracking-wider bg-slate-900 text-slate-300 shadow-[1.5px_1.5px_0px_#0f172a] transition-all hover:bg-slate-700 hover:text-white cursor-pointer active:translate-y-0.5';
+                btn.className = 'gen-filter-btn px-2.5 py-1 rounded-lg border-2 border-slate-950 text-xs font-black uppercase tracking-wider bg-slate-900 text-slate-300 shadow-[1.5px_1.5px_0px_#0f172a] transition-all hover:bg-slate-700 hover:text-white cursor-pointer';
             }
         });
 
@@ -75,9 +75,9 @@
 
         document.querySelectorAll('.console-filter-btn').forEach(btn => {
             if (btn.dataset.console === String(consoleName)) {
-                btn.className = 'console-filter-btn px-3 py-1 rounded-lg border-2 border-slate-950 text-xs font-black uppercase tracking-wider bg-amber-400 text-slate-950 shadow-[1.5px_1.5px_0px_#0f172a] transition-all cursor-pointer active:translate-y-0.5';
+                btn.className = 'console-filter-btn px-3 py-1 rounded-lg border-2 border-slate-950 text-xs font-black uppercase tracking-wider bg-amber-400 text-slate-950 shadow-[1.5px_1.5px_0px_#0f172a] transition-all cursor-pointer';
             } else {
-                btn.className = 'console-filter-btn px-3 py-1 rounded-lg border-2 border-slate-950 text-xs font-black uppercase tracking-wider bg-slate-900 text-slate-300 shadow-[1.5px_1.5px_0px_#0f172a] transition-all hover:bg-slate-700 hover:text-white cursor-pointer active:translate-y-0.5';
+                btn.className = 'console-filter-btn px-3 py-1 rounded-lg border-2 border-slate-950 text-xs font-black uppercase tracking-wider bg-slate-900 text-slate-300 shadow-[1.5px_1.5px_0px_#0f172a] transition-all hover:bg-slate-700 hover:text-white cursor-pointer';
             }
         });
 
@@ -92,18 +92,18 @@
         // Restablecer estilos de botones de Generación
         document.querySelectorAll('.gen-filter-btn').forEach(btn => {
             if (btn.dataset.gen === 'all') {
-                btn.className = 'gen-filter-btn px-2.5 py-1 rounded-lg border-2 border-slate-950 text-xs font-black uppercase tracking-wider bg-amber-400 text-slate-950 shadow-[1.5px_1.5px_0px_#0f172a] transition-all cursor-pointer active:translate-y-0.5';
+                btn.className = 'gen-filter-btn px-2.5 py-1 rounded-lg border-2 border-slate-950 text-xs font-black uppercase tracking-wider bg-amber-400 text-slate-950 shadow-[1.5px_1.5px_0px_#0f172a] transition-all cursor-pointer';
             } else {
-                btn.className = 'gen-filter-btn px-2.5 py-1 rounded-lg border-2 border-slate-950 text-xs font-black uppercase tracking-wider bg-slate-900 text-slate-300 shadow-[1.5px_1.5px_0px_#0f172a] transition-all hover:bg-slate-700 hover:text-white cursor-pointer active:translate-y-0.5';
+                btn.className = 'gen-filter-btn px-2.5 py-1 rounded-lg border-2 border-slate-950 text-xs font-black uppercase tracking-wider bg-slate-900 text-slate-300 shadow-[1.5px_1.5px_0px_#0f172a] transition-all hover:bg-slate-700 hover:text-white cursor-pointer';
             }
         });
 
         // Restablecer estilos de botones de Consola
         document.querySelectorAll('.console-filter-btn').forEach(btn => {
             if (btn.dataset.console === 'all') {
-                btn.className = 'console-filter-btn px-3 py-1 rounded-lg border-2 border-slate-950 text-xs font-black uppercase tracking-wider bg-amber-400 text-slate-950 shadow-[1.5px_1.5px_0px_#0f172a] transition-all cursor-pointer active:translate-y-0.5';
+                btn.className = 'console-filter-btn px-3 py-1 rounded-lg border-2 border-slate-950 text-xs font-black uppercase tracking-wider bg-amber-400 text-slate-950 shadow-[1.5px_1.5px_0px_#0f172a] transition-all cursor-pointer';
             } else {
-                btn.className = 'console-filter-btn px-3 py-1 rounded-lg border-2 border-slate-950 text-xs font-black uppercase tracking-wider bg-slate-900 text-slate-300 shadow-[1.5px_1.5px_0px_#0f172a] transition-all hover:bg-slate-700 hover:text-white cursor-pointer active:translate-y-0.5';
+                btn.className = 'console-filter-btn px-3 py-1 rounded-lg border-2 border-slate-950 text-xs font-black uppercase tracking-wider bg-slate-900 text-slate-300 shadow-[1.5px_1.5px_0px_#0f172a] transition-all hover:bg-slate-700 hover:text-white cursor-pointer';
             }
         });
 

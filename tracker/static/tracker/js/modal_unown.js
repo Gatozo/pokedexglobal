@@ -206,14 +206,14 @@ export function updateUnownModalUI() {
             if (badge) badge.className = 'card-status-indicator h-5 flex items-center justify-center gap-1 px-1 rounded-md text-[9px] font-black uppercase tracking-wider border border-slate-950 shrink-0 mb-2 bg-emerald-500 text-white';
             if (check) check.textContent = '✓';
             if (text) text.textContent = 'Atrapado';
-            if (btn) btn.className = 'w-full h-8 px-2 rounded-xl text-[10px] font-black uppercase tracking-wider flex items-center justify-center gap-1 border-2 border-slate-950 shadow-[1.5px_1.5px_0px_#0f172a] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all cursor-pointer shrink-0 bg-rose-500 hover:bg-rose-600 text-white';
+            if (btn) btn.className = 'w-full h-8 px-2 rounded-xl text-[10px] font-black uppercase tracking-wider flex items-center justify-center gap-1 border-2 border-slate-950 shadow-[1.5px_1.5px_0px_#0f172a] transition-all cursor-pointer shrink-0 bg-rose-500 hover:bg-rose-600 text-white';
             if (btnText) btnText.textContent = 'Liberar';
         } else {
             card.className = 'unown-card relative rounded-2xl p-3 flex flex-col justify-between border-2 border-slate-950 bg-white shadow-[3px_3px_0px_#0f172a] transition-all duration-200 select-none';
             if (badge) badge.className = 'card-status-indicator h-5 flex items-center justify-center gap-1 px-1 rounded-md text-[9px] font-black uppercase tracking-wider border border-slate-950 shrink-0 mb-2 bg-slate-100 text-slate-500';
             if (check) check.textContent = '';
             if (text) text.textContent = 'Falta';
-            if (btn) btn.className = 'w-full h-8 px-2 rounded-xl text-[10px] font-black uppercase tracking-wider flex items-center justify-center gap-1 border-2 border-slate-950 shadow-[1.5px_1.5px_0px_#0f172a] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all cursor-pointer shrink-0 bg-emerald-500 hover:bg-emerald-400 text-white';
+            if (btn) btn.className = 'w-full h-8 px-2 rounded-xl text-[10px] font-black uppercase tracking-wider flex items-center justify-center gap-1 border-2 border-slate-950 shadow-[1.5px_1.5px_0px_#0f172a] transition-all cursor-pointer shrink-0 bg-emerald-500 hover:bg-emerald-400 text-white';
             if (btnText) btnText.textContent = 'Capturar';
         }
     });

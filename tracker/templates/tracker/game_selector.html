@@ -27,7 +27,7 @@
         }
     </script>
     <!-- Estilos Principales y Componentes Cómic -->
-    <link rel="stylesheet" href="{% static 'tracker/css/pokedex.css' %}?v=20261214_dark_mode_v11">
+    <link rel="stylesheet" href="{% static 'tracker/css/pokedex.css' %}?v=20261214_dark_mode_v13">
 </head>
 <body data-page="game-hub" class="game-hub-page min-h-full flex flex-col font-sans text-slate-900 selection:bg-amber-400 selection:text-slate-950">
 
@@ -49,11 +49,11 @@
             </div>
 
             <!-- User Auth Widget -->
-            <div class="flex items-center space-x-2 sm:space-x-3 shrink-0">
+            <div class="flex items-center space-x-1.5 sm:space-x-2.5 shrink-0">
                 {% if user.is_authenticated %}
                 <a
                     href="{% url 'tracker:profile' %}"
-                    class="flex h-9 items-center gap-1.5 sm:gap-2 bg-slate-800 hover:bg-slate-700 border-2 border-slate-950 hover:border-amber-400 rounded-xl px-2.5 sm:px-3.5 text-xs shadow-[2px_2px_0px_#0f172a] active:translate-x-0.5 active:translate-y-0.5 transition-all cursor-pointer group max-w-[140px] sm:max-w-none"
+                    class="flex h-9 items-center gap-1.5 sm:gap-2 bg-slate-800 hover:bg-slate-700 border-2 border-slate-950 hover:border-amber-400 rounded-xl px-2.5 sm:px-3.5 text-xs shadow-[2px_2px_0px_#0f172a] transition-all cursor-pointer group max-w-[96px] sm:max-w-none"
                     title="Ir a Mi Perfil de Entrenador ({{ user.username }})"
                 >
                     <span class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
@@ -62,11 +62,12 @@
                         <strong class="text-amber-300 group-hover:text-amber-200 font-black tracking-wide truncate">{{ user.username }}</strong>
                     </span>
                 </a>
+                {% include 'tracker/components/_theme_switch.html' %}
                 <form method="post" action="{% url 'tracker:logout' %}" class="inline">
                     {% csrf_token %}
                     <button 
                         type="submit"
-                        class="h-9 bg-rose-600 hover:bg-rose-500 text-white border-2 border-slate-950 font-black text-xs uppercase px-3 rounded-xl shadow-[2px_2px_0px_#0f172a] active:translate-x-0.5 active:translate-y-0.5 transition-all cursor-pointer inline-flex items-center justify-center"
+                        class="h-9 bg-rose-600 hover:bg-rose-500 text-white border-2 border-slate-950 font-black text-xs uppercase px-3 rounded-xl shadow-[2px_2px_0px_#0f172a] transition-all cursor-pointer inline-flex items-center justify-center"
                         title="Cerrar sesión"
                     >
                         Salir
@@ -80,9 +81,10 @@
                         <strong class="text-amber-300 font-black tracking-wide">Invitado</strong>
                     </span>
                 </div>
+                {% include 'tracker/components/_theme_switch.html' %}
                 <a 
                     href="{% url 'tracker:login' %}" 
-                    class="bg-amber-400 hover:bg-amber-300 text-slate-950 border-2 border-slate-950 font-black text-xs uppercase px-3 py-1.5 rounded-xl shadow-[2px_2px_0px_#0f172a] active:translate-x-0.5 active:translate-y-0.5 transition-all"
+                    class="bg-amber-400 hover:bg-amber-300 text-slate-950 border-2 border-slate-950 font-black text-xs uppercase px-3 py-1.5 rounded-xl shadow-[2px_2px_0px_#0f172a] transition-all"
                 >
                     Iniciar Sesión
                 </a>
@@ -135,7 +137,7 @@
                             type="button" 
                             id="btn-hub-filter-toggle" 
                             onclick="toggleHubFilterPanel()" 
-                            class="h-[46px] flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 rounded-xl border-3 border-slate-950 bg-white hover:bg-slate-100 text-xs sm:text-sm font-black uppercase text-slate-900 shadow-[3px_3px_0px_0px_#0f172a] active:translate-x-0.5 active:translate-y-0.5 transition-all cursor-pointer select-none shrink-0"
+                            class="h-[46px] flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 rounded-xl border-3 border-slate-950 bg-white hover:bg-slate-100 text-xs sm:text-sm font-black uppercase text-slate-900 shadow-[3px_3px_0px_0px_#0f172a] transition-all cursor-pointer select-none shrink-0"
                             title="Abrir panel de filtros de juegos"
                         >
                             <svg class="w-4 h-4 text-slate-800 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -194,7 +196,7 @@
                                 type="button" 
                                 onclick="filterByGeneration('all')" 
                                 data-gen="all"
-                                class="gen-filter-btn px-2.5 py-1 rounded-lg border-2 border-slate-950 text-xs font-black uppercase tracking-wider bg-amber-400 text-slate-950 shadow-[1.5px_1.5px_0px_#0f172a] transition-all cursor-pointer active:translate-y-0.5"
+                                class="gen-filter-btn px-2.5 py-1 rounded-lg border-2 border-slate-950 text-xs font-black uppercase tracking-wider bg-amber-400 text-slate-950 shadow-[1.5px_1.5px_0px_#0f172a] transition-all cursor-pointer"
                             >
                                 Todas
                             </button>
@@ -203,7 +205,7 @@
                                 type="button" 
                                 onclick="filterByGeneration('{{ gen }}')" 
                                 data-gen="{{ gen }}"
-                                class="gen-filter-btn px-2.5 py-1 rounded-lg border-2 border-slate-950 text-xs font-black uppercase tracking-wider bg-slate-900 text-slate-300 shadow-[1.5px_1.5px_0px_#0f172a] transition-all hover:bg-slate-700 hover:text-white cursor-pointer active:translate-y-0.5"
+                                class="gen-filter-btn px-2.5 py-1 rounded-lg border-2 border-slate-950 text-xs font-black uppercase tracking-wider bg-slate-900 text-slate-300 shadow-[1.5px_1.5px_0px_#0f172a] transition-all hover:bg-slate-700 hover:text-white cursor-pointer"
                             >
                                 Gen {{ gen }}
                             </button>
@@ -223,7 +225,7 @@
                                 type="button" 
                                 onclick="filterByConsole('all')" 
                                 data-console="all"
-                                class="console-filter-btn px-3 py-1 rounded-lg border-2 border-slate-950 text-xs font-black uppercase tracking-wider bg-amber-400 text-slate-950 shadow-[1.5px_1.5px_0px_#0f172a] transition-all cursor-pointer active:translate-y-0.5"
+                                class="console-filter-btn px-3 py-1 rounded-lg border-2 border-slate-950 text-xs font-black uppercase tracking-wider bg-amber-400 text-slate-950 shadow-[1.5px_1.5px_0px_#0f172a] transition-all cursor-pointer"
                             >
                                 Todas
                             </button>
@@ -233,7 +235,7 @@
                                 onclick="filterByConsole('{{ c.name }}')" 
                                 data-console="{{ c.name }}"
                                 title="{{ c.name }}"
-                                class="console-filter-btn px-3 py-1 rounded-lg border-2 border-slate-950 text-xs font-black uppercase tracking-wider bg-slate-900 text-slate-300 shadow-[1.5px_1.5px_0px_#0f172a] transition-all hover:bg-slate-700 hover:text-white cursor-pointer active:translate-y-0.5"
+                                class="console-filter-btn px-3 py-1 rounded-lg border-2 border-slate-950 text-xs font-black uppercase tracking-wider bg-slate-900 text-slate-300 shadow-[1.5px_1.5px_0px_#0f172a] transition-all hover:bg-slate-700 hover:text-white cursor-pointer"
                             >
                                 {{ c.short_name|default:c.name }}
                             </button>
@@ -383,7 +385,7 @@
                         {% if game.has_started %}
                         <a 
                             href="{{ game.url }}" 
-                            class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl border-2 border-slate-950 bg-emerald-500 hover:bg-emerald-400 active:translate-x-0.5 active:translate-y-0.5 text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-[2px_2px_0px_#0f172a] transition-all cursor-pointer text-center"
+                            class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl border-2 border-slate-950 bg-emerald-500 hover:bg-emerald-400 text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-[2px_2px_0px_#0f172a] transition-all cursor-pointer text-center"
                         >
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
@@ -393,7 +395,7 @@
                         {% else %}
                         <a 
                             href="{{ game.url }}" 
-                            class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl border-2 border-slate-950 bg-sky-500 hover:bg-sky-400 active:translate-x-0.5 active:translate-y-0.5 text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-[2px_2px_0px_#0f172a] transition-all cursor-pointer text-center"
+                            class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl border-2 border-slate-950 bg-sky-500 hover:bg-sky-400 text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-[2px_2px_0px_#0f172a] transition-all cursor-pointer text-center"
                         >
                             <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
                                 <path d="M12 2a10 10 0 0 0-10 10c0 5.18 3.95 9.45 9 9.95V14.83a3.5 3.5 0 0 1-2.5-3.33 3.5 3.5 0 0 1 2.5-3.33V2.05C11.34 2.02 11.67 2 12 2m1 0c.33 0 .66.02 1 .05v6.12a3.5 3.5 0 0 1 2.5 3.33 3.5 3.5 0 0 1-2.5 3.33v7.12c5.05-.5 9-4.77 9-9.95A10 10 0 0 0 13 2m-1 8a2 2 0 0 0-2 2 2 2 0 0 0 2 2 2 2 0 0 0 2-2 2 2 0 0 0 2-2z"/>
@@ -432,6 +434,6 @@
     </script>
 
     <!-- Script del Selector de Juegos -->
-    <script src="{% static 'tracker/js/game_selector.js' %}"></script>
+    <script src="{% static 'tracker/js/game_selector.js' %}?v=20261214_static_btns"></script>
 </body>
 </html>

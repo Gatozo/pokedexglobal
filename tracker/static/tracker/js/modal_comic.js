@@ -343,7 +343,7 @@ export function renderModalGender(data) {
 
     // Especies con ambos géneros (con o sin diferencias visuales)
     if (activeModalGender === 'female') {
-        btn.className = 'w-7 h-7 rounded-lg border-[1.5px] border-slate-950 shadow-[1.5px_1.5px_0px_0px_#0f172a] flex items-center justify-center transition-all select-none cursor-pointer bg-pink-300 text-pink-950 hover:bg-pink-400 active:translate-x-0.5 active:translate-y-0.5 shrink-0';
+        btn.className = 'w-7 h-7 rounded-lg border-[1.5px] border-slate-950 shadow-[1.5px_1.5px_0px_0px_#0f172a] flex items-center justify-center transition-all select-none cursor-pointer bg-pink-300 text-pink-950 hover:bg-pink-400 shrink-0';
         btn.title = 'Cambiar género (Hembra)';
         btn.setAttribute('aria-label', 'Cambiar género');
         icon.innerHTML = GENDER_ICON_FEMALE_SVG;
@@ -356,7 +356,7 @@ export function renderModalGender(data) {
             notice.classList.add('hidden');
         }
     } else {
-        btn.className = 'w-7 h-7 rounded-lg border-[1.5px] border-slate-950 shadow-[1.5px_1.5px_0px_0px_#0f172a] flex items-center justify-center transition-all select-none cursor-pointer bg-sky-200 text-sky-950 hover:bg-sky-300 active:translate-x-0.5 active:translate-y-0.5 shrink-0';
+        btn.className = 'w-7 h-7 rounded-lg border-[1.5px] border-slate-950 shadow-[1.5px_1.5px_0px_0px_#0f172a] flex items-center justify-center transition-all select-none cursor-pointer bg-sky-200 text-sky-950 hover:bg-sky-300 shrink-0';
         btn.title = 'Cambiar género (Macho)';
         btn.setAttribute('aria-label', 'Cambiar género');
         icon.innerHTML = GENDER_ICON_MALE_SVG;
@@ -537,7 +537,7 @@ export function cycleCardPokemonForm(entryId, direction) {
 export function getObtainingCtaHtml(isOpen) {
     const label = isOpen ? 'Ocultar detalles' : 'Ver detalles';
     const chevronClass = isOpen ? 'rotate-180' : '';
-    return `<span id="modal-obtaining-cta" class="inline-flex items-center gap-1.5 whitespace-nowrap text-[10px] sm:text-xs font-black text-slate-950 bg-emerald-400 hover:bg-emerald-300 active:translate-y-0.5 border-2 border-slate-950 rounded px-2.5 py-0.5 shadow-[1.5px_1.5px_0px_0px_#0f172a] select-none transition-all cursor-pointer"><span class="cta-label">${label}</span><svg class="cta-icon w-3.5 h-3.5 text-slate-950 transform transition-transform duration-200 ${chevronClass}" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" /></svg></span>`;
+    return `<span id="modal-obtaining-cta" class="inline-flex items-center gap-1.5 whitespace-nowrap text-[10px] sm:text-xs font-black text-slate-950 bg-emerald-400 hover:bg-emerald-300 border-2 border-slate-950 rounded px-2.5 py-0.5 shadow-[1.5px_1.5px_0px_0px_#0f172a] select-none transition-all cursor-pointer"><span class="cta-label">${label}</span><svg class="cta-icon w-3.5 h-3.5 text-slate-950 transform transition-transform duration-200 ${chevronClass}" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" /></svg></span>`;
 }
 
 export function renderModalObtaining(data, activeForm = null) {
@@ -713,7 +713,7 @@ export function renderModalObtaining(data, activeForm = null) {
                     <button 
                         type="button" 
                         onclick="event.stopPropagation(); openFeebasMapModal();" 
-                        class="px-2.5 py-1 rounded-lg text-xs font-black uppercase tracking-wider border-2 border-slate-950 bg-amber-400 hover:bg-amber-300 text-slate-950 shadow-[1.5px_1.5px_0px_0px_#0f172a] active:translate-x-0.5 active:translate-y-0.5 transition-all cursor-pointer inline-flex items-center gap-1.5 shrink-0 self-start sm:self-auto"
+                        class="px-2.5 py-1 rounded-lg text-xs font-black uppercase tracking-wider border-2 border-slate-950 bg-amber-400 hover:bg-amber-300 text-slate-950 shadow-[1.5px_1.5px_0px_0px_#0f172a] transition-all cursor-pointer inline-flex items-center gap-1.5 shrink-0 self-start sm:self-auto"
                         title="Abrir mapa interactivo de casillas de Feebas en ${feebasLocationName}"
                     >
                         <span>🗺️ Ver Mapa</span>
@@ -738,7 +738,7 @@ export function renderModalObtaining(data, activeForm = null) {
                     <button
                         type="button"
                         onclick="event.stopPropagation(); openWhiteForestModal();"
-                        class="px-2.5 py-1 rounded-lg text-[11px] font-black uppercase tracking-wider border-2 border-slate-950 bg-emerald-300 hover:bg-emerald-200 text-slate-950 shadow-[1.5px_1.5px_0px_0px_#0f172a] active:translate-x-0.5 active:translate-y-0.5 transition-all cursor-pointer inline-flex items-center gap-1 shrink-0 self-start sm:self-auto"
+                        class="px-2.5 py-1 rounded-lg text-[11px] font-black uppercase tracking-wider border-2 border-slate-950 bg-emerald-300 hover:bg-emerald-200 text-slate-950 shadow-[1.5px_1.5px_0px_0px_#0f172a] transition-all cursor-pointer inline-flex items-center gap-1 shrink-0 self-start sm:self-auto"
                     >
                         <img src="/media/items/nest-ball.png" alt="" class="w-4 h-4 object-contain pixel-art">
                         <span class="leading-none">Editar Bosque</span>
@@ -826,7 +826,7 @@ export function renderModalObtaining(data, activeForm = null) {
                         type="button" 
                         data-stone-slug="${stone.slug}"
                         data-stone-name="${stone.name}"
-                        class="btn-open-stone inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white hover:bg-amber-50 border-2 border-slate-950 text-slate-900 text-[10px] font-black uppercase shadow-[1.5px_1.5px_0px_0px_#0f172a] transition-transform active:translate-x-0.5 active:translate-y-0.5 shrink-0 self-start sm:self-auto cursor-pointer"
+                        class="btn-open-stone inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white hover:bg-amber-50 border-2 border-slate-950 text-slate-900 text-[10px] font-black uppercase shadow-[1.5px_1.5px_0px_0px_#0f172a] transition-transform shrink-0 self-start sm:self-auto cursor-pointer"
                         title="Ver dónde conseguir ${stone.name}"
                     >
                         <img src="${stone.icon_url}" alt="" class="w-3.5 h-3.5 object-contain">
@@ -863,7 +863,7 @@ export function renderModalObtaining(data, activeForm = null) {
                     type="button" 
                     data-stone-slug="${stone.slug}"
                     data-stone-name="${stone.name}"
-                    class="btn-open-stone inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white hover:bg-amber-100 border-2 border-slate-950 text-slate-900 text-[10px] font-black uppercase shadow-[1.5px_1.5px_0px_0px_#0f172a] transition-transform active:translate-x-0.5 active:translate-y-0.5 shrink-0 self-start sm:self-auto cursor-pointer"
+                    class="btn-open-stone inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white hover:bg-amber-100 border-2 border-slate-950 text-slate-900 text-[10px] font-black uppercase shadow-[1.5px_1.5px_0px_0px_#0f172a] transition-transform shrink-0 self-start sm:self-auto cursor-pointer"
                     title="Ver dónde conseguir ${stone.name}"
                 >
                     <img src="${stone.icon_url}" alt="" class="w-3.5 h-3.5 object-contain pixel-art">
@@ -916,7 +916,7 @@ export function renderModalObtaining(data, activeForm = null) {
                         </div>
                     </div>
                     <div class="flex items-center gap-2 shrink-0">
-                        <button type="button" onclick="event.stopPropagation(); openFeebasMapModal();" class="px-2.5 py-1 rounded-lg text-xs font-black uppercase tracking-wider border-2 border-slate-950 bg-amber-400 hover:bg-amber-300 text-slate-950 shadow-[1.5px_1.5px_0px_0px_#0f172a] active:translate-x-0.5 active:translate-y-0.5 transition-all cursor-pointer flex items-center gap-1">
+                        <button type="button" onclick="event.stopPropagation(); openFeebasMapModal();" class="px-2.5 py-1 rounded-lg text-xs font-black uppercase tracking-wider border-2 border-slate-950 bg-amber-400 hover:bg-amber-300 text-slate-950 shadow-[1.5px_1.5px_0px_0px_#0f172a] transition-all cursor-pointer flex items-center gap-1">
                             <span>🗺️ Abrir Mapa</span>
                         </button>
                         <button type="button" onclick="event.stopPropagation(); openGameConfigModal();" class="text-[10px] font-black uppercase text-sky-900 underline hover:text-sky-700 cursor-pointer">
@@ -2260,12 +2260,12 @@ export function updateModalCatchStatus(isCaught) {
                 ? 'px-2.5 py-1 rounded-md text-xs font-black uppercase tracking-wider border-2 border-slate-950 bg-amber-400 text-slate-950 shadow-[1.5px_1.5px_0px_0px_#0f172a]'
                 : 'px-2.5 py-1 rounded-md text-xs font-black uppercase tracking-wider border-2 border-slate-950 bg-emerald-400 text-slate-950 shadow-[1.5px_1.5px_0px_0px_#0f172a]';
             badge.textContent = state.isShinydexMode ? '★ Variocolor atrapado' : '✓ Atrapado en tu partida';
-            btn.className = 'py-1.5 px-4 rounded-lg text-xs font-black uppercase tracking-wider border-2 border-slate-950 shadow-[2px_2px_0px_0px_#0f172a] bg-rose-500 hover:bg-rose-600 text-white transition-all active:translate-x-0.5 active:translate-y-0.5 flex items-center gap-1.5';
+            btn.className = 'py-1.5 px-4 rounded-lg text-xs font-black uppercase tracking-wider border-2 border-slate-950 shadow-[2px_2px_0px_0px_#0f172a] bg-rose-500 hover:bg-rose-600 text-white transition-all flex items-center gap-1.5';
             text.textContent = 'Liberar';
         } else {
             badge.className = 'px-2.5 py-1 rounded-md text-xs font-black uppercase tracking-wider border-2 border-slate-950 bg-slate-200 text-slate-700 shadow-[1.5px_1.5px_0px_0px_#0f172a]';
             badge.textContent = state.isShinydexMode ? 'Variocolor pendiente' : 'Pendiente de capturar';
-            btn.className = 'py-1.5 px-4 rounded-lg text-xs font-black uppercase tracking-wider border-2 border-slate-950 shadow-[2px_2px_0px_0px_#0f172a] bg-emerald-500 hover:bg-emerald-600 text-white transition-all active:translate-x-0.5 active:translate-y-0.5 flex items-center gap-1.5';
+            btn.className = 'py-1.5 px-4 rounded-lg text-xs font-black uppercase tracking-wider border-2 border-slate-950 shadow-[2px_2px_0px_0px_#0f172a] bg-emerald-500 hover:bg-emerald-600 text-white transition-all flex items-center gap-1.5';
             text.textContent = 'Capturar';
         }
     }

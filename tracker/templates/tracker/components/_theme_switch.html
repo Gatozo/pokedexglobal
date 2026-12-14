@@ -1,0 +1,32 @@
+<button
+    type="button"
+    role="switch"
+    aria-checked="false"
+    aria-label="Cambiar entre modo claro y oscuro"
+    title="Cambiar entre modo claro y oscuro"
+    data-theme-quick-toggle
+    data-profile-url="{% if request.user.is_authenticated or user.is_authenticated %}{% url 'tracker:profile' %}{% endif %}"
+    class="theme-quick-switch relative h-9 w-[68px] p-0.5 rounded-xl border-2 border-slate-950 bg-slate-800 hover:bg-slate-700/90 shadow-[2px_2px_0px_#0f172a] inline-flex items-center justify-between cursor-pointer select-none shrink-0 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+>
+    <span aria-hidden="true" class="theme-quick-thumb absolute left-0.5 top-[2px] w-[30px] h-[28px] rounded-lg border transition-all duration-200 pointer-events-none"></span>
+    <span class="relative z-10 w-[30px] h-full flex items-center justify-center pointer-events-none">
+        <img
+            src="/media/pokemon/icons/bdsp/small/338.png"
+            alt="Solrock (Modo claro)"
+            width="22"
+            height="22"
+            decoding="async"
+            class="theme-quick-icon-light w-[22px] h-[22px] object-contain transition-all duration-200"
+        >
+    </span>
+    <span class="relative z-10 w-[30px] h-full flex items-center justify-center pointer-events-none">
+        <img
+            src="/media/pokemon/icons/bdsp/small/337.png"
+            alt="Lunatone (Modo oscuro)"
+            width="22"
+            height="22"
+            decoding="async"
+            class="theme-quick-icon-dark w-[22px] h-[22px] object-contain transition-all duration-200"
+        >
+    </span>
+</button>

@@ -192,8 +192,8 @@
                 if (catchBtnText) catchBtnText.textContent = isCaught ? 'Liberar' : 'Capturar';
                 if (catchBtn) {
                     catchBtn.className = isCaught
-                        ? 'py-1.5 px-4 rounded-lg text-xs font-black uppercase tracking-wider border-2 border-slate-950 shadow-[2px_2px_0px_0px_#0f172a] bg-rose-500 hover:bg-rose-600 text-white transition-all active:translate-x-0.5 active:translate-y-0.5 flex items-center gap-1.5'
-                        : 'py-1.5 px-4 rounded-lg text-xs font-black uppercase tracking-wider border-2 border-slate-950 shadow-[2px_2px_0px_0px_#0f172a] bg-emerald-500 hover:bg-emerald-400 text-white transition-all active:translate-x-0.5 active:translate-y-0.5 flex items-center gap-1.5';
+                        ? 'py-1.5 px-4 rounded-lg text-xs font-black uppercase tracking-wider border-2 border-slate-950 shadow-[2px_2px_0px_0px_#0f172a] bg-rose-500 hover:bg-rose-600 text-white transition-all flex items-center gap-1.5'
+                        : 'py-1.5 px-4 rounded-lg text-xs font-black uppercase tracking-wider border-2 border-slate-950 shadow-[2px_2px_0px_0px_#0f172a] bg-emerald-500 hover:bg-emerald-400 text-white transition-all flex items-center gap-1.5';
                 }
                 if (statusBadge) {
                     statusBadge.textContent = isCaught ? '✓ Atrapado en tu partida' : 'Pendiente de capturar';
@@ -846,4 +846,4 @@
 </script>
 
 <!-- Controlador Modular de Interacciones y Modales (ES Modules con carga asíncrona prioritaria) -->
-<script type="module" async src="{% static 'tracker/js/main.js' %}?v=20261214_excl_layout"></script>
+<script type="module" async src="{% static 'tracker/js/main.js' %}?v=20261214_static_btns"></script>
