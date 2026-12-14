@@ -591,10 +591,16 @@ class ProfileAndTwoFactorTests(TestCase):
         self.assertEqual(len(profile.backup_codes), 8)
 
         # Códigos de respaldo visibles una sola vez tras activación, ocultos al recargar
-        self.assertIn("Códigos de Respaldo", confirm_res.content.decode("utf-8"))
-        self.assertIn('id="backup-codes-grid"', confirm_res.content.decode("utf-8"))
+        confirm_html = confirm_res.content.decode("utf-8")
+        self.assertIn("Códigos de Respaldo", confirm_html)
+        self.assertIn('id="backup-codes-grid"', confirm_html)
+        self.assertIn('id="btn-copy-backup-codes"', confirm_html)
+        self.assertIn('id="btn-download-backup-codes"', confirm_html)
         after_enable_page = self.client.get(reverse("tracker:profile"))
-        self.assertNotIn('id="backup-codes-grid"', after_enable_page.content.decode("utf-8"))
+        after_enable_html = after_enable_page.content.decode("utf-8")
+        self.assertNotIn('id="backup-codes-grid"', after_enable_html)
+        self.assertNotIn('id="btn-copy-backup-codes"', after_enable_html)
+        self.assertNotIn('id="btn-download-backup-codes"', after_enable_html)
 
         regen_res = self.client.post(reverse("tracker:profile"), {
             "action": "regenerate_backup_codes",
@@ -604,6 +610,11 @@ class ProfileAndTwoFactorTests(TestCase):
         self.assertRedirects(regen_res, f"{reverse('tracker:profile')}#seguridad-2fa", fetch_redirect_response=False)
         plain_backup_codes = list(self.client.session.get("just_generated_backup_codes", []))
         self.assertEqual(len(plain_backup_codes), 8)
+        regen_page = self.client.get(reverse("tracker:profile"))
+        regen_html = regen_page.content.decode("utf-8")
+        self.assertIn('id="backup-codes-grid"', regen_html)
+        self.assertIn('id="btn-copy-backup-codes"', regen_html)
+        self.assertIn('id="btn-download-backup-codes"', regen_html)
 
         self.client.logout()
         self.client.get(reverse("tracker:pokedex_default", kwargs={"game_slug": "red"}))
