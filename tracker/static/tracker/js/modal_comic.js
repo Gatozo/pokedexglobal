@@ -3,7 +3,7 @@
  * Visualización de biometría, textos de Pokédex, sprites con rotación y formas alternas.
  */
 
-import { state, getActiveSeasonFormKey } from './state.js';
+import { state, config, getActiveSeasonFormKey } from './state.js';
 import { setActiveModalCryUrl } from './audio.js';
 import { 
     setModalUrlHash, 
@@ -13,7 +13,7 @@ import {
     bringModalToFront,
     registerModalClose
 } from './url_sync.js';
-import { openStoneModal } from './modal_stones.js';
+import { openStoneModal, prefetchStonesCatalog } from './modal_stones.js';
 import { openUnownModal } from './modal_unown.js';
 import { toggleCatch } from './cards.js';
 import { loadGameConfig, getMunchlaxTreeNames } from './game_config.js';
@@ -30,18 +30,17 @@ let activeModalGender = 'male';
 
 export async function openPokemonModal(entryId, updateHistory = true) {
     const card = document.getElementById(`card-${entryId}`);
-    if (card && card.dataset.name === 'unown') {
-        const unownModal = document.getElementById('unown-modal');
-        if (unownModal) {
-            openUnownModal(updateHistory);
-            return;
-        }
+    const anyCard = card || document.querySelector(`[data-entry-id="${entryId}"]`);
+    const cardName = (anyCard && anyCard.dataset && anyCard.dataset.name) || '';
+    if (cardName === 'unown' && (config.hasUnownModal || document.getElementById('unown-modal'))) {
+        await openUnownModal(updateHistory);
+        return;
     }
     await openPokemonModalDirect(entryId);
     if (updateHistory) {
         let slug = null;
-        if (card) {
-            slug = card.dataset.name || String(card.dataset.number);
+        if (anyCard && (anyCard.dataset.name || anyCard.dataset.number)) {
+            slug = anyCard.dataset.name || String(anyCard.dataset.number);
         } else {
             const data = getEntryData(entryId);
             if (data) {
@@ -824,6 +823,7 @@ export function renderModalObtaining(data, activeForm = null) {
                 `;
                 const btnStone = evoBox.querySelector('.btn-open-stone');
                 if (btnStone) {
+                    prefetchStonesCatalog();
                     btnStone.addEventListener('click', (e) => {
                         e.stopPropagation();
                         openStoneModal(stone.slug, stone.name);
@@ -860,6 +860,7 @@ export function renderModalObtaining(data, activeForm = null) {
             `;
             const btnStone = itemBox.querySelector('.btn-open-stone');
             if (btnStone) {
+                prefetchStonesCatalog();
                 btnStone.addEventListener('click', (e) => {
                     e.stopPropagation();
                     openStoneModal(stone.slug, stone.name);

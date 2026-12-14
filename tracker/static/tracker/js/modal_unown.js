@@ -3,7 +3,7 @@
  */
 
 import { state, UNOWN_CHAMBER_HINTS, HGSS_UNOWN_CHAMBER_HINTS } from './state.js';
-import { getCsrfToken } from './api.js';
+import { getCsrfToken, ensureLazyModal } from './api.js';
 import { 
     setModalUrlHash, 
     syncUrlToCurrentOpenModal, 
@@ -16,7 +16,9 @@ import { updateCardUI, updateProgressBarUI } from './cards.js';
 import { invalidatePokedexModeCache } from './pokedex_mode.js';
 import { openPokemonModalDirect, closePokemonModal } from './modal_comic.js';
 
-export function openUnownModal(updateHistory = true) {
+export async function openUnownModal(updateHistory = true) {
+    const ready = await ensureLazyModal('unown', 'unown-modal', 'modal_unown');
+    if (!ready) return;
     const modal = document.getElementById('unown-modal');
     const card = document.getElementById('unown-modal-card');
     if (modal) {
@@ -81,9 +83,9 @@ export function openUnownLetterCard(letter) {
     openPokemonModalDirect(entryId, { selectedLetter: letter });
 }
 
-export function switchToUnownModal() {
+export async function switchToUnownModal() {
     closePokemonModal();
-    openUnownModal();
+    await openUnownModal();
 }
 
 export function filterUnownChamber(chamberKey) {

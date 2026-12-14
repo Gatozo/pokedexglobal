@@ -3,6 +3,7 @@
  */
 
 import { state } from './state.js';
+import { ensureLazyModal } from './api.js';
 import { 
     setModalUrlHash, 
     syncUrlToCurrentOpenModal, 
@@ -13,7 +14,9 @@ import {
 } from './url_sync.js';
 import { toggleCatch } from './cards.js';
 
-export function openExclusivesModal(updateHistory = true) {
+export async function openExclusivesModal(updateHistory = true) {
+    const ready = await ensureLazyModal('exclusives', 'exclusives-modal', 'modal_exclusives');
+    if (!ready) return;
     const modal = document.getElementById('exclusives-modal');
     const modalCard = document.getElementById('exclusives-modal-card');
     if (modal) {
@@ -120,7 +123,16 @@ export async function toggleExclusiveCatch(entryId, nationalNumber) {
 
 export function updateExclusivesProgressUI() {
     const counterpartCards = document.querySelectorAll("#exclusives-panel-counterpart [id^='excl-card-']");
-    if (counterpartCards.length === 0) return;
+    if (counterpartCards.length === 0) {
+        const badgeElem = document.getElementById('exclusives-counterpart-caught-badge');
+        if (badgeElem && state.exclusiveCounterpartIds && state.exclusiveCounterpartIds.size > 0) {
+            const activeSet = state.isShinydexMode
+                ? state.exclusiveCounterpartShinyCaughtIds
+                : state.exclusiveCounterpartCaughtIds;
+            badgeElem.textContent = activeSet ? activeSet.size : 0;
+        }
+        return;
+    }
 
     let caughtCount = 0;
     counterpartCards.forEach(c => {

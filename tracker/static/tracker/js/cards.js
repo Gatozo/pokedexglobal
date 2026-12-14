@@ -342,7 +342,23 @@ export async function toggleCatch(entryId) {
                 updateModalCatchStatus(data.is_caught);
             }
 
-            // Sincronizar exclusivos y transferencias
+            // Sincronizar exclusivos y transferencias (en estado y en DOM si ya fueron montados)
+            if (state.exclusiveCounterpartIds && state.exclusiveCounterpartIds.has(entryId)) {
+                const targetExclSet = state.isShinydexMode
+                    ? state.exclusiveCounterpartShinyCaughtIds
+                    : state.exclusiveCounterpartCaughtIds;
+                if (targetExclSet) {
+                    if (data.is_caught) targetExclSet.add(entryId);
+                    else targetExclSet.delete(entryId);
+                }
+            }
+            if (!state.isShinydexMode && state.transferIds && state.transferIds.has(entryId)) {
+                if (state.transferCaughtIds) {
+                    if (data.is_caught) state.transferCaughtIds.add(entryId);
+                    else state.transferCaughtIds.delete(entryId);
+                }
+            }
+
             updateExclusivesCardStatus(entryId, data.is_caught);
             if (!state.isShinydexMode) {
                 updateTransfersCardStatus(entryId, data.is_caught);

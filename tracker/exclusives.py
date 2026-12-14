@@ -2817,7 +2817,7 @@ def _build_exclusive_item(
 
         'evolution_stone': evolution_stone,
 
-        'modal_data_json': getattr(entry, 'modal_data_json', '') if entry else '',
+        'pokemon_slug': getattr(pokemon, 'name', '') if pokemon else '',
 
     }
 
@@ -3414,6 +3414,12 @@ def get_version_exclusives_context(
 
         'own_shiny_caught': own_shiny_caught,
 
+        'counterpart_entry_ids': [p['entry_id'] for p in counterpart_list if p.get('entry_id')],
+
+        'counterpart_caught_ids': [p['entry_id'] for p in counterpart_list if p.get('entry_id') and p.get('is_caught')],
+
+        'counterpart_shiny_caught_ids': [p['entry_id'] for p in counterpart_list if p.get('entry_id') and p.get('is_shiny_caught')],
+
     }
 
 
@@ -3547,6 +3553,10 @@ def get_version_transfers_context(
         'percent': percent,
 
         'theme': _get_game_modal_theme(current_game.slug),
+
+        'transfer_entry_ids': [p['entry_id'] for p in transfer_list if p.get('entry_id')],
+
+        'transfer_caught_ids': [p['entry_id'] for p in transfer_list if p.get('entry_id') and p.get('is_caught')],
 
     }
 

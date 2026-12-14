@@ -127,6 +127,8 @@
                 <div 
                     id="transfer-card-{{ item.national_number }}"
                     data-entry-id="{{ item.entry_id }}"
+                    data-name="{{ item.pokemon_slug|default:item.name|lower }}"
+                    data-number="{{ item.number }}"
                     data-caught="{% if item.is_caught %}true{% else %}false{% endif %}"
                     class="bg-white border-2 border-slate-950 rounded-xl p-3 flex flex-col justify-between shadow-[2px_2px_0px_0px_#0f172a] hover:shadow-[3px_3px_0px_0px_#0f172a] transition-all relative overflow-hidden group cursor-pointer"
                     onclick="{% if item.entry_id %}openPokemonModal({{ item.entry_id }}){% endif %}"
@@ -193,10 +195,6 @@
                             {% if item.is_caught %}Liberar{% else %}Capturar{% endif %}
                         </span>
                     </button>
-                    {% endif %}
-
-                    {% if item.modal_data_json and item.entry_id %}
-                    <script type="application/json" id="entry-data-{{ item.entry_id }}">{{ item.modal_data_json|safe }}</script>
                     {% endif %}
                 </div>
                 {% endfor %}

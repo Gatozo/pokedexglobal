@@ -10,7 +10,13 @@
         isShinydexActive: {% if is_shinydex_active %}true{% else %}false{% endif %},
         isModernActive: {% if is_modern_active %}true{% else %}false{% endif %},
         spriteStyle: "{{ sprite_style|default:'retro' }}",
-        evolutionStonesCatalog: JSON.parse('{{ evolution_stones_json|escapejs }}'),
+        stonesApiUrl: "{% url 'tracker:catalog_stones_api' game_slug=game.slug %}",
+        hasUnownModal: {% if unown_catalog %}true{% else %}false{% endif %},
+        exclusiveCounterpartEntryIds: {{ exclusives_info.counterpart_entry_ids|default:"[]"|safe }},
+        exclusiveCounterpartCaughtIds: {{ exclusives_info.counterpart_caught_ids|default:"[]"|safe }},
+        exclusiveCounterpartShinyCaughtIds: {{ exclusives_info.counterpart_shiny_caught_ids|default:"[]"|safe }},
+        transferEntryIds: {{ transfers_info.transfer_entry_ids|default:"[]"|safe }},
+        transferCaughtIds: {{ transfers_info.transfer_caught_ids|default:"[]"|safe }},
         normalStats: {
             caught: parseInt("{{ caught_count|default:0 }}", 10),
             percent: parseFloat("{{ caught_percent|default:0.0 }}")
@@ -366,8 +372,15 @@
                 cardPanel.classList.remove('scale-95');
                 cardPanel.classList.add('scale-100');
             }
-            const titleEl = document.getElementById('stone-modal-title');
-            if (titleEl && name) titleEl.textContent = name;
+            const titleEl = document.getElementById('stone-modal-name') || document.getElementById('stone-modal-title');
+            if (titleEl && name) titleEl.textContent = name.toUpperCase();
+            if (slug) {
+                const iconSrc = '/media/items/' + slug + '.png';
+                const imgEl = document.getElementById('stone-modal-img');
+                const hdrIcon = document.getElementById('stone-modal-icon-header');
+                if (imgEl) imgEl.src = iconSrc;
+                if (hdrIcon) hdrIcon.src = iconSrc;
+            }
             earlyLockScroll();
         });
     };
@@ -782,4 +795,4 @@
 </script>
 
 <!-- Controlador Modular de Interacciones y Modales (ES Modules con carga asíncrona prioritaria) -->
-<script type="module" async src="{% static 'tracker/js/main.js' %}?v=20261203_spa_mode"></script>
+<script type="module" async src="{% static 'tracker/js/main.js' %}?v=20261214_lazy_modals"></script>

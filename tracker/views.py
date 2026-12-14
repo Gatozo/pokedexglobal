@@ -4,7 +4,7 @@ import json
 import re
 from django.conf import settings
 from django.shortcuts import render, get_object_or_404, redirect
-from django.http import JsonResponse
+from django.http import JsonResponse, HttpResponse
 from django.template.loader import render_to_string
 from django.views.decorators.http import require_POST
 from django.utils import timezone
@@ -652,18 +652,16 @@ def get_cached_pokedex_entries(game_slug="", is_national=False, force_refresh=Fa
     return []
 
 
-_STONES_JSON_CACHE = None
-_STONES_JSON_MTIME = 0.0
-
-
-def _get_cached_evolution_stones_json():
-    global _STONES_JSON_CACHE, _STONES_JSON_MTIME
-    from .utils import EVOLUTION_STONES_PATH, get_evolution_stones_catalog
+def _get_cached_evolution_stones_for_game(game_slug: str):
+    from .utils import EVOLUTION_STONES_PATH, get_evolution_stones_for_game
+    clean_slug = (game_slug or "").replace("_national", "").strip()
     mtime = EVOLUTION_STONES_PATH.stat().st_mtime if EVOLUTION_STONES_PATH.exists() else 0.0
-    if _STONES_JSON_CACHE is None or mtime != _STONES_JSON_MTIME:
-        _STONES_JSON_CACHE = json.dumps(get_evolution_stones_catalog(force_reload=True), ensure_ascii=False)
-        _STONES_JSON_MTIME = mtime
-    return _STONES_JSON_CACHE
+    cache_key = f"stones_catalog:{clean_slug}:{mtime}"
+    cached = cache.get(cache_key)
+    if cached is None:
+        cached = get_evolution_stones_for_game(clean_slug)
+        cache.set(cache_key, cached, timeout=86400)
+    return cached
 
 
 def merge_session_catches_to_user(session_key, user):
@@ -1526,7 +1524,6 @@ def pokedex_view(request, game_slug="red", pokedex_slug=None):
         "all_games": _get_cached_all_games(),
         "exclusives_info": exclusives_info,
         "transfers_info": transfers_info,
-        "evolution_stones_json": _get_cached_evolution_stones_json(),
         "is_johto": (game.slug in ["gold", "silver", "crystal", "heartgold", "soulsilver"] or game.generation == 2),
         "is_gen2_johto": (game.slug in ["gold", "silver", "crystal"] or (game.generation == 2 and game.slug not in ["heartgold", "soulsilver"])),
         "is_hgss": (game.slug in ["heartgold", "soulsilver"]),
@@ -1542,12 +1539,34 @@ def pokedex_view(request, game_slug="red", pokedex_slug=None):
         "unown_shiny_count": len(unown_shiny_caught),
         "unown_shiny_percent": round((len(unown_shiny_caught) / (len(unown_catalog) if unown_catalog else 26) * 100), 1) if unown_catalog else 0,
     }
-    if request.GET.get("partial") == "pokedex_mode":
+    partial_mode = request.GET.get("partial")
+    if partial_mode == "modal_exclusives":
+        if exclusives_info and exclusives_info.get("has_exclusives"):
+            return render(request, "tracker/components/_modal_exclusives.html", context)
+        return HttpResponse("")
+
+    if partial_mode == "modal_transfers":
+        if transfers_info and transfers_info.get("has_transfers"):
+            return render(request, "tracker/components/_modal_transfers.html", context)
+        return HttpResponse("")
+
+    if partial_mode == "modal_unown":
+        if unown_catalog:
+            return render(request, "tracker/components/_unown_modal.html", context)
+        return HttpResponse("")
+
+    if partial_mode == "pokedex_mode":
         return JsonResponse({
             "title": f"{pokedex.name} - {game.display_name} | Pokédex Global",
             "gameSlug": game.slug,
             "pokedexSlug": pokedex.slug,
             "isNational": bool(is_national),
+            "hasUnownModal": bool(unown_catalog),
+            "exclusiveCounterpartEntryIds": exclusives_info.get("counterpart_entry_ids", []) if exclusives_info else [],
+            "exclusiveCounterpartCaughtIds": exclusives_info.get("counterpart_caught_ids", []) if exclusives_info else [],
+            "exclusiveCounterpartShinyCaughtIds": exclusives_info.get("counterpart_shiny_caught_ids", []) if exclusives_info else [],
+            "transferEntryIds": transfers_info.get("transfer_entry_ids", []) if transfers_info else [],
+            "transferCaughtIds": transfers_info.get("transfer_caught_ids", []) if transfers_info else [],
             "normalStats": {"caught": caught_count, "percent": caught_percent},
             "shinyStats": {"caught": shiny_caught_count, "percent": shiny_caught_percent},
             "unownStats": {
@@ -1778,3 +1797,16 @@ def catalog_entry_modal(request, entry_id):
     data["is_shiny_caught"] = catch_rec.is_shiny if catch_rec else False
 
     return JsonResponse(data, safe=False)
+
+
+def catalog_stones_api(request, game_slug):
+    """
+    Endpoint JSON cacheable por navegador que devuelve el catálogo de piedras y objetos
+    evolutivos filtrado exclusivamente para la edición solicitada.
+    """
+    clean_slug = (game_slug or "").replace("_national", "").strip()
+    get_object_or_404(Game, slug=clean_slug)
+    stones = _get_cached_evolution_stones_for_game(clean_slug)
+    response = JsonResponse(stones)
+    response["Cache-Control"] = "public, max-age=86400"
+    return response

@@ -124,6 +124,8 @@
                     <div 
                         id="excl-card-{{ item.national_number }}"
                         data-entry-id="{{ item.entry_id }}"
+                        data-name="{{ item.pokemon_slug|default:item.name|lower }}"
+                        data-number="{{ item.number }}"
                         data-caught="{% if item.is_caught %}true{% else %}false{% endif %}"
                         data-shiny-caught="{% if item.is_shiny_caught %}true{% else %}false{% endif %}"
                         data-sprite-retro="{{ item.sprite_retro }}"
@@ -197,10 +199,6 @@
                                 {% if is_shinydex_active %}{% if item.is_shiny_caught %}Liberar{% else %}Capturar{% endif %}{% else %}{% if item.is_caught %}Liberar{% else %}Capturar{% endif %}{% endif %}
                             </span>
                         </button>
-                        {% endif %}
-
-                        {% if item.modal_data_json and item.entry_id %}
-                        <script type="application/json" id="entry-data-{{ item.entry_id }}">{{ item.modal_data_json|safe }}</script>
                         {% endif %}
                     </div>
                     {% endfor %}
@@ -283,13 +281,13 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
                     {% for item in exclusives_info.own_list %}
                     <div 
+                        data-entry-id="{{ item.entry_id }}"
+                        data-name="{{ item.pokemon_slug|default:item.name|lower }}"
+                        data-number="{{ item.number }}"
                         class="bg-white border-2 border-slate-950 rounded-xl p-2.5 flex items-center gap-2.5 shadow-[2px_2px_0px_0px_#0f172a] hover:shadow-[3px_3px_0px_0px_#0f172a] hover:bg-slate-50 transition-all cursor-pointer group"
                         onclick="{% if item.entry_id %}openPokemonModal({{ item.entry_id }}){% endif %}"
                         title="Ver detalles de {{ item.name }}"
                     >
-                        {% if item.modal_data_json %}
-                        <script type="application/json" id="entry-data-{{ item.entry_id }}">{{ item.modal_data_json|safe }}</script>
-                        {% endif %}
                         <!-- Icono de PC oficial (32x32) -->
                         <div class="w-9 h-9 rounded-lg bg-slate-100 border border-slate-300 flex items-center justify-center p-0.5 shrink-0 group-hover:scale-110 transition-transform">
                             <img src="{{ item.pc_icon_url }}" alt="{{ item.name }}" width="32" height="32" loading="lazy" decoding="async" class="w-8 h-8 object-contain pixel-art drop-shadow-sm">

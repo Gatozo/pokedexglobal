@@ -776,20 +776,28 @@ class NationalGenerationBarTests(TestCase):
         self.assertContains(resp, "Treecko")
         self.assertContains(resp, "Deoxys")
 
-    def test_transfers_modal_has_embedded_entry_data_regardless_of_active_region(self):
+    def test_transfers_modal_lazy_partial_and_server_config_regardless_of_active_region(self):
         # En Esmeralda Pokédex Nacional, solicitamos la pestaña de Hoenn
-        url = reverse("tracker:pokedex_detail", kwargs={"game_slug": "emerald", "pokedex_slug": "national"}) + "?gen=hoenn"
-        resp = self.client.get(url)
+        base_url = reverse("tracker:pokedex_detail", kwargs={"game_slug": "emerald", "pokedex_slug": "national"})
+        resp = self.client.get(base_url + "?gen=hoenn")
         self.assertEqual(resp.status_code, 200)
         # La grilla activa sólo tiene Hoenn (Treecko), no tiene Bulbasaur en la grilla principal
-        self.assertContains(resp, 'id="transfers-modal"')
+        # El modal secundario no se incrusta en el HTML inicial, pero el botón y el config sí están presentes
+        self.assertNotContains(resp, 'id="transfers-modal"')
+        self.assertContains(resp, 'id="btn-transfers"')
+        self.assertContains(resp, "transferEntryIds:")
         # El modal de transferir incluye especies de Kanto (ej. Bulbasaur #1) con su script de datos
         transfers_info = resp.context.get("transfers_info")
         self.assertIsNotNone(transfers_info)
         self.assertTrue(transfers_info["has_transfers"])
         first_transfer = transfers_info["transfer_list"][0]
         self.assertIsNotNone(first_transfer["entry_id"])
-        self.assertContains(resp, f'id="entry-data-{first_transfer["entry_id"]}"')
+        # El parcial bajo demanda sí renderiza el modal de transferencias sin duplicar bloques entry-data-*
+        partial_resp = self.client.get(base_url + "?partial=modal_transfers")
+        self.assertEqual(partial_resp.status_code, 200)
+        self.assertContains(partial_resp, 'id="transfers-modal"')
+        self.assertContains(partial_resp, f'data-entry-id="{first_transfer["entry_id"]}"')
+        self.assertNotContains(partial_resp, f'id="entry-data-{first_transfer["entry_id"]}"')
 
 
 class GameSelectorHubTests(TestCase):
@@ -1335,20 +1343,25 @@ class GameSelectorClassificationTests(TestCase):
         game_b2, _ = Game.objects.get_or_create(slug="black-2", defaults={"name": "Pokémon Negro 2", "generation": 5})
         Pokedex.objects.get_or_create(game=game_b2, slug="national", defaults={"name": "Pokédex Nacional", "is_national": True})
 
-        resp_nat = self.client.get(reverse("tracker:pokedex_detail", kwargs={"game_slug": "black-2", "pokedex_slug": "national"}))
-        self.assertEqual(resp_nat.status_code, 200)
-        html_nat = resp_nat.content.decode("utf-8")
+        nat_url = reverse("tracker:pokedex_detail", kwargs={"game_slug": "black-2", "pokedex_slug": "national"})
+        resp_excl = self.client.get(nat_url, {"partial": "modal_exclusives"})
+        self.assertEqual(resp_excl.status_code, 200)
+        html_excl = resp_excl.content.decode("utf-8")
 
         # Exclusivos de Blanco 2 visto desde Negro 2: degradado blanco->rojo + texto carmesí oscuro, acordeón propio sin azul por defecto
-        self.assertIn('data-own-theme="black2"', html_nat)
-        self.assertIn("bg-gradient-to-r from-[#f8fafc] via-[#fee2e2] to-[#b91c1c] text-red-950 border-b-4", html_nat)
-        self.assertNotIn("bg-rose-700 text-white", html_nat)
-        self.assertNotIn('id="exclusives-own-accordion" class="border-2 border-slate-950 rounded-xl overflow-hidden shadow-[2px_2px_0px_0px_#0f172a] bg-blue-50"', html_nat)
+        self.assertIn('data-own-theme="black2"', html_excl)
+        self.assertIn("bg-gradient-to-r from-[#f8fafc] via-[#fee2e2] to-[#b91c1c] text-red-950 border-b-4", html_excl)
+        self.assertNotIn("bg-rose-700 text-white", html_excl)
+        self.assertNotIn('id="exclusives-own-accordion" class="border-2 border-slate-950 rounded-xl overflow-hidden shadow-[2px_2px_0px_0px_#0f172a] bg-blue-50"', html_excl)
+
+        resp_trans = self.client.get(nat_url, {"partial": "modal_transfers"})
+        self.assertEqual(resp_trans.status_code, 200)
+        html_trans = resp_trans.content.decode("utf-8")
 
         # Transferir en Negro 2: usa paleta black2 (#0f172a / sky-600), no indigo
-        self.assertNotIn("bg-indigo-600", html_nat)
-        self.assertNotIn("bg-indigo-50/90", html_nat)
-        self.assertIn('id="transfers-progress-bar" class="bg-sky-600', html_nat)
+        self.assertNotIn("bg-indigo-600", html_trans)
+        self.assertNotIn("bg-indigo-50/90", html_trans)
+        self.assertIn('id="transfers-progress-bar" class="bg-sky-600', html_trans)
 
         # Blanco 2 en modales cómic, piedras, unown, banner y transferir
         game_w2 = Game(slug="white-2", name="Pokémon Blanco 2", generation=5)
@@ -1427,25 +1440,42 @@ class GameSelectorClassificationTests(TestCase):
         self.assertNotIn('id="btn-game-config"', html_reg)
         self.assertNotIn('id="white-forest-modal"', html_reg)
 
-        # Presencia de modales activos y tematización white2
+        # Presencia de modales base, carga diferida de modales secundarios y tematización white2
         self.assertIn('id="comic-modal"', html_reg)
         self.assertIn('id="stone-location-modal"', html_reg)
-        self.assertIn('id="exclusives-modal"', html_reg)
+        self.assertNotIn('id="exclusives-modal"', html_reg)
+        self.assertIn('id="btn-exclusives"', html_reg)
         self.assertIn('id="pokedex-mode-switch"', html_reg)
         self.assertIn("Regional", html_reg)
         self.assertIn("Nacional", html_reg)
         self.assertIn("bg-gradient-to-r from-[#f8fafc] via-[#fee2e2] to-[#b91c1c] text-red-950", html_reg)
 
-        # Pokédex Nacional de Blanco 2 (649 entradas, incluye Manadas y modales Transferencias / Unown)
-        resp_nat = self.client.get(
-            reverse("tracker:pokedex_detail", kwargs={"game_slug": "white-2", "pokedex_slug": "national"})
+        resp_reg_excl = self.client.get(
+            reverse("tracker:pokedex_default", kwargs={"game_slug": "white-2"}),
+            {"partial": "modal_exclusives"},
         )
+        self.assertEqual(resp_reg_excl.status_code, 200)
+        self.assertIn('id="exclusives-modal"', resp_reg_excl.content.decode("utf-8"))
+
+        # Pokédex Nacional de Blanco 2 (649 entradas, incluye Manadas y modales diferidos de Transferencias / Unown)
+        w2_nat_url = reverse("tracker:pokedex_detail", kwargs={"game_slug": "white-2", "pokedex_slug": "national"})
+        resp_nat = self.client.get(w2_nat_url)
         self.assertEqual(resp_nat.status_code, 200)
         self.assertEqual(resp_nat.context["total_pokemon"], 649)
         html_nat = resp_nat.content.decode("utf-8")
         self.assertIn('data-tag="swarm"', html_nat)
-        self.assertIn('id="transfers-modal"', html_nat)
-        self.assertIn('id="unown-modal"', html_nat)
+        self.assertNotIn('id="transfers-modal"', html_nat)
+        self.assertNotIn('id="unown-modal"', html_nat)
+        self.assertIn('id="btn-transfers"', html_nat)
+        self.assertIn("hasUnownModal: true", html_nat)
+
+        resp_nat_trans = self.client.get(w2_nat_url, {"partial": "modal_transfers"})
+        self.assertEqual(resp_nat_trans.status_code, 200)
+        self.assertIn('id="transfers-modal"', resp_nat_trans.content.decode("utf-8"))
+
+        resp_nat_unown = self.client.get(w2_nat_url, {"partial": "modal_unown"})
+        self.assertEqual(resp_nat_unown.status_code, 200)
+        self.assertIn('id="unown-modal"', resp_nat_unown.content.decode("utf-8"))
 
         # Toggle de 28 formas de Unown (#201 -> ID 11701 en white-2 nacional)
         unown_url = reverse("tracker:toggle_unown_catch")
@@ -1491,9 +1521,12 @@ class GameSelectorClassificationTests(TestCase):
         self.assertIn('id="btn-transfers"', data_nat["heroHtml"])
         self.assertIn('id="national-generation-bar"', data_nat["heroHtml"])
         self.assertIn('data-tag="swarm"', data_nat["heroHtml"])
-        self.assertIn('id="transfers-modal"', data_nat["modalsHtml"])
-        self.assertIn('id="unown-modal"', data_nat["modalsHtml"])
-        self.assertIn('id="exclusives-modal"', data_nat["modalsHtml"])
+        self.assertNotIn('id="transfers-modal"', data_nat["modalsHtml"])
+        self.assertNotIn('id="unown-modal"', data_nat["modalsHtml"])
+        self.assertNotIn('id="exclusives-modal"', data_nat["modalsHtml"])
+        self.assertTrue(data_nat["hasUnownModal"])
+        self.assertIsInstance(data_nat["transferEntryIds"], list)
+        self.assertIsInstance(data_nat["exclusiveCounterpartEntryIds"], list)
         self.assertIn("pokemon-card", data_nat["gridHtml"])
 
         # Parcial Regional (?partial=pokedex_mode)
@@ -1504,12 +1537,29 @@ class GameSelectorClassificationTests(TestCase):
         self.assertEqual(data_reg["gameSlug"], "white-2")
         self.assertEqual(data_reg["pokedexSlug"], "unova")
         self.assertFalse(data_reg["isNational"])
+        self.assertFalse(data_reg["hasUnownModal"])
+        self.assertEqual(data_reg["transferEntryIds"], [])
         self.assertNotIn('id="national-generation-bar"', data_reg["heroHtml"])
         self.assertNotIn('id="btn-transfers"', data_reg["heroHtml"])
-        self.assertIn('id="exclusives-modal"', data_reg["modalsHtml"])
+        self.assertNotIn('id="exclusives-modal"', data_reg["modalsHtml"])
         self.assertNotIn('id="transfers-modal"', data_reg["modalsHtml"])
         self.assertNotIn('id="unown-modal"', data_reg["modalsHtml"])
         self.assertIn("#000", data_reg["gridHtml"])
+
+    def test_catalog_stones_api_lazy_endpoint_and_not_in_initial_html(self):
+        """Verifica que el catálogo de piedras no se incruste en el HTML inicial y sí se sirva filtrado por juego."""
+        resp_html = self.client.get(reverse("tracker:pokedex_default", kwargs={"game_slug": "white-2"}))
+        self.assertEqual(resp_html.status_code, 200)
+        html = resp_html.content.decode("utf-8")
+        self.assertNotIn("evolutionStonesCatalog:", html)
+        self.assertIn('stonesApiUrl: "/api/catalog/white-2/stones/"', html)
+
+        resp_api = self.client.get(reverse("tracker:catalog_stones_api", kwargs={"game_slug": "white-2"}))
+        self.assertEqual(resp_api.status_code, 200)
+        self.assertIn("max-age=86400", resp_api.headers.get("Cache-Control", ""))
+        payload = json.loads(resp_api.content)
+        self.assertIn("water-stone", payload)
+        self.assertEqual(list(payload["water-stone"]["games"].keys()), ["white-2"])
 
     def test_header_game_selector_grouped_by_generation_and_logical_order(self):
         """Verifica orden cronológico lógico y agrupación por generación (sin consolas ni remakes) en el header."""

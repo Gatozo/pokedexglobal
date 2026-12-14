@@ -2,7 +2,7 @@
  * Pokédex Global - Modal de Ubicaciones de Piedras y Objetos Evolutivos (modal_stones.js)
  */
 
-import { currentGameSlug, currentGameDisplayName, evolutionStonesCatalog } from './state.js';
+import { currentGameSlug, currentGameDisplayName, config } from './state.js';
 import { 
     setModalUrlHash, 
     syncUrlToCurrentOpenModal, 
@@ -11,6 +11,50 @@ import {
     bringModalToFront,
     registerModalClose
 } from './url_sync.js';
+
+const _stonesCatalogCache = new Map();
+const _stonesFetchInFlight = new Map();
+let _stoneModalRequestToken = 0;
+
+function getCleanGameSlug(gameSlug) {
+    return (gameSlug || currentGameSlug || '').replace('_national', '').trim();
+}
+
+export function prefetchStonesCatalog(gameSlug) {
+    const cleanSlug = getCleanGameSlug(gameSlug);
+    if (!cleanSlug) return Promise.resolve({});
+    if (_stonesCatalogCache.has(cleanSlug)) {
+        return Promise.resolve(_stonesCatalogCache.get(cleanSlug));
+    }
+    if (_stonesFetchInFlight.has(cleanSlug)) {
+        return _stonesFetchInFlight.get(cleanSlug);
+    }
+
+    const url = (cleanSlug === getCleanGameSlug(currentGameSlug) && config.stonesApiUrl)
+        ? config.stonesApiUrl
+        : `/api/catalog/${encodeURIComponent(cleanSlug)}/stones/`;
+
+    const req = fetch(url)
+        .then(res => {
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            return res.json();
+        })
+        .then(data => {
+            const safeData = data && typeof data === 'object' ? data : {};
+            _stonesCatalogCache.set(cleanSlug, safeData);
+            return safeData;
+        })
+        .catch(err => {
+            console.warn('Error al cargar catálogo de piedras evolutivas:', err);
+            return {};
+        })
+        .finally(() => {
+            _stonesFetchInFlight.delete(cleanSlug);
+        });
+
+    _stonesFetchInFlight.set(cleanSlug, req);
+    return req;
+}
 
 const TRADE_EVOLUTION_SLUGS = new Set([
     'kings-rock', 'metal-coat', 'dragon-scale', 'up-grade', 'deep-sea-tooth', 'deep-sea-scale',
@@ -33,9 +77,58 @@ function getStoneCategory(stone, stoneSlug) {
     return 'special';
 }
 
-export function openStoneModal(stoneSlug, stoneName, updateHistory = true) {
+export async function openStoneModal(stoneSlug, stoneName, updateHistory = true) {
     if (!stoneSlug) return;
-    const stone = evolutionStonesCatalog[stoneSlug] || {};
+    const reqToken = ++_stoneModalRequestToken;
+    const cleanGameSlug = getCleanGameSlug(currentGameSlug);
+
+    // Abrir el modal de inmediato con los datos básicos mientras carga el JSON si aún no está en caché
+    const modal = document.getElementById('stone-location-modal');
+    const modalCard = document.getElementById('stone-modal-card');
+    const stoneTitle = document.getElementById('stone-modal-name');
+    const headerIcon = document.getElementById('stone-modal-icon-header');
+    const stoneImg = document.getElementById('stone-modal-img');
+    const badgeName = document.getElementById('stone-modal-badge-name');
+    const descEl = document.getElementById('stone-modal-description');
+    const locContainer = document.getElementById('stone-modal-locations-list');
+    const notesSection = document.getElementById('stone-modal-notes-section');
+
+    const fallbackName = stoneName || stoneSlug.replace(/-/g, ' ').toUpperCase();
+    const fallbackIcon = `/media/items/${stoneSlug}.png`;
+    if (stoneTitle) stoneTitle.textContent = fallbackName.toUpperCase();
+    if (headerIcon) headerIcon.src = fallbackIcon;
+    if (stoneImg) stoneImg.src = fallbackIcon;
+    if (badgeName) badgeName.textContent = fallbackName;
+
+    if (!_stonesCatalogCache.has(cleanGameSlug)) {
+        if (descEl) descEl.textContent = '';
+        if (notesSection) notesSection.classList.add('hidden');
+        if (locContainer) {
+            locContainer.innerHTML = '<div class="p-3 text-xs text-slate-500 font-bold bg-slate-50 rounded-lg border border-slate-200">Cargando ubicaciones...</div>';
+        }
+    }
+
+    if (modal) {
+        modal.style.display = 'flex';
+        modal.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
+        modal.classList.add('opacity-100', 'pointer-events-auto');
+        bringModalToFront(modal);
+    }
+    if (modalCard) {
+        modalCard.classList.remove('scale-95');
+        modalCard.classList.add('scale-100');
+    }
+    if (updateHistory) {
+        setModalUrlHash('objeto-' + stoneSlug);
+    }
+
+    const catalog = _stonesCatalogCache.has(cleanGameSlug)
+        ? _stonesCatalogCache.get(cleanGameSlug)
+        : await prefetchStonesCatalog(cleanGameSlug);
+
+    if (reqToken !== _stoneModalRequestToken) return;
+
+    const stone = (catalog && catalog[stoneSlug]) || {};
     const name = stone.name_es || stoneName || stoneSlug.replace(/-/g, ' ').toUpperCase();
     const iconUrl = stone.icon_url || `/media/items/${stoneSlug}.png`;
     const desc = stone.description_es || 'Objeto evolutivo especial.';
@@ -44,9 +137,7 @@ export function openStoneModal(stoneSlug, stoneName, updateHistory = true) {
     const category = getStoneCategory(stone, stoneSlug);
 
     // 1. Textos y cabecera
-    const stoneTitle = document.getElementById('stone-modal-name');
     if (stoneTitle) stoneTitle.textContent = name.toUpperCase();
-    const headerIcon = document.getElementById('stone-modal-icon-header');
     if (headerIcon) headerIcon.src = iconUrl;
 
     const categoryBadges = {
@@ -75,15 +166,11 @@ export function openStoneModal(stoneSlug, stoneName, updateHistory = true) {
     }
 
     // 2. Ficha del objeto
-    const stoneImg = document.getElementById('stone-modal-img');
-    const badgeName = document.getElementById('stone-modal-badge-name');
-    const descEl = document.getElementById('stone-modal-description');
     if (stoneImg) stoneImg.src = iconUrl;
     if (badgeName) badgeName.textContent = name;
     if (descEl) descEl.textContent = `"${desc}"`;
 
     // Discriminación de compra en tienda según la versión activa (solo en Kanto Gen 1 y RF/VH se compran en tiendas)
-    const cleanGameSlug = (currentGameSlug || '').replace('_national', '');
     const gamesSellingStones = ['red', 'blue', 'yellow', 'firered', 'leafgreen'];
     const isPurchasableInCurrentGame = isPurchasable && gamesSellingStones.includes(cleanGameSlug);
 
@@ -134,8 +221,6 @@ export function openStoneModal(stoneSlug, stoneName, updateHistory = true) {
     }
 
     // 3. Localizaciones y notas de versión para la versión actual
-    const locContainer = document.getElementById('stone-modal-locations-list');
-    const notesSection = document.getElementById('stone-modal-notes-section');
     const notesContainer = document.getElementById('stone-modal-notes-list');
     const gamesMap = stone.games || {};
     const allEntries = gamesMap[cleanGameSlug] || gamesMap[currentGameSlug] || [];
@@ -267,23 +352,6 @@ export function openStoneModal(stoneSlug, stoneName, updateHistory = true) {
                 notesContainer.appendChild(noteCard);
             });
         }
-    }
-
-    // 4. Mostrar modal
-    const modal = document.getElementById('stone-location-modal');
-    const modalCard = document.getElementById('stone-modal-card');
-    if (modal) {
-        modal.style.display = 'flex';
-        modal.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
-        modal.classList.add('opacity-100', 'pointer-events-auto');
-        bringModalToFront(modal);
-    }
-    if (modalCard) {
-        modalCard.classList.remove('scale-95');
-        modalCard.classList.add('scale-100');
-    }
-    if (updateHistory) {
-        setModalUrlHash('objeto-' + stoneSlug);
     }
 }
 

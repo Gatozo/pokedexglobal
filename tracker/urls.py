@@ -17,6 +17,7 @@ urlpatterns = [
     path("api/unown-catch/toggle/", views.toggle_unown_catch, name="toggle_unown_catch"),
     path("api/auth/check-username/", views.check_username, name="check_username"),
     path("api/catalog/entry/<int:entry_id>/modal/", views.catalog_entry_modal, name="catalog_entry_modal"),
+    path("api/catalog/<slug:game_slug>/stones/", views.catalog_stones_api, name="catalog_stones_api"),
 ]
 
 

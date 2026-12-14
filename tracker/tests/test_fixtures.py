@@ -167,11 +167,15 @@ class Gen2MechanicsAndExclusivesTests(TestCase):
         url = reverse("tracker:pokedex_default", kwargs={"game_slug": "red"})
         response = self.client.get(url)
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "Exclusivos de Azul")
         self.assertContains(response, "id=\"btn-exclusives\"")
-        self.assertContains(response, "id=\"exclusives-modal\"")
-        self.assertContains(response, "id=\"tab-btn-counterpart\"")
-        self.assertContains(response, "id=\"tab-btn-own\"")
+        self.assertNotContains(response, "id=\"exclusives-modal\"")
+
+        partial_resp = self.client.get(url + "?partial=modal_exclusives")
+        self.assertEqual(partial_resp.status_code, 200)
+        self.assertContains(partial_resp, "Exclusivos de Azul")
+        self.assertContains(partial_resp, "id=\"exclusives-modal\"")
+        self.assertContains(partial_resp, "id=\"tab-btn-counterpart\"")
+        self.assertContains(partial_resp, "id=\"tab-btn-own\"")
 
     def test_yellow_version_transfers_and_missing_pokemon(self):
         from tracker.exclusives import get_version_transfers_context, get_version_exclusives_context, VERSION_TRANSFERS_CATALOG
@@ -235,8 +239,12 @@ class Gen2MechanicsAndExclusivesTests(TestCase):
         self.assertContains(response, "Pokémon a Transferir")
         self.assertContains(response, "Pokémon Amarillo")
         self.assertContains(response, "id=\"btn-transfers\"")
-        self.assertContains(response, "id=\"transfers-modal\"")
+        self.assertNotContains(response, "id=\"transfers-modal\"")
         self.assertNotContains(response, "id=\"btn-exclusives\"")
+
+        partial_resp = self.client.get(url + "?partial=modal_transfers")
+        self.assertEqual(partial_resp.status_code, 200)
+        self.assertContains(partial_resp, "id=\"transfers-modal\"")
 
     def test_items_catalog_and_utils(self):
         from tracker.utils import get_items_catalog, get_item
@@ -406,7 +414,9 @@ class Gen2MechanicsAndExclusivesTests(TestCase):
         self.assertContains(resp_default, "Pokémon Oro")
         self.assertContains(resp_default, "Pokédex de Johto")
         self.assertContains(resp_default, "Región Johto")
-        self.assertContains(resp_default, "Exclusivos de Plata")
+        resp_default_excl = self.client.get(url_default + "?partial=modal_exclusives")
+        self.assertEqual(resp_default_excl.status_code, 200)
+        self.assertContains(resp_default_excl, "Exclusivos de Plata")
 
         # Verificar que en la Pokédex de Johto, la primera entrada es Chikorita (#001) y Bulbasaur es #226
         entries_default = resp_default.context["entries"]
@@ -470,15 +480,17 @@ class Gen2MechanicsAndExclusivesTests(TestCase):
         self.assertFalse(vulpix_item["is_caught"])
         self.assertIn("gold_shiny/37.png", vulpix_item["sprite_retro_shiny"])
 
-        # Probar renderizado de plantilla con cookie de Shinydex
+        # Probar renderizado de plantilla con cookie de Shinydex y parcial de exclusivos bajo demanda
         self.client.cookies["pokedex_shinydex_gold"] = "1"
         url = reverse("tracker:pokedex_default", kwargs={"game_slug": "gold"})
         resp = self.client.get(url)
         self.assertEqual(resp.status_code, 200)
         self.assertContains(resp, 'data-sprite-retro-shiny="')
         self.assertContains(resp, 'data-shiny-caught="')
-        self.assertContains(resp, 'id="excl-img-37"')
-        self.assertContains(resp, 'gold_shiny/37.png')
+        resp_excl = self.client.get(url + "?partial=modal_exclusives")
+        self.assertEqual(resp_excl.status_code, 200)
+        self.assertContains(resp_excl, 'id="excl-img-37"')
+        self.assertContains(resp_excl, 'gold_shiny/37.png')
 
     def test_gold_starters_and_skeletons(self):
         """Verifica la configuración de iniciales de Pokémon Oro con el Profesor Elm y los esqueletos de juegos futuros."""
@@ -865,13 +877,17 @@ class Gen2MechanicsAndExclusivesTests(TestCase):
         self.assertIn("Cápsula del Tiempo", ctx_trans["description"])
         self.assertEqual(ctx_trans["total"], 18)
 
-        # Probar vista renderizada de Oro: debe contener ambos botones
+        # Probar vista renderizada de Oro: debe contener ambos botones y modal de transferencias bajo demanda
         url = reverse("tracker:pokedex_default", kwargs={"game_slug": "gold"})
         response = self.client.get(url)
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "id=\"btn-exclusives\"")
         self.assertContains(response, "id=\"btn-transfers\"")
-        self.assertContains(response, "id=\"transfers-modal\"")
+        self.assertNotContains(response, "id=\"transfers-modal\"")
+
+        partial_resp = self.client.get(url + "?partial=modal_transfers")
+        self.assertEqual(partial_resp.status_code, 200)
+        self.assertContains(partial_resp, "id=\"transfers-modal\"")
 
     def test_shinydex_button_generation_exclusivity(self):
         """Verifica que el botón de Shinydex NO aparezca en Gen 1 (Rojo/Azul/Amarillo) y SÍ en Gen >= 2 (Oro)."""
@@ -1096,24 +1112,29 @@ class Gen2MechanicsAndExclusivesTests(TestCase):
 
         url = reverse("tracker:pokedex_default", kwargs={"game_slug": "gold"})
 
-        # 1. Modo Normal: el modal se renderiza pero la nota y los badges están ocultos con clase hidden
+        # 1. Modo Normal: el modal se carga bajo demanda via ?partial=modal_unown y el HTML inicial marca hasUnownModal
         response = self.client.get(url)
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, 'id="unown-modal"')
-        self.assertContains(response, "Bloc Unown • Unowndex")
-        self.assertContains(response, 'id="unown-historical-note" class="hidden ')
-        self.assertNotContains(response, '★ Shiny Gen 2')
-        self.assertNotContains(response, 'unown-legit-shiny-badge')
+        self.assertNotContains(response, 'id="unown-modal"')
+        self.assertContains(response, 'hasUnownModal: true')
         self.assertContains(response, 'id="modal-unowndex-btn"')
         self.assertContains(response, 'id="modal-unowndex-header-btn"')
         self.assertContains(response, 'switchToUnownModal()')
-        self.assertNotContains(response, "¡Aquí puedes coleccionar libremente las 26 formas shiny!")
         self.assertIn("unown_catalog", response.context)
         self.assertEqual(len(response.context["unown_catalog"]), 26)
 
-        # 2. Modo Shinydex: la nota se renderiza visible sin clase hidden, y las cartas se muestran limpias sin badge
+        partial_normal = self.client.get(url + "?partial=modal_unown")
+        self.assertEqual(partial_normal.status_code, 200)
+        self.assertContains(partial_normal, 'id="unown-modal"')
+        self.assertContains(partial_normal, "Bloc Unown • Unowndex")
+        self.assertContains(partial_normal, 'id="unown-historical-note" class="hidden ')
+        self.assertNotContains(partial_normal, '★ Shiny Gen 2')
+        self.assertNotContains(partial_normal, 'unown-legit-shiny-badge')
+        self.assertNotContains(partial_normal, "¡Aquí puedes coleccionar libremente las 26 formas shiny!")
+
+        # 2. Modo Shinydex: la nota en el parcial se renderiza visible sin clase hidden
         self.client.cookies["pokedex_shinydex_gold"] = "1"
-        res_shiny = self.client.get(url)
+        res_shiny = self.client.get(url + "?partial=modal_unown")
         self.assertEqual(res_shiny.status_code, 200)
         self.assertContains(res_shiny, 'id="unown-historical-note"')
         self.assertNotContains(res_shiny, 'id="unown-historical-note" class="hidden')

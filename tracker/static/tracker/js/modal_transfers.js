@@ -2,6 +2,8 @@
  * Pokédex Global - Modal de Pokémon Transferibles desde Gen 1 (modal_transfers.js)
  */
 
+import { state } from './state.js';
+import { ensureLazyModal } from './api.js';
 import { 
     setModalUrlHash, 
     syncUrlToCurrentOpenModal, 
@@ -12,7 +14,9 @@ import {
 } from './url_sync.js';
 import { toggleCatch } from './cards.js';
 
-export function openTransfersModal(updateHistory = true) {
+export async function openTransfersModal(updateHistory = true) {
+    const ready = await ensureLazyModal('transfers', 'transfers-modal', 'modal_transfers');
+    if (!ready) return;
     const modal = document.getElementById('transfers-modal');
     const modalCard = document.getElementById('transfers-modal-card');
     if (modal) {
@@ -88,6 +92,13 @@ export function updateTransfersCardStatus(entryId, isCaught) {
 
     // Recalcular métricas de transferencias
     const transferCards = document.querySelectorAll("[id^='transfer-card-']");
+    if (transferCards.length === 0) {
+        const badgeElem = document.getElementById('transfers-caught-badge');
+        if (badgeElem && state.transferIds && state.transferIds.size > 0) {
+            badgeElem.textContent = state.transferCaughtIds ? state.transferCaughtIds.size : 0;
+        }
+        return;
+    }
     if (transferCards.length > 0) {
         let caughtCount = 0;
         transferCards.forEach(c => {

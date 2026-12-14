@@ -4,7 +4,7 @@
  */
 
 import { state, config, currentGameSlug, UNOWN_CHAMBER_HINTS } from './state.js';
-import { getCsrfToken, postJson } from './api.js';
+import { getCsrfToken, postJson, prefetchLazyModal } from './api.js';
 import { playPokemonCry, playModalCry, setActiveModalCryUrl } from './audio.js';
 import { 
     toggleShinydexMode, 
@@ -416,6 +416,23 @@ onDOMReady(async () => {
 
     try {
         initPokedexModeSwitcher();
+    } catch (e) {}
+
+    // Prefetch silencioso de modales secundarios y catálogo de piedras al pasar el ratón o enfocar
+    try {
+        const handlePrefetch = (e) => {
+            const btnExcl = e.target.closest('#btn-exclusives');
+            if (btnExcl) {
+                prefetchLazyModal('exclusives', 'exclusives-modal', 'modal_exclusives');
+                return;
+            }
+            const btnTrans = e.target.closest('#btn-transfers');
+            if (btnTrans) {
+                prefetchLazyModal('transfers', 'transfers-modal', 'modal_transfers');
+            }
+        };
+        document.addEventListener('mouseover', handlePrefetch, { passive: true });
+        document.addEventListener('focusin', handlePrefetch, { passive: true });
     } catch (e) {}
 
     try {

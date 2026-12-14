@@ -5,6 +5,7 @@
  */
 
 import { state, syncPokedexModeState } from './state.js';
+import { clearLazyModalCache } from './api.js';
 import { setSpriteStyle, applyShinydexMode } from './cards.js';
 import { resetFilterStateMemory, restoreFilterState, updateFilterUI, filterCards } from './filters.js';
 import { initNationalGenerationBar, destroyNationalGenerationBar } from './national_bar.js';
@@ -190,6 +191,7 @@ export async function switchPokedexMode(targetUrl, ev = null, pushState = true) 
         document.documentElement.classList.remove('pokedex-filters-revealed');
         heroShell.innerHTML = payload.heroHtml;
         modalsContainer.innerHTML = payload.modalsHtml;
+        clearLazyModalCache();
         grid.innerHTML = payload.gridHtml;
 
         syncPokedexModeState(payload);

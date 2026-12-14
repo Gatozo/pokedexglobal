@@ -6,7 +6,6 @@
 export const config = window.POKEDEX_CONFIG || {};
 export const currentGameSlug = config.gameSlug || '';
 export const currentGameDisplayName = config.gameDisplayName || '';
-export const evolutionStonesCatalog = config.evolutionStonesCatalog || {};
 
 // Constantes de estilo temático según el juego activo (Game Boy / GBA / DS Palette)
 const THEME_ACTIVE_BTN_MAP = {
@@ -67,7 +66,12 @@ export const state = {
     unownStats: config.unownStats || {
         normal: { caught: 0, percent: 0.0 },
         shiny: { caught: 0, percent: 0.0 }
-    }
+    },
+    exclusiveCounterpartIds: new Set(config.exclusiveCounterpartEntryIds || []),
+    exclusiveCounterpartCaughtIds: new Set(config.exclusiveCounterpartCaughtIds || []),
+    exclusiveCounterpartShinyCaughtIds: new Set(config.exclusiveCounterpartShinyCaughtIds || []),
+    transferIds: new Set(config.transferEntryIds || []),
+    transferCaughtIds: new Set(config.transferCaughtIds || []),
 };
 
 export function syncPokedexModeState(meta = {}) {
@@ -76,6 +80,27 @@ export function syncPokedexModeState(meta = {}) {
         if (window.POKEDEX_CONFIG) {
             window.POKEDEX_CONFIG.isNational = meta.isNational;
         }
+    }
+    if (typeof meta.hasUnownModal === 'boolean') {
+        config.hasUnownModal = meta.hasUnownModal;
+        if (window.POKEDEX_CONFIG) {
+            window.POKEDEX_CONFIG.hasUnownModal = meta.hasUnownModal;
+        }
+    }
+    if (Array.isArray(meta.exclusiveCounterpartEntryIds)) {
+        state.exclusiveCounterpartIds = new Set(meta.exclusiveCounterpartEntryIds);
+    }
+    if (Array.isArray(meta.exclusiveCounterpartCaughtIds)) {
+        state.exclusiveCounterpartCaughtIds = new Set(meta.exclusiveCounterpartCaughtIds);
+    }
+    if (Array.isArray(meta.exclusiveCounterpartShinyCaughtIds)) {
+        state.exclusiveCounterpartShinyCaughtIds = new Set(meta.exclusiveCounterpartShinyCaughtIds);
+    }
+    if (Array.isArray(meta.transferEntryIds)) {
+        state.transferIds = new Set(meta.transferEntryIds);
+    }
+    if (Array.isArray(meta.transferCaughtIds)) {
+        state.transferCaughtIds = new Set(meta.transferCaughtIds);
     }
     if (meta.pokedexSlug && window.POKEDEX_CONFIG) {
         config.pokedexSlug = meta.pokedexSlug;

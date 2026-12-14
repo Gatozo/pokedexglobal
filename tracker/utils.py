@@ -225,6 +225,31 @@ def get_evolution_stones_catalog(force_reload: bool = False) -> Dict[str, Any]:
     return _STONES_CACHE
 
 
+def get_evolution_stones_for_game(game_slug: str) -> Dict[str, Any]:
+    """Retorna el catálogo de piedras/objetos evolutivos filtrado únicamente para el juego indicado."""
+    clean_slug = (game_slug or "").replace("_national", "").strip()
+    catalog = get_evolution_stones_catalog()
+    filtered: Dict[str, Any] = {}
+    for slug, stone in catalog.items():
+        if not isinstance(stone, dict):
+            continue
+        games_map = stone.get("games") or {}
+        entry = {
+            "slug": stone.get("slug", slug),
+            "name_es": stone.get("name_es", ""),
+            "icon_url": stone.get("icon_url", f"/media/items/{slug}.png"),
+            "description_es": stone.get("description_es", ""),
+            "is_purchasable": bool(stone.get("is_purchasable", False)),
+            "price": stone.get("price"),
+            "availability_note": stone.get("availability_note", ""),
+            "games": {clean_slug: games_map.get(clean_slug, [])},
+        }
+        if "category" in stone:
+            entry["category"] = stone["category"]
+        filtered[slug] = entry
+    return filtered
+
+
 def get_items_catalog() -> Dict[str, Any]:
     """Carga y cachea en memoria el catálogo canónico de objetos (items.json) si existe."""
     global _ITEMS_CACHE

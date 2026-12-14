@@ -1234,14 +1234,19 @@ class PokemonFireRedGen3Tests(TestCase):
         self.assertEqual(gold_by_key["s"]["locations"][0]["area"], "Cámara de Aerodactyl (Ruinas Alfa)")
         self.assertEqual(gold_by_key["x"]["locations"][0]["area"], "Cámara de Ho-Oh (Ruinas Alfa)")
 
-        # 5. Renderizado en vista de Rojo Fuego
-        resp = self.client.get(reverse("tracker:pokedex_detail", kwargs={"game_slug": "firered", "pokedex_slug": "national"}))
+        # 5. Renderizado en vista de Rojo Fuego (parcial bajo demanda del modal Unown)
+        url_fr = reverse("tracker:pokedex_detail", kwargs={"game_slug": "firered", "pokedex_slug": "national"})
+        resp = self.client.get(url_fr)
         self.assertEqual(resp.status_code, 200)
         self.assertTrue(resp.context["is_tanoby"])
-        self.assertContains(resp, 'id="unown-tab-anemuna"')
-        self.assertContains(resp, 'id="unown-tab-hibinca"')
-        self.assertContains(resp, 'Ruinas Sete')
-        self.assertContains(resp, 'openUnownLetterCard')
+        self.assertNotContains(resp, 'id="unown-modal"')
+
+        resp_unown = self.client.get(url_fr, {"partial": "modal_unown"})
+        self.assertEqual(resp_unown.status_code, 200)
+        self.assertContains(resp_unown, 'id="unown-tab-anemuna"')
+        self.assertContains(resp_unown, 'id="unown-tab-hibinca"')
+        self.assertContains(resp_unown, 'Ruinas Sete')
+        self.assertContains(resp_unown, 'openUnownLetterCard')
 
     def test_unown_obtaining_compatibility_hoenn(self):
         """
@@ -1283,17 +1288,21 @@ class PokemonFireRedGen3Tests(TestCase):
                 self.assertEqual(len(form["locations"]), 1)
                 self.assertEqual(form["locations"][0]["area"], "Transferencia externa (GBA / GameCube)")
 
-        # 4. Vista de Pokédex Nacional de Esmeralda
+        # 4. Vista de Pokédex Nacional de Esmeralda (parcial bajo demanda del modal Unown)
         em_game, _ = Game.objects.get_or_create(slug="emerald", defaults={"name": "Pokémon Esmeralda", "generation": 3})
         Pokedex.objects.get_or_create(game=em_game, slug="national", defaults={"name": "Pokédex Nacional", "is_national": True})
-        resp = self.client.get(reverse("tracker:pokedex_detail", kwargs={"game_slug": "emerald", "pokedex_slug": "national"}))
+        url_em = reverse("tracker:pokedex_detail", kwargs={"game_slug": "emerald", "pokedex_slug": "national"})
+        resp = self.client.get(url_em)
         self.assertEqual(resp.status_code, 200)
         self.assertFalse(resp.context["is_johto"])
         self.assertFalse(resp.context["is_tanoby"])
-        self.assertNotContains(resp, 'id="unown-tab-kabuto"')
-        self.assertNotContains(resp, 'id="unown-tab-anemuna"')
-        self.assertContains(resp, 'Unown no aparece en estado salvaje en esta región')
-        self.assertContains(resp, 'Transfer')
+
+        resp_unown = self.client.get(url_em, {"partial": "modal_unown"})
+        self.assertEqual(resp_unown.status_code, 200)
+        self.assertNotContains(resp_unown, 'id="unown-tab-kabuto"')
+        self.assertNotContains(resp_unown, 'id="unown-tab-anemuna"')
+        self.assertContains(resp_unown, 'Unown no aparece en estado salvaje en esta región')
+        self.assertContains(resp_unown, 'Transfer')
 
 
 class PokemonLeafGreenGen3Tests(TestCase):
@@ -1773,15 +1782,18 @@ class PokemonDiamondGen4Tests(TestCase):
         self.assertTrue((base_media / "pokemon" / "sprites" / "diamond" / "unown" / "exclamation.png").exists())
         self.assertTrue((base_media / "pokemon" / "sprites" / "diamond" / "unown" / "question.png").exists())
 
-        # 6. Renderizado en vista
-        resp = self.client.get(reverse("tracker:pokedex_default", kwargs={"game_slug": "diamond"}))
+        # 6. Renderizado en vista (modal Unown bajo demanda)
+        url_dm = reverse("tracker:pokedex_default", kwargs={"game_slug": "diamond"})
+        resp = self.client.get(url_dm)
         self.assertEqual(resp.status_code, 200)
         self.assertTrue(resp.context["is_sinnoh"])
-        self.assertContains(resp, 'id="unown-tab-friend"')
-        self.assertContains(resp, 'id="unown-tab-dead_ends"')
-        self.assertContains(resp, 'id="unown-tab-secret"')
-        self.assertContains(resp, 'Ruinas Sosiego')
-        self.assertContains(resp, 'id="unown-sinnoh-note"')
+        resp_unown = self.client.get(url_dm, {"partial": "modal_unown"})
+        self.assertEqual(resp_unown.status_code, 200)
+        self.assertContains(resp_unown, 'id="unown-tab-friend"')
+        self.assertContains(resp_unown, 'id="unown-tab-dead_ends"')
+        self.assertContains(resp_unown, 'id="unown-tab-secret"')
+        self.assertContains(resp_unown, 'Ruinas Sosiego')
+        self.assertContains(resp_unown, 'id="unown-sinnoh-note"')
 
     def test_diamond_filter_tags_and_mechanics(self):
         """Valida que Pokémon Diamante active los filtros correctos de Sinnoh (Gran Pantano, Miel, Radar, Dual)."""
@@ -2220,11 +2232,14 @@ class PokemonPearlGen4Tests(TestCase):
         self.assertTrue((base_media / "pokemon" / "sprites" / "pearl" / "201.png").exists())
         self.assertTrue((base_media / "pokemon" / "sprites" / "pearl" / "unown" / "f.png").exists())
 
-        resp = self.client.get(reverse("tracker:pokedex_default", kwargs={"game_slug": "pearl"}))
+        url_pl = reverse("tracker:pokedex_default", kwargs={"game_slug": "pearl"})
+        resp = self.client.get(url_pl)
         self.assertEqual(resp.status_code, 200)
         self.assertTrue(resp.context["is_sinnoh"])
-        self.assertContains(resp, 'id="unown-tab-friend"')
-        self.assertContains(resp, 'Ruinas Sosiego')
+        resp_unown = self.client.get(url_pl, {"partial": "modal_unown"})
+        self.assertEqual(resp_unown.status_code, 200)
+        self.assertContains(resp_unown, 'id="unown-tab-friend"')
+        self.assertContains(resp_unown, 'Ruinas Sosiego')
 
     def test_pearl_filter_tags_and_mechanics(self):
         from tracker.catalog_service import get_compiled_catalog
@@ -2920,11 +2935,12 @@ class PokemonHeartGoldGen4Tests(TestCase):
 
     def test_heartgold_http_views_and_theme(self):
         # Detalle Pokédex de Johto
-        resp_reg = self.client.get(reverse("tracker:pokedex_detail", kwargs={"game_slug": "heartgold", "pokedex_slug": "johto"}))
+        hg_johto_url = reverse("tracker:pokedex_detail", kwargs={"game_slug": "heartgold", "pokedex_slug": "johto"})
+        resp_reg = self.client.get(hg_johto_url)
         self.assertEqual(resp_reg.status_code, 200)
         self.assertEqual(resp_reg.context["total_pokemon"], 256)
         self.assertContains(resp_reg, 'data-game="heartgold"')
-        self.assertContains(resp_reg, "Ho-Oh")
+        self.assertContains(resp_reg, 'data-name="ho-oh"')
         self.assertContains(resp_reg, '/media/items/thunder-stone.png')
         self.assertContains(resp_reg, 'alt="Piedra Trueno"')
 
@@ -3025,16 +3041,20 @@ class PokemonHeartGoldGen4Tests(TestCase):
         self.assertTrue(hg_sprite_f.exists())
         self.assertEqual(hg_sprite_main.read_bytes(), hg_sprite_f.read_bytes())
 
-        # 5. Renderizado en vista HTTP
-        resp = self.client.get(reverse("tracker:pokedex_detail", kwargs={"game_slug": "heartgold", "pokedex_slug": "johto"}))
-        self.assertEqual(resp.status_code, 200)
-        self.assertTrue(resp.context["is_johto"])
-        self.assertTrue(resp.context["is_hgss"])
-        self.assertFalse(resp.context["is_sinnoh"])
-        self.assertFalse(resp.context["is_gen2_johto"])
-        self.assertEqual(resp.context["unown_total_forms"], 28)
+        # 5. Renderizado en vista HTTP (parcial bajo demanda del modal Unown)
+        hg_url = reverse("tracker:pokedex_detail", kwargs={"game_slug": "heartgold", "pokedex_slug": "johto"})
+        resp_page = self.client.get(hg_url)
+        self.assertEqual(resp_page.status_code, 200)
+        self.assertTrue(resp_page.context["is_johto"])
+        self.assertTrue(resp_page.context["is_hgss"])
+        self.assertFalse(resp_page.context["is_sinnoh"])
+        self.assertFalse(resp_page.context["is_gen2_johto"])
+        self.assertEqual(resp_page.context["unown_total_forms"], 28)
 
-        # Aserciones en el HTML renderizado (pestañas en orden natural de HGSS: Kabuto -> Aerodactyl -> Omanyte -> Ho-Oh -> Sala Secreta)
+        resp = self.client.get(hg_url, {"partial": "modal_unown"})
+        self.assertEqual(resp.status_code, 200)
+
+        # Aserciones en el HTML renderizado del parcial (pestañas en orden natural de HGSS: Kabuto -> Aerodactyl -> Omanyte -> Ho-Oh -> Sala Secreta)
         self.assertContains(resp, "Ruinas Alfa</span> • <span>28 Formas</span>")
         self.assertContains(resp, 'id="unown-tab-secret_entrance"')
         self.assertContains(resp, 'Cámara Kabuto (A-J)')
@@ -4375,13 +4395,15 @@ class PokemonBlackGen5Tests(TestCase):
         import json
         from pathlib import Path
 
-        # 1. Vista nacional y modal Unown
+        # 1. Vista nacional y modal Unown bajo demanda
         res = self.client.get("/black/national/")
         self.assertEqual(res.status_code, 200)
         self.assertTrue(res.context.get("is_unova"))
         self.assertEqual(res.context["unown_total_forms"], 28)
 
-        content = res.content.decode("utf-8")
+        res_unown = self.client.get("/black/national/?partial=modal_unown")
+        self.assertEqual(res_unown.status_code, 200)
+        content = res_unown.content.decode("utf-8")
         self.assertIn("Teselia (Pokétransfer)", content)
         self.assertIn('id="unown-unova-hint"', content)
         self.assertNotIn('id="unown-hoenn-hint"', content)
@@ -5688,8 +5710,12 @@ class PokemonWhiteGen5Tests(TestCase):
         res_nat = self.client.get("/white/national/")
         self.assertEqual(res_nat.status_code, 200)
         html_nat = res_nat.content.decode("utf-8")
-        self.assertIn("Teselia (Pokétransfer)", html_nat)
         self.assertIn("bg-slate-900/10 text-slate-950 border-slate-400", html_nat)
+
+        res_unown = self.client.get("/white/national/?partial=modal_unown")
+        self.assertEqual(res_unown.status_code, 200)
+        html_unown = res_unown.content.decode("utf-8")
+        self.assertIn("Teselia (Pokétransfer)", html_unown)
 
         res_hub = self.client.get("/games/")
         self.assertEqual(res_hub.status_code, 200)
@@ -6061,11 +6087,15 @@ class PokemonBlack2Gen5Tests(TestCase):
         self.assertEqual(res_nat.status_code, 200)
         self.assertEqual(res_nat.context["total_pokemon"], 649)
         html_nat = res_nat.content.decode("utf-8")
-        self.assertIn("Teselia (Pokétransfer)", html_nat)
         self.assertIn('data-tag="hidden_grotto"', html_nat)
         self.assertIn('data-tag="dream_radar"', html_nat)
         self.assertIn('data-tag="swarm"', html_nat)
         self.assertIn("bg-sky-500/25 text-sky-200 border-sky-400/50", html_nat)
+
+        res_unown = self.client.get("/black-2/national/?partial=modal_unown")
+        self.assertEqual(res_unown.status_code, 200)
+        html_unown = res_unown.content.decode("utf-8")
+        self.assertIn("Teselia (Pokétransfer)", html_unown)
 
         # Claros Ocultos y RAdar Pokémon no aparecen en Negro 1 ni Blanco 1
         for bw1_url in ("/black/", "/white/"):
