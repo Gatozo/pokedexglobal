@@ -5,7 +5,7 @@
 
 import { state, config, currentGameSlug, UNOWN_CHAMBER_HINTS } from './state.js';
 import { getCsrfToken, postJson, prefetchLazyModal } from './api.js';
-import { playPokemonCry, playModalCry, setActiveModalCryUrl } from './audio.js?v=20261214_audio_prefs';
+import { playPokemonCry, playModalCry, setActiveModalCryUrl } from './audio.js';
 import { 
     toggleShinydexMode, 
     updateProgressBarUI, 
@@ -53,7 +53,7 @@ import {
     updateExclusivesModalUI, 
     updateExclusivesCardStatus,
     toggleExclusivesAccordion
-} from './modal_exclusives.js?v=20261214_static_btns';
+} from './modal_exclusives.js';
 import { 
     openTransfersModal, 
     closeTransfersModal, 

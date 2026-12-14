@@ -4,7 +4,7 @@
  */
 
 import { state, config, getActiveSeasonFormKey } from './state.js';
-import { setActiveModalCryUrl } from './audio.js?v=20261214_audio_prefs';
+import { setActiveModalCryUrl } from './audio.js';
 import { 
     setModalUrlHash, 
     syncUrlToCurrentOpenModal, 

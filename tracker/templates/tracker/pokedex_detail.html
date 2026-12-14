@@ -24,7 +24,7 @@
         }
     </script>
     <!-- Estilos Principales y Componentes Cómic (Cacheados en Navegador) -->
-    <link rel="stylesheet" href="{% static 'tracker/css/pokedex.css' %}?v=20261214_dark_mode_v13">
+    <link rel="stylesheet" href="{% static 'tracker/css/pokedex.css' %}">
     <style>
         html.pokedex-restoring-filters #pokemon-grid,
         html.pokedex-switching-mode #pokemon-grid { display: none !important; }
@@ -57,23 +57,23 @@
         })();
     </script>
     <!-- Preload prioritario de módulos JavaScript para interactividad instantánea -->
-    <link rel="modulepreload" href="{% static 'tracker/js/main.js' %}?v=20261214_static_btns">
-    <link rel="modulepreload" href="{% static 'tracker/js/state.js' %}?v=20261214_lazy_modals">
-    <link rel="modulepreload" href="{% static 'tracker/js/api.js' %}?v=20261214_lazy_modals">
-    <link rel="modulepreload" href="{% static 'tracker/js/audio.js' %}?v=20261214_audio_prefs">
-    <link rel="modulepreload" href="{% static 'tracker/js/cards.js' %}?v=20261214_excl_regional">
-    <link rel="modulepreload" href="{% static 'tracker/js/filters.js' %}?v=20261203_spa_mode">
-    <link rel="modulepreload" href="{% static 'tracker/js/modal_comic.js' %}?v=20261214_excl_regional">
-    <link rel="modulepreload" href="{% static 'tracker/js/modal_stones.js' %}?v=20261214_lazy_modals">
-    <link rel="modulepreload" href="{% static 'tracker/js/modal_exclusives.js' %}?v=20261214_static_btns">
-    <link rel="modulepreload" href="{% static 'tracker/js/modal_transfers.js' %}?v=20261214_lazy_modals">
-    <link rel="modulepreload" href="{% static 'tracker/js/modal_unown.js' %}?v=20261214_excl_regional">
-    <link rel="modulepreload" href="{% static 'tracker/js/national_bar.js' %}?v=20261214_perf_queue">
-    <link rel="modulepreload" href="{% static 'tracker/js/pokedex_mode.js' %}?v=20261214_lazy_modals">
-    <link rel="modulepreload" href="{% static 'tracker/js/url_sync.js' %}?v=20261126_black2">
-    <link rel="modulepreload" href="{% static 'tracker/js/game_config.js' %}?v=20261126_black2">
-    <link rel="modulepreload" href="{% static 'tracker/js/feebas_calculator.js' %}?v=20261126_black2">
-    <link rel="modulepreload" href="{% static 'tracker/js/white_forest_data.js' %}?v=20261126_black2">
+    <link rel="modulepreload" href="{% static 'tracker/js/main.js' %}">
+    <link rel="modulepreload" href="{% static 'tracker/js/state.js' %}">
+    <link rel="modulepreload" href="{% static 'tracker/js/api.js' %}">
+    <link rel="modulepreload" href="{% static 'tracker/js/audio.js' %}">
+    <link rel="modulepreload" href="{% static 'tracker/js/cards.js' %}">
+    <link rel="modulepreload" href="{% static 'tracker/js/filters.js' %}">
+    <link rel="modulepreload" href="{% static 'tracker/js/modal_comic.js' %}">
+    <link rel="modulepreload" href="{% static 'tracker/js/modal_stones.js' %}">
+    <link rel="modulepreload" href="{% static 'tracker/js/modal_exclusives.js' %}">
+    <link rel="modulepreload" href="{% static 'tracker/js/modal_transfers.js' %}">
+    <link rel="modulepreload" href="{% static 'tracker/js/modal_unown.js' %}">
+    <link rel="modulepreload" href="{% static 'tracker/js/national_bar.js' %}">
+    <link rel="modulepreload" href="{% static 'tracker/js/pokedex_mode.js' %}">
+    <link rel="modulepreload" href="{% static 'tracker/js/url_sync.js' %}">
+    <link rel="modulepreload" href="{% static 'tracker/js/game_config.js' %}">
+    <link rel="modulepreload" href="{% static 'tracker/js/feebas_calculator.js' %}">
+    <link rel="modulepreload" href="{% static 'tracker/js/white_forest_data.js' %}">
 </head>
 <body data-game="{{ game.slug }}" class="min-h-full flex flex-col font-sans {% if game.slug == 'blue' %}selection:bg-blue-500 selection:text-white{% elif game.slug == 'yellow' %}selection:bg-amber-500 selection:text-slate-950{% elif game.slug == 'gold' %}selection:bg-[#c59b27] selection:text-slate-950{% elif game.slug == 'silver' %}selection:bg-slate-400 selection:text-slate-950{% elif game.slug == 'crystal' %}selection:bg-sky-500 selection:text-slate-950{% elif game.slug == 'sapphire' %}selection:bg-[#1d4ed8] selection:text-white{% elif game.slug == 'ruby' %}selection:bg-red-600 selection:text-white{% elif game.slug == 'emerald' %}selection:bg-[#059669] selection:text-white{% elif game.slug == 'black' %}selection:bg-slate-900 selection:text-white{% elif game.slug == 'white' %}selection:bg-slate-300 selection:text-slate-950{% elif game.slug == 'black-2' %}selection:bg-sky-600 selection:text-white{% elif game.slug == 'white-2' %}selection:bg-red-600 selection:text-white{% else %}selection:bg-red-500 selection:text-white{% endif %}">
     {% csrf_token %}
