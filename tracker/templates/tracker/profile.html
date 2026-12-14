@@ -93,7 +93,7 @@
                                 Perfil de Entrenador
                             </span>
                             <span id="profile-header-2fa-badge" class="px-2 py-0.5 rounded-md border border-slate-950 text-[10px] font-black uppercase tracking-wider {% if profile.two_factor_enabled %}bg-emerald-500 text-white{% else %}bg-slate-700 text-slate-200{% endif %}">
-                                {% if profile.two_factor_enabled %}2FA TOTP Activo{% else %}2FA Inactivo{% endif %}
+                                {% if profile.two_factor_enabled %}2FA Activo{% else %}2FA Inactivo{% endif %}
                             </span>
                         </div>
                         <h2 class="text-2xl sm:text-3xl font-black uppercase tracking-wide text-white [text-shadow:2px_2px_0px_#000] mt-1 truncate">
@@ -857,7 +857,7 @@
                 if (usernameEl && header.username) usernameEl.textContent = header.username;
                 if (emailEl && header.email !== undefined) emailEl.textContent = header.email;
                 if (badgeEl && typeof header.twoFactorEnabled === 'boolean') {
-                    badgeEl.textContent = header.twoFactorEnabled ? '2FA TOTP Activo' : '2FA Inactivo';
+                    badgeEl.textContent = header.twoFactorEnabled ? '2FA Activo' : '2FA Inactivo';
                     badgeEl.classList.toggle('bg-emerald-500', header.twoFactorEnabled);
                     badgeEl.classList.toggle('text-white', header.twoFactorEnabled);
                     badgeEl.classList.toggle('bg-slate-700', !header.twoFactorEnabled);

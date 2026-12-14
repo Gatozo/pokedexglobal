@@ -1497,7 +1497,7 @@ def profile_view(request):
                         profile.save(update_fields=["totp_secret", "two_factor_enabled", "backup_codes", "updated_at"])
                         request.session.pop("setup_2fa_secret", None)
                         request.session["just_generated_backup_codes"] = plain_codes
-                        msg = "¡Doble factor (2FA TOTP) activado! Guarda tus códigos de respaldo en un lugar seguro."
+                        msg = "¡Doble factor (2FA) activado! Guarda tus códigos de respaldo en un lugar seguro."
                         if not is_ajax:
                             messages.success(request, msg, extra_tags="portal")
                             return redirect(f"{reverse('tracker:profile')}#seguridad-2fa")
@@ -1557,7 +1557,7 @@ def profile_view(request):
                         profile.save(update_fields=["two_factor_enabled", "totp_secret", "backup_codes", "updated_at"])
                         request.session.pop("setup_2fa_secret", None)
                         request.session.pop("just_generated_backup_codes", None)
-                        msg = "La seguridad de doble factor (2FA TOTP) fue desactivada."
+                        msg = "La seguridad de doble factor (2FA) fue desactivada."
                         if not is_ajax:
                             messages.info(request, msg, extra_tags="portal")
                             return redirect(f"{reverse('tracker:profile')}#seguridad-2fa")

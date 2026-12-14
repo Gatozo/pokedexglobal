@@ -385,7 +385,7 @@ class TwoFactorManageForm(_CurrentPasswordCheckMixin, forms.Form):
     """Valida contraseña actual + código TOTP o de respaldo para regenerar códigos o desactivar 2FA."""
 
     code = forms.CharField(
-        label="Código TOTP o de Respaldo",
+        label="Código de Verificación o Respaldo",
         max_length=16,
         widget=forms.TextInput(attrs={
             "placeholder": "123456",
