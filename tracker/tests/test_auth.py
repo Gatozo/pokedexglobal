@@ -744,5 +744,62 @@ class ProfileAndTwoFactorTests(TestCase):
         self.assertEqual(bad_res.status_code, 200)
         self.assertEqual(bad_res.context["error_section"], "cuenta-nombre")
 
+    def test_profile_preferences_tab_sound_manager_and_disabled_theme(self):
+        from tracker.models import get_user_profile
+
+        self.client.login(username="Gatoz", password="TrainerPassword123!")
+        res = self.client.get(reverse("tracker:profile"))
+        self.assertEqual(res.status_code, 200)
+        html = res.content.decode("utf-8")
+
+        # Botón de Preferencias habilitado y panel presente
+        self.assertIn('id="profile-nav-preferences"', html)
+        self.assertIn('aria-controls="profile-panel-preferences"', html)
+        self.assertIn('id="profile-panel-preferences"', html)
+        self.assertIn('id="preferencias-sonido"', html)
+        self.assertIn('id="id_sound_muted"', html)
+        self.assertIn('id="id_master_volume"', html)
+        self.assertIn('id="id_cries_volume"', html)
+        self.assertIn('id="btn-test-pokemon-cry"', html)
+
+        # Apartado de modo de color visible pero desactivado (Pronto)
+        self.assertIn('id="preferencias-tema"', html)
+        self.assertIn('id="preferencias-tema" aria-disabled="true"', html)
+
+        # Guardar preferencias de sonido válidas
+        save_res = self.client.post(reverse("tracker:profile"), {
+            "action": "update_sound_preferences",
+            "muted": "on",
+            "master_volume": "80",
+            "cries_volume": "35",
+        })
+        self.assertRedirects(save_res, f"{reverse('tracker:profile')}#preferencias-sonido")
+
+        profile = get_user_profile(self.user)
+        sound_prefs = profile.get_sound_preferences()
+        self.assertTrue(sound_prefs["muted"])
+        self.assertEqual(sound_prefs["master_volume"], 80)
+        self.assertEqual(sound_prefs["cries_volume"], 35)
+        self.assertEqual(sound_prefs["music_volume"], 50)
+        self.assertEqual(sound_prefs["sfx_volume"], 70)
+
+        # Las preferencias de sonido se inyectan en la Pokédex para sincronizar localStorage
+        dex_res = self.client.get(reverse("tracker:pokedex_default", kwargs={"game_slug": "red"}))
+        self.assertEqual(dex_res.status_code, 200)
+        dex_html = dex_res.content.decode("utf-8")
+        self.assertIn('id="pokedex-user-audio-prefs"', dex_html)
+        self.assertIn('"cries_volume": 35', dex_html)
+
+        # Validación de rango inválido mantiene pestaña Preferencias activa
+        invalid_res = self.client.post(reverse("tracker:profile"), {
+            "action": "update_sound_preferences",
+            "master_volume": "150",
+            "cries_volume": "-10",
+        })
+        self.assertEqual(invalid_res.status_code, 200)
+        self.assertEqual(invalid_res.context["error_section"], "preferencias-sonido")
+        self.assertEqual(invalid_res.context["initial_profile_tab"], "preferences")
+        self.assertIn("El volumen maestro debe estar entre 0 y 100.", invalid_res.content.decode("utf-8"))
+
 
 

@@ -38,9 +38,20 @@
     };
 </script>
 
+{% if user_sound_prefs %}
+{{ user_sound_prefs|json_script:"pokedex-user-audio-prefs" }}
+{% endif %}
+
 <!-- Capa de Prioridad e Interacción Inmediata (Early Priority Dispatcher) -->
 <script id="pokedex-early-dispatcher">
 (function() {
+    try {
+        const userAudioEl = document.getElementById('pokedex-user-audio-prefs');
+        if (userAudioEl && userAudioEl.textContent) {
+            localStorage.setItem('pokedex_audio_prefs', userAudioEl.textContent);
+        }
+    } catch (e) {}
+
     window.__pokedexReady = false;
     window.__pokedexActionQueue = [];
     window.__earlyModalOpenId = null;
@@ -742,13 +753,32 @@
     window.clearAllFilters = function() { queueOrRun('clearAllFilters', []); };
 
     // Audio
+    function getEarlyCryVolume() {
+        try {
+            const raw = localStorage.getItem('pokedex_audio_prefs');
+            if (!raw) return 0.6;
+            const parsed = JSON.parse(raw);
+            if (parsed.muted) return 0;
+            const mRaw = parseInt(parsed.master_volume, 10);
+            const cRaw = parseInt(parsed.cries_volume, 10);
+            const master = Number.isFinite(mRaw) ? Math.max(0, Math.min(100, mRaw)) : 100;
+            const cries = Number.isFinite(cRaw) ? Math.max(0, Math.min(100, cRaw)) : 60;
+            return Math.max(0, Math.min(1, (master / 100) * (cries / 100)));
+        } catch (e) {
+            return 0.6;
+        }
+    }
+
     window.playPokemonCry = function(url, btn) {
         if (url) {
-            try {
-                const a = new Audio(url);
-                a.volume = 0.5;
-                a.play().catch(function() {});
-            } catch(e) {}
+            const vol = getEarlyCryVolume();
+            if (vol > 0) {
+                try {
+                    const a = new Audio(url);
+                    a.volume = vol;
+                    a.play().catch(function() {});
+                } catch(e) {}
+            }
         }
         queueOrRun('playPokemonCry', [url, btn]);
     };

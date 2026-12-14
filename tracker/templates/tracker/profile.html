@@ -116,17 +116,19 @@
         <!-- Banda Centrada de Apartados del Perfil (Botones Cuadrados) -->
         <nav aria-label="Apartados del perfil" class="bg-[#fffef5] border-4 border-slate-950 rounded-2xl shadow-[5px_5px_0px_0px_#0f172a] p-4 sm:p-5">
             <div class="grid grid-cols-2 sm:flex sm:flex-wrap sm:justify-center gap-3 sm:gap-4">
-                <!-- 1. Cuenta (Activo) -->
+                <!-- 1. Cuenta -->
                 <button
                     type="button"
                     id="profile-nav-account"
+                    aria-controls="profile-panel-account"
                     aria-current="page"
-                    class="relative w-full sm:w-32 h-28 sm:h-32 rounded-2xl border-3 border-slate-950 bg-amber-400 text-slate-950 shadow-[4px_4px_0px_#0f172a] flex flex-col items-center justify-center gap-2 p-2.5 cursor-pointer transition-transform active:translate-x-0.5 active:translate-y-0.5"
+                    aria-pressed="true"
+                    class="relative w-full sm:w-32 h-28 sm:h-32 rounded-2xl border-3 border-slate-950 bg-amber-400 text-slate-950 shadow-[4px_4px_0px_#0f172a] flex flex-col items-center justify-center gap-2 p-2.5 cursor-pointer transition-all active:translate-x-0.5 active:translate-y-0.5"
                 >
-                    <span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded bg-slate-950 text-amber-300 text-[8px] font-black uppercase tracking-wider">
+                    <span data-active-pill class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded bg-slate-950 text-amber-300 text-[8px] font-black uppercase tracking-wider">
                         Activo
                     </span>
-                    <div class="w-10 h-10 rounded-xl bg-white border-2 border-slate-950 flex items-center justify-center shadow-[1.5px_1.5px_0px_#0f172a]">
+                    <div data-icon-box class="w-10 h-10 rounded-xl bg-white border-2 border-slate-950 flex items-center justify-center shadow-[1.5px_1.5px_0px_#0f172a]">
                         <svg class="w-5 h-5 text-slate-950" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
                         </svg>
@@ -134,20 +136,20 @@
                     <span class="text-xs font-black uppercase tracking-wider leading-tight">Cuenta</span>
                 </button>
 
-                <!-- 2. Preferencias (Deshabilitado por ahora) -->
+                <!-- 2. Preferencias (Activo) -->
                 <button
                     type="button"
                     id="profile-nav-preferences"
-                    disabled
-                    aria-disabled="true"
-                    title="Sonido, modo oscuro y ajustes visuales (Próximamente)"
-                    class="relative w-full sm:w-32 h-28 sm:h-32 rounded-2xl border-2 border-dashed border-slate-400 bg-slate-100 text-slate-500 flex flex-col items-center justify-center gap-2 p-2.5 opacity-80 cursor-not-allowed select-none"
+                    aria-controls="profile-panel-preferences"
+                    aria-pressed="false"
+                    title="Gestor de sonido y ajustes globales de la web"
+                    class="relative w-full sm:w-32 h-28 sm:h-32 rounded-2xl border-3 border-slate-950 bg-white hover:bg-amber-50 text-slate-800 shadow-[3px_3px_0px_#0f172a] flex flex-col items-center justify-center gap-2 p-2.5 cursor-pointer transition-all active:translate-x-0.5 active:translate-y-0.5"
                 >
-                    <span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded bg-slate-200 border border-slate-400 text-slate-600 text-[8px] font-black uppercase tracking-wider">
-                        Pronto
+                    <span data-active-pill class="hidden absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded bg-slate-950 text-amber-300 text-[8px] font-black uppercase tracking-wider">
+                        Activo
                     </span>
-                    <div class="w-10 h-10 rounded-xl bg-white/80 border-2 border-slate-300 flex items-center justify-center">
-                        <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                    <div data-icon-box class="w-10 h-10 rounded-xl bg-slate-100 border-2 border-slate-950 flex items-center justify-center shadow-[1.5px_1.5px_0px_#0f172a]">
+                        <svg class="w-5 h-5 text-slate-950" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75" />
                         </svg>
                     </div>
@@ -210,8 +212,8 @@
         </div>
         {% endif %}
 
-        <!-- Apartado Activo: Cuenta (Columna Vertical Centrada) -->
-        <div class="max-w-2xl mx-auto space-y-6">
+        <!-- Apartado 1: Cuenta (Columna Vertical Centrada) -->
+        <div id="profile-panel-account" class="max-w-2xl mx-auto space-y-6">
 
             <!-- Anclas rápidas dentro de Cuenta -->
             <div class="flex flex-wrap items-center justify-center gap-2">
@@ -641,24 +643,372 @@
                 </div>
             </section>
         </div>
+
+        <!-- Apartado 2: Preferencias Globales (Columna Vertical Centrada) -->
+        <div id="profile-panel-preferences" class="hidden max-w-2xl mx-auto space-y-6">
+
+            <!-- Anclas rápidas dentro de Preferencias -->
+            <div class="flex flex-wrap items-center justify-center gap-2">
+                <a href="#preferencias-sonido" class="px-3 py-1.5 rounded-xl bg-white hover:bg-sky-100 border-2 border-slate-950 text-[11px] font-black uppercase tracking-wider text-slate-900 shadow-[2px_2px_0px_#0f172a] transition-colors">
+                    Gestor de Sonido
+                </a>
+                <a href="#preferencias-tema" class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-200 border-2 border-slate-950 text-[11px] font-black uppercase tracking-wider text-slate-900 shadow-[2px_2px_0px_#0f172a] transition-colors">
+                    Modo de Color
+                </a>
+            </div>
+
+            <!-- 1. Gestor de Sonido (Activo) -->
+            <section id="preferencias-sonido" class="scroll-mt-24 bg-[#fffef5] border-4 border-slate-950 rounded-2xl shadow-[6px_6px_0px_0px_#0f172a] overflow-hidden">
+                <div class="bg-sky-600 border-b-4 border-slate-950 px-5 py-3.5 flex items-center justify-between gap-2 text-white">
+                    <div>
+                        <h3 class="text-base font-black uppercase tracking-wide [text-shadow:1px_1px_0px_#0f172a]">Gestor de Sonido</h3>
+                        <p class="text-[11px] font-bold text-sky-100">Control global del volumen de gritos Pokémon y futuros canales de audio.</p>
+                    </div>
+                    <span class="px-2 py-1 rounded-lg bg-amber-300 text-slate-950 border-2 border-slate-950 text-[10px] font-black uppercase shadow-[1.5px_1.5px_0px_#0f172a]">
+                        Activo
+                    </span>
+                </div>
+
+                <form method="post" action="{% url 'tracker:profile' %}" id="sound-preferences-form" class="p-5 space-y-5">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="update_sound_preferences">
+
+                    {% if sound_form.non_field_errors %}
+                    <div class="border-2 border-slate-950 bg-rose-50 text-rose-900 rounded-xl p-3 text-xs font-bold">
+                        {% for err in sound_form.non_field_errors %}
+                            <p>{{ err }}</p>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+
+                    <!-- Silenciar todo -->
+                    <div class="bg-white border-2 border-slate-950 rounded-xl p-3.5 flex items-center justify-between gap-3 shadow-[2px_2px_0px_#0f172a]">
+                        <div class="min-w-0">
+                            <label for="id_sound_muted" class="block text-xs font-black uppercase tracking-wider text-slate-950 cursor-pointer">
+                                {{ sound_form.muted.label }}
+                            </label>
+                            <p class="text-[11px] font-bold text-slate-600">
+                                Silencia al instante todos los sonidos sin perder tus niveles configurados.
+                            </p>
+                        </div>
+                        <label for="id_sound_muted" class="relative inline-flex items-center cursor-pointer shrink-0">
+                            {{ sound_form.muted }}
+                            <span class="w-12 h-7 bg-slate-200 border-2 border-slate-950 rounded-full peer-checked:bg-rose-500 peer-focus-visible:ring-2 peer-focus-visible:ring-amber-400 transition-colors flex items-center px-0.5">
+                                <span id="sound-muted-thumb" class="w-5 h-5 bg-white border-2 border-slate-950 rounded-full shadow-sm transition-transform {% if sound_prefs.muted %}translate-x-5{% endif %}"></span>
+                            </span>
+                        </label>
+                    </div>
+
+                    <!-- Volumen Maestro -->
+                    <div class="bg-white border-2 border-slate-950 rounded-xl p-4 space-y-2.5 shadow-[2px_2px_0px_#0f172a]">
+                        <div class="flex items-center justify-between gap-2">
+                            <label for="id_master_volume" class="text-xs font-black uppercase tracking-wider text-slate-950">
+                                {{ sound_form.master_volume.label }}
+                            </label>
+                            <output id="master-volume-output" for="id_master_volume" class="px-2 py-0.5 rounded-md bg-sky-100 border-2 border-slate-950 font-mono text-xs font-black text-slate-950">
+                                {{ sound_form.master_volume.value|default:sound_prefs.master_volume }}%
+                            </output>
+                        </div>
+                        {{ sound_form.master_volume }}
+                        <p class="text-[11px] font-bold text-slate-600">
+                            Escala de forma global todos los canales de audio de la aplicación.
+                        </p>
+                        {% if sound_form.master_volume.errors %}
+                        <p class="text-xs text-rose-600 font-black">{{ sound_form.master_volume.errors.0 }}</p>
+                        {% endif %}
+                    </div>
+
+                    <!-- Gritos de Pokémon -->
+                    <div class="bg-white border-2 border-slate-950 rounded-xl p-4 space-y-3 shadow-[2px_2px_0px_#0f172a]">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <label for="id_cries_volume" class="text-xs font-black uppercase tracking-wider text-slate-950">
+                                {{ sound_form.cries_volume.label }}
+                            </label>
+                            <div class="flex items-center gap-2">
+                                <output id="cries-volume-output" for="id_cries_volume" class="px-2 py-0.5 rounded-md bg-amber-100 border-2 border-slate-950 font-mono text-xs font-black text-slate-950">
+                                    {{ sound_form.cries_volume.value|default:sound_prefs.cries_volume }}%
+                                </output>
+                                <button
+                                    type="button"
+                                    id="btn-test-pokemon-cry"
+                                    class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 border-2 border-slate-950 shadow-[1.5px_1.5px_0px_#0f172a] active:translate-x-0.5 active:translate-y-0.5 transition-all text-[10px] font-black uppercase cursor-pointer"
+                                    title="Escuchar un grito de prueba con el nivel actual"
+                                >
+                                    <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77zm-2.5 0L6.5 7H3v10h3.5l5 3.77V3.23zM16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/>
+                                    </svg>
+                                    <span>Probar Grito</span>
+                                </button>
+                            </div>
+                        </div>
+                        {{ sound_form.cries_volume }}
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-slate-600">
+                            <span>Volumen aplicado en las tarjetas y fichas Pokémon.</span>
+                            <span id="effective-cry-status" class="font-mono font-black text-slate-800"></span>
+                        </div>
+                        {% if sound_form.cries_volume.errors %}
+                        <p class="text-xs text-rose-600 font-black">{{ sound_form.cries_volume.errors.0 }}</p>
+                        {% endif %}
+                    </div>
+
+                    <!-- Canales futuros preparados (Música y Efectos) -->
+                    <div class="border-2 border-dashed border-slate-300 bg-slate-100/80 rounded-xl p-4 space-y-3 opacity-80">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-black uppercase tracking-wider text-slate-600">Próximos canales de audio</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-200 border border-slate-400 text-slate-600 text-[9px] font-black uppercase tracking-wider">
+                                Próximamente
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div class="bg-white/80 border-2 border-slate-300 rounded-xl p-3 space-y-1.5">
+                                <div class="flex items-center justify-between text-[11px] font-black uppercase text-slate-500">
+                                    <span>Música de Fondo</span>
+                                    <span class="font-mono">{{ sound_prefs.music_volume }}%</span>
+                                </div>
+                                <input type="range" min="0" max="100" value="{{ sound_prefs.music_volume }}" disabled aria-disabled="true" class="w-full h-2 bg-slate-200 rounded-lg cursor-not-allowed">
+                            </div>
+                            <div class="bg-white/80 border-2 border-slate-300 rounded-xl p-3 space-y-1.5">
+                                <div class="flex items-center justify-between text-[11px] font-black uppercase text-slate-500">
+                                    <span>Efectos de Interfaz</span>
+                                    <span class="font-mono">{{ sound_prefs.sfx_volume }}%</span>
+                                </div>
+                                <input type="range" min="0" max="100" value="{{ sound_prefs.sfx_volume }}" disabled aria-disabled="true" class="w-full h-2 bg-slate-200 rounded-lg cursor-not-allowed">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-2.5">
+                        <button type="submit" class="flex-1 py-2.5 bg-sky-600 hover:bg-sky-500 text-white font-black text-xs sm:text-sm uppercase tracking-wider rounded-xl border-2 border-slate-950 shadow-[3px_3px_0px_#0f172a] active:translate-x-0.5 active:translate-y-0.5 transition-all cursor-pointer">
+                            Guardar Sonido
+                        </button>
+                        <button type="button" id="btn-reset-sound-prefs" class="py-2.5 px-4 bg-slate-200 hover:bg-slate-300 text-slate-900 font-black text-xs uppercase tracking-wider rounded-xl border-2 border-slate-950 shadow-[2px_2px_0px_#0f172a] active:translate-x-0.5 active:translate-y-0.5 transition-all cursor-pointer">
+                            Restablecer
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- 2. Modo de Color: Claro, Oscuro y Sistema (Desactivado por ahora) -->
+            <section id="preferencias-tema" aria-disabled="true" class="scroll-mt-24 bg-[#fffef5] border-4 border-slate-950 rounded-2xl shadow-[6px_6px_0px_0px_#0f172a] overflow-hidden opacity-85">
+                <div class="bg-slate-800 border-b-4 border-slate-950 px-5 py-3.5 flex items-center justify-between gap-2 text-white">
+                    <div>
+                        <h3 class="text-base font-black uppercase tracking-wide [text-shadow:1px_1px_0px_#0f172a]">Apariencia y Modo de Color</h3>
+                        <p class="text-[11px] font-bold text-slate-300">Tema global de la web: Claro, Oscuro o según tu sistema.</p>
+                    </div>
+                    <span class="px-2 py-1 rounded-lg bg-slate-200 text-slate-800 border-2 border-slate-950 text-[10px] font-black uppercase shadow-[1.5px_1.5px_0px_#0f172a]">
+                        Pronto
+                    </span>
+                </div>
+
+                <div class="p-5 space-y-4">
+                    <p class="text-xs font-bold text-slate-700 leading-relaxed">
+                        Este selector se habilitará en una próxima actualización para adaptar con cuidado toda la paleta cómic y mantener el contraste de cada edición de Pokédex.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 select-none">
+                        <button type="button" disabled aria-disabled="true" class="relative p-3.5 rounded-xl border-2 border-slate-400 bg-amber-50/70 text-slate-700 text-left space-y-1.5 cursor-not-allowed">
+                            <span class="absolute top-2 right-2 px-1.5 py-0.5 rounded bg-slate-200 border border-slate-400 text-[9px] font-black uppercase text-slate-700">
+                                Actual
+                            </span>
+                            <div class="w-8 h-8 rounded-lg bg-white border-2 border-slate-400 flex items-center justify-center">
+                                <svg class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+                                </svg>
+                            </div>
+                            <p class="text-xs font-black uppercase">Claro</p>
+                            <p class="text-[11px] font-semibold text-slate-500">Tema cómic clásico.</p>
+                        </button>
+
+                        <button type="button" disabled aria-disabled="true" class="relative p-3.5 rounded-xl border-2 border-dashed border-slate-400 bg-slate-100 text-slate-500 text-left space-y-1.5 cursor-not-allowed">
+                            <span class="absolute top-2 right-2 px-1.5 py-0.5 rounded bg-slate-200 border border-slate-400 text-[9px] font-black uppercase text-slate-600">
+                                Pronto
+                            </span>
+                            <div class="w-8 h-8 rounded-lg bg-slate-800 border-2 border-slate-400 flex items-center justify-center">
+                                <svg class="w-4 h-4 text-slate-200" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+                                </svg>
+                            </div>
+                            <p class="text-xs font-black uppercase">Oscuro</p>
+                            <p class="text-[11px] font-semibold text-slate-500">Descanso visual nocturno.</p>
+                        </button>
+
+                        <button type="button" disabled aria-disabled="true" class="relative p-3.5 rounded-xl border-2 border-dashed border-slate-400 bg-slate-100 text-slate-500 text-left space-y-1.5 cursor-not-allowed">
+                            <span class="absolute top-2 right-2 px-1.5 py-0.5 rounded bg-slate-200 border border-slate-400 text-[9px] font-black uppercase text-slate-600">
+                                Pronto
+                            </span>
+                            <div class="w-8 h-8 rounded-lg bg-white border-2 border-slate-400 flex items-center justify-center">
+                                <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0V12a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 12V5.25" />
+                                </svg>
+                            </div>
+                            <p class="text-xs font-black uppercase">Sistema</p>
+                            <p class="text-[11px] font-semibold text-slate-500">Sigue al dispositivo.</p>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
     </main>
+
+    {{ sound_prefs|json_script:"profile-sound-prefs-data" }}
 
     <footer class="border-t-2 border-slate-950/15 py-6 text-center text-xs font-bold text-slate-600">
         Pokédex Global • Perfil de Entrenador y Seguridad de Cuenta
     </footer>
 
     <script>
-        // 0. Auto-scroll al apartado con error tras un POST inválido
+        // 0. Navegación entre apartados (Cuenta / Preferencias) y auto-scroll
         (function() {
+            const btnAccount = document.getElementById('profile-nav-account');
+            const btnPrefs = document.getElementById('profile-nav-preferences');
+            const panelAccount = document.getElementById('profile-panel-account');
+            const panelPrefs = document.getElementById('profile-panel-preferences');
+            const initialTabFromServer = "{{ initial_profile_tab|default:'account'|escapejs }}";
             const errorSection = "{{ error_section|default:''|escapejs }}";
-            if (errorSection) {
-                const target = document.getElementById(errorSection);
+
+            const ACTIVE_BTN_CLASSES = ['bg-amber-400', 'text-slate-950', 'shadow-[4px_4px_0px_#0f172a]'];
+            const INACTIVE_BTN_CLASSES = ['bg-white', 'hover:bg-amber-50', 'text-slate-800', 'shadow-[3px_3px_0px_#0f172a]'];
+
+            function setButtonState(btn, isActive) {
+                if (!btn) return;
+                const pill = btn.querySelector('[data-active-pill]');
+                const iconBox = btn.querySelector('[data-icon-box]');
+                if (isActive) {
+                    btn.classList.remove(...INACTIVE_BTN_CLASSES);
+                    btn.classList.add(...ACTIVE_BTN_CLASSES);
+                    btn.setAttribute('aria-current', 'page');
+                    btn.setAttribute('aria-pressed', 'true');
+                    pill?.classList.remove('hidden');
+                    iconBox?.classList.remove('bg-slate-100');
+                    iconBox?.classList.add('bg-white');
+                } else {
+                    btn.classList.remove(...ACTIVE_BTN_CLASSES);
+                    btn.classList.add(...INACTIVE_BTN_CLASSES);
+                    btn.removeAttribute('aria-current');
+                    btn.setAttribute('aria-pressed', 'false');
+                    pill?.classList.add('hidden');
+                    iconBox?.classList.remove('bg-white');
+                    iconBox?.classList.add('bg-slate-100');
+                }
+            }
+
+            function activateTab(tabName, updateHash = false) {
+                const isPrefs = tabName === 'preferences';
+                panelAccount?.classList.toggle('hidden', isPrefs);
+                panelPrefs?.classList.toggle('hidden', !isPrefs);
+                setButtonState(btnAccount, !isPrefs);
+                setButtonState(btnPrefs, isPrefs);
+                if (updateHash && window.history?.replaceState) {
+                    history.replaceState(null, '', isPrefs ? '#preferencias' : '#cuenta');
+                }
+            }
+
+            const hash = window.location.hash || '';
+            const startsInPrefs = initialTabFromServer === 'preferences' || hash.startsWith('#preferencias');
+            activateTab(startsInPrefs ? 'preferences' : 'account', false);
+
+            btnAccount?.addEventListener('click', () => activateTab('account', true));
+            btnPrefs?.addEventListener('click', () => activateTab('preferences', true));
+
+            const scrollTargetId = errorSection || (hash.length > 1 ? hash.slice(1) : '');
+            if (scrollTargetId && scrollTargetId !== 'cuenta' && scrollTargetId !== 'preferencias') {
+                const target = document.getElementById(scrollTargetId);
                 if (target) {
                     requestAnimationFrame(() => {
                         target.scrollIntoView({ behavior: 'smooth', block: 'start' });
                     });
                 }
             }
+        })();
+
+        // 0b. Gestor de sonido (sincronización con localStorage, vista previa en vivo y restablecimiento)
+        (function() {
+            const AUDIO_PREFS_KEY = 'pokedex_audio_prefs';
+            const TEST_CRY_URL = '/media/pokemon/cries/legacy/25.ogg';
+            const prefsDataEl = document.getElementById('profile-sound-prefs-data');
+            const formEl = document.getElementById('sound-preferences-form');
+            const mutedInput = document.getElementById('id_sound_muted');
+            const mutedThumb = document.getElementById('sound-muted-thumb');
+            const masterInput = document.getElementById('id_master_volume');
+            const criesInput = document.getElementById('id_cries_volume');
+            const masterOut = document.getElementById('master-volume-output');
+            const criesOut = document.getElementById('cries-volume-output');
+            const effectiveStatus = document.getElementById('effective-cry-status');
+            const testBtn = document.getElementById('btn-test-pokemon-cry');
+            const resetBtn = document.getElementById('btn-reset-sound-prefs');
+            let previewAudio = null;
+
+            function readInitialPrefs() {
+                try {
+                    if (prefsDataEl) {
+                        return JSON.parse(prefsDataEl.textContent || '{}');
+                    }
+                } catch (e) {}
+                return { muted: false, master_volume: 100, cries_volume: 60, music_volume: 50, sfx_volume: 70 };
+            }
+
+            const basePrefs = readInitialPrefs();
+            try {
+                localStorage.setItem(AUDIO_PREFS_KEY, JSON.stringify(basePrefs));
+            } catch (e) {}
+
+            function getCurrentFormAudioValues() {
+                const muted = Boolean(mutedInput?.checked);
+                const master = Math.max(0, Math.min(100, parseInt(masterInput?.value ?? basePrefs.master_volume ?? 100, 10) || 0));
+                const cries = Math.max(0, Math.min(100, parseInt(criesInput?.value ?? basePrefs.cries_volume ?? 60, 10) || 0));
+                return { muted, master_volume: master, cries_volume: cries };
+            }
+
+            function renderAudioUI() {
+                const { muted, master_volume, cries_volume } = getCurrentFormAudioValues();
+                if (mutedThumb) {
+                    mutedThumb.classList.toggle('translate-x-5', muted);
+                }
+                if (masterOut) masterOut.textContent = `${master_volume}%`;
+                if (criesOut) criesOut.textContent = `${cries_volume}%`;
+                if (effectiveStatus) {
+                    const effectivePct = muted ? 0 : Math.round((master_volume * cries_volume) / 100);
+                    effectiveStatus.textContent = muted
+                        ? 'Estado: Silenciado (0%)'
+                        : `Gritos efectivos: ${effectivePct}%`;
+                }
+            }
+
+            mutedInput?.addEventListener('change', renderAudioUI);
+            masterInput?.addEventListener('input', renderAudioUI);
+            criesInput?.addEventListener('input', renderAudioUI);
+
+            testBtn?.addEventListener('click', () => {
+                const { muted, master_volume, cries_volume } = getCurrentFormAudioValues();
+                const volume = muted ? 0 : Math.max(0, Math.min(1, (master_volume / 100) * (cries_volume / 100)));
+                if (previewAudio) {
+                    previewAudio.pause();
+                    previewAudio.currentTime = 0;
+                }
+                if (volume <= 0) return;
+                try {
+                    previewAudio = new Audio(TEST_CRY_URL);
+                    previewAudio.volume = volume;
+                    previewAudio.play().catch(() => {});
+                } catch (e) {}
+            });
+
+            resetBtn?.addEventListener('click', () => {
+                if (mutedInput) mutedInput.checked = false;
+                if (masterInput) masterInput.value = '100';
+                if (criesInput) criesInput.value = '60';
+                renderAudioUI();
+            });
+
+            formEl?.addEventListener('submit', () => {
+                try {
+                    const current = getCurrentFormAudioValues();
+                    localStorage.setItem(AUDIO_PREFS_KEY, JSON.stringify({ ...basePrefs, ...current }));
+                } catch (e) {}
+            });
+
+            renderAudioUI();
         })();
 
         // 1. Comprobador en vivo de disponibilidad de nombre de entrenador

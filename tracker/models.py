@@ -323,8 +323,39 @@ class UserPokemonCatch(models.Model):
         self.save(update_fields=['is_caught', 'caught_at'])
 
 
+DEFAULT_SOUND_PREFERENCES = {
+    "muted": False,
+    "master_volume": 100,
+    "cries_volume": 60,
+    "music_volume": 50,
+    "sfx_volume": 70,
+}
+
+
+def _clamp_volume(value, default):
+    try:
+        parsed = int(value)
+    except (TypeError, ValueError):
+        return default
+    return max(0, min(100, parsed))
+
+
+def normalize_sound_preferences(raw_prefs):
+    """Normaliza las preferencias de sonido garantizando valores válidos y futuros canales."""
+    sound = raw_prefs.get("sound") if isinstance(raw_prefs, dict) else {}
+    if not isinstance(sound, dict):
+        sound = {}
+    return {
+        "muted": bool(sound.get("muted", DEFAULT_SOUND_PREFERENCES["muted"])),
+        "master_volume": _clamp_volume(sound.get("master_volume"), DEFAULT_SOUND_PREFERENCES["master_volume"]),
+        "cries_volume": _clamp_volume(sound.get("cries_volume"), DEFAULT_SOUND_PREFERENCES["cries_volume"]),
+        "music_volume": _clamp_volume(sound.get("music_volume"), DEFAULT_SOUND_PREFERENCES["music_volume"]),
+        "sfx_volume": _clamp_volume(sound.get("sfx_volume"), DEFAULT_SOUND_PREFERENCES["sfx_volume"]),
+    }
+
+
 class UserProfile(models.Model):
-    """Perfil de cuenta y seguridad del entrenador (2FA TOTP, estado de verificación de correo)."""
+    """Perfil de cuenta y seguridad del entrenador (2FA TOTP, estado de verificación de correo y preferencias)."""
 
     user = models.OneToOneField(User, on_delete=models.CASCADE, related_name="profile")
     two_factor_enabled = models.BooleanField(default=False)
@@ -332,12 +363,17 @@ class UserProfile(models.Model):
     backup_codes = models.JSONField(default=list, blank=True)
     email_verified = models.BooleanField(default=False)
     pending_email = models.EmailField(max_length=254, blank=True, default="")
+    preferences = models.JSONField(default=dict, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
         verbose_name = "Perfil de Entrenador"
         verbose_name_plural = "Perfiles de Entrenadores"
+
+    def get_sound_preferences(self):
+        """Retorna las preferencias de sonido normalizadas del entrenador."""
+        return normalize_sound_preferences(self.preferences)
 
     def __str__(self):
         return f"Perfil de {self.user.username}"

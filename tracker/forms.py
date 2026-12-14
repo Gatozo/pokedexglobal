@@ -429,3 +429,55 @@ class TwoFactorLoginVerifyForm(forms.Form):
         if not code:
             raise ValidationError("Ingresa el código de 6 dígitos o un código de respaldo.")
         return code
+
+
+class SoundPreferencesForm(forms.Form):
+    """Formulario para configurar las preferencias globales de sonido del entrenador."""
+
+    muted = forms.BooleanField(
+        label="Silenciar todo el audio",
+        required=False,
+        widget=forms.CheckboxInput(attrs={
+            "id": "id_sound_muted",
+            "role": "switch",
+            "class": "sr-only peer",
+        }),
+    )
+    master_volume = forms.IntegerField(
+        label="Volumen Maestro",
+        min_value=0,
+        max_value=100,
+        initial=100,
+        widget=forms.NumberInput(attrs={
+            "type": "range",
+            "id": "id_master_volume",
+            "min": "0",
+            "max": "100",
+            "step": "1",
+            "class": "w-full h-2.5 bg-slate-200 rounded-lg cursor-pointer accent-sky-600",
+        }),
+        error_messages={
+            "min_value": "El volumen maestro debe estar entre 0 y 100.",
+            "max_value": "El volumen maestro debe estar entre 0 y 100.",
+            "invalid": "Ingresa un valor entero válido entre 0 y 100.",
+        },
+    )
+    cries_volume = forms.IntegerField(
+        label="Gritos de Pokémon",
+        min_value=0,
+        max_value=100,
+        initial=60,
+        widget=forms.NumberInput(attrs={
+            "type": "range",
+            "id": "id_cries_volume",
+            "min": "0",
+            "max": "100",
+            "step": "1",
+            "class": "w-full h-2.5 bg-slate-200 rounded-lg cursor-pointer accent-amber-500",
+        }),
+        error_messages={
+            "min_value": "El volumen de gritos debe estar entre 0 y 100.",
+            "max_value": "El volumen de gritos debe estar entre 0 y 100.",
+            "invalid": "Ingresa un valor entero válido entre 0 y 100.",
+        },
+    )

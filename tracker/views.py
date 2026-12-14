@@ -16,7 +16,7 @@ from django.contrib.auth import login, logout, update_session_auth_hash, get_use
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.urls import reverse
-from .models import Game, Pokedex, UserPokemonCatch, get_user_profile
+from .models import Game, Pokedex, UserPokemonCatch, UserProfile, get_user_profile, normalize_sound_preferences
 from .forms import (
     HybridLoginForm,
     UserRegisterForm,
@@ -26,6 +26,7 @@ from .forms import (
     TwoFactorActivationForm,
     TwoFactorManageForm,
     TwoFactorLoginVerifyForm,
+    SoundPreferencesForm,
 )
 from .catalog_service import (
     get_compiled_catalog,
@@ -1362,6 +1363,12 @@ def profile_view(request):
     password_form = TrainerPasswordChangeForm(user=user)
     tfa_activation_form = TwoFactorActivationForm(user=user)
     tfa_manage_form = TwoFactorManageForm(user=user)
+    sound_prefs = profile.get_sound_preferences()
+    sound_form = SoundPreferencesForm(initial={
+        "muted": sound_prefs["muted"],
+        "master_volume": sound_prefs["master_volume"],
+        "cries_volume": sound_prefs["cries_volume"],
+    })
     error_section = None
 
     if request.method == "POST":
@@ -1523,6 +1530,27 @@ def profile_view(request):
         if action in ("confirm_2fa", "regenerate_backup_codes", "disable_2fa"):
             error_section = "seguridad-2fa"
 
+        elif action == "update_sound_preferences":
+            sound_form = SoundPreferencesForm(request.POST)
+            if sound_form.is_valid():
+                prefs = dict(profile.preferences) if isinstance(profile.preferences, dict) else {}
+                updated_sound = dict(sound_prefs)
+                updated_sound.update({
+                    "muted": bool(sound_form.cleaned_data["muted"]),
+                    "master_volume": sound_form.cleaned_data["master_volume"],
+                    "cries_volume": sound_form.cleaned_data["cries_volume"],
+                })
+                prefs["sound"] = updated_sound
+                profile.preferences = prefs
+                profile.save(update_fields=["preferences", "updated_at"])
+                messages.success(
+                    request,
+                    "Preferencias de sonido guardadas correctamente.",
+                    extra_tags="portal",
+                )
+                return redirect(f"{reverse('tracker:profile')}#preferencias-sonido")
+            error_section = "preferencias-sonido"
+
     setup_secret = request.session.get("setup_2fa_secret") if not profile.two_factor_enabled else None
     totp_qr_data_uri = ""
     totp_uri = ""
@@ -1532,6 +1560,11 @@ def profile_view(request):
 
     generated_backup_codes = request.session.pop("just_generated_backup_codes", None)
     last_game_slug = request.session.get("last_game_slug")
+    initial_profile_tab = (
+        "preferences"
+        if (error_section and error_section.startswith("preferencias"))
+        else "account"
+    )
 
     context = {
         "profile": profile,
@@ -1540,6 +1573,9 @@ def profile_view(request):
         "password_form": password_form,
         "tfa_activation_form": tfa_activation_form,
         "tfa_manage_form": tfa_manage_form,
+        "sound_form": sound_form,
+        "sound_prefs": sound_prefs,
+        "initial_profile_tab": initial_profile_tab,
         "setup_secret": setup_secret,
         "totp_uri": totp_uri,
         "totp_qr_data_uri": totp_qr_data_uri,
@@ -1747,6 +1783,13 @@ def pokedex_view(request, game_slug="red", pokedex_slug=None):
         "unown_shiny_percent": round((len(unown_shiny_caught) / (len(unown_catalog) if unown_catalog else 26) * 100), 1) if unown_catalog else 0,
     }
     partial_mode = request.GET.get("partial")
+    if not partial_mode and request.user.is_authenticated:
+        raw_user_prefs = (
+            UserProfile.objects.filter(user=request.user)
+            .values_list("preferences", flat=True)
+            .first()
+        )
+        context["user_sound_prefs"] = normalize_sound_preferences(raw_user_prefs)
     if partial_mode == "modal_exclusives":
         if exclusives_info and exclusives_info.get("has_exclusives"):
             return render(request, "tracker/components/_modal_exclusives.html", context)
