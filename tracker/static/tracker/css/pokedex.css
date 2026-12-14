@@ -1061,21 +1061,10 @@ html.dark .text-red-900 {
     color: #fecaca !important;
 }
 
-/* Proteger texto oscuro dentro de botones y badges de colores claros/brillantes */
-html.dark .bg-amber-300,
-html.dark .bg-amber-400,
-html.dark .bg-amber-200,
-html.dark .bg-yellow-300,
-html.dark .bg-yellow-400,
-html.dark [class*="bg-[#c59b27]"],
-html.dark .keep-dark-text,
-html.dark .bg-amber-300 *,
-html.dark .bg-amber-400 *,
-html.dark .bg-amber-200 *,
-html.dark .bg-yellow-300 *,
-html.dark .bg-yellow-400 *,
-html.dark [class*="bg-[#c59b27]"] *,
-html.dark .keep-dark-text * {
+/* Proteger texto oscuro dentro de botones y badges de colores claros/brillantes (sin pisar tipografía cómic blanca) */
+html.dark :is(.bg-amber-300, .bg-amber-400, .bg-amber-200, .bg-yellow-300, .bg-yellow-400, [class*="bg-[#c59b27]"], .keep-dark-text):is(.text-slate-950, .text-slate-900, .text-slate-800, .text-amber-950),
+html.dark :is(.bg-amber-300, .bg-amber-400, .bg-amber-200, .bg-yellow-300, .bg-yellow-400, [class*="bg-[#c59b27]"], .keep-dark-text) :is(.text-slate-950, .text-slate-900, .text-slate-800, .text-amber-950, svg):not(.game-title-comic):not(.game-platform-comic):not(.game-gen-badge-comic),
+html.dark :is(a, button):is(.bg-amber-300, .bg-amber-400, .bg-amber-200, .bg-yellow-300, .bg-yellow-400, [class*="bg-[#c59b27]"]) > span:not(.bg-slate-950):not(.game-title-comic):not(.game-platform-comic):not(.game-gen-badge-comic) {
     color: #0f172a !important;
 }
 
@@ -1312,18 +1301,24 @@ html.dark .bg-amber-400 [data-icon-box] {
 
 /* Proteger texto oscuro en botones/cabeceras brillantes adicionales (Crystal, gradientes White 2, etc.) */
 html.dark .bg-sky-500.text-slate-950,
-html.dark .bg-sky-500.text-slate-950 *,
+html.dark .bg-sky-500.text-slate-950 :not(.game-title-comic):not(.game-platform-comic):not(.game-gen-badge-comic),
 html.dark .bg-sky-400.text-slate-950,
-html.dark .bg-sky-400.text-slate-950 *,
+html.dark .bg-sky-400.text-slate-950 :not(.game-title-comic):not(.game-platform-comic):not(.game-gen-badge-comic),
 html.dark .bg-emerald-400.text-slate-950,
-html.dark .bg-emerald-400.text-slate-950 *,
-html.dark [class*="from-[#f8fafc]"],
-html.dark [class*="from-[#f8fafc]"] * {
+html.dark .bg-emerald-400.text-slate-950 :not(.game-title-comic):not(.game-platform-comic):not(.game-gen-badge-comic),
+html.dark [class*="from-[#f8fafc]"].text-red-950,
+html.dark [class*="from-[#f8fafc]"].text-red-950 :not(.game-title-comic):not(.game-platform-comic):not(.game-gen-badge-comic) {
     color: #0f172a !important;
 }
 html.dark [class*="from-[#f8fafc]"].text-red-950,
-html.dark [class*="from-[#f8fafc]"].text-red-950 * {
+html.dark [class*="from-[#f8fafc]"].text-red-950 :not(.game-title-comic):not(.game-platform-comic):not(.game-gen-badge-comic) {
     color: #7f1d1d !important;
+}
+
+/* Mantener tipografía cómic uniforme en tarjetas del selector de juegos */
+html.dark .game-title-comic,
+html.dark .game-platform-comic {
+    color: #ffffff !important;
 }
 
 html.dark footer,
