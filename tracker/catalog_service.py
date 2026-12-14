@@ -19,6 +19,8 @@ _ENTRY_BY_ID_CACHE: Dict[int, "CatalogEntry"] = {}
 _ENTRY_BY_GAME_ID_CACHE: Dict[tuple, "CatalogEntry"] = {}
 _ENTRY_BY_GAME_MODE_ID_CACHE: Dict[tuple, "CatalogEntry"] = {}
 _POKEMON_BY_NATIONAL_CACHE: Dict[int, "CatalogPokemon"] = {}
+_ENTRY_ID_TO_NATIONAL_CACHE: Dict[str, Dict[int, int]] = {}
+_NATIONAL_TO_ENTRY_IDS_CACHE: Dict[str, Dict[int, set]] = {}
 _EXISTING_ICONS_SET = None
 _EXISTING_CRIES_SET = None
 
@@ -864,7 +866,7 @@ class CatalogEntry:
 
 def clear_catalog_memory_cache():
     """Limpia la caché en memoria de los catálogos compilados."""
-    global _CATALOG_CACHE, _CATALOG_MTIMES, _ENTRY_BY_ID_CACHE, _ENTRY_BY_GAME_ID_CACHE, _ENTRY_BY_GAME_MODE_ID_CACHE, _POKEMON_BY_NATIONAL_CACHE, _GAME_EVO_SETS
+    global _CATALOG_CACHE, _CATALOG_MTIMES, _ENTRY_BY_ID_CACHE, _ENTRY_BY_GAME_ID_CACHE, _ENTRY_BY_GAME_MODE_ID_CACHE, _POKEMON_BY_NATIONAL_CACHE, _GAME_EVO_SETS, _ENTRY_ID_TO_NATIONAL_CACHE, _NATIONAL_TO_ENTRY_IDS_CACHE
     _CATALOG_CACHE.clear()
     _CATALOG_MTIMES.clear()
     _ENTRY_BY_ID_CACHE.clear()
@@ -872,6 +874,8 @@ def clear_catalog_memory_cache():
     _ENTRY_BY_GAME_MODE_ID_CACHE.clear()
     _POKEMON_BY_NATIONAL_CACHE.clear()
     _GAME_EVO_SETS.clear()
+    _ENTRY_ID_TO_NATIONAL_CACHE.clear()
+    _NATIONAL_TO_ENTRY_IDS_CACHE.clear()
 
 
 def get_compiled_catalog(game_slug: str, force_reload: bool = False, is_national: bool = False) -> Optional[List[CatalogEntry]]:
@@ -1029,3 +1033,41 @@ def get_pokemon_by_national_number(national_num: int) -> Optional[CatalogPokemon
 
     ensure_all_catalogs_loaded()
     return _POKEMON_BY_NATIONAL_CACHE.get(national_num)
+
+
+def _build_game_species_maps(game_slug: str):
+    """Construye los índices bidireccionales entry.id <-> national_number combinando Regional y Nacional."""
+    clean_slug = str(game_slug or "").lower().strip().removesuffix("_national")
+    if not clean_slug:
+        return {}, {}
+
+    if clean_slug in _ENTRY_ID_TO_NATIONAL_CACHE and clean_slug in _NATIONAL_TO_ENTRY_IDS_CACHE:
+        return _ENTRY_ID_TO_NATIONAL_CACHE[clean_slug], _NATIONAL_TO_ENTRY_IDS_CACHE[clean_slug]
+
+    id_to_nat: Dict[int, int] = {}
+    nat_to_ids: Dict[int, set] = {}
+    for is_nat in (False, True):
+        catalog = get_compiled_catalog(clean_slug, is_national=is_nat) or []
+        for entry in catalog:
+            if not entry.pokemon or not entry.pokemon.national_number:
+                continue
+            nat_num = entry.pokemon.national_number
+            if entry.id is not None:
+                id_to_nat[entry.id] = nat_num
+                nat_to_ids.setdefault(nat_num, set()).add(entry.id)
+
+    _ENTRY_ID_TO_NATIONAL_CACHE[clean_slug] = id_to_nat
+    _NATIONAL_TO_ENTRY_IDS_CACHE[clean_slug] = nat_to_ids
+    return id_to_nat, nat_to_ids
+
+
+def get_game_entry_id_to_national_map(game_slug: str) -> Dict[int, int]:
+    """Retorna un diccionario {entry_id: national_number} cubriendo ambos modos de un juego."""
+    id_to_nat, _ = _build_game_species_maps(game_slug)
+    return id_to_nat
+
+
+def get_equivalent_entry_ids_for_species(game_slug: str, national_number: int) -> set:
+    """Retorna todos los entry_id (Regional y Nacional) asociados a una especie en un juego."""
+    _, nat_to_ids = _build_game_species_maps(game_slug)
+    return set(nat_to_ids.get(national_number, set()))

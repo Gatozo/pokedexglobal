@@ -9,7 +9,8 @@ from django.template.loader import render_to_string
 from django.views.decorators.http import require_POST
 from django.utils import timezone
 from django.utils.http import url_has_allowed_host_and_scheme
-from django.db import transaction
+from django.db import IntegrityError, transaction
+from django.db.models import Q
 from django.core.cache import cache
 from django.contrib.auth import login, logout, update_session_auth_hash, get_user_model
 from django.contrib.auth.decorators import login_required
@@ -26,7 +27,12 @@ from .forms import (
     TwoFactorManageForm,
     TwoFactorLoginVerifyForm,
 )
-from .catalog_service import get_compiled_catalog, get_catalog_entry_by_id
+from .catalog_service import (
+    get_compiled_catalog,
+    get_catalog_entry_by_id,
+    get_game_entry_id_to_national_map,
+    get_equivalent_entry_ids_for_species,
+)
 from .exclusives import get_version_exclusives_context, get_version_transfers_context
 from .game_hub_data import MAIN_SERIES_GAMES, MAIN_SERIES_ORDER_MAP, GENERATIONS_METADATA, AVAILABLE_CONSOLES
 from .security import (
@@ -55,6 +61,177 @@ def _normalize_legacy_entry_id(game_slug: str, entry_id: int) -> int:
     if game_slug == "soulsilver" and 6001 <= entry_id <= 6793:
         return entry_id + 1000
     return entry_id
+
+
+def _expand_legacy_query_ids(game_slug: str, entry_ids: set) -> set:
+    """Incluye posibles entry_id legados antes de la deduplicación de crystal y soulsilver."""
+    expanded = set(entry_ids)
+    if game_slug == "crystal":
+        for eid in entry_ids:
+            if 705 <= eid <= 955:
+                expanded.add(eid + 1527)
+    elif game_slug == "soulsilver":
+        for eid in entry_ids:
+            if 7001 <= eid <= 7793:
+                expanded.add(eid - 1000)
+    return expanded
+
+
+def _resolve_catch_national_number(game_slug: str, raw_entry_id: int, entry_number: int, id_to_nat: dict) -> int:
+    """Resuelve el número nacional canónico de un registro UserPokemonCatch."""
+    norm_id = _normalize_legacy_entry_id(game_slug, raw_entry_id or 0)
+    if norm_id and norm_id in id_to_nat:
+        return id_to_nat[norm_id]
+    return entry_number or 0
+
+
+def _merge_unown_forms_dicts(base_forms: dict, extra_forms: dict) -> dict:
+    """Combina diccionarios de formas de Unown preservando normal y shiny sin duplicados."""
+    merged = dict(base_forms or {})
+    extra = dict(extra_forms or {})
+    changed = False
+    for key in ("normal", "shiny"):
+        combined = set(merged.get(key, [])) | set(extra.get(key, []))
+        if combined and sorted(combined) != merged.get(key, []):
+            merged[key] = sorted(combined)
+            changed = True
+    return merged if (changed or merged) else {}
+
+
+def _merge_catch_records_state(target: UserPokemonCatch, source: UserPokemonCatch) -> bool:
+    """Combina estado normal, shiny y formas de Unown desde `source` hacia `target`."""
+    changed = False
+    if source.is_caught and not target.is_caught:
+        target.is_caught = True
+        target.caught_at = target.caught_at or source.caught_at or timezone.now()
+        changed = True
+    if source.is_shiny and not target.is_shiny:
+        target.is_shiny = True
+        changed = True
+    if source.unown_forms_caught:
+        merged_unown = _merge_unown_forms_dicts(target.unown_forms_caught, source.unown_forms_caught)
+        if merged_unown != (target.unown_forms_caught or {}):
+            target.unown_forms_caught = merged_unown
+            changed = True
+    return changed
+
+
+def _relocate_foreign_catch_row(owner_filter: dict, foreign_row: UserPokemonCatch, foreign_nat: int):
+    """Mueve una fila legada ajena que ocupaba un entry_number regional distinto a su número nacional."""
+    if not foreign_nat or foreign_row.entry_number == foreign_nat:
+        return
+    existing_target = UserPokemonCatch.objects.filter(**owner_filter, entry_number=foreign_nat).first()
+    if existing_target and existing_target.id != foreign_row.id:
+        if _merge_catch_records_state(existing_target, foreign_row):
+            existing_target.save()
+        foreign_row.delete()
+    else:
+        foreign_row.entry_number = foreign_nat
+        foreign_row.save(update_fields=["entry_number"])
+
+
+def _get_or_migrate_canonical_catch(owner_filter: dict, entry, create: bool = False):
+    """
+    Obtiene (y opcionalmente normaliza en BD) el registro UserPokemonCatch canónico para la especie
+    del `entry`, unificando Regional y Nacional por `national_number` sin colisiones ni duplicados.
+    """
+    game_slug = entry.game_slug
+    nat_num = entry.pokemon.national_number if entry.pokemon else entry.entry_number
+    id_to_nat = get_game_entry_id_to_national_map(game_slug)
+    equiv_ids = get_equivalent_entry_ids_for_species(game_slug, nat_num)
+    if entry.id:
+        equiv_ids.add(entry.id)
+    query_ids = _expand_legacy_query_ids(game_slug, equiv_ids)
+
+    candidates = list(
+        UserPokemonCatch.objects.filter(**owner_filter).filter(
+            Q(entry_number=nat_num) | Q(entry_id__in=query_ids)
+        )
+    )
+
+    species_rows = []
+    foreign_row_at_nat = None
+    for row in candidates:
+        norm_id = _normalize_legacy_entry_id(game_slug, row.entry_id or 0)
+        if (norm_id and norm_id in equiv_ids) or (not row.entry_id and row.entry_number == nat_num):
+            species_rows.append(row)
+        elif row.entry_number == nat_num:
+            foreign_row_at_nat = row
+
+    if not create:
+        return species_rows
+
+    if foreign_row_at_nat:
+        foreign_norm_id = _normalize_legacy_entry_id(game_slug, foreign_row_at_nat.entry_id or 0)
+        foreign_nat = id_to_nat.get(foreign_norm_id)
+        if foreign_nat and foreign_nat != nat_num:
+            _relocate_foreign_catch_row(owner_filter, foreign_row_at_nat, foreign_nat)
+        else:
+            foreign_row_at_nat.delete()
+
+    canonical = next((r for r in species_rows if r.entry_number == nat_num), None)
+    if canonical is None and species_rows:
+        canonical = species_rows[0]
+        canonical.entry_number = nat_num
+
+    if canonical is None:
+        try:
+            with transaction.atomic():
+                canonical = UserPokemonCatch(
+                    entry_number=nat_num,
+                    entry_id=entry.id,
+                    is_caught=False,
+                    is_shiny=False,
+                    unown_forms_caught={},
+                    **owner_filter,
+                )
+                canonical.save()
+                return canonical
+        except IntegrityError:
+            canonical = UserPokemonCatch.objects.filter(**owner_filter, entry_number=nat_num).first()
+            if canonical is not None:
+                return canonical
+            raise
+
+    needs_save = False
+    for extra in species_rows:
+        if extra.id == canonical.id:
+            continue
+        if _merge_catch_records_state(canonical, extra):
+            needs_save = True
+        extra.delete()
+
+    if canonical.entry_number != nat_num:
+        canonical.entry_number = nat_num
+        needs_save = True
+    if canonical.entry_id != entry.id:
+        canonical.entry_id = entry.id
+        needs_save = True
+    if needs_save:
+        canonical.save()
+
+    return canonical
+
+
+def _compute_active_catalog_catch_stats(owner_filter: dict, game_slug: str, is_national: bool, is_shiny: bool = False):
+    """Calcula (caught_count, total_count, percent) sobre el catálogo del modo activo (Regional/Nacional)."""
+    id_to_nat = get_game_entry_id_to_national_map(game_slug)
+    active_catalog = get_compiled_catalog(game_slug, is_national=is_national) or []
+    total_count = len(active_catalog)
+
+    status_key = "is_shiny" if is_shiny else "is_caught"
+    rows = UserPokemonCatch.objects.filter(**owner_filter, **{status_key: True}).values("entry_id", "entry_number")
+    caught_nats = {
+        _resolve_catch_national_number(game_slug, r["entry_id"], r["entry_number"], id_to_nat)
+        for r in rows
+    }
+    caught_nats.discard(0)
+
+    caught_count = sum(
+        1 for e in active_catalog if e.pokemon and e.pokemon.national_number in caught_nats
+    )
+    percent = round((caught_count / total_count * 100), 1) if total_count else 0
+    return caught_count, total_count, percent
 
 
 def _parse_optional_bool(val):
@@ -685,42 +862,38 @@ def merge_session_catches_to_user(session_key, user):
                 anon.delete()
                 continue
 
-            user_catch = UserPokemonCatch.objects.filter(
-                user=user,
-                game_slug=anon.game_slug,
-                entry_number=anon.entry_number,
-            ).first()
+            entry = None
+            if anon.entry_id:
+                norm_anon_id = _normalize_legacy_entry_id(anon.game_slug, anon.entry_id)
+                entry = get_catalog_entry_by_id(norm_anon_id, game_slug=anon.game_slug)
 
-            if not user_catch:
-                user_catch = UserPokemonCatch.objects.create(
+            if entry:
+                user_catch = _get_or_migrate_canonical_catch(
+                    {"user": user, "game_slug": anon.game_slug},
+                    entry,
+                    create=True,
+                )
+                if _merge_catch_records_state(user_catch, anon):
+                    user_catch.save()
+            else:
+                user_catch = UserPokemonCatch.objects.filter(
                     user=user,
                     game_slug=anon.game_slug,
                     entry_number=anon.entry_number,
-                    entry_id=anon.entry_id,
-                    is_caught=anon.is_caught,
-                    is_shiny=anon.is_shiny,
-                    unown_forms_caught=anon.unown_forms_caught,
-                    caught_at=anon.caught_at,
-                )
-            else:
-                changed = False
-                if anon.is_caught and not user_catch.is_caught:
-                    user_catch.is_caught = True
-                    user_catch.caught_at = user_catch.caught_at or anon.caught_at or timezone.now()
-                    changed = True
-                if anon.is_shiny and not user_catch.is_shiny:
-                    user_catch.is_shiny = True
-                    changed = True
-                if anon.unown_forms_caught:
-                    existing_unown = dict(user_catch.unown_forms_caught or {})
-                    anon_unown = dict(anon.unown_forms_caught or {})
-                    for k in ["normal", "shiny"]:
-                        merged_set = set(existing_unown.get(k, [])) | set(anon_unown.get(k, []))
-                        if merged_set:
-                            existing_unown[k] = sorted(list(merged_set))
-                    user_catch.unown_forms_caught = existing_unown
-                    changed = True
-                if changed:
+                ).first()
+
+                if not user_catch:
+                    UserPokemonCatch.objects.create(
+                        user=user,
+                        game_slug=anon.game_slug,
+                        entry_number=anon.entry_number,
+                        entry_id=anon.entry_id,
+                        is_caught=anon.is_caught,
+                        is_shiny=anon.is_shiny,
+                        unown_forms_caught=anon.unown_forms_caught,
+                        caught_at=anon.caught_at,
+                    )
+                elif _merge_catch_records_state(user_catch, anon):
                     user_catch.save()
 
             anon.delete()
@@ -1416,18 +1589,51 @@ def pokedex_view(request, game_slug="red", pokedex_slug=None):
             "entry_id", "entry_number", "is_caught", "is_shiny", "unown_forms_caught"
         )
     )
-    caught_entry_ids = {_normalize_legacy_entry_id(game.slug, c["entry_id"]) for c in user_catches if c["is_caught"]}
-    shiny_caught_entry_ids = {_normalize_legacy_entry_id(game.slug, c["entry_id"]) for c in user_catches if c["is_shiny"]}
-    catches_by_id = {_normalize_legacy_entry_id(game.slug, c["entry_id"]): c for c in user_catches}
-    catches_by_num = {c["entry_number"]: c for c in user_catches}
+    id_to_nat = get_game_entry_id_to_national_map(game.slug)
+    caught_national_numbers = set()
+    shiny_caught_national_numbers = set()
+    catches_by_national = {}
+    for c in user_catches:
+        nat_num = _resolve_catch_national_number(game.slug, c["entry_id"], c["entry_number"], id_to_nat)
+        if not nat_num:
+            continue
+        if c["is_caught"]:
+            caught_national_numbers.add(nat_num)
+        if c["is_shiny"]:
+            shiny_caught_national_numbers.add(nat_num)
+        prev = catches_by_national.get(nat_num)
+        if not prev:
+            catches_by_national[nat_num] = dict(c)
+        else:
+            prev["is_caught"] = bool(prev.get("is_caught") or c.get("is_caught"))
+            prev["is_shiny"] = bool(prev.get("is_shiny") or c.get("is_shiny"))
+            if c.get("unown_forms_caught"):
+                prev["unown_forms_caught"] = _merge_unown_forms_dicts(
+                    prev.get("unown_forms_caught"), c.get("unown_forms_caught")
+                )
 
     # Copias superficiales ultra-rápidas (~1 ms) para anotar estado de captura específico del usuario de forma thread-safe
     entries_list = [copy.copy(e) for e in cached_entries]
     entries_by_num = {}
+    caught_entry_ids = set()
+    shiny_caught_entry_ids = set()
     for entry in entries_list:
-        entry.is_caught = entry.id in caught_entry_ids
-        entry.is_shiny_caught = entry.id in shiny_caught_entry_ids
-        entries_by_num[entry.pokemon.national_number] = entry
+        nat_num = entry.pokemon.national_number
+        entry.is_caught = nat_num in caught_national_numbers
+        entry.is_shiny_caught = nat_num in shiny_caught_national_numbers
+        if entry.is_caught:
+            caught_entry_ids.add(entry.id)
+        if entry.is_shiny_caught:
+            shiny_caught_entry_ids.add(entry.id)
+        entries_by_num[nat_num] = entry
+
+    all_mode_caught_ids = set(caught_entry_ids)
+    for nat_num in caught_national_numbers:
+        all_mode_caught_ids.update(get_equivalent_entry_ids_for_species(game.slug, nat_num))
+
+    all_mode_shiny_caught_ids = set(shiny_caught_entry_ids)
+    for nat_num in shiny_caught_national_numbers:
+        all_mode_shiny_caught_ids.update(get_equivalent_entry_ids_for_species(game.slug, nat_num))
 
     total_pokemon = len(entries_list)
     caught_count = len(caught_entry_ids)
@@ -1437,9 +1643,15 @@ def pokedex_view(request, game_slug="red", pokedex_slug=None):
     shiny_caught_percent = round((shiny_caught_count / total_pokemon * 100), 1) if total_pokemon else 0
 
     exclusives_info = get_version_exclusives_context(
-        game, pokedex, caught_entry_ids, entries_by_num=entries_by_num, shiny_caught_entry_ids=shiny_caught_entry_ids
+        game,
+        pokedex,
+        all_mode_caught_ids,
+        entries_by_num=entries_by_num,
+        shiny_caught_entry_ids=all_mode_shiny_caught_ids,
     )
-    transfers_info = get_version_transfers_context(game, pokedex, caught_entry_ids, entries_by_num=entries_by_num)
+    transfers_info = get_version_transfers_context(
+        game, pokedex, all_mode_caught_ids, entries_by_num=entries_by_num
+    )
 
     is_shinydex_active = False
     if game.generation >= 2:
@@ -1459,12 +1671,7 @@ def pokedex_view(request, game_slug="red", pokedex_slug=None):
         unown_chambers = get_game_unown_chambers(game.slug)
         unown_entry = entries_by_num.get(201)
         if unown_entry:
-            reg_num = getattr(unown_entry, 'regional_number', unown_entry.entry_number)
-            unown_data = (
-                catches_by_id.get(unown_entry.id)
-                or catches_by_num.get(reg_num)
-                or catches_by_num.get(unown_entry.entry_number)
-            )
+            unown_data = catches_by_national.get(201)
             if unown_data and unown_data.get("unown_forms_caught"):
                 forms_map = unown_data["unown_forms_caught"]
                 unown_normal_caught = set(forms_map.get("normal", []))
@@ -1612,50 +1819,40 @@ def toggle_catch(request):
 
     user, session_key = _get_user_or_session(request)
 
-    filter_kwargs = {
-        "game_slug": entry.game_slug,
-        "entry_number": entry.entry_number,
-    }
+    owner_filter = {"game_slug": entry.game_slug}
     if user:
-        filter_kwargs["user"] = user
+        owner_filter["user"] = user
     else:
-        filter_kwargs["session_key"] = session_key
+        owner_filter["session_key"] = session_key
 
     with transaction.atomic():
-        catch_record, _ = UserPokemonCatch.objects.get_or_create(
-            defaults={"is_caught": False, "is_shiny": False, "entry_id": entry.id},
-            **filter_kwargs
-        )
-        if catch_record.entry_id != entry.id:
-            catch_record.entry_id = entry.id
+        catch_record = _get_or_migrate_canonical_catch(owner_filter, entry, create=True)
 
         # Alternar estado según la modalidad (normal vs shiny) o asignar estado explícito idempotente
         if is_shiny:
             new_status = bool(target_status) if target_status is not None else not catch_record.is_shiny
             catch_record.is_shiny = new_status
             catch_record.save(update_fields=["is_shiny", "entry_id"])
-            stats_filter = {"game_slug": entry.game_slug, "is_shiny": True}
         else:
             new_status = bool(target_status) if target_status is not None else not catch_record.is_caught
             catch_record.is_caught = new_status
             catch_record.caught_at = timezone.now() if new_status else None
             catch_record.save(update_fields=["is_caught", "caught_at", "entry_id"])
-            stats_filter = {"game_slug": entry.game_slug, "is_caught": True}
 
-        if user:
-            stats_filter["user"] = user
-        else:
-            stats_filter["session_key"] = session_key
+    if is_national is not None:
+        active_is_national = bool(is_national)
+    else:
+        reg_catalog = get_compiled_catalog(entry.game_slug, is_national=False) or []
+        active_is_national = not any(e.id == entry.id for e in reg_catalog)
 
-        caught_count = UserPokemonCatch.objects.filter(**stats_filter).count()
-
-    catalog = get_compiled_catalog(entry.game_slug) or []
-    total_count = len(catalog)
-    percent = round((caught_count / total_count * 100), 1) if total_count else 0
+    caught_count, total_count, percent = _compute_active_catalog_catch_stats(
+        owner_filter, entry.game_slug, is_national=active_is_national, is_shiny=is_shiny
+    )
 
     return JsonResponse({
         "success": True,
         "entry_id": entry.id,
+        "national_number": entry.pokemon.national_number if entry.pokemon else entry.entry_number,
         "is_caught": new_status,
         "is_shiny": is_shiny,
         "caught_count": caught_count,
@@ -1688,22 +1885,14 @@ def toggle_unown_catch(request):
 
     user, session_key = _get_user_or_session(request)
 
-    filter_kwargs = {
-        "game_slug": entry.game_slug,
-        "entry_number": entry.entry_number,
-    }
+    owner_filter = {"game_slug": entry.game_slug}
     if user:
-        filter_kwargs["user"] = user
+        owner_filter["user"] = user
     else:
-        filter_kwargs["session_key"] = session_key
+        owner_filter["session_key"] = session_key
 
     with transaction.atomic():
-        catch_record, _ = UserPokemonCatch.objects.get_or_create(
-            defaults={"is_caught": False, "is_shiny": False, "entry_id": entry.id, "unown_forms_caught": {}},
-            **filter_kwargs
-        )
-        if catch_record.entry_id != entry.id:
-            catch_record.entry_id = entry.id
+        catch_record = _get_or_migrate_canonical_catch(owner_filter, entry, create=True)
 
         forms_data = dict(catch_record.unown_forms_caught or {})
         key = "shiny" if is_shiny else "normal"
@@ -1734,20 +1923,14 @@ def toggle_unown_catch(request):
             catch_record.caught_at = timezone.now()
         catch_record.save()
 
-    # Recalcular métricas generales de la Pokédex
-    user_filter = {"game_slug": entry.game_slug}
-    if user:
-        user_filter["user"] = user
-    else:
-        user_filter["session_key"] = session_key
-
-    catalog = get_compiled_catalog(entry.game_slug) or []
-    total_pokemon = len(catalog)
-    global_caught_count = UserPokemonCatch.objects.filter(**user_filter, is_caught=True).count()
-    global_caught_percent = round((global_caught_count / total_pokemon * 100), 1) if total_pokemon else 0
-
-    global_shiny_count = UserPokemonCatch.objects.filter(**user_filter, is_shiny=True).count()
-    global_shiny_percent = round((global_shiny_count / total_pokemon * 100), 1) if total_pokemon else 0
+    # Recalcular métricas generales de la Pokédex para el modo activo
+    active_is_national = bool(is_national) if is_national is not None else False
+    global_caught_count, _, global_caught_percent = _compute_active_catalog_catch_stats(
+        owner_filter, entry.game_slug, is_national=active_is_national, is_shiny=False
+    )
+    global_shiny_count, _, global_shiny_percent = _compute_active_catalog_catch_stats(
+        owner_filter, entry.game_slug, is_national=active_is_national, is_shiny=True
+    )
 
     normal_unown_count = len(forms_data.get("normal", []))
     shiny_unown_count = len(forms_data.get("shiny", []))
@@ -1785,16 +1968,16 @@ def catalog_entry_modal(request, entry_id):
         return JsonResponse({"error": "Entrada de catálogo no encontrada"}, status=404)
 
     user, session_key = _get_user_or_session(request)
-    user_filter = {"game_slug": entry.game_slug, "entry_number": entry.entry_number}
+    owner_filter = {"game_slug": entry.game_slug}
     if user:
-        user_filter["user"] = user
+        owner_filter["user"] = user
     else:
-        user_filter["session_key"] = session_key
+        owner_filter["session_key"] = session_key
 
-    catch_rec = UserPokemonCatch.objects.filter(**user_filter).first()
+    catch_rows = _get_or_migrate_canonical_catch(owner_filter, entry, create=False)
     data = json.loads(entry.modal_data_json)
-    data["is_caught"] = catch_rec.is_caught if catch_rec else False
-    data["is_shiny_caught"] = catch_rec.is_shiny if catch_rec else False
+    data["is_caught"] = any(r.is_caught for r in catch_rows)
+    data["is_shiny_caught"] = any(r.is_shiny for r in catch_rows)
 
     return JsonResponse(data, safe=False)
 

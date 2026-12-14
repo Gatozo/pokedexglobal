@@ -1289,7 +1289,7 @@ class GameSelectorClassificationTests(TestCase):
         self.assertEqual(modal_data["number"], "022")
         self.assertIn("emerald", modal_data["sprite_retro"])
 
-        # Capturar Seedot pasando game_slug e is_national debe persistir en emerald (#022), no en crystal
+        # Capturar Seedot pasando game_slug e is_national debe persistir en emerald (#273 nacional), no en crystal
         toggle_resp = self.client.post(
             reverse("tracker:toggle_catch"),
             data=json.dumps({
@@ -1301,7 +1301,7 @@ class GameSelectorClassificationTests(TestCase):
             content_type="application/json",
         )
         self.assertEqual(toggle_resp.status_code, 200)
-        self.assertTrue(UserPokemonCatch.objects.filter(game_slug="emerald", entry_number=22, is_caught=True).exists())
+        self.assertTrue(UserPokemonCatch.objects.filter(game_slug="emerald", entry_id=seedot.id, entry_number=273, is_caught=True).exists())
         self.assertFalse(UserPokemonCatch.objects.filter(game_slug="crystal", is_caught=True).exists())
 
     def test_black2_toolbar_hidden_grottos_and_unown_toggle(self):
@@ -1560,6 +1560,165 @@ class GameSelectorClassificationTests(TestCase):
         payload = json.loads(resp_api.content)
         self.assertIn("water-stone", payload)
         self.assertEqual(list(payload["water-stone"]["games"].keys()), ["white-2"])
+
+    def test_black2_regional_national_catch_sync_and_no_entry_number_collision(self):
+        """
+        Verifica que capturar en Nacional (ej. Solosis) se refleje en Regional (grilla y exclusivos),
+        que Pokémon solo-Nacionales (Bulbasaur) devuelvan national_number y no inflen el progreso Regional,
+        y que Snivy Regional (#001) y Bulbasaur Nacional (#001) no colisionen en BD.
+        """
+        game_b2, _ = Game.objects.get_or_create(slug="black-2", defaults={"name": "Pokémon Negro 2", "generation": 5})
+        Pokedex.objects.get_or_create(game=game_b2, slug="unova", defaults={"name": "Pokédex de Teselia", "is_national": False})
+        Pokedex.objects.get_or_create(game=game_b2, slug="national", defaults={"name": "Pokédex Nacional", "is_national": True})
+
+        reg_cat = get_compiled_catalog("black-2", is_national=False)
+        nat_cat = get_compiled_catalog("black-2", is_national=True)
+        solosis_reg = next(e for e in reg_cat if e.pokemon.national_number == 577)
+        solosis_nat = next(e for e in nat_cat if e.pokemon.national_number == 577)
+        bulbasaur_nat = next(e for e in nat_cat if e.pokemon.national_number == 1)
+        snivy_reg = next(e for e in reg_cat if e.pokemon.national_number == 495)
+
+        toggle_url = reverse("tracker:toggle_catch")
+
+        # 1. Capturar Solosis en Nacional
+        r_sol = self.client.post(
+            toggle_url,
+            data=json.dumps({
+                "entry_id": solosis_nat.id,
+                "is_shiny": False,
+                "game_slug": "black-2",
+                "is_national": True,
+            }),
+            content_type="application/json",
+        )
+        self.assertEqual(r_sol.status_code, 200)
+        d_sol = r_sol.json()
+        self.assertTrue(d_sol["is_caught"])
+        self.assertEqual(d_sol["national_number"], 577)
+        self.assertEqual(d_sol["caught_count"], 1)
+        self.assertEqual(d_sol["total_count"], 649)
+
+        # Al abrir Regional, Solosis (ID regional) aparece capturado en grilla y en exclusivos (1/26)
+        resp_reg = self.client.get(reverse("tracker:pokedex_default", kwargs={"game_slug": "black-2"}))
+        self.assertEqual(resp_reg.status_code, 200)
+        self.assertEqual(resp_reg.context["caught_count"], 1)
+        self.assertIn(solosis_reg.id, resp_reg.context["caught_entry_ids"])
+        self.assertEqual(resp_reg.context["exclusives_info"]["counterpart_caught"], 1)
+
+        resp_reg_excl = self.client.get(
+            reverse("tracker:pokedex_default", kwargs={"game_slug": "black-2"}),
+            {"partial": "modal_exclusives"},
+        )
+        self.assertEqual(resp_reg_excl.status_code, 200)
+        self.assertContains(resp_reg_excl, f'id="excl-card-577"')
+        self.assertContains(resp_reg_excl, '✓ Atrapado')
+
+        # 2. Capturar Bulbasaur en Nacional (devuelve national_number=1 y total=649, no infla Regional)
+        r_bulb = self.client.post(
+            toggle_url,
+            data=json.dumps({
+                "entry_id": bulbasaur_nat.id,
+                "is_shiny": False,
+                "game_slug": "black-2",
+                "is_national": True,
+            }),
+            content_type="application/json",
+        )
+        self.assertEqual(r_bulb.status_code, 200)
+        d_bulb = r_bulb.json()
+        self.assertEqual(d_bulb["national_number"], 1)
+        self.assertEqual(d_bulb["caught_count"], 2)
+        self.assertEqual(d_bulb["total_count"], 649)
+
+        resp_reg_after_bulb = self.client.get(reverse("tracker:pokedex_default", kwargs={"game_slug": "black-2"}))
+        self.assertEqual(resp_reg_after_bulb.context["caught_count"], 1)
+
+        # 3. Capturar Snivy en Regional (#001 Teselia) no pisa ni colisiona con Bulbasaur (#001 Nacional)
+        r_snivy = self.client.post(
+            toggle_url,
+            data=json.dumps({
+                "entry_id": snivy_reg.id,
+                "is_shiny": False,
+                "game_slug": "black-2",
+                "is_national": False,
+            }),
+            content_type="application/json",
+        )
+        self.assertEqual(r_snivy.status_code, 200)
+        d_snivy = r_snivy.json()
+        self.assertEqual(d_snivy["national_number"], 495)
+        self.assertEqual(d_snivy["caught_count"], 2)
+        self.assertEqual(d_snivy["total_count"], 301)
+
+        resp_nat_final = self.client.get(
+            reverse("tracker:pokedex_detail", kwargs={"game_slug": "black-2", "pokedex_slug": "national"})
+        )
+        self.assertEqual(resp_nat_final.context["caught_count"], 3)
+
+    def test_legacy_regional_catch_migrates_cleanly_on_national_toggle(self):
+        """Verifica que filas legadas con entry_number regional migren sin colisiones al conmutar en Nacional."""
+        Game.objects.get_or_create(slug="black-2", defaults={"name": "Pokémon Negro 2", "generation": 5})
+        reg_cat = get_compiled_catalog("black-2", is_national=False)
+        nat_cat = get_compiled_catalog("black-2", is_national=True)
+        solosis_reg = next(e for e in reg_cat if e.pokemon.national_number == 577)
+        solosis_nat = next(e for e in nat_cat if e.pokemon.national_number == 577)
+        snivy_reg = next(e for e in reg_cat if e.pokemon.national_number == 495)
+        bulbasaur_nat = next(e for e in nat_cat if e.pokemon.national_number == 1)
+
+        # Inicializar sesión antes de insertar filas legadas de sesión
+        self.client.get(reverse("tracker:pokedex_default", kwargs={"game_slug": "black-2"}))
+        session_key = self.client.session.session_key
+
+        UserPokemonCatch.objects.create(
+            session_key=session_key,
+            game_slug="black-2",
+            entry_id=solosis_reg.id,
+            entry_number=solosis_reg.entry_number,  # 139 legado
+            is_caught=True,
+        )
+        UserPokemonCatch.objects.create(
+            session_key=session_key,
+            game_slug="black-2",
+            entry_id=snivy_reg.id,
+            entry_number=snivy_reg.entry_number,  # 1 legado (colisionaría con Bulbasaur #1)
+            is_caught=True,
+        )
+
+        toggle_url = reverse("tracker:toggle_catch")
+
+        # Liberar Solosis desde Nacional debe encontrar la fila legada #139 y dejar is_caught=False
+        r_sol = self.client.post(
+            toggle_url,
+            data=json.dumps({
+                "entry_id": solosis_nat.id,
+                "is_shiny": False,
+                "game_slug": "black-2",
+                "is_national": True,
+            }),
+            content_type="application/json",
+        )
+        self.assertEqual(r_sol.status_code, 200)
+        self.assertFalse(r_sol.json()["is_caught"])
+
+        # Capturar Bulbasaur (#1 Nacional) reubica a Snivy (#495) sin error de unicidad ni pérdida de captura
+        r_bulb = self.client.post(
+            toggle_url,
+            data=json.dumps({
+                "entry_id": bulbasaur_nat.id,
+                "is_shiny": False,
+                "game_slug": "black-2",
+                "is_national": True,
+            }),
+            content_type="application/json",
+        )
+        self.assertEqual(r_bulb.status_code, 200)
+        self.assertTrue(r_bulb.json()["is_caught"])
+        self.assertTrue(
+            UserPokemonCatch.objects.filter(session_key=session_key, game_slug="black-2", entry_number=495, is_caught=True).exists()
+        )
+        self.assertTrue(
+            UserPokemonCatch.objects.filter(session_key=session_key, game_slug="black-2", entry_number=1, is_caught=True).exists()
+        )
 
     def test_header_game_selector_grouped_by_generation_and_logical_order(self):
         """Verifica orden cronológico lógico y agrupación por generación (sin consolas ni remakes) en el header."""

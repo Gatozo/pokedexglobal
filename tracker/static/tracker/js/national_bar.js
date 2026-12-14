@@ -35,10 +35,7 @@ export function setManualRegionLock(val) {
  */
 export function invalidateNationalRegionCache() {
     _regionCache.clear();
-    const bar = document.getElementById('national-generation-bar');
-    if (bar) {
-        prefetchAllRegionsGrid();
-    }
+    _allRegionsPrefetchPromise = null;
 }
 
 /**
@@ -532,8 +529,6 @@ export function initNationalGenerationBar() {
             }
         }
     }
-
-    prefetchAllRegionsGrid();
 }
 
 // Asegurar que si el usuario cambia de pestaña durante una animación,

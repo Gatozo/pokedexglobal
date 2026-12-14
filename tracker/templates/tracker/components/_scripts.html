@@ -248,6 +248,26 @@
         }
     };
 
+    window.toggleExclusiveCatch = function(entryId, nationalNumber) {
+        queueOrRun('toggleExclusiveCatch', [entryId, nationalNumber], function(id, num) {
+            const btn = document.getElementById('excl-btn-' + num);
+            if (btn) {
+                btn.disabled = true;
+                btn.classList.add('opacity-50');
+            }
+        });
+    };
+
+    window.toggleTransferCatch = function(entryId, nationalNumber) {
+        queueOrRun('toggleTransferCatch', [entryId, nationalNumber], function(id, num) {
+            const btn = document.getElementById('transfer-btn-' + num);
+            if (btn) {
+                btn.disabled = true;
+                btn.classList.add('opacity-50');
+            }
+        });
+    };
+
     // Modales secundarios
     window.openExclusivesModal = function() {
         queueOrRun('openExclusivesModal', [], function() {
@@ -795,4 +815,4 @@
 </script>
 
 <!-- Controlador Modular de Interacciones y Modales (ES Modules con carga asíncrona prioritaria) -->
-<script type="module" async src="{% static 'tracker/js/main.js' %}?v=20261214_lazy_modals"></script>
+<script type="module" async src="{% static 'tracker/js/main.js' %}?v=20261214_perf_queue"></script>

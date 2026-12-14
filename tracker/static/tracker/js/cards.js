@@ -297,14 +297,37 @@ export function setSpriteStyle(style) {
     } catch (e) {}
 }
 
-export async function toggleCatch(entryId) {
-    const card = document.getElementById(`card-${entryId}`);
-    const btn = document.getElementById(`btn-${entryId}`);
+const _catchInFlight = new Set();
 
-    if (btn) {
-        btn.disabled = true;
-        btn.classList.add('opacity-50');
+function getCatchActionButtons(entryId) {
+    const buttons = [];
+    const mainBtn = document.getElementById(`btn-${entryId}`);
+    if (mainBtn) buttons.push(mainBtn);
+    if (state.activeModalEntryId === entryId) {
+        const modalBtn = document.getElementById('modal-toggle-catch-btn');
+        if (modalBtn) buttons.push(modalBtn);
     }
+    document.querySelectorAll(`[data-entry-id="${entryId}"] button[id^="excl-btn-"], [data-entry-id="${entryId}"] button[id^="transfer-btn-"]`).forEach(b => {
+        buttons.push(b);
+    });
+    return buttons;
+}
+
+export async function toggleCatch(entryId) {
+    if (_catchInFlight.has(entryId)) {
+        return;
+    }
+    _catchInFlight.add(entryId);
+
+    const card = document.getElementById(`card-${entryId}`);
+    const actionButtons = getCatchActionButtons(entryId);
+    actionButtons.forEach(b => {
+        b.disabled = true;
+        b.classList.add('opacity-50', 'pointer-events-none');
+    });
+
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 12000);
 
     try {
         const response = await fetch('/api/catch/toggle/', {
@@ -313,6 +336,7 @@ export async function toggleCatch(entryId) {
                 'Content-Type': 'application/json',
                 'X-CSRFToken': getCsrfToken(),
             },
+            signal: controller.signal,
             body: JSON.stringify({ 
                 entry_id: entryId,
                 is_shiny: state.isShinydexMode,
@@ -322,7 +346,7 @@ export async function toggleCatch(entryId) {
         });
 
         if (!response.ok) {
-            throw new Error('Error al registrar captura');
+            throw new Error(`Error ${response.status} al registrar captura`);
         }
 
         const data = await response.json();
@@ -363,7 +387,8 @@ export async function toggleCatch(entryId) {
             if (!state.isShinydexMode) {
                 updateTransfersCardStatus(entryId, data.is_caught);
             }
-            let natNum = card?.dataset?.nationalNumber || card?.dataset?.number;
+            const modalCard = card ? null : document.querySelector(`[data-entry-id="${entryId}"][data-number]`);
+            let natNum = data.national_number || card?.dataset?.nationalNumber || card?.dataset?.number || modalCard?.dataset?.number;
             if (!natNum) {
                 const entryData = getEntryData(entryId);
                 if (entryData && entryData.number) {
@@ -393,12 +418,18 @@ export async function toggleCatch(entryId) {
         }
     } catch (err) {
         console.error(err);
-        alert('No se pudo actualizar el estado de captura.');
-    } finally {
-        if (btn) {
-            btn.disabled = false;
-            btn.classList.remove('opacity-50');
+        if (err && err.name === 'AbortError') {
+            alert('La petición tardó demasiado en responder. Verifica el servidor e intenta nuevamente.');
+        } else {
+            alert('No se pudo actualizar el estado de captura.');
         }
+    } finally {
+        clearTimeout(timeoutId);
+        _catchInFlight.delete(entryId);
+        actionButtons.forEach(b => {
+            b.disabled = false;
+            b.classList.remove('opacity-50', 'pointer-events-none');
+        });
     }
 }
 
