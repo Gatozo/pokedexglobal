@@ -802,5 +802,167 @@ class ProfileAndTwoFactorTests(TestCase):
         self.assertEqual(invalid_res.context["initial_profile_tab"], "preferences")
         self.assertIn("El volumen maestro debe estar entre 0 y 100.", invalid_res.content.decode("utf-8"))
 
+    def test_profile_async_ajax_updates_across_all_sections(self):
+        import pyotp
+        from tracker.models import get_user_profile
+
+        self.client.login(username="Gatoz", password="TrainerPassword123!")
+        ajax_headers = {"HTTP_X_REQUESTED_WITH": "XMLHttpRequest"}
+
+        # 1. Nombre de entrenador vía AJAX (éxito y error)
+        bad_user_res = self.client.post(
+            reverse("tracker:profile"),
+            {
+                "action": "update_username",
+                "username": "BrockPewter",
+                "current_password": "TrainerPassword123!",
+            },
+            **ajax_headers,
+        )
+        self.assertEqual(bad_user_res.status_code, 400)
+        bad_user_data = bad_user_res.json()
+        self.assertFalse(bad_user_data["ok"])
+        self.assertEqual(bad_user_data["sectionId"], "cuenta-nombre")
+        self.assertIn("ya está registrado", bad_user_data["sectionHtml"])
+
+        ok_user_res = self.client.post(
+            reverse("tracker:profile"),
+            {
+                "action": "update_username",
+                "username": "Gatoz_Kalos",
+                "current_password": "TrainerPassword123!",
+            },
+            **ajax_headers,
+        )
+        self.assertEqual(ok_user_res.status_code, 200)
+        ok_user_data = ok_user_res.json()
+        self.assertTrue(ok_user_data["ok"])
+        self.assertEqual(ok_user_data["header"]["username"], "Gatoz_Kalos")
+        self.assertEqual(ok_user_data["header"]["initial"], "G")
+        self.assertIn('data-current-username="Gatoz_Kalos"', ok_user_data["sectionHtml"])
+
+        # 2. Correo electrónico vía AJAX
+        ok_email_res = self.client.post(
+            reverse("tracker:profile"),
+            {
+                "action": "update_email",
+                "email": "kalos@example.com",
+                "current_password": "TrainerPassword123!",
+            },
+            **ajax_headers,
+        )
+        self.assertEqual(ok_email_res.status_code, 200)
+        ok_email_data = ok_email_res.json()
+        self.assertTrue(ok_email_data["ok"])
+        self.assertEqual(ok_email_data["sectionId"], "cuenta-correo")
+        self.assertEqual(ok_email_data["header"]["email"], "kalos@example.com")
+        self.assertIn("kalos@example.com", ok_email_data["sectionHtml"])
+
+        # 3. Contraseña vía AJAX mantiene la sesión activa
+        ok_pwd_res = self.client.post(
+            reverse("tracker:profile"),
+            {
+                "action": "update_password",
+                "current_password": "TrainerPassword123!",
+                "new_password": "NewKalosPassword456!",
+                "new_password_confirm": "NewKalosPassword456!",
+            },
+            **ajax_headers,
+        )
+        self.assertEqual(ok_pwd_res.status_code, 200)
+        self.assertTrue(ok_pwd_res.json()["ok"])
+        self.assertEqual(int(self.client.session["_auth_user_id"]), self.user.pk)
+
+        # 4. Flujo completo 2FA vía AJAX (iniciar -> confirmar -> regenerar -> desactivar)
+        start_res = self.client.post(
+            reverse("tracker:profile"),
+            {"action": "start_2fa"},
+            **ajax_headers,
+        )
+        self.assertEqual(start_res.status_code, 200)
+        start_data = start_res.json()
+        self.assertTrue(start_data["ok"])
+        self.assertEqual(start_data["sectionId"], "seguridad-2fa")
+        self.assertIn("totp-manual-secret", start_data["sectionHtml"])
+
+        setup_secret = self.client.session.get("setup_2fa_secret")
+        totp = pyotp.TOTP(setup_secret)
+
+        bad_confirm_res = self.client.post(
+            reverse("tracker:profile"),
+            {
+                "action": "confirm_2fa",
+                "code": "000000",
+                "current_password": "NewKalosPassword456!",
+            },
+            **ajax_headers,
+        )
+        self.assertEqual(bad_confirm_res.status_code, 400)
+        self.assertFalse(bad_confirm_res.json()["ok"])
+        self.assertIn("El código de 6 dígitos no coincide", bad_confirm_res.json()["sectionHtml"])
+
+        ok_confirm_res = self.client.post(
+            reverse("tracker:profile"),
+            {
+                "action": "confirm_2fa",
+                "code": totp.now(),
+                "current_password": "NewKalosPassword456!",
+            },
+            **ajax_headers,
+        )
+        self.assertEqual(ok_confirm_res.status_code, 200)
+        ok_confirm_data = ok_confirm_res.json()
+        self.assertTrue(ok_confirm_data["ok"])
+        self.assertTrue(ok_confirm_data["header"]["twoFactorEnabled"])
+        self.assertIn('id="btn-copy-backup-codes"', ok_confirm_data["sectionHtml"])
+        self.assertIn('id="btn-download-backup-codes"', ok_confirm_data["sectionHtml"])
+
+        disable_res = self.client.post(
+            reverse("tracker:profile"),
+            {
+                "action": "disable_2fa",
+                "code": totp.now(),
+                "current_password": "NewKalosPassword456!",
+            },
+            **ajax_headers,
+        )
+        self.assertEqual(disable_res.status_code, 200)
+        self.assertFalse(disable_res.json()["header"]["twoFactorEnabled"])
+
+        # 5. Gestor de sonido vía AJAX
+        bad_sound_res = self.client.post(
+            reverse("tracker:profile"),
+            {
+                "action": "update_sound_preferences",
+                "master_volume": "200",
+                "cries_volume": "40",
+            },
+            **ajax_headers,
+        )
+        self.assertEqual(bad_sound_res.status_code, 400)
+        self.assertFalse(bad_sound_res.json()["ok"])
+
+        ok_sound_res = self.client.post(
+            reverse("tracker:profile"),
+            {
+                "action": "update_sound_preferences",
+                "master_volume": "90",
+                "cries_volume": "45",
+            },
+            **ajax_headers,
+        )
+        self.assertEqual(ok_sound_res.status_code, 200)
+        ok_sound_data = ok_sound_res.json()
+        self.assertTrue(ok_sound_data["ok"])
+        self.assertEqual(ok_sound_data["sectionId"], "preferencias-sonido")
+        self.assertEqual(ok_sound_data["soundPrefs"]["master_volume"], 90)
+        self.assertEqual(ok_sound_data["soundPrefs"]["cries_volume"], 45)
+        self.assertFalse(ok_sound_data["soundPrefs"]["muted"])
+        self.assertEqual(get_user_profile(self.user).get_sound_preferences()["cries_volume"], 45)
+
+        # Confirmar que no quedaron mensajes flash acumulados tras peticiones AJAX
+        get_after = self.client.get(reverse("tracker:profile"))
+        self.assertNotIn("Preferencias de sonido guardadas correctamente.", get_after.content.decode("utf-8"))
+
 
 

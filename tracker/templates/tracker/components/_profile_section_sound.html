@@ -1,0 +1,121 @@
+<section id="preferencias-sonido" data-profile-async-section="preferencias-sonido" class="scroll-mt-24 bg-[#fffef5] border-4 border-slate-950 rounded-2xl shadow-[6px_6px_0px_0px_#0f172a] overflow-hidden">
+    <div class="bg-sky-600 border-b-4 border-slate-950 px-5 py-3.5 text-white">
+        <h3 class="text-base font-black uppercase tracking-wide [text-shadow:1px_1px_0px_#0f172a]">Gestor de Sonido</h3>
+        <p class="text-[11px] font-bold text-sky-100">Control global del volumen de gritos Pokémon y futuros canales de audio.</p>
+    </div>
+
+    <form method="post" action="{% url 'tracker:profile' %}" id="sound-preferences-form" data-async-profile-form="preferencias-sonido" class="p-5 space-y-5">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="update_sound_preferences">
+
+        {% if sound_form.non_field_errors %}
+        <div class="border-2 border-slate-950 bg-rose-50 text-rose-900 rounded-xl p-3 text-xs font-bold">
+            {% for err in sound_form.non_field_errors %}
+                <p>{{ err }}</p>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- Silenciar todo -->
+        <div class="bg-white border-2 border-slate-950 rounded-xl p-3.5 flex items-center justify-between gap-3 shadow-[2px_2px_0px_#0f172a]">
+            <div class="min-w-0">
+                <label for="id_sound_muted" class="block text-xs font-black uppercase tracking-wider text-slate-950 cursor-pointer">
+                    {{ sound_form.muted.label }}
+                </label>
+                <p class="text-[11px] font-bold text-slate-600">
+                    Silencia al instante todos los sonidos sin perder tus niveles configurados.
+                </p>
+            </div>
+            <label for="id_sound_muted" class="relative inline-flex items-center cursor-pointer shrink-0">
+                {{ sound_form.muted }}
+                <span class="w-12 h-7 bg-slate-200 border-2 border-slate-950 rounded-full peer-checked:bg-rose-500 peer-focus-visible:ring-2 peer-focus-visible:ring-amber-400 transition-colors flex items-center px-0.5">
+                    <span id="sound-muted-thumb" class="w-5 h-5 bg-white border-2 border-slate-950 rounded-full shadow-sm transition-transform {% if sound_prefs.muted %}translate-x-5{% endif %}"></span>
+                </span>
+            </label>
+        </div>
+
+        <!-- Volumen Maestro -->
+        <div class="bg-white border-2 border-slate-950 rounded-xl p-4 space-y-2.5 shadow-[2px_2px_0px_#0f172a]">
+            <div class="flex items-center justify-between gap-2">
+                <label for="id_master_volume" class="text-xs font-black uppercase tracking-wider text-slate-950">
+                    {{ sound_form.master_volume.label }}
+                </label>
+                <output id="master-volume-output" for="id_master_volume" class="px-2 py-0.5 rounded-md bg-sky-100 border-2 border-slate-950 font-mono text-xs font-black text-slate-950">
+                    {{ sound_form.master_volume.value|default:sound_prefs.master_volume }}%
+                </output>
+            </div>
+            {{ sound_form.master_volume }}
+            <p class="text-[11px] font-bold text-slate-600">
+                Escala de forma global todos los canales de audio de la aplicación.
+            </p>
+            {% if sound_form.master_volume.errors %}
+            <p class="text-xs text-rose-600 font-black">{{ sound_form.master_volume.errors.0 }}</p>
+            {% endif %}
+        </div>
+
+        <!-- Gritos de Pokémon -->
+        <div class="bg-white border-2 border-slate-950 rounded-xl p-4 space-y-3 shadow-[2px_2px_0px_#0f172a]">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <label for="id_cries_volume" class="text-xs font-black uppercase tracking-wider text-slate-950">
+                    {{ sound_form.cries_volume.label }}
+                </label>
+                <div class="flex items-center gap-2">
+                    <output id="cries-volume-output" for="id_cries_volume" class="px-2 py-0.5 rounded-md bg-amber-100 border-2 border-slate-950 font-mono text-xs font-black text-slate-950">
+                        {{ sound_form.cries_volume.value|default:sound_prefs.cries_volume }}%
+                    </output>
+                    <button
+                        type="button"
+                        id="btn-test-pokemon-cry"
+                        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 border-2 border-slate-950 shadow-[1.5px_1.5px_0px_#0f172a] transition-colors text-[10px] font-black uppercase cursor-pointer"
+                        title="Escuchar un grito de prueba con el nivel actual"
+                    >
+                        <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77zm-2.5 0L6.5 7H3v10h3.5l5 3.77V3.23zM16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/>
+                        </svg>
+                        <span>Probar Grito</span>
+                    </button>
+                </div>
+            </div>
+            {{ sound_form.cries_volume }}
+            <p class="text-[11px] font-bold text-slate-600">
+                Volumen aplicado en las tarjetas y fichas Pokémon.
+            </p>
+            {% if sound_form.cries_volume.errors %}
+            <p class="text-xs text-rose-600 font-black">{{ sound_form.cries_volume.errors.0 }}</p>
+            {% endif %}
+        </div>
+
+        <!-- Canales futuros preparados (Música y Efectos) -->
+        <div class="border-2 border-dashed border-slate-300 bg-slate-100/80 rounded-xl p-4 space-y-3 opacity-80">
+            <div>
+                <span class="text-xs font-black uppercase tracking-wider text-slate-600">Próximos canales de audio</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="bg-white/80 border-2 border-slate-300 rounded-xl p-3 space-y-1.5">
+                    <div class="flex items-center justify-between text-[11px] font-black uppercase text-slate-500">
+                        <span>Música de Fondo</span>
+                        <span class="font-mono">{{ sound_prefs.music_volume }}%</span>
+                    </div>
+                    <input type="range" min="0" max="100" value="{{ sound_prefs.music_volume }}" disabled aria-disabled="true" class="w-full h-2 bg-slate-200 rounded-lg cursor-not-allowed">
+                </div>
+                <div class="bg-white/80 border-2 border-slate-300 rounded-xl p-3 space-y-1.5">
+                    <div class="flex items-center justify-between text-[11px] font-black uppercase text-slate-500">
+                        <span>Efectos de Interfaz</span>
+                        <span class="font-mono">{{ sound_prefs.sfx_volume }}%</span>
+                    </div>
+                    <input type="range" min="0" max="100" value="{{ sound_prefs.sfx_volume }}" disabled aria-disabled="true" class="w-full h-2 bg-slate-200 rounded-lg cursor-not-allowed">
+                </div>
+            </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2.5">
+            <button type="submit" class="flex-1 py-2.5 bg-sky-600 hover:bg-sky-500 text-white font-black text-xs sm:text-sm uppercase tracking-wider rounded-xl border-2 border-slate-950 shadow-[3px_3px_0px_#0f172a] transition-colors cursor-pointer">
+                Guardar Cambios
+            </button>
+            <button type="button" id="btn-reset-sound-prefs" class="py-2.5 px-4 bg-slate-200 hover:bg-slate-300 text-slate-900 font-black text-xs uppercase tracking-wider rounded-xl border-2 border-slate-950 shadow-[2px_2px_0px_#0f172a] transition-colors cursor-pointer">
+                Restablecer
+            </button>
+        </div>
+    </form>
+</section>

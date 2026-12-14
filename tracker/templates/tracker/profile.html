@@ -84,7 +84,7 @@
         <section class="bg-slate-900 border-4 border-slate-950 rounded-2xl shadow-[6px_6px_0px_0px_#0f172a] overflow-hidden comic-header-neutral p-5 sm:p-7">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div class="flex items-center gap-4">
-                    <div class="w-16 h-16 rounded-2xl bg-red-600 border-3 border-slate-950 shadow-[3px_3px_0px_#000] flex items-center justify-center text-white text-2xl font-black shrink-0">
+                    <div id="profile-header-avatar" class="w-16 h-16 rounded-2xl bg-red-600 border-3 border-slate-950 shadow-[3px_3px_0px_#000] flex items-center justify-center text-white text-2xl font-black shrink-0">
                         {{ request.user.username|make_list|first|upper }}
                     </div>
                     <div class="min-w-0">
@@ -92,20 +92,14 @@
                             <span class="px-2 py-0.5 rounded-md bg-amber-400 text-slate-950 border border-slate-950 text-[10px] font-black uppercase tracking-wider">
                                 Perfil de Entrenador
                             </span>
-                            {% if profile.two_factor_enabled %}
-                            <span class="px-2 py-0.5 rounded-md bg-emerald-500 text-white border border-slate-950 text-[10px] font-black uppercase tracking-wider">
-                                2FA TOTP Activo
+                            <span id="profile-header-2fa-badge" class="px-2 py-0.5 rounded-md border border-slate-950 text-[10px] font-black uppercase tracking-wider {% if profile.two_factor_enabled %}bg-emerald-500 text-white{% else %}bg-slate-700 text-slate-200{% endif %}">
+                                {% if profile.two_factor_enabled %}2FA TOTP Activo{% else %}2FA Inactivo{% endif %}
                             </span>
-                            {% else %}
-                            <span class="px-2 py-0.5 rounded-md bg-slate-700 text-slate-200 border border-slate-950 text-[10px] font-black uppercase tracking-wider">
-                                2FA Inactivo
-                            </span>
-                            {% endif %}
                         </div>
                         <h2 class="text-2xl sm:text-3xl font-black uppercase tracking-wide text-white [text-shadow:2px_2px_0px_#000] mt-1 truncate">
-                            Entrenador: <span class="text-amber-300">{{ request.user.username }}</span>
+                            Entrenador: <span id="profile-header-username" class="text-amber-300">{{ request.user.username }}</span>
                         </h2>
-                        <p class="text-xs sm:text-sm font-bold text-slate-300 truncate">
+                        <p id="profile-header-email" class="text-xs sm:text-sm font-bold text-slate-300 truncate">
                             {{ request.user.email|default:"Sin correo electrónico registrado" }}
                         </p>
                     </div>
@@ -220,416 +214,16 @@
             </div>
 
             <!-- 1. Cambiar Nombre de Entrenador -->
-            <section id="cuenta-nombre" class="scroll-mt-24 bg-[#fffef5] border-4 border-slate-950 rounded-2xl shadow-[6px_6px_0px_0px_#0f172a] overflow-hidden">
-                <div class="bg-amber-400 border-b-4 border-slate-950 px-5 py-3.5 flex items-center justify-between gap-2">
-                    <div>
-                        <h3 class="text-base font-black uppercase tracking-wide text-slate-950">Nombre de Entrenador</h3>
-                        <p class="text-[11px] font-bold text-slate-800">Actualiza tu alias visible siempre que esté disponible.</p>
-                    </div>
-                    <span class="px-2 py-1 rounded-lg bg-white border-2 border-slate-950 text-[10px] font-black uppercase text-slate-900 shadow-[1.5px_1.5px_0px_#0f172a]">
-                        Identidad
-                    </span>
-                </div>
-
-                <form method="post" action="{% url 'tracker:profile' %}" class="p-5 space-y-4">
-                    {% csrf_token %}
-                    <input type="hidden" name="action" value="update_username">
-
-                    <div class="bg-slate-100 border-2 border-slate-950 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2">
-                        <span class="text-xs font-black uppercase text-slate-600">Nombre actual</span>
-                        <span class="text-sm font-black text-slate-950">{{ request.user.username }}</span>
-                    </div>
-
-                    <div>
-                        <label for="{{ username_form.username.id_for_label }}" class="block text-xs font-black uppercase tracking-wider text-slate-800 mb-1">
-                            {{ username_form.username.label }}
-                        </label>
-                        {{ username_form.username }}
-                        <p class="text-[11px] text-slate-500 font-semibold mt-1">{{ username_form.username.help_text }}</p>
-                        <div id="profile-username-feedback" class="hidden mt-1.5 flex items-center gap-1.5 text-xs font-black">
-                            <span id="profile-username-icon"></span>
-                            <span id="profile-username-message"></span>
-                        </div>
-                        {% if username_form.username.errors %}
-                        <p class="text-xs text-rose-600 font-black mt-1">{{ username_form.username.errors.0 }}</p>
-                        {% endif %}
-                    </div>
-
-                    <div>
-                        <label for="{{ username_form.current_password.id_for_label }}" class="block text-xs font-black uppercase tracking-wider text-slate-800 mb-1">
-                            {{ username_form.current_password.label }}
-                        </label>
-                        {{ username_form.current_password }}
-                        {% if username_form.current_password.errors %}
-                        <p class="text-xs text-rose-600 font-black mt-1">{{ username_form.current_password.errors.0 }}</p>
-                        {% endif %}
-                    </div>
-
-                    <button type="submit" class="w-full py-2.5 bg-slate-950 hover:bg-slate-800 text-amber-300 font-black text-xs sm:text-sm uppercase tracking-wider rounded-xl border-2 border-slate-950 shadow-[3px_3px_0px_#0f172a] transition-colors cursor-pointer">
-                        Guardar Nuevo Nombre
-                    </button>
-                </form>
-            </section>
+            {% include 'tracker/components/_profile_section_username.html' %}
 
             <!-- 2. Cambiar Correo Electrónico -->
-            <section id="cuenta-correo" class="scroll-mt-24 bg-[#fffef5] border-4 border-slate-950 rounded-2xl shadow-[6px_6px_0px_0px_#0f172a] overflow-hidden">
-                <div class="bg-sky-500 border-b-4 border-slate-950 px-5 py-3.5 flex items-center justify-between gap-2 text-white">
-                    <div>
-                        <h3 class="text-base font-black uppercase tracking-wide [text-shadow:1px_1px_0px_#0f172a]">Correo Electrónico</h3>
-                        <p class="text-[11px] font-bold text-sky-50">Usado para iniciar sesión en la Pokédex.</p>
-                    </div>
-                    <span class="px-2 py-1 rounded-lg bg-white border-2 border-slate-950 text-[10px] font-black uppercase text-slate-900 shadow-[1.5px_1.5px_0px_#0f172a]">
-                        Contacto
-                    </span>
-                </div>
-
-                <div class="p-5 space-y-5">
-                    <form method="post" action="{% url 'tracker:profile' %}" class="space-y-4">
-                        {% csrf_token %}
-                        <input type="hidden" name="action" value="update_email">
-
-                        <div class="bg-slate-100 border-2 border-slate-950 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2">
-                            <span class="text-xs font-black uppercase text-slate-600">Correo actual</span>
-                            <span class="text-xs sm:text-sm font-black text-slate-950 truncate">{{ request.user.email|default:"No configurado" }}</span>
-                        </div>
-
-                        <div>
-                            <label for="{{ email_form.email.id_for_label }}" class="block text-xs font-black uppercase tracking-wider text-slate-800 mb-1">
-                                {{ email_form.email.label }}
-                            </label>
-                            {{ email_form.email }}
-                            {% if email_form.email.errors %}
-                            <p class="text-xs text-rose-600 font-black mt-1">{{ email_form.email.errors.0 }}</p>
-                            {% endif %}
-                        </div>
-
-                        <div>
-                            <label for="{{ email_form.current_password.id_for_label }}" class="block text-xs font-black uppercase tracking-wider text-slate-800 mb-1">
-                                {{ email_form.current_password.label }}
-                            </label>
-                            {{ email_form.current_password }}
-                            {% if email_form.current_password.errors %}
-                            <p class="text-xs text-rose-600 font-black mt-1">{{ email_form.current_password.errors.0 }}</p>
-                            {% endif %}
-                        </div>
-
-                        <button type="submit" class="w-full py-2.5 bg-sky-600 hover:bg-sky-500 text-white font-black text-xs sm:text-sm uppercase tracking-wider rounded-xl border-2 border-slate-950 shadow-[3px_3px_0px_#0f172a] transition-colors cursor-pointer">
-                            Actualizar Correo Directamente
-                        </button>
-                    </form>
-
-                    <!-- Apartado preparado pero bloqueado: Verificación por dominio / SMTP -->
-                    <div id="email-domain-verification-locked" class="border-2 border-dashed border-slate-400 bg-slate-100/90 rounded-xl p-3.5 opacity-80 select-none">
-                        <div class="flex items-start justify-between gap-2 mb-1.5">
-                            <div class="flex items-center gap-2">
-                                <span class="w-6 h-6 rounded-md bg-slate-800 text-amber-300 border border-slate-950 flex items-center justify-center shrink-0" aria-hidden="true">
-                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
-                                    </svg>
-                                </span>
-                                <h4 class="text-xs font-black uppercase text-slate-800">Verificación de Correo por Dominio</h4>
-                            </div>
-                            <span class="px-2 py-0.5 rounded bg-amber-200 text-amber-950 border border-slate-950 text-[9px] font-black uppercase shrink-0">
-                                Bloqueado
-                            </span>
-                        </div>
-                        <p class="text-[11px] font-bold text-slate-600 leading-relaxed mb-3">
-                            El envío de enlaces de confirmación al nuevo correo está creado pero deshabilitado hasta disponer de un dominio propio y servidor SMTP configurado.
-                        </p>
-                        <button
-                            type="button"
-                            disabled
-                            aria-disabled="true"
-                            class="w-full py-2 rounded-lg border-2 border-slate-400 bg-slate-200 text-slate-500 text-xs font-black uppercase tracking-wider cursor-not-allowed flex items-center justify-center gap-1.5"
-                        >
-                            <span>Enviar Enlace de Verificación (Requiere Dominio)</span>
-                        </button>
-                    </div>
-                </div>
-            </section>
+            {% include 'tracker/components/_profile_section_email.html' %}
 
             <!-- 3. Cambiar Contraseña -->
-            <section id="seguridad-password" class="scroll-mt-24 bg-[#fffef5] border-4 border-slate-950 rounded-2xl shadow-[6px_6px_0px_0px_#0f172a] overflow-hidden">
-                <div class="bg-red-600 border-b-4 border-slate-950 px-5 py-3.5 flex items-center justify-between gap-2 text-white">
-                    <div>
-                        <h3 class="text-base font-black uppercase tracking-wide [text-shadow:1px_1px_0px_#0f172a]">Cambiar Contraseña</h3>
-                        <p class="text-[11px] font-bold text-red-100">Mantén tu cuenta protegida sin cerrar tu sesión actual.</p>
-                    </div>
-                    <span class="px-2 py-1 rounded-lg bg-white border-2 border-slate-950 text-[10px] font-black uppercase text-slate-900 shadow-[1.5px_1.5px_0px_#0f172a]">
-                        Acceso
-                    </span>
-                </div>
-
-                <form method="post" action="{% url 'tracker:profile' %}" class="p-5 space-y-4">
-                    {% csrf_token %}
-                    <input type="hidden" name="action" value="update_password">
-
-                    <div>
-                        <label for="{{ password_form.current_password.id_for_label }}" class="block text-xs font-black uppercase tracking-wider text-slate-800 mb-1">
-                            {{ password_form.current_password.label }}
-                        </label>
-                        {{ password_form.current_password }}
-                        {% if password_form.current_password.errors %}
-                        <p class="text-xs text-rose-600 font-black mt-1">{{ password_form.current_password.errors.0 }}</p>
-                        {% endif %}
-                    </div>
-
-                    <div>
-                        <label for="{{ password_form.new_password.id_for_label }}" class="block text-xs font-black uppercase tracking-wider text-slate-800 mb-1">
-                            {{ password_form.new_password.label }}
-                        </label>
-                        {{ password_form.new_password }}
-
-                        <!-- Barra de Fortaleza -->
-                        <div class="mt-2 space-y-1.5">
-                            <div class="flex items-center justify-between text-[11px] font-black">
-                                <span class="text-slate-600 uppercase">Seguridad:</span>
-                                <span id="profile-password-strength-text" class="text-slate-400 uppercase">Sin ingresar</span>
-                            </div>
-                            <div class="h-2 w-full bg-slate-200 border border-slate-950 rounded-full overflow-hidden flex gap-0.5 p-0.5">
-                                <div id="profile-strength-seg-1" class="h-full rounded-full transition-all duration-300 bg-transparent flex-1"></div>
-                                <div id="profile-strength-seg-2" class="h-full rounded-full transition-all duration-300 bg-transparent flex-1"></div>
-                                <div id="profile-strength-seg-3" class="h-full rounded-full transition-all duration-300 bg-transparent flex-1"></div>
-                                <div id="profile-strength-seg-4" class="h-full rounded-full transition-all duration-300 bg-transparent flex-1"></div>
-                            </div>
-                            <div class="grid grid-cols-2 gap-1 pt-0.5">
-                                <div id="profile-crit-length" class="flex items-center gap-1.5 text-[10px] font-bold text-slate-500">
-                                    <span class="crit-bullet w-3.5 h-3.5 rounded-full border border-slate-950 bg-slate-300 text-slate-700 flex items-center justify-center text-[8px] font-black">✕</span>
-                                    <span>8 a 32 caracteres</span>
-                                </div>
-                                <div id="profile-crit-upper" class="flex items-center gap-1.5 text-[10px] font-bold text-slate-500">
-                                    <span class="crit-bullet w-3.5 h-3.5 rounded-full border border-slate-950 bg-slate-300 text-slate-700 flex items-center justify-center text-[8px] font-black">✕</span>
-                                    <span>Mayúscula (A-Z)</span>
-                                </div>
-                                <div id="profile-crit-number" class="flex items-center gap-1.5 text-[10px] font-bold text-slate-500">
-                                    <span class="crit-bullet w-3.5 h-3.5 rounded-full border border-slate-950 bg-slate-300 text-slate-700 flex items-center justify-center text-[8px] font-black">✕</span>
-                                    <span>Número (0-9)</span>
-                                </div>
-                                <div id="profile-crit-symbol" class="flex items-center gap-1.5 text-[10px] font-bold text-slate-500">
-                                    <span class="crit-bullet w-3.5 h-3.5 rounded-full border border-slate-950 bg-slate-300 text-slate-700 flex items-center justify-center text-[8px] font-black">✕</span>
-                                    <span>Símbolo (!@#$...)</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        {% if password_form.new_password.errors %}
-                        <p class="text-xs text-rose-600 font-black mt-1">{{ password_form.new_password.errors.0 }}</p>
-                        {% endif %}
-                    </div>
-
-                    <div>
-                        <label for="{{ password_form.new_password_confirm.id_for_label }}" class="block text-xs font-black uppercase tracking-wider text-slate-800 mb-1">
-                            {{ password_form.new_password_confirm.label }}
-                        </label>
-                        {{ password_form.new_password_confirm }}
-                        <div id="profile-password-match-feedback" class="hidden mt-1.5 flex items-center gap-1.5 text-xs font-black">
-                            <span id="profile-match-icon"></span>
-                            <span id="profile-match-message"></span>
-                        </div>
-                        {% if password_form.new_password_confirm.errors %}
-                        <p class="text-xs text-rose-600 font-black mt-1">{{ password_form.new_password_confirm.errors.0 }}</p>
-                        {% endif %}
-                    </div>
-
-                    <button type="submit" class="w-full py-2.5 bg-red-600 hover:bg-red-500 text-white font-black text-xs sm:text-sm uppercase tracking-wider rounded-xl border-2 border-slate-950 shadow-[3px_3px_0px_#0f172a] transition-colors cursor-pointer">
-                        Actualizar Contraseña
-                    </button>
-                </form>
-            </section>
+            {% include 'tracker/components/_profile_section_password.html' %}
 
             <!-- 4. Seguridad de Doble Factor (2FA TOTP) -->
-            <section id="seguridad-2fa" class="scroll-mt-24 bg-[#fffef5] border-4 border-slate-950 rounded-2xl shadow-[6px_6px_0px_0px_#0f172a] overflow-hidden">
-                <div class="bg-emerald-600 border-b-4 border-slate-950 px-5 py-3.5 flex items-center justify-between gap-2 text-white">
-                    <div>
-                        <h3 class="text-base font-black uppercase tracking-wide [text-shadow:1px_1px_0px_#0f172a]">Doble Factor (2FA TOTP)</h3>
-                        <p class="text-[11px] font-bold text-emerald-100">App autenticadora (Google Authenticator, Authy, 1Password).</p>
-                    </div>
-                    <span class="px-2 py-1 rounded-lg border-2 border-slate-950 text-[10px] font-black uppercase shadow-[1.5px_1.5px_0px_#0f172a] {% if profile.two_factor_enabled %}bg-amber-300 text-slate-950{% else %}bg-white text-slate-900{% endif %}">
-                        {% if profile.two_factor_enabled %}Activo{% else %}Desactivado{% endif %}
-                    </span>
-                </div>
-
-                <div class="p-5 space-y-4">
-                    {% if generated_backup_codes %}
-                    <div id="backup-codes-card" data-username="{{ request.user.username }}" class="border-3 border-slate-950 bg-amber-50 rounded-2xl p-4 shadow-[3px_3px_0px_#0f172a] space-y-3">
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                            <h4 class="text-xs font-black uppercase text-amber-950">Códigos de Respaldo (Guárdalos ahora)</h4>
-                            <div class="flex flex-wrap items-center gap-2">
-                                <button
-                                    type="button"
-                                    id="btn-copy-backup-codes"
-                                    class="min-h-[30px] inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-950 hover:bg-slate-800 text-amber-300 border-2 border-slate-950 shadow-[2px_2px_0px_#0f172a] transition-colors text-[10px] font-black uppercase cursor-pointer"
-                                >
-                                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                                    </svg>
-                                    <span data-label>Copiar todos</span>
-                                </button>
-                                <button
-                                    type="button"
-                                    id="btn-download-backup-codes"
-                                    class="min-h-[30px] inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white hover:bg-amber-200 text-slate-950 border-2 border-slate-950 shadow-[2px_2px_0px_#0f172a] transition-colors text-[10px] font-black uppercase cursor-pointer"
-                                >
-                                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
-                                    </svg>
-                                    <span data-label>Descargar .txt</span>
-                                </button>
-                            </div>
-                        </div>
-                        <p class="text-[11px] font-bold text-amber-900 leading-snug">
-                            Cada código funciona una sola vez si pierdes acceso a tu app autenticadora. Por seguridad, no volverán a mostrarse al recargar la página.
-                        </p>
-                        <div id="backup-codes-grid" class="grid grid-cols-2 gap-2 font-mono text-xs font-black text-slate-950">
-                            {% for bcode in generated_backup_codes %}
-                            <div class="bg-white border-2 border-slate-950 rounded-lg px-2.5 py-1.5 text-center select-all">{{ bcode }}</div>
-                            {% endfor %}
-                        </div>
-                        <p id="backup-codes-status" role="status" class="!mt-2 min-h-[1rem] text-[11px] font-black text-emerald-800 opacity-0 transition-opacity duration-150"></p>
-                    </div>
-                    {% endif %}
-
-                    {% if not profile.two_factor_enabled %}
-                        {% if not setup_secret %}
-                        <div class="bg-slate-100 border-2 border-slate-950 rounded-xl p-4 space-y-3">
-                            <p class="text-xs font-bold text-slate-700 leading-relaxed">
-                                Al activar la verificación en dos pasos, además de tu contraseña necesitarás un código temporal de 6 dígitos generado por tu app autenticadora cada vez que inicies sesión.
-                            </p>
-                            <form method="post" action="{% url 'tracker:profile' %}">
-                                {% csrf_token %}
-                                <input type="hidden" name="action" value="start_2fa">
-                                <button type="submit" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs sm:text-sm uppercase tracking-wider rounded-xl border-2 border-slate-950 shadow-[3px_3px_0px_#0f172a] transition-colors cursor-pointer">
-                                    Configurar 2FA con App Autenticadora
-                                </button>
-                            </form>
-                        </div>
-                        {% else %}
-                        <!-- Asistente de activación TOTP -->
-                        <div class="space-y-4">
-                            <div class="bg-white border-2 border-slate-950 rounded-xl p-4 text-center space-y-3 shadow-[2px_2px_0px_#0f172a]">
-                                <p class="text-xs font-black uppercase text-slate-800">1. Escanea este código QR</p>
-                                <div class="inline-block p-2.5 bg-white border-2 border-slate-950 rounded-xl">
-                                    <img src="{{ totp_qr_data_uri }}" alt="Código QR 2FA TOTP" class="w-44 h-44 mx-auto">
-                                </div>
-                                <div class="text-left bg-slate-100 border-2 border-slate-950 rounded-xl p-3">
-                                    <p class="text-[10px] font-black uppercase text-slate-500 mb-1">O ingresa la clave secreta manualmente:</p>
-                                    <div class="flex items-center justify-between gap-2">
-                                        <code id="totp-manual-secret" class="text-xs font-mono font-black text-slate-950 break-all select-all">{{ setup_secret }}</code>
-                                        <button type="button" onclick="copyManualSecret()" class="px-2 py-1 rounded-md bg-slate-900 text-amber-300 text-[10px] font-black uppercase shrink-0 cursor-pointer">
-                                            Copiar
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <form method="post" action="{% url 'tracker:profile' %}" class="space-y-3">
-                                {% csrf_token %}
-                                <input type="hidden" name="action" value="confirm_2fa">
-
-                                {% if tfa_activation_form.non_field_errors %}
-                                <div class="border-2 border-slate-950 bg-rose-50 text-rose-900 rounded-xl p-3 text-xs font-bold">
-                                    {% for err in tfa_activation_form.non_field_errors %}
-                                        <p>{{ err }}</p>
-                                    {% endfor %}
-                                </div>
-                                {% endif %}
-
-                                <div>
-                                    <label for="{{ tfa_activation_form.code.id_for_label }}" class="block text-xs font-black uppercase tracking-wider text-slate-800 mb-1">
-                                        2. {{ tfa_activation_form.code.label }}
-                                    </label>
-                                    {{ tfa_activation_form.code }}
-                                    {% if tfa_activation_form.code.errors %}
-                                    <p class="text-xs text-rose-600 font-black mt-1">{{ tfa_activation_form.code.errors.0 }}</p>
-                                    {% endif %}
-                                </div>
-
-                                <div>
-                                    <label for="{{ tfa_activation_form.current_password.id_for_label }}" class="block text-xs font-black uppercase tracking-wider text-slate-800 mb-1">
-                                        {{ tfa_activation_form.current_password.label }}
-                                    </label>
-                                    {{ tfa_activation_form.current_password }}
-                                    {% if tfa_activation_form.current_password.errors %}
-                                    <p class="text-xs text-rose-600 font-black mt-1">{{ tfa_activation_form.current_password.errors.0 }}</p>
-                                    {% endif %}
-                                </div>
-
-                                <button type="submit" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs sm:text-sm uppercase tracking-wider rounded-xl border-2 border-slate-950 shadow-[3px_3px_0px_#0f172a] cursor-pointer">
-                                    Verificar y Activar 2FA
-                                </button>
-                            </form>
-
-                            <form method="post" action="{% url 'tracker:profile' %}">
-                                {% csrf_token %}
-                                <input type="hidden" name="action" value="cancel_2fa_setup">
-                                <button type="submit" class="w-full py-2 bg-slate-200 hover:bg-slate-300 text-slate-800 font-black text-xs uppercase tracking-wider rounded-xl border-2 border-slate-950 cursor-pointer">
-                                    Cancelar Configuración
-                                </button>
-                            </form>
-                        </div>
-                        {% endif %}
-                    {% else %}
-                        <!-- 2FA Activo: Gestión -->
-                        <div class="bg-emerald-50 border-2 border-slate-950 rounded-xl p-3.5 flex items-center justify-between gap-2">
-                            <div>
-                                <p class="text-xs font-black uppercase text-emerald-950">Protección TOTP Activa</p>
-                                <p class="text-[11px] font-bold text-emerald-800">
-                                    Códigos de respaldo restantes: <strong>{{ remaining_backup_codes_count }}</strong>
-                                </p>
-                            </div>
-                            <span class="w-8 h-8 rounded-full bg-emerald-500 text-white border-2 border-slate-950 flex items-center justify-center font-black text-sm">✓</span>
-                        </div>
-
-                        {% if tfa_manage_form.non_field_errors %}
-                        <div class="border-2 border-slate-950 bg-rose-50 text-rose-900 rounded-xl p-3 text-xs font-bold">
-                            {% for err in tfa_manage_form.non_field_errors %}
-                                <p>{{ err }}</p>
-                            {% endfor %}
-                        </div>
-                        {% endif %}
-
-                        <form method="post" action="{% url 'tracker:profile' %}" class="space-y-3 border-2 border-slate-950 rounded-xl p-4 bg-white">
-                            {% csrf_token %}
-                            <h4 class="text-xs font-black uppercase text-slate-900">Administrar 2FA Activo</h4>
-                            <p class="text-[11px] font-bold text-slate-600">
-                                Para regenerar tus códigos de respaldo o desactivar el 2FA, confirma tu contraseña actual y un código válido.
-                            </p>
-
-                            <div>
-                                <label class="block text-xs font-black uppercase tracking-wider text-slate-800 mb-1">
-                                    {{ tfa_manage_form.code.label }}
-                                </label>
-                                {{ tfa_manage_form.code }}
-                                <p class="text-[11px] font-bold text-slate-500 mt-1 text-center">
-                                    ¿Sin tu app? Usa un código de respaldo (<span class="font-mono">XXXX-XXXX</span>).
-                                </p>
-                                {% if tfa_manage_form.code.errors %}
-                                <p class="text-xs text-rose-600 font-black mt-1">{{ tfa_manage_form.code.errors.0 }}</p>
-                                {% endif %}
-                            </div>
-
-                            <div>
-                                <label class="block text-xs font-black uppercase tracking-wider text-slate-800 mb-1">
-                                    {{ tfa_manage_form.current_password.label }}
-                                </label>
-                                {{ tfa_manage_form.current_password }}
-                                {% if tfa_manage_form.current_password.errors %}
-                                <p class="text-xs text-rose-600 font-black mt-1">{{ tfa_manage_form.current_password.errors.0 }}</p>
-                                {% endif %}
-                            </div>
-
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-                                <button type="submit" name="action" value="regenerate_backup_codes" class="py-2.5 px-3 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs uppercase tracking-wider rounded-xl border-2 border-slate-950 shadow-[2px_2px_0px_#0f172a] cursor-pointer">
-                                    Regenerar Códigos
-                                </button>
-                                <button type="submit" name="action" value="disable_2fa" class="py-2.5 px-3 bg-rose-600 hover:bg-rose-500 text-white font-black text-xs uppercase tracking-wider rounded-xl border-2 border-slate-950 shadow-[2px_2px_0px_#0f172a] cursor-pointer">
-                                    Desactivar 2FA
-                                </button>
-                            </div>
-                        </form>
-                    {% endif %}
-                </div>
-            </section>
+            {% include 'tracker/components/_profile_section_2fa.html' %}
         </div>
 
         <!-- Apartado 2: Preferencias Globales (Columna Vertical Centrada) -->
@@ -646,127 +240,7 @@
             </div>
 
             <!-- 1. Gestor de Sonido -->
-            <section id="preferencias-sonido" class="scroll-mt-24 bg-[#fffef5] border-4 border-slate-950 rounded-2xl shadow-[6px_6px_0px_0px_#0f172a] overflow-hidden">
-                <div class="bg-sky-600 border-b-4 border-slate-950 px-5 py-3.5 text-white">
-                    <h3 class="text-base font-black uppercase tracking-wide [text-shadow:1px_1px_0px_#0f172a]">Gestor de Sonido</h3>
-                    <p class="text-[11px] font-bold text-sky-100">Control global del volumen de gritos Pokémon y futuros canales de audio.</p>
-                </div>
-
-                <form method="post" action="{% url 'tracker:profile' %}" id="sound-preferences-form" class="p-5 space-y-5">
-                    {% csrf_token %}
-                    <input type="hidden" name="action" value="update_sound_preferences">
-
-                    {% if sound_form.non_field_errors %}
-                    <div class="border-2 border-slate-950 bg-rose-50 text-rose-900 rounded-xl p-3 text-xs font-bold">
-                        {% for err in sound_form.non_field_errors %}
-                            <p>{{ err }}</p>
-                        {% endfor %}
-                    </div>
-                    {% endif %}
-
-                    <!-- Silenciar todo -->
-                    <div class="bg-white border-2 border-slate-950 rounded-xl p-3.5 flex items-center justify-between gap-3 shadow-[2px_2px_0px_#0f172a]">
-                        <div class="min-w-0">
-                            <label for="id_sound_muted" class="block text-xs font-black uppercase tracking-wider text-slate-950 cursor-pointer">
-                                {{ sound_form.muted.label }}
-                            </label>
-                            <p class="text-[11px] font-bold text-slate-600">
-                                Silencia al instante todos los sonidos sin perder tus niveles configurados.
-                            </p>
-                        </div>
-                        <label for="id_sound_muted" class="relative inline-flex items-center cursor-pointer shrink-0">
-                            {{ sound_form.muted }}
-                            <span class="w-12 h-7 bg-slate-200 border-2 border-slate-950 rounded-full peer-checked:bg-rose-500 peer-focus-visible:ring-2 peer-focus-visible:ring-amber-400 transition-colors flex items-center px-0.5">
-                                <span id="sound-muted-thumb" class="w-5 h-5 bg-white border-2 border-slate-950 rounded-full shadow-sm transition-transform {% if sound_prefs.muted %}translate-x-5{% endif %}"></span>
-                            </span>
-                        </label>
-                    </div>
-
-                    <!-- Volumen Maestro -->
-                    <div class="bg-white border-2 border-slate-950 rounded-xl p-4 space-y-2.5 shadow-[2px_2px_0px_#0f172a]">
-                        <div class="flex items-center justify-between gap-2">
-                            <label for="id_master_volume" class="text-xs font-black uppercase tracking-wider text-slate-950">
-                                {{ sound_form.master_volume.label }}
-                            </label>
-                            <output id="master-volume-output" for="id_master_volume" class="px-2 py-0.5 rounded-md bg-sky-100 border-2 border-slate-950 font-mono text-xs font-black text-slate-950">
-                                {{ sound_form.master_volume.value|default:sound_prefs.master_volume }}%
-                            </output>
-                        </div>
-                        {{ sound_form.master_volume }}
-                        <p class="text-[11px] font-bold text-slate-600">
-                            Escala de forma global todos los canales de audio de la aplicación.
-                        </p>
-                        {% if sound_form.master_volume.errors %}
-                        <p class="text-xs text-rose-600 font-black">{{ sound_form.master_volume.errors.0 }}</p>
-                        {% endif %}
-                    </div>
-
-                    <!-- Gritos de Pokémon -->
-                    <div class="bg-white border-2 border-slate-950 rounded-xl p-4 space-y-3 shadow-[2px_2px_0px_#0f172a]">
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                            <label for="id_cries_volume" class="text-xs font-black uppercase tracking-wider text-slate-950">
-                                {{ sound_form.cries_volume.label }}
-                            </label>
-                            <div class="flex items-center gap-2">
-                                <output id="cries-volume-output" for="id_cries_volume" class="px-2 py-0.5 rounded-md bg-amber-100 border-2 border-slate-950 font-mono text-xs font-black text-slate-950">
-                                    {{ sound_form.cries_volume.value|default:sound_prefs.cries_volume }}%
-                                </output>
-                                <button
-                                    type="button"
-                                    id="btn-test-pokemon-cry"
-                                    class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 border-2 border-slate-950 shadow-[1.5px_1.5px_0px_#0f172a] transition-colors text-[10px] font-black uppercase cursor-pointer"
-                                    title="Escuchar un grito de prueba con el nivel actual"
-                                >
-                                    <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-                                        <path d="M14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77zm-2.5 0L6.5 7H3v10h3.5l5 3.77V3.23zM16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/>
-                                    </svg>
-                                    <span>Probar Grito</span>
-                                </button>
-                            </div>
-                        </div>
-                        {{ sound_form.cries_volume }}
-                        <p class="text-[11px] font-bold text-slate-600">
-                            Volumen aplicado en las tarjetas y fichas Pokémon.
-                        </p>
-                        {% if sound_form.cries_volume.errors %}
-                        <p class="text-xs text-rose-600 font-black">{{ sound_form.cries_volume.errors.0 }}</p>
-                        {% endif %}
-                    </div>
-
-                    <!-- Canales futuros preparados (Música y Efectos) -->
-                    <div class="border-2 border-dashed border-slate-300 bg-slate-100/80 rounded-xl p-4 space-y-3 opacity-80">
-                        <div>
-                            <span class="text-xs font-black uppercase tracking-wider text-slate-600">Próximos canales de audio</span>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div class="bg-white/80 border-2 border-slate-300 rounded-xl p-3 space-y-1.5">
-                                <div class="flex items-center justify-between text-[11px] font-black uppercase text-slate-500">
-                                    <span>Música de Fondo</span>
-                                    <span class="font-mono">{{ sound_prefs.music_volume }}%</span>
-                                </div>
-                                <input type="range" min="0" max="100" value="{{ sound_prefs.music_volume }}" disabled aria-disabled="true" class="w-full h-2 bg-slate-200 rounded-lg cursor-not-allowed">
-                            </div>
-                            <div class="bg-white/80 border-2 border-slate-300 rounded-xl p-3 space-y-1.5">
-                                <div class="flex items-center justify-between text-[11px] font-black uppercase text-slate-500">
-                                    <span>Efectos de Interfaz</span>
-                                    <span class="font-mono">{{ sound_prefs.sfx_volume }}%</span>
-                                </div>
-                                <input type="range" min="0" max="100" value="{{ sound_prefs.sfx_volume }}" disabled aria-disabled="true" class="w-full h-2 bg-slate-200 rounded-lg cursor-not-allowed">
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="flex flex-col sm:flex-row gap-2.5">
-                        <button type="submit" class="flex-1 py-2.5 bg-sky-600 hover:bg-sky-500 text-white font-black text-xs sm:text-sm uppercase tracking-wider rounded-xl border-2 border-slate-950 shadow-[3px_3px_0px_#0f172a] transition-colors cursor-pointer">
-                            Guardar Cambios
-                        </button>
-                        <button type="button" id="btn-reset-sound-prefs" class="py-2.5 px-4 bg-slate-200 hover:bg-slate-300 text-slate-900 font-black text-xs uppercase tracking-wider rounded-xl border-2 border-slate-950 shadow-[2px_2px_0px_#0f172a] transition-colors cursor-pointer">
-                            Restablecer
-                        </button>
-                    </div>
-                </form>
-            </section>
+            {% include 'tracker/components/_profile_section_sound.html' %}
 
             <!-- 2. Modo de Color: Claro, Oscuro y Sistema (Desactivado por ahora) -->
             <section id="preferencias-tema" aria-disabled="true" class="scroll-mt-24 bg-[#fffef5] border-4 border-slate-950 rounded-2xl shadow-[6px_6px_0px_0px_#0f172a] overflow-hidden opacity-85">
@@ -817,6 +291,17 @@
     </main>
 
     {{ sound_prefs|json_script:"profile-sound-prefs-data" }}
+
+    <!-- Aviso flotante sin desplazamiento de layout -->
+    <div
+        id="profile-toast"
+        role="status"
+        aria-live="polite"
+        class="fixed bottom-5 right-5 z-50 max-w-sm border-3 border-slate-950 rounded-2xl px-4 py-3 text-xs sm:text-sm font-bold flex items-center gap-2.5 shadow-[4px_4px_0px_#0f172a] bg-emerald-100 text-emerald-950 opacity-0 pointer-events-none translate-y-2 transition-all duration-200"
+    >
+        <img id="profile-toast-icon" src="/media/items/poke-ball.png" alt="" class="w-5 h-5 object-contain pixel-art shrink-0">
+        <span id="profile-toast-message" class="leading-snug"></span>
+    </div>
 
     <footer class="border-t-2 border-slate-950/15 py-6 text-center text-xs font-bold text-slate-600">
         Pokédex Global • Perfil de Entrenador y Seguridad de Cuenta
@@ -889,15 +374,6 @@
             const AUDIO_PREFS_KEY = 'pokedex_audio_prefs';
             const TEST_CRY_URL = '/media/pokemon/cries/legacy/25.ogg';
             const prefsDataEl = document.getElementById('profile-sound-prefs-data');
-            const formEl = document.getElementById('sound-preferences-form');
-            const mutedInput = document.getElementById('id_sound_muted');
-            const mutedThumb = document.getElementById('sound-muted-thumb');
-            const masterInput = document.getElementById('id_master_volume');
-            const criesInput = document.getElementById('id_cries_volume');
-            const masterOut = document.getElementById('master-volume-output');
-            const criesOut = document.getElementById('cries-volume-output');
-            const testBtn = document.getElementById('btn-test-pokemon-cry');
-            const resetBtn = document.getElementById('btn-reset-sound-prefs');
             let previewAudio = null;
 
             function readInitialPrefs() {
@@ -909,236 +385,268 @@
                 return { muted: false, master_volume: 100, cries_volume: 60, music_volume: 50, sfx_volume: 70 };
             }
 
-            const basePrefs = readInitialPrefs();
+            let basePrefs = readInitialPrefs();
             try {
                 localStorage.setItem(AUDIO_PREFS_KEY, JSON.stringify(basePrefs));
             } catch (e) {}
 
-            function getCurrentFormAudioValues() {
-                const muted = Boolean(mutedInput?.checked);
-                const master = Math.max(0, Math.min(100, parseInt(masterInput?.value ?? basePrefs.master_volume ?? 100, 10) || 0));
-                const cries = Math.max(0, Math.min(100, parseInt(criesInput?.value ?? basePrefs.cries_volume ?? 60, 10) || 0));
-                return { muted, master_volume: master, cries_volume: cries };
-            }
-
-            function renderAudioUI() {
-                const { muted, master_volume, cries_volume } = getCurrentFormAudioValues();
-                if (mutedThumb) {
-                    mutedThumb.classList.toggle('translate-x-5', muted);
+            window.initProfileSoundSection = function(updatedPrefs) {
+                if (updatedPrefs && typeof updatedPrefs === 'object') {
+                    basePrefs = { ...basePrefs, ...updatedPrefs };
+                    try {
+                        localStorage.setItem(AUDIO_PREFS_KEY, JSON.stringify(basePrefs));
+                    } catch (e) {}
                 }
-                if (masterOut) masterOut.textContent = `${master_volume}%`;
-                if (criesOut) criesOut.textContent = `${cries_volume}%`;
-            }
 
-            mutedInput?.addEventListener('change', renderAudioUI);
-            masterInput?.addEventListener('input', renderAudioUI);
-            criesInput?.addEventListener('input', renderAudioUI);
+                const formEl = document.getElementById('sound-preferences-form');
+                const mutedInput = document.getElementById('id_sound_muted');
+                const mutedThumb = document.getElementById('sound-muted-thumb');
+                const masterInput = document.getElementById('id_master_volume');
+                const criesInput = document.getElementById('id_cries_volume');
+                const masterOut = document.getElementById('master-volume-output');
+                const criesOut = document.getElementById('cries-volume-output');
+                const testBtn = document.getElementById('btn-test-pokemon-cry');
+                const resetBtn = document.getElementById('btn-reset-sound-prefs');
+                if (!formEl) return;
 
-            testBtn?.addEventListener('click', () => {
-                const { muted, master_volume, cries_volume } = getCurrentFormAudioValues();
-                const linear = muted ? 0 : Math.max(0, Math.min(1, (master_volume / 100) * (cries_volume / 100)));
-                const volume = linear * linear;
-                if (previewAudio) {
-                    previewAudio.pause();
-                    previewAudio.currentTime = 0;
+                function getCurrentFormAudioValues() {
+                    const muted = Boolean(mutedInput?.checked);
+                    const master = Math.max(0, Math.min(100, parseInt(masterInput?.value ?? basePrefs.master_volume ?? 100, 10) || 0));
+                    const cries = Math.max(0, Math.min(100, parseInt(criesInput?.value ?? basePrefs.cries_volume ?? 60, 10) || 0));
+                    return { muted, master_volume: master, cries_volume: cries };
                 }
-                if (volume <= 0) return;
-                try {
-                    previewAudio = new Audio(TEST_CRY_URL);
-                    previewAudio.volume = volume;
-                    previewAudio.play().catch(() => {});
-                } catch (e) {}
-            });
 
-            resetBtn?.addEventListener('click', () => {
-                if (mutedInput) mutedInput.checked = false;
-                if (masterInput) masterInput.value = '100';
-                if (criesInput) criesInput.value = '60';
+                function renderAudioUI() {
+                    const { muted, master_volume, cries_volume } = getCurrentFormAudioValues();
+                    if (mutedThumb) {
+                        mutedThumb.classList.toggle('translate-x-5', muted);
+                    }
+                    if (masterOut) masterOut.textContent = `${master_volume}%`;
+                    if (criesOut) criesOut.textContent = `${cries_volume}%`;
+                }
+
+                mutedInput?.addEventListener('change', renderAudioUI);
+                masterInput?.addEventListener('input', renderAudioUI);
+                criesInput?.addEventListener('input', renderAudioUI);
+
+                testBtn?.addEventListener('click', () => {
+                    const { muted, master_volume, cries_volume } = getCurrentFormAudioValues();
+                    const linear = muted ? 0 : Math.max(0, Math.min(1, (master_volume / 100) * (cries_volume / 100)));
+                    const volume = linear * linear;
+                    if (previewAudio) {
+                        previewAudio.pause();
+                        previewAudio.currentTime = 0;
+                    }
+                    if (volume <= 0) return;
+                    try {
+                        previewAudio = new Audio(TEST_CRY_URL);
+                        previewAudio.volume = volume;
+                        previewAudio.play().catch(() => {});
+                    } catch (e) {}
+                });
+
+                resetBtn?.addEventListener('click', () => {
+                    if (mutedInput) mutedInput.checked = false;
+                    if (masterInput) masterInput.value = '100';
+                    if (criesInput) criesInput.value = '60';
+                    renderAudioUI();
+                });
+
+                formEl.addEventListener('submit', () => {
+                    try {
+                        const current = getCurrentFormAudioValues();
+                        localStorage.setItem(AUDIO_PREFS_KEY, JSON.stringify({ ...basePrefs, ...current }));
+                    } catch (e) {}
+                });
+
                 renderAudioUI();
-            });
+            };
 
-            formEl?.addEventListener('submit', () => {
-                try {
-                    const current = getCurrentFormAudioValues();
-                    localStorage.setItem(AUDIO_PREFS_KEY, JSON.stringify({ ...basePrefs, ...current }));
-                } catch (e) {}
-            });
-
-            renderAudioUI();
+            window.initProfileSoundSection();
         })();
 
         // 1. Comprobador en vivo de disponibilidad de nombre de entrenador
         (function() {
-            const input = document.getElementById('id_profile_username');
-            const feedback = document.getElementById('profile-username-feedback');
-            const icon = document.getElementById('profile-username-icon');
-            const msg = document.getElementById('profile-username-message');
-            const currentUsername = "{{ request.user.username|escapejs }}";
             let timer = null;
 
-            if (!input || !feedback) return;
+            window.initProfileUsernameChecker = function() {
+                const section = document.getElementById('cuenta-nombre');
+                const input = document.getElementById('id_profile_username');
+                const feedback = document.getElementById('profile-username-feedback');
+                const icon = document.getElementById('profile-username-icon');
+                const msg = document.getElementById('profile-username-message');
+                const currentUsername = section?.dataset.currentUsername || "{{ request.user.username|escapejs }}";
 
-            function checkName() {
-                clearTimeout(timer);
-                const val = input.value.trim();
-                if (!val || val === currentUsername) {
-                    feedback.classList.add('hidden');
-                    input.classList.remove('border-rose-500', 'border-emerald-500', 'border-amber-500');
-                    input.classList.add('border-slate-950');
-                    return;
+                if (!input || !feedback) return;
+
+                function checkName() {
+                    clearTimeout(timer);
+                    const val = input.value.trim();
+                    if (!val || val === currentUsername) {
+                        feedback.classList.add('hidden');
+                        input.classList.remove('border-rose-500', 'border-emerald-500', 'border-amber-500');
+                        input.classList.add('border-slate-950');
+                        return;
+                    }
+                    if (val.length < 3) {
+                        feedback.classList.remove('hidden');
+                        feedback.className = "mt-1.5 flex items-center gap-1.5 text-xs font-black text-amber-600";
+                        icon.textContent = "⚠️";
+                        msg.textContent = "Mínimo 3 caracteres requeridos.";
+                        return;
+                    }
+                    timer = setTimeout(() => {
+                        feedback.classList.remove('hidden');
+                        feedback.className = "mt-1.5 flex items-center gap-1.5 text-xs font-bold text-slate-500";
+                        icon.textContent = "⏳";
+                        msg.textContent = "Comprobando disponibilidad...";
+
+                        fetch(`/api/auth/check-username/?username=${encodeURIComponent(val)}`)
+                            .then(res => res.status === 429 ? { valid_format: false, available: false, message: "Demasiadas consultas. Espera un momento." } : res.json())
+                            .then(data => {
+                                if (!data.valid_format) {
+                                    feedback.className = "mt-1.5 flex items-center gap-1.5 text-xs font-black text-amber-600";
+                                    icon.textContent = "⚠️";
+                                    msg.textContent = data.message;
+                                    input.classList.remove('border-emerald-500', 'border-rose-500');
+                                    input.classList.add('border-amber-500');
+                                } else if (data.available) {
+                                    feedback.className = "mt-1.5 flex items-center gap-1.5 text-xs font-black text-emerald-600";
+                                    icon.textContent = "✓";
+                                    msg.textContent = data.message;
+                                    input.classList.remove('border-rose-500', 'border-amber-500');
+                                    input.classList.add('border-emerald-500');
+                                } else {
+                                    feedback.className = "mt-1.5 flex items-center gap-1.5 text-xs font-black text-rose-600";
+                                    icon.textContent = "✕";
+                                    msg.textContent = data.message;
+                                    input.classList.remove('border-emerald-500', 'border-amber-500');
+                                    input.classList.add('border-rose-500');
+                                }
+                            })
+                            .catch(() => feedback.classList.add('hidden'));
+                    }, 400);
                 }
-                if (val.length < 3) {
-                    feedback.classList.remove('hidden');
-                    feedback.className = "mt-1.5 flex items-center gap-1.5 text-xs font-black text-amber-600";
-                    icon.textContent = "⚠️";
-                    msg.textContent = "Mínimo 3 caracteres requeridos.";
-                    return;
-                }
-                timer = setTimeout(() => {
-                    feedback.classList.remove('hidden');
-                    feedback.className = "mt-1.5 flex items-center gap-1.5 text-xs font-bold text-slate-500";
-                    icon.textContent = "⏳";
-                    msg.textContent = "Comprobando disponibilidad...";
 
-                    fetch(`/api/auth/check-username/?username=${encodeURIComponent(val)}`)
-                        .then(res => res.status === 429 ? { valid_format: false, available: false, message: "Demasiadas consultas. Espera un momento." } : res.json())
-                        .then(data => {
-                            if (!data.valid_format) {
-                                feedback.className = "mt-1.5 flex items-center gap-1.5 text-xs font-black text-amber-600";
-                                icon.textContent = "⚠️";
-                                msg.textContent = data.message;
-                                input.classList.remove('border-emerald-500', 'border-rose-500');
-                                input.classList.add('border-amber-500');
-                            } else if (data.available) {
-                                feedback.className = "mt-1.5 flex items-center gap-1.5 text-xs font-black text-emerald-600";
-                                icon.textContent = "✓";
-                                msg.textContent = data.message;
-                                input.classList.remove('border-rose-500', 'border-amber-500');
-                                input.classList.add('border-emerald-500');
-                            } else {
-                                feedback.className = "mt-1.5 flex items-center gap-1.5 text-xs font-black text-rose-600";
-                                icon.textContent = "✕";
-                                msg.textContent = data.message;
-                                input.classList.remove('border-emerald-500', 'border-amber-500');
-                                input.classList.add('border-rose-500');
-                            }
-                        })
-                        .catch(() => feedback.classList.add('hidden'));
-                }, 400);
-            }
+                ['input', 'change', 'paste'].forEach(evt => input.addEventListener(evt, checkName));
+            };
 
-            ['input', 'change', 'paste'].forEach(evt => input.addEventListener(evt, checkName));
+            window.initProfileUsernameChecker();
         })();
 
         // 2. Medidor de fortaleza y coincidencia de nueva contraseña
         (function() {
-            const pwdInput = document.getElementById('id_profile_new_password');
-            const confirmInput = document.getElementById('id_profile_new_password_confirm');
-            const strengthText = document.getElementById('profile-password-strength-text');
-            const segs = [1, 2, 3, 4].map(i => document.getElementById('profile-strength-seg-' + i));
-            const crits = {
-                length: document.getElementById('profile-crit-length'),
-                upper: document.getElementById('profile-crit-upper'),
-                number: document.getElementById('profile-crit-number'),
-                symbol: document.getElementById('profile-crit-symbol'),
-            };
-            const matchBox = document.getElementById('profile-password-match-feedback');
-            const matchIcon = document.getElementById('profile-match-icon');
-            const matchMsg = document.getElementById('profile-match-message');
-
-            function updateCrit(el, ok) {
-                if (!el) return;
-                const bullet = el.querySelector('.crit-bullet');
-                if (ok) {
-                    bullet.textContent = "✓";
-                    bullet.className = "crit-bullet w-3.5 h-3.5 rounded-full border border-emerald-950 bg-emerald-500 text-white flex items-center justify-center text-[8px] font-black";
-                    el.classList.remove('text-slate-500');
-                    el.classList.add('text-emerald-700', 'font-black');
-                } else {
-                    bullet.textContent = "✕";
-                    bullet.className = "crit-bullet w-3.5 h-3.5 rounded-full border border-slate-950 bg-slate-300 text-slate-700 flex items-center justify-center text-[8px] font-black";
-                    el.classList.remove('text-emerald-700', 'font-black');
-                    el.classList.add('text-slate-500');
-                }
-            }
-
-            function updateStrength() {
-                if (!pwdInput) return;
-                const pwd = pwdInput.value;
-                if (!pwd) {
-                    Object.values(crits).forEach(el => updateCrit(el, false));
-                    if (strengthText) {
-                        strengthText.textContent = "Sin ingresar";
-                        strengthText.className = "text-slate-400 uppercase";
-                    }
-                    segs.forEach(s => { if (s) s.className = "h-full rounded-full transition-all duration-300 bg-transparent flex-1"; });
-                    checkMatch();
-                    return;
-                }
-
-                const hasLength = pwd.length >= 8 && pwd.length <= 32;
-                const hasUpper = /[A-Z]/.test(pwd);
-                const hasLower = /[a-z]/.test(pwd);
-                const hasNumber = /[0-9]/.test(pwd);
-                const hasSymbol = /[^A-Za-z0-9]/.test(pwd);
-
-                updateCrit(crits.length, hasLength);
-                updateCrit(crits.upper, hasUpper);
-                updateCrit(crits.number, hasNumber);
-                updateCrit(crits.symbol, hasSymbol);
-
-                let score = 0;
-                if (hasLength) score += 1;
-                if (hasUpper && hasLower) score += 1;
-                if (hasNumber) score += 1;
-                if (hasSymbol) score += 1;
-                if (pwd.length >= 12 && score >= 3) score = 4;
-
-                const levels = {
-                    0: { label: "Muy Corta", bg: "bg-rose-500", text: "text-rose-600" },
-                    1: { label: "Muy Débil", bg: "bg-rose-500", text: "text-rose-600" },
-                    2: { label: "Aceptable", bg: "bg-amber-500", text: "text-amber-600" },
-                    3: { label: "Fuerte / Segura", bg: "bg-emerald-500", text: "text-emerald-600" },
-                    4: { label: "¡Excelente!", bg: "bg-indigo-600", text: "text-indigo-600" },
+            window.initProfilePasswordWidgets = function() {
+                const pwdInput = document.getElementById('id_profile_new_password');
+                const confirmInput = document.getElementById('id_profile_new_password_confirm');
+                const strengthText = document.getElementById('profile-password-strength-text');
+                const segs = [1, 2, 3, 4].map(i => document.getElementById('profile-strength-seg-' + i));
+                const crits = {
+                    length: document.getElementById('profile-crit-length'),
+                    upper: document.getElementById('profile-crit-upper'),
+                    number: document.getElementById('profile-crit-number'),
+                    symbol: document.getElementById('profile-crit-symbol'),
                 };
-                const lvl = levels[score] || levels[0];
-                if (strengthText) {
-                    strengthText.textContent = lvl.label;
-                    strengthText.className = `uppercase ${lvl.text}`;
-                }
-                segs.forEach((s, idx) => {
-                    if (!s) return;
-                    s.className = idx < score
-                        ? `h-full rounded-full transition-all duration-300 flex-1 ${lvl.bg}`
-                        : "h-full rounded-full transition-all duration-300 bg-transparent flex-1";
-                });
-                checkMatch();
-            }
+                const matchBox = document.getElementById('profile-password-match-feedback');
+                const matchIcon = document.getElementById('profile-match-icon');
+                const matchMsg = document.getElementById('profile-match-message');
 
-            function checkMatch() {
-                if (!pwdInput || !confirmInput || !matchBox) return;
-                const c = confirmInput.value;
-                if (!c) {
-                    matchBox.classList.add('hidden');
-                    return;
+                function updateCrit(el, ok) {
+                    if (!el) return;
+                    const bullet = el.querySelector('.crit-bullet');
+                    if (ok) {
+                        bullet.textContent = "✓";
+                        bullet.className = "crit-bullet w-3.5 h-3.5 rounded-full border border-emerald-950 bg-emerald-500 text-white flex items-center justify-center text-[8px] font-black";
+                        el.classList.remove('text-slate-500');
+                        el.classList.add('text-emerald-700', 'font-black');
+                    } else {
+                        bullet.textContent = "✕";
+                        bullet.className = "crit-bullet w-3.5 h-3.5 rounded-full border border-slate-950 bg-slate-300 text-slate-700 flex items-center justify-center text-[8px] font-black";
+                        el.classList.remove('text-emerald-700', 'font-black');
+                        el.classList.add('text-slate-500');
+                    }
                 }
-                matchBox.classList.remove('hidden');
-                if (pwdInput.value === c) {
-                    matchBox.className = "mt-1.5 flex items-center gap-1.5 text-xs font-black text-emerald-600";
-                    matchIcon.textContent = "✓";
-                    matchMsg.textContent = "Las contraseñas coinciden.";
-                } else {
-                    matchBox.className = "mt-1.5 flex items-center gap-1.5 text-xs font-black text-rose-600";
-                    matchIcon.textContent = "✕";
-                    matchMsg.textContent = "Las contraseñas no coinciden.";
-                }
-            }
 
-            if (pwdInput) ['input', 'change', 'paste'].forEach(e => pwdInput.addEventListener(e, () => setTimeout(updateStrength, 0)));
-            if (confirmInput) ['input', 'change', 'paste'].forEach(e => confirmInput.addEventListener(e, () => setTimeout(checkMatch, 0)));
+                function updateStrength() {
+                    if (!pwdInput) return;
+                    const pwd = pwdInput.value;
+                    if (!pwd) {
+                        Object.values(crits).forEach(el => updateCrit(el, false));
+                        if (strengthText) {
+                            strengthText.textContent = "Sin ingresar";
+                            strengthText.className = "text-slate-400 uppercase";
+                        }
+                        segs.forEach(s => { if (s) s.className = "h-full rounded-full transition-all duration-300 bg-transparent flex-1"; });
+                        checkMatch();
+                        return;
+                    }
+
+                    const hasLength = pwd.length >= 8 && pwd.length <= 32;
+                    const hasUpper = /[A-Z]/.test(pwd);
+                    const hasLower = /[a-z]/.test(pwd);
+                    const hasNumber = /[0-9]/.test(pwd);
+                    const hasSymbol = /[^A-Za-z0-9]/.test(pwd);
+
+                    updateCrit(crits.length, hasLength);
+                    updateCrit(crits.upper, hasUpper);
+                    updateCrit(crits.number, hasNumber);
+                    updateCrit(crits.symbol, hasSymbol);
+
+                    let score = 0;
+                    if (hasLength) score += 1;
+                    if (hasUpper && hasLower) score += 1;
+                    if (hasNumber) score += 1;
+                    if (hasSymbol) score += 1;
+                    if (pwd.length >= 12 && score >= 3) score = 4;
+
+                    const levels = {
+                        0: { label: "Muy Corta", bg: "bg-rose-500", text: "text-rose-600" },
+                        1: { label: "Muy Débil", bg: "bg-rose-500", text: "text-rose-600" },
+                        2: { label: "Aceptable", bg: "bg-amber-500", text: "text-amber-600" },
+                        3: { label: "Fuerte / Segura", bg: "bg-emerald-500", text: "text-emerald-600" },
+                        4: { label: "¡Excelente!", bg: "bg-indigo-600", text: "text-indigo-600" },
+                    };
+                    const lvl = levels[score] || levels[0];
+                    if (strengthText) {
+                        strengthText.textContent = lvl.label;
+                        strengthText.className = `uppercase ${lvl.text}`;
+                    }
+                    segs.forEach((s, idx) => {
+                        if (!s) return;
+                        s.className = idx < score
+                            ? `h-full rounded-full transition-all duration-300 flex-1 ${lvl.bg}`
+                            : "h-full rounded-full transition-all duration-300 bg-transparent flex-1";
+                    });
+                    checkMatch();
+                }
+
+                function checkMatch() {
+                    if (!pwdInput || !confirmInput || !matchBox) return;
+                    const c = confirmInput.value;
+                    if (!c) {
+                        matchBox.classList.add('hidden');
+                        return;
+                    }
+                    matchBox.classList.remove('hidden');
+                    if (pwdInput.value === c) {
+                        matchBox.className = "mt-1.5 flex items-center gap-1.5 text-xs font-black text-emerald-600";
+                        matchIcon.textContent = "✓";
+                        matchMsg.textContent = "Las contraseñas coinciden.";
+                    } else {
+                        matchBox.className = "mt-1.5 flex items-center gap-1.5 text-xs font-black text-rose-600";
+                        matchIcon.textContent = "✕";
+                        matchMsg.textContent = "Las contraseñas no coinciden.";
+                    }
+                }
+
+                if (pwdInput) ['input', 'change', 'paste'].forEach(e => pwdInput.addEventListener(e, () => setTimeout(updateStrength, 0)));
+                if (confirmInput) ['input', 'change', 'paste'].forEach(e => confirmInput.addEventListener(e, () => setTimeout(checkMatch, 0)));
+            };
+
+            window.initProfilePasswordWidgets();
         })();
 
-        // 3. Utilidades de copia y descarga para 2FA
+        // 3. Utilidades de copia y descarga para 2FA (con delegación para funcionar tras actualizaciones parciales)
         (function() {
             const actionTimers = new WeakMap();
             let statusTimer = null;
@@ -1289,11 +797,147 @@
                 return true;
             };
 
-            document.getElementById('btn-copy-backup-codes')?.addEventListener('click', () => {
-                window.copyBackupCodes();
+            document.addEventListener('click', (event) => {
+                if (event.target.closest('#btn-copy-backup-codes')) {
+                    window.copyBackupCodes();
+                } else if (event.target.closest('#btn-download-backup-codes')) {
+                    window.downloadBackupCodes();
+                }
             });
-            document.getElementById('btn-download-backup-codes')?.addEventListener('click', () => {
-                window.downloadBackupCodes();
+        })();
+
+        // 4. Envío asíncrono unificado para todo el perfil (cero recarga y cero salto de scroll)
+        (function() {
+            let toastTimer = null;
+            let lastToastMessage = '';
+
+            function showProfileToast(message, level = 'success') {
+                const toast = document.getElementById('profile-toast');
+                const toastIcon = document.getElementById('profile-toast-icon');
+                const toastMsg = document.getElementById('profile-toast-message');
+                if (!toast || !toastMsg || !message) return;
+
+                clearTimeout(toastTimer);
+                toast.classList.remove(
+                    'bg-emerald-100', 'text-emerald-950',
+                    'bg-rose-100', 'text-rose-950',
+                    'bg-sky-100', 'text-sky-950'
+                );
+
+                if (level === 'error') {
+                    toast.classList.add('bg-rose-100', 'text-rose-950');
+                    if (toastIcon) toastIcon.src = '/media/items/potion.png';
+                } else if (level === 'info') {
+                    toast.classList.add('bg-sky-100', 'text-sky-950');
+                    if (toastIcon) toastIcon.src = '/media/items/town-map.png';
+                } else {
+                    toast.classList.add('bg-emerald-100', 'text-emerald-950');
+                    if (toastIcon) toastIcon.src = '/media/items/poke-ball.png';
+                }
+
+                let announced = message;
+                if (announced === lastToastMessage) announced += '\u00A0';
+                lastToastMessage = announced;
+                toastMsg.textContent = announced;
+
+                toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-2');
+                toastTimer = setTimeout(() => {
+                    toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-2');
+                }, 4000);
+            }
+
+            function updateProfileHeader(header) {
+                if (!header) return;
+                const avatarEl = document.getElementById('profile-header-avatar');
+                const usernameEl = document.getElementById('profile-header-username');
+                const emailEl = document.getElementById('profile-header-email');
+                const badgeEl = document.getElementById('profile-header-2fa-badge');
+
+                if (avatarEl && header.initial) avatarEl.textContent = header.initial;
+                if (usernameEl && header.username) usernameEl.textContent = header.username;
+                if (emailEl && header.email !== undefined) emailEl.textContent = header.email;
+                if (badgeEl && typeof header.twoFactorEnabled === 'boolean') {
+                    badgeEl.textContent = header.twoFactorEnabled ? '2FA TOTP Activo' : '2FA Inactivo';
+                    badgeEl.classList.toggle('bg-emerald-500', header.twoFactorEnabled);
+                    badgeEl.classList.toggle('text-white', header.twoFactorEnabled);
+                    badgeEl.classList.toggle('bg-slate-700', !header.twoFactorEnabled);
+                    badgeEl.classList.toggle('text-slate-200', !header.twoFactorEnabled);
+                }
+            }
+
+            function reinitSection(sectionId, soundPrefs) {
+                if (sectionId === 'cuenta-nombre') {
+                    window.initProfileUsernameChecker?.();
+                } else if (sectionId === 'seguridad-password') {
+                    window.initProfilePasswordWidgets?.();
+                } else if (sectionId === 'preferencias-sonido') {
+                    window.initProfileSoundSection?.(soundPrefs);
+                }
+            }
+
+            document.addEventListener('submit', async (event) => {
+                const form = event.target.closest('form[data-async-profile-form]');
+                if (!form) return;
+                event.preventDefault();
+
+                if (form.dataset.submitting === '1') return;
+                form.dataset.submitting = '1';
+
+                const submitter = event.submitter || null;
+                submitter?.setAttribute('aria-busy', 'true');
+
+                const formData = new FormData(form);
+                if (submitter && submitter.name && !formData.has(submitter.name)) {
+                    formData.append(submitter.name, submitter.value);
+                }
+
+                const actionUrl = form.getAttribute('action') || window.location.pathname;
+
+                try {
+                    const response = await fetch(actionUrl, {
+                        method: 'POST',
+                        body: formData,
+                        headers: { 'X-Requested-With': 'XMLHttpRequest' },
+                        credentials: 'same-origin',
+                    });
+
+                    const contentType = response.headers.get('content-type') || '';
+                    if (!contentType.includes('application/json')) {
+                        form.dataset.submitting = '0';
+                        form.submit();
+                        return;
+                    }
+
+                    const data = await response.json();
+                    if (data.sectionId && data.sectionHtml) {
+                        const currentSection = document.getElementById(data.sectionId);
+                        if (currentSection) {
+                            const temp = document.createElement('template');
+                            temp.innerHTML = data.sectionHtml.trim();
+                            const nextSection = temp.content.firstElementChild;
+                            if (nextSection) {
+                                currentSection.replaceWith(nextSection);
+                                reinitSection(data.sectionId, data.soundPrefs);
+                            }
+                        }
+                    }
+
+                    if (data.header) {
+                        updateProfileHeader(data.header);
+                    }
+                    if (data.message) {
+                        showProfileToast(data.message, data.messageLevel || (data.ok ? 'success' : 'error'));
+                    }
+                } catch {
+                    form.dataset.submitting = '0';
+                    form.submit();
+                    return;
+                } finally {
+                    if (document.body.contains(form)) {
+                        form.dataset.submitting = '0';
+                        submitter?.removeAttribute('aria-busy');
+                    }
+                }
             });
         })();
     </script>

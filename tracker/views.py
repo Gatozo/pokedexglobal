@@ -1346,17 +1346,29 @@ def _verify_active_2fa_code(profile, raw_code: str) -> bool:
     return verify_totp_code(secret, raw_code) or consume_backup_code(profile, raw_code)
 
 
+_PROFILE_SECTION_TEMPLATES = {
+    "cuenta-nombre": "tracker/components/_profile_section_username.html",
+    "cuenta-correo": "tracker/components/_profile_section_email.html",
+    "seguridad-password": "tracker/components/_profile_section_password.html",
+    "seguridad-2fa": "tracker/components/_profile_section_2fa.html",
+    "preferencias-sonido": "tracker/components/_profile_section_sound.html",
+}
+
+
 @login_required
 def profile_view(request):
     """
-    Página de Perfil de Entrenador (/profile/) enfocada en la gestión de cuenta y seguridad:
+    Página de Perfil de Entrenador (/profile/) enfocada en la gestión de cuenta, seguridad y preferencias:
     - Cambio de nombre de entrenador (con validación de disponibilidad).
     - Cambio de correo electrónico (modo directo validando contraseña; apartado de verificación por dominio bloqueado).
     - Cambio de contraseña manteniendo la sesión activa.
     - Seguridad de doble factor (2FA) mediante app autenticadora TOTP y códigos de respaldo.
+    - Preferencias globales (gestor de sonido).
+    Soporta POST tradicional y peticiones AJAX (XMLHttpRequest) sin recarga de página.
     """
     user = request.user
     profile = get_user_profile(user)
+    is_ajax = request.headers.get("x-requested-with") == "XMLHttpRequest"
 
     username_form = UpdateUsernameForm(user=user)
     email_form = UpdateEmailForm(user=user)
@@ -1370,25 +1382,33 @@ def profile_view(request):
         "cries_volume": sound_prefs["cries_volume"],
     })
     error_section = None
+    ajax_section = None
+    ajax_ok = False
+    ajax_message = ""
+    ajax_level = "success"
 
     if request.method == "POST":
         action = request.POST.get("action", "")
 
         if action == "update_username":
+            ajax_section = "cuenta-nombre"
             username_form = UpdateUsernameForm(request.POST, user=user)
             if username_form.is_valid():
                 new_username = username_form.cleaned_data["username"]
                 user.username = new_username
                 user.save(update_fields=["username"])
-                messages.success(
-                    request,
-                    f"Tu nombre de entrenador se actualizó a '{new_username}'.",
-                    extra_tags="portal",
-                )
-                return redirect(f"{reverse('tracker:profile')}#cuenta-nombre")
-            error_section = "cuenta-nombre"
+                msg = f"Tu nombre de entrenador se actualizó a '{new_username}'."
+                if not is_ajax:
+                    messages.success(request, msg, extra_tags="portal")
+                    return redirect(f"{reverse('tracker:profile')}#cuenta-nombre")
+                ajax_ok = True
+                ajax_message = msg
+                username_form = UpdateUsernameForm(user=user)
+            else:
+                error_section = "cuenta-nombre"
 
         elif action == "update_email":
+            ajax_section = "cuenta-correo"
             email_form = UpdateEmailForm(request.POST, user=user)
             if email_form.is_valid():
                 new_email = email_form.cleaned_data["email"]
@@ -1397,83 +1417,101 @@ def profile_view(request):
                 profile.email_verified = False
                 profile.pending_email = ""
                 profile.save(update_fields=["email_verified", "pending_email", "updated_at"])
-                messages.success(
-                    request,
-                    f"Correo electrónico actualizado a {new_email}.",
-                    extra_tags="portal",
-                )
-                return redirect(f"{reverse('tracker:profile')}#cuenta-correo")
-            error_section = "cuenta-correo"
+                msg = f"Correo electrónico actualizado a {new_email}."
+                if not is_ajax:
+                    messages.success(request, msg, extra_tags="portal")
+                    return redirect(f"{reverse('tracker:profile')}#cuenta-correo")
+                ajax_ok = True
+                ajax_message = msg
+                email_form = UpdateEmailForm(user=user)
+            else:
+                error_section = "cuenta-correo"
 
         elif action == "update_password":
+            ajax_section = "seguridad-password"
             password_form = TrainerPasswordChangeForm(request.POST, user=user)
             if password_form.is_valid():
                 user.set_password(password_form.cleaned_data["new_password"])
                 user.save(update_fields=["password"])
                 update_session_auth_hash(request, user)
-                messages.success(
-                    request,
-                    "Tu contraseña se actualizó correctamente y tu sesión permanece activa.",
-                    extra_tags="portal",
-                )
-                return redirect(f"{reverse('tracker:profile')}#seguridad-password")
-            error_section = "seguridad-password"
+                msg = "Tu contraseña se actualizó correctamente y tu sesión permanece activa."
+                if not is_ajax:
+                    messages.success(request, msg, extra_tags="portal")
+                    return redirect(f"{reverse('tracker:profile')}#seguridad-password")
+                ajax_ok = True
+                ajax_message = msg
+                password_form = TrainerPasswordChangeForm(user=user)
+            else:
+                error_section = "seguridad-password"
 
         elif action == "start_2fa":
+            ajax_section = "seguridad-2fa"
             if not profile.two_factor_enabled:
                 request.session["setup_2fa_secret"] = generate_totp_secret()
-                messages.info(
-                    request,
-                    "Escanea el código QR con tu aplicación autenticadora e ingresa el código de 6 dígitos para activar 2FA.",
-                    extra_tags="portal",
-                )
-            return redirect(f"{reverse('tracker:profile')}#seguridad-2fa")
+                msg = "Escanea el código QR con tu aplicación autenticadora e ingresa el código de 6 dígitos para activar 2FA."
+                if not is_ajax:
+                    messages.info(request, msg, extra_tags="portal")
+                    return redirect(f"{reverse('tracker:profile')}#seguridad-2fa")
+                ajax_ok = True
+                ajax_level = "info"
+                ajax_message = msg
+            elif not is_ajax:
+                return redirect(f"{reverse('tracker:profile')}#seguridad-2fa")
+            else:
+                ajax_ok = True
 
         elif action == "cancel_2fa_setup":
+            ajax_section = "seguridad-2fa"
             request.session.pop("setup_2fa_secret", None)
-            return redirect(f"{reverse('tracker:profile')}#seguridad-2fa")
+            if not is_ajax:
+                return redirect(f"{reverse('tracker:profile')}#seguridad-2fa")
+            ajax_ok = True
+            ajax_level = "info"
+            ajax_message = "Configuración de doble factor cancelada."
 
         elif action == "confirm_2fa":
+            ajax_section = "seguridad-2fa"
             setup_secret = request.session.get("setup_2fa_secret")
             if not setup_secret:
-                messages.error(
-                    request,
-                    "No hay una configuración de 2FA activa. Inicia el asistente nuevamente.",
-                    extra_tags="portal",
-                )
-                return redirect(f"{reverse('tracker:profile')}#seguridad-2fa")
-
-            tfa_activation_form = TwoFactorActivationForm(request.POST, user=user)
-            if is_2fa_locked_out(request, user.pk):
-                tfa_activation_form.add_error(
-                    None,
-                    "Demasiados intentos fallidos. Espera 10 minutos antes de volver a intentarlo.",
-                )
-            elif tfa_activation_form.is_valid():
-                code = tfa_activation_form.cleaned_data["code"]
-                if verify_totp_code(setup_secret, code):
-                    reset_2fa_attempts(request, user.pk)
-                    plain_codes, hashed_codes = generate_backup_codes(8)
-                    profile.totp_secret = encrypt_totp_secret(setup_secret)
-                    profile.two_factor_enabled = True
-                    profile.backup_codes = hashed_codes
-                    profile.save(update_fields=["totp_secret", "two_factor_enabled", "backup_codes", "updated_at"])
-                    request.session.pop("setup_2fa_secret", None)
-                    request.session["just_generated_backup_codes"] = plain_codes
-                    messages.success(
-                        request,
-                        "¡Doble factor (2FA TOTP) activado! Guarda tus códigos de respaldo en un lugar seguro.",
-                        extra_tags="portal",
-                    )
+                msg = "No hay una configuración de 2FA activa. Inicia el asistente nuevamente."
+                if not is_ajax:
+                    messages.error(request, msg, extra_tags="portal")
                     return redirect(f"{reverse('tracker:profile')}#seguridad-2fa")
-                else:
-                    record_failed_2fa(request, user.pk)
+                ajax_level = "error"
+                ajax_message = msg
+            else:
+                tfa_activation_form = TwoFactorActivationForm(request.POST, user=user)
+                if is_2fa_locked_out(request, user.pk):
                     tfa_activation_form.add_error(
-                        "code",
-                        "El código de 6 dígitos no coincide. Verifica la hora de tu dispositivo e inténtalo nuevamente.",
+                        None,
+                        "Demasiados intentos fallidos. Espera 10 minutos antes de volver a intentarlo.",
                     )
+                elif tfa_activation_form.is_valid():
+                    code = tfa_activation_form.cleaned_data["code"]
+                    if verify_totp_code(setup_secret, code):
+                        reset_2fa_attempts(request, user.pk)
+                        plain_codes, hashed_codes = generate_backup_codes(8)
+                        profile.totp_secret = encrypt_totp_secret(setup_secret)
+                        profile.two_factor_enabled = True
+                        profile.backup_codes = hashed_codes
+                        profile.save(update_fields=["totp_secret", "two_factor_enabled", "backup_codes", "updated_at"])
+                        request.session.pop("setup_2fa_secret", None)
+                        request.session["just_generated_backup_codes"] = plain_codes
+                        msg = "¡Doble factor (2FA TOTP) activado! Guarda tus códigos de respaldo en un lugar seguro."
+                        if not is_ajax:
+                            messages.success(request, msg, extra_tags="portal")
+                            return redirect(f"{reverse('tracker:profile')}#seguridad-2fa")
+                        ajax_ok = True
+                        ajax_message = msg
+                    else:
+                        record_failed_2fa(request, user.pk)
+                        tfa_activation_form.add_error(
+                            "code",
+                            "El código de 6 dígitos no coincide. Verifica la hora de tu dispositivo e inténtalo nuevamente.",
+                        )
 
         elif action == "regenerate_backup_codes":
+            ajax_section = "seguridad-2fa"
             if profile.two_factor_enabled:
                 tfa_manage_form = TwoFactorManageForm(request.POST, user=user)
                 if is_2fa_locked_out(request, user.pk):
@@ -1489,17 +1527,19 @@ def profile_view(request):
                         profile.backup_codes = hashed_codes
                         profile.save(update_fields=["backup_codes", "updated_at"])
                         request.session["just_generated_backup_codes"] = plain_codes
-                        messages.success(
-                            request,
-                            "Se generaron 8 nuevos códigos de respaldo. Los códigos anteriores quedaron invalidados.",
-                            extra_tags="portal",
-                        )
-                        return redirect(f"{reverse('tracker:profile')}#seguridad-2fa")
+                        msg = "Se generaron 8 nuevos códigos de respaldo. Los códigos anteriores quedaron invalidados."
+                        if not is_ajax:
+                            messages.success(request, msg, extra_tags="portal")
+                            return redirect(f"{reverse('tracker:profile')}#seguridad-2fa")
+                        ajax_ok = True
+                        ajax_message = msg
+                        tfa_manage_form = TwoFactorManageForm(user=user)
                     else:
                         record_failed_2fa(request, user.pk)
                         tfa_manage_form.add_error("code", "Código 2FA o de respaldo inválido.")
 
         elif action == "disable_2fa":
+            ajax_section = "seguridad-2fa"
             if profile.two_factor_enabled:
                 tfa_manage_form = TwoFactorManageForm(request.POST, user=user)
                 if is_2fa_locked_out(request, user.pk):
@@ -1517,20 +1557,20 @@ def profile_view(request):
                         profile.save(update_fields=["two_factor_enabled", "totp_secret", "backup_codes", "updated_at"])
                         request.session.pop("setup_2fa_secret", None)
                         request.session.pop("just_generated_backup_codes", None)
-                        messages.info(
-                            request,
-                            "La seguridad de doble factor (2FA TOTP) fue desactivada.",
-                            extra_tags="portal",
-                        )
-                        return redirect(f"{reverse('tracker:profile')}#seguridad-2fa")
+                        msg = "La seguridad de doble factor (2FA TOTP) fue desactivada."
+                        if not is_ajax:
+                            messages.info(request, msg, extra_tags="portal")
+                            return redirect(f"{reverse('tracker:profile')}#seguridad-2fa")
+                        ajax_ok = True
+                        ajax_level = "info"
+                        ajax_message = msg
+                        tfa_manage_form = TwoFactorManageForm(user=user)
                     else:
                         record_failed_2fa(request, user.pk)
                         tfa_manage_form.add_error("code", "Código 2FA o de respaldo inválido.")
 
-        if action in ("confirm_2fa", "regenerate_backup_codes", "disable_2fa"):
-            error_section = "seguridad-2fa"
-
         elif action == "update_sound_preferences":
+            ajax_section = "preferencias-sonido"
             sound_form = SoundPreferencesForm(request.POST)
             if sound_form.is_valid():
                 prefs = dict(profile.preferences) if isinstance(profile.preferences, dict) else {}
@@ -1543,13 +1583,23 @@ def profile_view(request):
                 prefs["sound"] = updated_sound
                 profile.preferences = prefs
                 profile.save(update_fields=["preferences", "updated_at"])
-                messages.success(
-                    request,
-                    "Preferencias de sonido guardadas correctamente.",
-                    extra_tags="portal",
-                )
-                return redirect(f"{reverse('tracker:profile')}#preferencias-sonido")
-            error_section = "preferencias-sonido"
+                sound_prefs = profile.get_sound_preferences()
+                sound_form = SoundPreferencesForm(initial={
+                    "muted": sound_prefs["muted"],
+                    "master_volume": sound_prefs["master_volume"],
+                    "cries_volume": sound_prefs["cries_volume"],
+                })
+                msg = "Preferencias de sonido guardadas correctamente."
+                if not is_ajax:
+                    messages.success(request, msg, extra_tags="portal")
+                    return redirect(f"{reverse('tracker:profile')}#preferencias-sonido")
+                ajax_ok = True
+                ajax_message = msg
+            else:
+                error_section = "preferencias-sonido"
+
+        if not ajax_ok and action in ("confirm_2fa", "regenerate_backup_codes", "disable_2fa"):
+            error_section = "seguridad-2fa"
 
     setup_secret = request.session.get("setup_2fa_secret") if not profile.two_factor_enabled else None
     totp_qr_data_uri = ""
@@ -1584,6 +1634,27 @@ def profile_view(request):
         "last_game_slug": last_game_slug,
         "error_section": error_section,
     }
+
+    if is_ajax and ajax_section in _PROFILE_SECTION_TEMPLATES:
+        return JsonResponse({
+            "ok": ajax_ok,
+            "sectionId": ajax_section,
+            "sectionHtml": render_to_string(
+                _PROFILE_SECTION_TEMPLATES[ajax_section],
+                context,
+                request=request,
+            ),
+            "message": ajax_message,
+            "messageLevel": ajax_level,
+            "header": {
+                "username": user.username,
+                "initial": user.username[:1].upper() if user.username else "E",
+                "email": user.email or "Sin correo electrónico registrado",
+                "twoFactorEnabled": bool(profile.two_factor_enabled),
+            },
+            "soundPrefs": sound_prefs,
+        }, status=200 if ajax_ok else 400)
+
     return render(request, "tracker/profile.html", context)
 
 
