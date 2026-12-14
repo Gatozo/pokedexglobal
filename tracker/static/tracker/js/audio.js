@@ -46,11 +46,14 @@ export function getEffectiveVolume(channel = 'cries') {
         sfx: prefs.sfx_volume,
     };
     const channelVolume = channelMap[channel] ?? prefs.cries_volume;
-    return Math.max(0, Math.min(1, (prefs.master_volume / 100) * (channelVolume / 100)));
+    const linear = Math.max(0, Math.min(1, (prefs.master_volume / 100) * (channelVolume / 100)));
+    // Curva cuadrática para compensar la percepción logarítmica del oído humano
+    return linear * linear;
 }
 
 export function setActiveModalCryUrl(url) {
     activeModalCryUrl = url || '';
+    globalThis.__pokedexActiveModalCryUrl = activeModalCryUrl;
 }
 
 export function playPokemonCry(cryUrl, btnElem) {
@@ -79,7 +82,15 @@ export function playPokemonCry(cryUrl, btnElem) {
 }
 
 export function playModalCry(btnElem) {
-    if (activeModalCryUrl) {
-        playPokemonCry(activeModalCryUrl, btnElem);
+    const activeEntryCry = globalThis.__activeModalEntryId
+        ? document.querySelector(`#card-${globalThis.__activeModalEntryId} [data-cry-url]`)?.dataset?.cryUrl
+        : '';
+    const cryUrl = activeModalCryUrl
+        || globalThis.__pokedexActiveModalCryUrl
+        || btnElem?.dataset?.cryUrl
+        || activeEntryCry
+        || '';
+    if (cryUrl) {
+        playPokemonCry(cryUrl, btnElem);
     }
 }

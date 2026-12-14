@@ -761,6 +761,7 @@ class ProfileAndTwoFactorTests(TestCase):
         self.assertIn('id="id_master_volume"', html)
         self.assertIn('id="id_cries_volume"', html)
         self.assertIn('id="btn-test-pokemon-cry"', html)
+        self.assertIn("Guardar Cambios", html)
 
         # Apartado de modo de color visible pero desactivado (Pronto)
         self.assertIn('id="preferencias-tema"', html)

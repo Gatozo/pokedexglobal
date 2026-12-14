@@ -759,7 +759,7 @@
 
                     <div class="flex flex-col sm:flex-row gap-2.5">
                         <button type="submit" class="flex-1 py-2.5 bg-sky-600 hover:bg-sky-500 text-white font-black text-xs sm:text-sm uppercase tracking-wider rounded-xl border-2 border-slate-950 shadow-[3px_3px_0px_#0f172a] transition-colors cursor-pointer">
-                            Guardar Sonido
+                            Guardar Cambios
                         </button>
                         <button type="button" id="btn-reset-sound-prefs" class="py-2.5 px-4 bg-slate-200 hover:bg-slate-300 text-slate-900 font-black text-xs uppercase tracking-wider rounded-xl border-2 border-slate-950 shadow-[2px_2px_0px_#0f172a] transition-colors cursor-pointer">
                             Restablecer
@@ -936,7 +936,8 @@
 
             testBtn?.addEventListener('click', () => {
                 const { muted, master_volume, cries_volume } = getCurrentFormAudioValues();
-                const volume = muted ? 0 : Math.max(0, Math.min(1, (master_volume / 100) * (cries_volume / 100)));
+                const linear = muted ? 0 : Math.max(0, Math.min(1, (master_volume / 100) * (cries_volume / 100)));
+                const volume = linear * linear;
                 if (previewAudio) {
                     previewAudio.pause();
                     previewAudio.currentTime = 0;

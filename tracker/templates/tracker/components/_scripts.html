@@ -756,16 +756,17 @@
     function getEarlyCryVolume() {
         try {
             const raw = localStorage.getItem('pokedex_audio_prefs');
-            if (!raw) return 0.6;
+            if (!raw) return 0.36;
             const parsed = JSON.parse(raw);
             if (parsed.muted) return 0;
             const mRaw = parseInt(parsed.master_volume, 10);
             const cRaw = parseInt(parsed.cries_volume, 10);
             const master = Number.isFinite(mRaw) ? Math.max(0, Math.min(100, mRaw)) : 100;
             const cries = Number.isFinite(cRaw) ? Math.max(0, Math.min(100, cRaw)) : 60;
-            return Math.max(0, Math.min(1, (master / 100) * (cries / 100)));
+            const linear = Math.max(0, Math.min(1, (master / 100) * (cries / 100)));
+            return linear * linear;
         } catch (e) {
-            return 0.6;
+            return 0.36;
         }
     }
 
@@ -845,4 +846,4 @@
 </script>
 
 <!-- Controlador Modular de Interacciones y Modales (ES Modules con carga asíncrona prioritaria) -->
-<script type="module" async src="{% static 'tracker/js/main.js' %}?v=20261214_excl_regional"></script>
+<script type="module" async src="{% static 'tracker/js/main.js' %}?v=20261214_audio_prefs"></script>

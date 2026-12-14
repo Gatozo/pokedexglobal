@@ -4,7 +4,7 @@
  */
 
 import { state, config, getActiveSeasonFormKey } from './state.js';
-import { setActiveModalCryUrl } from './audio.js';
+import { setActiveModalCryUrl } from './audio.js?v=20261214_audio_prefs';
 import { 
     setModalUrlHash, 
     syncUrlToCurrentOpenModal, 
@@ -1961,6 +1961,7 @@ export async function openPokemonModalDirect(entryId, options = {}) {
     renderModalGender(data);
     const modalCryBtn = document.getElementById('modal-cry-btn');
     if (modalCryBtn) {
+        modalCryBtn.dataset.cryUrl = data.cry_url || '';
         if (data.cry_url) {
             modalCryBtn.classList.remove('hidden');
         } else {
