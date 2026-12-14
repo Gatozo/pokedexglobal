@@ -1597,3 +1597,13 @@ html.dark #national-generation-bar:is([data-game-slug="platinum"], [data-game-sl
     border-color: #94a3b8 !important;
 }
 
+/* Badges duales de origen en Exclusivos (Rubí/Zafiro y Diamante/Perla) */
+html.dark .bg-gradient-to-r.from-red-100.to-blue-100 {
+    background-image: linear-gradient(90deg, rgba(136, 19, 55, 0.45), rgba(30, 58, 138, 0.48)) !important;
+    color: #f1f5f9 !important;
+}
+html.dark .bg-gradient-to-r.from-blue-100.to-pink-100 {
+    background-image: linear-gradient(90deg, rgba(30, 58, 138, 0.48), rgba(131, 24, 67, 0.45)) !important;
+    color: #f1f5f9 !important;
+}
+
