@@ -96,7 +96,7 @@
         </div>
 
         <!-- Contenido de las Pestañas -->
-        <div class="p-4 sm:p-5 overflow-y-auto space-y-4 flex-1">
+        <div class="p-4 sm:p-5 overflow-y-auto [scrollbar-gutter:stable] flex-1">
             <!-- Panel 1: Exclusivos de la Contraparte (Tarjetas completas con acción de captura) -->
             <div id="exclusives-panel-counterpart" class="space-y-3">
                 <!-- Acordeón Cómic de Información de Exclusividad -->
@@ -252,7 +252,7 @@
                             </svg>
                         </div>
                     </button>
-                    <div id="exclusives-own-accordion-content" class="hidden p-3.5 border-t-2 border-slate-950 text-xs font-bold {{ exclusives_info.own_theme_classes.acc_bg|default:'bg-blue-50' }} {{ exclusives_info.own_theme_classes.acc_title|default:'text-blue-950' }}">
+                    <div id="exclusives-own-accordion-content" class="hidden p-3 border-t-2 border-slate-950 text-xs font-bold {{ exclusives_info.own_theme_classes.acc_bg|default:'bg-blue-50' }} {{ exclusives_info.own_theme_classes.acc_title|default:'text-blue-950' }}">
                         {% if exclusives_info.is_yellow %}
                         <div class="space-y-1">
                             <h4 class="font-black text-sm uppercase">Sin Pokémon exclusivos bloqueados</h4>

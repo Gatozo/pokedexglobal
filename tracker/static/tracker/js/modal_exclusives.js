@@ -110,6 +110,9 @@ export function switchExclusivesTab(tab) {
         if (btnOwn) btnOwn.className = `flex-1 py-2 px-3 rounded-lg text-xs font-black uppercase tracking-wider border-2 border-slate-950 shadow-[2px_2px_0px_0px_#0f172a] transition-all ${ownActiveClasses} flex items-center justify-center gap-2`;
         if (btnCounterpart) btnCounterpart.className = 'flex-1 py-2 px-3 rounded-lg text-xs font-black uppercase tracking-wider border-2 border-slate-950 shadow-[2px_2px_0px_0px_#0f172a] transition-all bg-white hover:bg-slate-50 text-slate-700 flex items-center justify-center gap-2';
     }
+    if (panelCounterpart.parentElement) {
+        panelCounterpart.parentElement.scrollTop = 0;
+    }
 }
 
 export async function toggleExclusiveCatch(entryId, nationalNumber) {
