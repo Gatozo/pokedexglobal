@@ -1276,124 +1276,213 @@ html.dark .game-gen-badge-comic {
     border-color: #64748b !important;
 }
 
-/* Tarjetas de Pokémon (No capturadas y círculo de sprite) */
+/* Tarjetas de Pokémon (Estilo cómic nocturno con borde y sombra 3D por edición) */
 html.dark .pokemon-card {
     background-color: #131c2e;
-    border-color: #334155;
-    box-shadow: 3px 3px 0px 0px #020617;
+    border-color: #475569;
+    box-shadow: 3px 3px 0px 0px #334155;
     color: #f1f5f9;
 }
+html.dark .pokemon-card.uncaught-card {
+    border-color: var(--pg-uncaught-border, #64748b);
+    box-shadow: 3px 3px 0px 0px var(--pg-uncaught-shadow, #334155);
+}
+html.dark .pokemon-card.uncaught-card:hover {
+    border-color: var(--pg-uncaught-border-hover, #94a3b8);
+}
+html.dark .pokemon-card.caught-card {
+    background-color: var(--pg-caught-bg, #2b121c) !important;
+    border-color: var(--pg-caught-border, #f43f5e) !important;
+    box-shadow: 3px 3px 0px 0px var(--pg-caught-shadow, #9f1239) !important;
+}
+
+/* Trazos cómic nítidos en badges, tipos y botón de acción dentro de cada tarjeta */
 html.dark .pokemon-card .bg-slate-100\/80 {
     background-color: rgba(30, 41, 59, 0.85) !important;
     border-color: rgba(71, 85, 105, 0.7) !important;
 }
+html.dark .pokemon-card [id^="card-types-"] > span {
+    border-color: #020617 !important;
+    box-shadow: 1.5px 1.5px 0px #020617 !important;
+}
+html.dark .pokemon-card .card-action-btn {
+    border-color: #020617 !important;
+    box-shadow: 2px 2px 0px 0px #020617 !important;
+}
+html.dark .pokemon-card .card-action-btn:active {
+    box-shadow: none !important;
+}
 html.dark .card-status-indicator:not(.status-caught-active) {
     background-color: #1e293b !important;
     color: #cbd5e1 !important;
-    border-color: #475569 !important;
+    border-color: #64748b !important;
+    box-shadow: 1.5px 1.5px 0px #020617 !important;
+}
+html.dark .card-status-indicator.status-caught-active {
+    border-color: #020617 !important;
+    box-shadow: 1.5px 1.5px 0px #020617 !important;
 }
 
-/* Tintes nocturnos para tarjetas capturadas por edición */
-html.dark .pokemon-card.caught-card,
-html.dark body[data-game="red"] .pokemon-card.caught-card {
-    background-color: #2b121c !important;
-    border-color: #be123c !important;
-    box-shadow: 3px 3px 0px 0px #020617 !important;
+/* Paletas nocturnas de borde y sombra cómic por edición (pendiente vs atrapada) */
+html.dark body[data-game="red"] {
+    --pg-uncaught-border: rgba(244, 63, 94, 0.72);
+    --pg-uncaught-border-hover: #fb7185;
+    --pg-uncaught-shadow: #881337;
+    --pg-caught-bg: #2b121c;
+    --pg-caught-border: #f43f5e;
+    --pg-caught-shadow: #be123c;
 }
-html.dark body[data-game="blue"] .pokemon-card.caught-card {
-    background-color: #11203b !important;
-    border-color: #2563eb !important;
-    box-shadow: 3px 3px 0px 0px #020617 !important;
+html.dark body[data-game="white-2"] {
+    --pg-uncaught-border: rgba(239, 68, 68, 0.72);
+    --pg-uncaught-border-hover: #f87171;
+    --pg-uncaught-shadow: #7f1d1d;
+    --pg-caught-bg: #29161b;
+    --pg-caught-border: #ef4444;
+    --pg-caught-shadow: #b91c1c;
 }
-html.dark body[data-game="yellow"] .pokemon-card.caught-card {
-    background-color: #29200d !important;
-    border-color: #d97706 !important;
-    box-shadow: 3px 3px 0px 0px #020617 !important;
+html.dark body[data-game="blue"] {
+    --pg-uncaught-border: rgba(59, 130, 246, 0.75);
+    --pg-uncaught-border-hover: #60a5fa;
+    --pg-uncaught-shadow: #1e3a8a;
+    --pg-caught-bg: #11203b;
+    --pg-caught-border: #3b82f6;
+    --pg-caught-shadow: #1d4ed8;
 }
-html.dark body[data-game="gold"] .pokemon-card.caught-card {
-    background-color: #29220e !important;
-    border-color: #c59b27 !important;
-    box-shadow: 3px 3px 0px 0px #020617 !important;
+html.dark body[data-game="diamond"] {
+    --pg-uncaught-border: rgba(96, 165, 250, 0.72);
+    --pg-uncaught-border-hover: #93c5fd;
+    --pg-uncaught-shadow: #1e3a8a;
+    --pg-caught-bg: #132144;
+    --pg-caught-border: #60a5fa;
+    --pg-caught-shadow: #1d4ed8;
 }
-html.dark body[data-game="silver"] .pokemon-card.caught-card {
-    background-color: #1e2634 !important;
-    border-color: #64748b !important;
-    box-shadow: 3px 3px 0px 0px #020617 !important;
+html.dark body[data-game="sapphire"] {
+    --pg-uncaught-border: rgba(59, 130, 246, 0.72);
+    --pg-uncaught-border-hover: #60a5fa;
+    --pg-uncaught-shadow: #0f3870;
+    --pg-caught-bg: #0f213d;
+    --pg-caught-border: #3b82f6;
+    --pg-caught-shadow: #1d4ed8;
 }
-html.dark body[data-game="crystal"] .pokemon-card.caught-card {
-    background-color: #0e2638 !important;
-    border-color: #0284c7 !important;
-    box-shadow: 3px 3px 0px 0px #020617 !important;
+html.dark body[data-game="yellow"] {
+    --pg-uncaught-border: rgba(250, 204, 21, 0.7);
+    --pg-uncaught-border-hover: #fde047;
+    --pg-uncaught-shadow: #854d0e;
+    --pg-caught-bg: #29200d;
+    --pg-caught-border: #facc15;
+    --pg-caught-shadow: #ca8a04;
 }
-html.dark body[data-game="ruby"] .pokemon-card.caught-card {
-    background-color: #2c131d !important;
-    border-color: #9f1239 !important;
-    box-shadow: 3px 3px 0px 0px #020617 !important;
+html.dark body[data-game="gold"] {
+    --pg-uncaught-border: rgba(212, 175, 55, 0.72);
+    --pg-uncaught-border-hover: #eab308;
+    --pg-uncaught-shadow: #78590c;
+    --pg-caught-bg: #29220e;
+    --pg-caught-border: #eab308;
+    --pg-caught-shadow: #a16207;
 }
-html.dark body[data-game="sapphire"] .pokemon-card.caught-card {
-    background-color: #0f213d !important;
-    border-color: #1d4ed8 !important;
-    box-shadow: 3px 3px 0px 0px #020617 !important;
+html.dark body[data-game="heartgold"] {
+    --pg-uncaught-border: rgba(245, 158, 11, 0.72);
+    --pg-uncaught-border-hover: #fbbf24;
+    --pg-uncaught-shadow: #78350f;
+    --pg-caught-bg: #2c1d0c;
+    --pg-caught-border: #f59e0b;
+    --pg-caught-shadow: #b45309;
 }
-html.dark body[data-game="emerald"] .pokemon-card.caught-card {
-    background-color: #0d2820 !important;
-    border-color: #059669 !important;
-    box-shadow: 3px 3px 0px 0px #020617 !important;
+html.dark body[data-game="silver"] {
+    --pg-uncaught-border: #64748b;
+    --pg-uncaught-border-hover: #94a3b8;
+    --pg-uncaught-shadow: #334155;
+    --pg-caught-bg: #1e2634;
+    --pg-caught-border: #94a3b8;
+    --pg-caught-shadow: #475569;
 }
-html.dark body[data-game="firered"] .pokemon-card.caught-card {
-    background-color: #2e180e !important;
-    border-color: #ea580c !important;
-    box-shadow: 3px 3px 0px 0px #020617 !important;
+html.dark body[data-game="platinum"] {
+    --pg-uncaught-border: #64748b;
+    --pg-uncaught-border-hover: #94a3b8;
+    --pg-uncaught-shadow: #334155;
+    --pg-caught-bg: #1c2433;
+    --pg-caught-border: #94a3b8;
+    --pg-caught-shadow: #475569;
 }
-html.dark body[data-game="leafgreen"] .pokemon-card.caught-card {
-    background-color: #0f2918 !important;
-    border-color: #16a34a !important;
-    box-shadow: 3px 3px 0px 0px #020617 !important;
+html.dark body[data-game="soulsilver"] {
+    --pg-uncaught-border: #64748b;
+    --pg-uncaught-border-hover: #94a3b8;
+    --pg-uncaught-shadow: #334155;
+    --pg-caught-bg: #1d2534;
+    --pg-caught-border: #94a3b8;
+    --pg-caught-shadow: #475569;
 }
-html.dark body[data-game="diamond"] .pokemon-card.caught-card {
-    background-color: #132144 !important;
-    border-color: #3b82f6 !important;
-    box-shadow: 3px 3px 0px 0px #020617 !important;
+html.dark body[data-game="white"] {
+    --pg-uncaught-border: #94a3b8;
+    --pg-uncaught-border-hover: #cbd5e1;
+    --pg-uncaught-shadow: #334155;
+    --pg-caught-bg: #1e293b;
+    --pg-caught-border: #cbd5e1;
+    --pg-caught-shadow: #475569;
 }
-html.dark body[data-game="pearl"] .pokemon-card.caught-card {
-    background-color: #2c1425 !important;
-    border-color: #db2777 !important;
-    box-shadow: 3px 3px 0px 0px #020617 !important;
+html.dark body[data-game="black"] {
+    --pg-uncaught-border: #64748b;
+    --pg-uncaught-border-hover: #94a3b8;
+    --pg-uncaught-shadow: #1e293b;
+    --pg-caught-bg: #0f172a;
+    --pg-caught-border: #94a3b8;
+    --pg-caught-shadow: #334155;
 }
-html.dark body[data-game="platinum"] .pokemon-card.caught-card {
-    background-color: #1c2433 !important;
-    border-color: #64748b !important;
-    box-shadow: 3px 3px 0px 0px #020617 !important;
+html.dark body[data-game="crystal"] {
+    --pg-uncaught-border: rgba(56, 189, 248, 0.72);
+    --pg-uncaught-border-hover: #7dd3fc;
+    --pg-uncaught-shadow: #075985;
+    --pg-caught-bg: #0e2638;
+    --pg-caught-border: #38bdf8;
+    --pg-caught-shadow: #0284c7;
 }
-html.dark body[data-game="heartgold"] .pokemon-card.caught-card {
-    background-color: #2c1d0c !important;
-    border-color: #d97706 !important;
-    box-shadow: 3px 3px 0px 0px #020617 !important;
+html.dark body[data-game="black-2"] {
+    --pg-uncaught-border: rgba(56, 189, 248, 0.72);
+    --pg-uncaught-border-hover: #7dd3fc;
+    --pg-uncaught-shadow: #075985;
+    --pg-caught-bg: #0d1d33;
+    --pg-caught-border: #38bdf8;
+    --pg-caught-shadow: #0284c7;
 }
-html.dark body[data-game="soulsilver"] .pokemon-card.caught-card {
-    background-color: #1d2534 !important;
-    border-color: #64748b !important;
-    box-shadow: 3px 3px 0px 0px #020617 !important;
+html.dark body[data-game="ruby"] {
+    --pg-uncaught-border: rgba(225, 29, 72, 0.74);
+    --pg-uncaught-border-hover: #fb7185;
+    --pg-uncaught-shadow: #4c0519;
+    --pg-caught-bg: #2c131d;
+    --pg-caught-border: #f43f5e;
+    --pg-caught-shadow: #9f1239;
 }
-html.dark body[data-game="black"] .pokemon-card.caught-card {
-    background-color: #0f172a !important;
-    border-color: #475569 !important;
-    box-shadow: 3px 3px 0px 0px #020617 !important;
+html.dark body[data-game="emerald"] {
+    --pg-uncaught-border: rgba(16, 185, 129, 0.72);
+    --pg-uncaught-border-hover: #34d399;
+    --pg-uncaught-shadow: #064e3b;
+    --pg-caught-bg: #0d2820;
+    --pg-caught-border: #34d399;
+    --pg-caught-shadow: #059669;
 }
-html.dark body[data-game="white"] .pokemon-card.caught-card {
-    background-color: #1e293b !important;
-    border-color: #94a3b8 !important;
-    box-shadow: 3px 3px 0px 0px #020617 !important;
+html.dark body[data-game="leafgreen"] {
+    --pg-uncaught-border: rgba(34, 197, 94, 0.72);
+    --pg-uncaught-border-hover: #4ade80;
+    --pg-uncaught-shadow: #14532d;
+    --pg-caught-bg: #0f2918;
+    --pg-caught-border: #22c55e;
+    --pg-caught-shadow: #15803d;
 }
-html.dark body[data-game="black-2"] .pokemon-card.caught-card {
-    background-color: #0d1d33 !important;
-    border-color: #0284c7 !important;
-    box-shadow: 3px 3px 0px 0px #020617 !important;
+html.dark body[data-game="firered"] {
+    --pg-uncaught-border: rgba(249, 115, 22, 0.74);
+    --pg-uncaught-border-hover: #fb923c;
+    --pg-uncaught-shadow: #7c2d12;
+    --pg-caught-bg: #2e180e;
+    --pg-caught-border: #fb923c;
+    --pg-caught-shadow: #c2410c;
 }
-html.dark body[data-game="white-2"] .pokemon-card.caught-card {
-    background-color: #29161b !important;
-    border-color: #dc2626 !important;
-    box-shadow: 3px 3px 0px 0px #020617 !important;
+html.dark body[data-game="pearl"] {
+    --pg-uncaught-border: rgba(236, 72, 153, 0.72);
+    --pg-uncaught-border-hover: #f472b6;
+    --pg-uncaught-shadow: #831843;
+    --pg-caught-bg: #2c1425;
+    --pg-caught-border: #f472b6;
+    --pg-caught-shadow: #be185d;
 }
 
 /* Badges de captura con texto oscuro intencional en ediciones claras/doradas */
