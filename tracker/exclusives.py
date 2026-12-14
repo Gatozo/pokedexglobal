@@ -3290,7 +3290,27 @@ def get_version_exclusives_context(
 
         return None
 
+    is_regional_mode = not (current_pokedex and getattr(current_pokedex, 'is_national', False))
+    hidden_national_counterpart_count = 0
+    hidden_national_own_count = 0
 
+    if is_regional_mode:
+        if entries_by_num:
+            reg_nums = set(entries_by_num.keys())
+        else:
+            from .catalog_service import get_compiled_catalog
+            reg_catalog = get_compiled_catalog(current_game.slug, is_national=False) or []
+            reg_nums = {e.pokemon.national_number for e in reg_catalog if e.pokemon}
+
+        if reg_nums:
+            filtered_counterpart = [n for n in counterpart_exclusive_nums if n in reg_nums]
+            filtered_own = [n for n in own_exclusive_nums if n in reg_nums]
+            hidden_national_counterpart_count = len(counterpart_exclusive_nums) - len(filtered_counterpart)
+            hidden_national_own_count = len(own_exclusive_nums) - len(filtered_own)
+            counterpart_exclusive_nums = filtered_counterpart
+            own_exclusive_nums = filtered_own
+
+    hidden_national_total = hidden_national_counterpart_count + hidden_national_own_count
 
     button_label = "Exclusivos"
 
@@ -3419,6 +3439,14 @@ def get_version_exclusives_context(
         'counterpart_caught_ids': [p['entry_id'] for p in counterpart_list if p.get('entry_id') and p.get('is_caught')],
 
         'counterpart_shiny_caught_ids': [p['entry_id'] for p in counterpart_list if p.get('entry_id') and p.get('is_shiny_caught')],
+
+        'is_regional_filtered': is_regional_mode and hidden_national_total > 0,
+
+        'hidden_national_counterpart_count': hidden_national_counterpart_count,
+
+        'hidden_national_own_count': hidden_national_own_count,
+
+        'hidden_national_total': hidden_national_total,
 
     }
 

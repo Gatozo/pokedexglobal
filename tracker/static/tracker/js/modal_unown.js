@@ -12,7 +12,8 @@ import {
     bringModalToFront,
     registerModalClose
 } from './url_sync.js';
-import { updateCardUI, updateProgressBarUI } from './cards.js';
+import { updateCardUI, updateProgressBarUI, updateNationalRegionsBadgeUI } from './cards.js';
+import { invalidateNationalRegionCache } from './national_bar.js';
 import { invalidatePokedexModeCache } from './pokedex_mode.js';
 import { openPokemonModalDirect, closePokemonModal } from './modal_comic.js';
 
@@ -263,10 +264,20 @@ export async function toggleUnownFormCatch(letter) {
         }
         updateUnownModalUI();
 
-        // 3. Sincronizar tarjeta principal de Unown en la Pokédex general
+        // 3. Sincronizar tarjeta principal de Unown en la Pokédex general y barra de regiones (solo si cambia 0 <-> >=1)
+        const wasCaught = state.isShinydexMode
+            ? (unownCardMain.dataset.shinyCaught === 'true')
+            : (unownCardMain.dataset.caught === 'true');
+        const nowCaught = Boolean(state.isShinydexMode ? res.entry_is_shiny : res.entry_is_caught);
+
         unownCardMain.dataset.caught = res.entry_is_caught ? 'true' : 'false';
         unownCardMain.dataset.shinyCaught = res.entry_is_shiny ? 'true' : 'false';
-        updateCardUI(unownCardMain, state.isShinydexMode ? res.entry_is_shiny : res.entry_is_caught);
+        updateCardUI(unownCardMain, nowCaught);
+
+        if (wasCaught !== nowCaught) {
+            updateNationalRegionsBadgeUI(201, nowCaught);
+            invalidateNationalRegionCache();
+        }
 
         // 4. Sincronizar progreso general de la Pokédex
         state.normalStats.caught = res.global_normal_caught;

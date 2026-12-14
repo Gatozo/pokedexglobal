@@ -637,10 +637,18 @@ class PokemonEmeraldGen3Tests(TestCase):
         self.assertContains(resp_nat, "Pokédex Nacional")
 
     def test_emerald_exclusives_and_missing_counterparts(self):
-        """Comprueba que Esmeralda reporte a Rubí y Zafiro como contraparte con los 7 Pokémon faltantes."""
+        """Comprueba que Esmeralda reporte sus exclusivos regionales en Hoenn y la lista completa (46) en Nacional."""
         from tracker.exclusives import get_version_exclusives_context
-        excl_ctx = get_version_exclusives_context(self.game, self.pokedex_hoenn, set())
+        reg_ctx = get_version_exclusives_context(self.game, self.pokedex_hoenn, set())
+        self.assertIsNotNone(reg_ctx)
+        self.assertTrue(reg_ctx["is_regional_filtered"])
+        self.assertEqual(reg_ctx["counterpart_total"], 7)
+        self.assertEqual(reg_ctx["own_total"], 1)
+        self.assertEqual(reg_ctx["hidden_national_own_count"], 45)
+
+        excl_ctx = get_version_exclusives_context(self.game, self.pokedex_nat, set())
         self.assertIsNotNone(excl_ctx)
+        self.assertFalse(excl_ctx["is_regional_filtered"])
         self.assertEqual(excl_ctx["counterpart_short_name"], "Rubí y Zafiro")
         self.assertEqual(excl_ctx["counterpart_theme"], "ruby_sapphire")
         self.assertEqual(excl_ctx["counterpart_total"], 7)
@@ -2779,8 +2787,16 @@ class PokemonHeartGoldGen4Tests(TestCase):
         self.assertNotIn(250, exclusives_hg) # Ho-Oh no es exclusivo (capturable en ambos)
         self.assertNotIn(249, exclusives_hg) # Lugia no es exclusivo (capturable en ambos)
 
-        ctx = get_version_exclusives_context(self.game, self.pk_johto, set())
+        reg_ctx = get_version_exclusives_context(self.game, self.pk_johto, set())
+        self.assertTrue(reg_ctx["is_regional_filtered"])
+        self.assertEqual(reg_ctx["counterpart_total"], 12)
+        self.assertEqual(reg_ctx["own_total"], 12)
+        self.assertEqual(reg_ctx["hidden_national_counterpart_count"], 7)
+        self.assertEqual(reg_ctx["hidden_national_own_count"], 9)
+
+        ctx = get_version_exclusives_context(self.game, self.pk_nat, set())
         self.assertTrue(ctx["has_exclusives"])
+        self.assertFalse(ctx["is_regional_filtered"])
         self.assertEqual(ctx["counterpart_slug"], "soulsilver")
         self.assertEqual(ctx["counterpart_theme"], "silver")
         self.assertEqual(ctx["counterpart_total"], 19)
@@ -4375,11 +4391,22 @@ class PokemonBlackGen5Tests(TestCase):
         self.assertEqual(len(black_excl), 17)
         self.assertEqual(len(white_excl), 117)
 
-        # Validar contexto y aviso
+        # Validar contexto en Regional (filtrado a Teselia) y Nacional (completo 117/17 + aviso)
         game = Game.objects.get(slug="black")
         pokedex = game.pokedexes.get(slug="unova")
-        ctx = get_version_exclusives_context(game, pokedex, set())
+        nat_pokedex = game.pokedexes.get(slug="national")
+
+        reg_ctx = get_version_exclusives_context(game, pokedex, set())
+        self.assertIsNotNone(reg_ctx)
+        self.assertTrue(reg_ctx["is_regional_filtered"])
+        self.assertEqual(reg_ctx["counterpart_total"], 7)
+        self.assertEqual(reg_ctx["own_total"], 7)
+        self.assertEqual(reg_ctx["hidden_national_counterpart_count"], 110)
+        self.assertEqual(reg_ctx["hidden_national_own_count"], 10)
+
+        ctx = get_version_exclusives_context(game, nat_pokedex, set())
         self.assertIsNotNone(ctx)
+        self.assertFalse(ctx["is_regional_filtered"])
         self.assertEqual(ctx["counterpart_theme"], "white")
         self.assertEqual(ctx["counterpart_total"], 117)
         self.assertEqual(ctx["own_total"], 17)
@@ -5548,7 +5575,15 @@ class PokemonWhiteGen5Tests(TestCase):
 
         game = Game.objects.get(slug="white")
         pokedex = game.pokedexes.get(slug="unova")
-        ctx = get_version_exclusives_context(game, pokedex, set())
+        nat_pokedex = game.pokedexes.get(slug="national")
+
+        reg_ctx = get_version_exclusives_context(game, pokedex, set())
+        self.assertTrue(reg_ctx["is_regional_filtered"])
+        self.assertEqual(reg_ctx["counterpart_total"], 7)
+        self.assertEqual(reg_ctx["own_total"], 7)
+
+        ctx = get_version_exclusives_context(game, nat_pokedex, set())
+        self.assertFalse(ctx["is_regional_filtered"])
         self.assertEqual(ctx["counterpart_theme"], "black")
         self.assertEqual(ctx["own_theme"], "white")
         self.assertEqual(ctx["counterpart_total"], 17)
@@ -5833,8 +5868,17 @@ class PokemonBlack2Gen5Tests(TestCase):
         reg_pd = game.pokedexes.get(slug="unova")
         nat_pd = game.pokedexes.get(slug="national")
 
-        excl_ctx = get_version_exclusives_context(game, reg_pd, set())
+        reg_excl_ctx = get_version_exclusives_context(game, reg_pd, set())
+        self.assertTrue(reg_excl_ctx["has_exclusives"])
+        self.assertTrue(reg_excl_ctx["is_regional_filtered"])
+        self.assertEqual(reg_excl_ctx["counterpart_total"], 14)
+        self.assertEqual(reg_excl_ctx["own_total"], 14)
+        self.assertEqual(reg_excl_ctx["hidden_national_counterpart_count"], 12)
+        self.assertEqual(reg_excl_ctx["hidden_national_own_count"], 15)
+
+        excl_ctx = get_version_exclusives_context(game, nat_pd, set())
         self.assertTrue(excl_ctx["has_exclusives"])
+        self.assertFalse(excl_ctx["is_regional_filtered"])
         self.assertEqual(excl_ctx["counterpart_theme"], "white2")
         self.assertEqual(excl_ctx["own_theme"], "black2")
         self.assertEqual(excl_ctx["own_theme_classes"]["acc_btn"], "bg-slate-200/90 hover:bg-slate-200 text-slate-950")

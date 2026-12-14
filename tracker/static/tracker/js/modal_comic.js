@@ -434,6 +434,18 @@ export async function getEntryDataAsync(entryId) {
     return null;
 }
 
+export function syncEntryDataCatchStatus(entryId, isCaught) {
+    const cacheKey = getScopedEntryCacheKey(entryId);
+    const cached = _entryDataCache.get(cacheKey);
+    if (cached) {
+        if (state.isShinydexMode) {
+            cached.is_shiny_caught = Boolean(isCaught);
+        } else {
+            cached.is_caught = Boolean(isCaught);
+        }
+    }
+}
+
 export function applyCardForm(entryId, formIdx) {
     const data = getEntryData(entryId);
     if (!data || !data.forms || !data.forms.length) return;
@@ -2069,7 +2081,7 @@ export async function openPokemonModalDirect(entryId, options = {}) {
     const isUnown = (data.name && data.name.toLowerCase() === 'unown') || (card && card.dataset.name === 'unown');
     const unownBtn = document.getElementById('modal-unowndex-btn');
     const unownHeaderBtn = document.getElementById('modal-unowndex-header-btn');
-    const hasUnownModal = !!document.getElementById('unown-modal');
+    const hasUnownModal = Boolean(config.hasUnownModal || document.getElementById('unown-modal'));
 
     if (unownBtn) {
         if (isUnown && hasUnownModal) {

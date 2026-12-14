@@ -78,6 +78,21 @@
                     <span>Exclusivos de tu Edición ({{ exclusives_info.own_total }})</span>
                 </button>
             </div>
+
+            {% if exclusives_info.is_regional_filtered %}
+            <div id="exclusives-regional-filter-note" class="bg-sky-50 border-2 border-slate-950 rounded-xl px-3 py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-[2px_2px_0px_0px_#0f172a] text-xs">
+                <p class="font-bold text-slate-800 leading-snug">
+                    Mostrando solo exclusivos de la <span class="font-black text-sky-900">Pokédex Regional</span>. Cambia al modo <span class="font-black text-sky-900">Nacional</span> para ver también <span class="font-black">{{ exclusives_info.hidden_national_total }}</span> exclusivos adicionales de post-juego{% if exclusives_info.hidden_national_counterpart_count or exclusives_info.hidden_national_own_count %} ({{ exclusives_info.hidden_national_counterpart_count }} de {{ exclusives_info.counterpart_short_name }} y {{ exclusives_info.hidden_national_own_count }} de tu edición){% endif %}.
+                </p>
+                <a
+                    href="{% url 'tracker:pokedex_detail' game.slug 'national' %}#exclusivos"
+                    onclick="closeExclusivesModal(false); return switchPokedexMode(this.href, event);"
+                    class="shrink-0 inline-flex items-center justify-center px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-black uppercase text-[10px] tracking-wider border-2 border-slate-950 shadow-[1.5px_1.5px_0px_0px_#0f172a] transition-all active:translate-x-0.5 active:translate-y-0.5"
+                >
+                    Ver en Nacional
+                </a>
+            </div>
+            {% endif %}
         </div>
 
         <!-- Contenido de las Pestañas -->

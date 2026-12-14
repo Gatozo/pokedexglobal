@@ -6,7 +6,7 @@
 import { state, currentGameSlug, THEME_ACTIVE_BTN, THEME_STATUS_CAUGHT_CLASS, THEME_UNCAUGHT_BTN, THEME_CAUGHT_BTN, getActiveSeasonFormKey } from './state.js';
 import { getCsrfToken } from './api.js';
 import { filterCards } from './filters.js';
-import { updateModalCatchStatus, updateModalSpriteDisplay, getEntryData } from './modal_comic.js';
+import { updateModalCatchStatus, updateModalSpriteDisplay, getEntryData, syncEntryDataCatchStatus } from './modal_comic.js';
 import { updateExclusivesCardStatus, updateExclusivesModalUI } from './modal_exclusives.js';
 import { updateTransfersCardStatus } from './modal_transfers.js';
 import { updateUnownModalUI } from './modal_unown.js';
@@ -361,7 +361,8 @@ export async function toggleCatch(entryId) {
                 updateCardUI(card, data.is_caught);
             }
 
-            // Sincronizar con el modal si está abierto para este Pokémon
+            // Sincronizar con el modal y caché de ficha si existen para este Pokémon
+            syncEntryDataCatchStatus(entryId, data.is_caught);
             if (state.activeModalEntryId === entryId) {
                 updateModalCatchStatus(data.is_caught);
             }

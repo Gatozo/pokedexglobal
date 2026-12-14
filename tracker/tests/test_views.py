@@ -1598,20 +1598,33 @@ class GameSelectorClassificationTests(TestCase):
         self.assertEqual(d_sol["caught_count"], 1)
         self.assertEqual(d_sol["total_count"], 649)
 
-        # Al abrir Regional, Solosis (ID regional) aparece capturado en grilla y en exclusivos (1/26)
+        # Al abrir Regional, Solosis (ID regional) aparece capturado en grilla y en exclusivos regionales (1/14) con aviso de post-juego
         resp_reg = self.client.get(reverse("tracker:pokedex_default", kwargs={"game_slug": "black-2"}))
         self.assertEqual(resp_reg.status_code, 200)
         self.assertEqual(resp_reg.context["caught_count"], 1)
         self.assertIn(solosis_reg.id, resp_reg.context["caught_entry_ids"])
         self.assertEqual(resp_reg.context["exclusives_info"]["counterpart_caught"], 1)
+        self.assertEqual(resp_reg.context["exclusives_info"]["counterpart_total"], 14)
+        self.assertTrue(resp_reg.context["exclusives_info"]["is_regional_filtered"])
 
         resp_reg_excl = self.client.get(
             reverse("tracker:pokedex_default", kwargs={"game_slug": "black-2"}),
             {"partial": "modal_exclusives"},
         )
         self.assertEqual(resp_reg_excl.status_code, 200)
-        self.assertContains(resp_reg_excl, f'id="excl-card-577"')
+        self.assertContains(resp_reg_excl, 'id="excl-card-577"')
         self.assertContains(resp_reg_excl, '✓ Atrapado')
+        self.assertContains(resp_reg_excl, 'id="exclusives-regional-filter-note"')
+        self.assertNotContains(resp_reg_excl, 'id="excl-card-378"')  # Regice solo-Nacional no aparece en Regional
+
+        # En Nacional sí aparecen los 26 exclusivos completos (incluyendo Regice #378) y sin el aviso regional
+        resp_nat_excl = self.client.get(
+            reverse("tracker:pokedex_detail", kwargs={"game_slug": "black-2", "pokedex_slug": "national"}),
+            {"partial": "modal_exclusives"},
+        )
+        self.assertEqual(resp_nat_excl.status_code, 200)
+        self.assertContains(resp_nat_excl, 'id="excl-card-378"')
+        self.assertNotContains(resp_nat_excl, 'id="exclusives-regional-filter-note"')
 
         # 2. Capturar Bulbasaur en Nacional (devuelve national_number=1 y total=649, no infla Regional)
         r_bulb = self.client.post(
