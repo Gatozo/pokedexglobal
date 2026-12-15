@@ -1203,6 +1203,36 @@ class GameSelectorClassificationTests(TestCase):
         self.assertNotIn('data-tag="white_forest"', html_black)
         self.assertIn('data-tag="dark_grass"', html_black)
 
+    def test_gen2_excludes_game_config_and_hgss_includes_primo_plus_dark_css_invariants(self):
+        """Verifica que Oro, Plata y Cristal no muestren #btn-game-config (ni Cástor de HGSS) y que pokedex.css preserve contraste oscuro en Oro."""
+        for slug, name in [("gold", "Pokémon Oro"), ("silver", "Pokémon Plata"), ("crystal", "Pokémon Cristal")]:
+            game, _ = Game.objects.get_or_create(slug=slug, defaults={"name": name, "generation": 2})
+            Pokedex.objects.get_or_create(game=game, slug="johto", defaults={"name": "Pokédex de Johto", "is_national": False})
+            resp = self.client.get(reverse("tracker:pokedex_default", kwargs={"game_slug": slug}))
+            self.assertEqual(resp.status_code, 200)
+            html = resp.content.decode("utf-8")
+            self.assertNotIn('id="btn-game-config"', html)
+            self.assertNotIn('id="cfg-hgss-trainer-id"', html)
+
+        for slug, name in [("heartgold", "Pokémon HeartGold"), ("soulsilver", "Pokémon SoulSilver")]:
+            game, _ = Game.objects.get_or_create(slug=slug, defaults={"name": name, "generation": 4})
+            Pokedex.objects.get_or_create(game=game, slug="johto", defaults={"name": "Pokédex de Johto", "is_national": False})
+            resp = self.client.get(reverse("tracker:pokedex_default", kwargs={"game_slug": slug}))
+            self.assertEqual(resp.status_code, 200)
+            html = resp.content.decode("utf-8")
+            self.assertIn('id="btn-game-config"', html)
+            self.assertIn('id="cfg-hgss-trainer-id"', html)
+
+        from pathlib import Path
+        from django.conf import settings
+        css_path = Path(settings.BASE_DIR) / "tracker" / "static" / "tracker" / "css" / "pokedex.css"
+        css_content = css_path.read_text(encoding="utf-8")
+        self.assertNotIn('[class*="bg-[#c59b27]"]', css_content)
+        self.assertIn('.bg-\\[\\#c59b27\\]', css_content)
+        self.assertIn(':where(:not(.bg-white):not(.bg-white *):not(#progress-card):not(#progress-card *))', css_content)
+        self.assertIn('html.dark #btn-transfers [class*="text-[#9e7514]"]', css_content)
+        self.assertIn('html.dark body[data-game="gold"] #progress-card #stat-caught:not(.text-amber-600)', css_content)
+
     def test_black_toolbar_filters_regional_vs_national_and_gen4_regression(self):
         """Verifica distribución de filtros en Gen 5 (Bebés/Supercaña solo Nacional, sin Hora del Día, con Estaciones y Encuentros Especiales) y no regresión en Gen 4."""
         game_black, _ = Game.objects.get_or_create(slug="black", defaults={"name": "Pokémon Negro", "generation": 5})

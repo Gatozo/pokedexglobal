@@ -402,7 +402,7 @@
             {% endif %}
 
             <!-- Sección: Calculadora de Cástor (Gen 4: Oro HeartGold y Plata SoulSilver) -->
-            {% if game.slug in 'heartgold,soulsilver' %}
+            {% if game.slug == 'heartgold' or game.slug == 'soulsilver' %}
             <div class="border-2 border-slate-950 rounded-xl p-3.5 sm:p-4 bg-white shadow-[2px_2px_0px_0px_#0f172a]">
                 <div class="flex items-center gap-2 mb-2">
                     <img src="/media/items/mystery-egg.png" alt="" class="w-6 h-6 object-contain pixel-art drop-shadow-sm">

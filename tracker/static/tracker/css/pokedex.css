@@ -1132,9 +1132,9 @@ html.dark .text-red-800 {
 }
 
 /* Proteger texto oscuro dentro de botones y badges de colores claros/brillantes (sin pisar tipografía cómic blanca) */
-html.dark :is(.bg-amber-300, .bg-amber-400, .bg-amber-200, .bg-yellow-300, .bg-yellow-400, .bg-sky-200, .bg-sky-300, .bg-sky-400, .bg-emerald-200, .bg-emerald-300, .bg-emerald-400, .bg-pink-200, .bg-pink-300, .bg-pink-400, .bg-purple-300, .bg-slate-300, [class*="bg-[#c59b27]"], .keep-dark-text):is(.text-slate-950, .text-slate-900, .text-slate-800, .text-amber-950, .text-sky-950, .text-emerald-950, .text-pink-950),
-html.dark :is(.bg-amber-300, .bg-amber-400, .bg-amber-200, .bg-yellow-300, .bg-yellow-400, .bg-sky-200, .bg-sky-300, .bg-sky-400, .bg-emerald-200, .bg-emerald-300, .bg-emerald-400, .bg-pink-200, .bg-pink-300, .bg-pink-400, .bg-purple-300, .bg-slate-300, [class*="bg-[#c59b27]"], .keep-dark-text) :is(.text-slate-950, .text-slate-900, .text-slate-800, .text-amber-950, .text-sky-950, .text-emerald-950, .text-pink-950, svg):not(.bg-white):not(.game-title-comic):not(.game-platform-comic):not(.game-gen-badge-comic),
-html.dark :is(a, button):is(.bg-amber-300, .bg-amber-400, .bg-amber-200, .bg-yellow-300, .bg-yellow-400, .bg-sky-200, .bg-sky-300, .bg-sky-400, .bg-emerald-200, .bg-emerald-300, .bg-emerald-400, .bg-pink-200, .bg-pink-300, .bg-pink-400, .bg-purple-300, .bg-slate-300, [class*="bg-[#c59b27]"], .keep-dark-text):not(.text-red-950) > span:not(.bg-slate-950):not(.game-title-comic):not(.game-platform-comic):not(.game-gen-badge-comic),
+html.dark :is(.bg-amber-300, .bg-amber-400, .bg-amber-200, .bg-yellow-300, .bg-yellow-400, .bg-sky-200, .bg-sky-300, .bg-sky-400, .bg-emerald-200, .bg-emerald-300, .bg-emerald-400, .bg-pink-200, .bg-pink-300, .bg-pink-400, .bg-purple-300, .bg-slate-300, .bg-\[\#c59b27\], .keep-dark-text):is(.text-slate-950, .text-slate-900, .text-slate-800, .text-amber-950, .text-sky-950, .text-emerald-950, .text-pink-950),
+html.dark :is(.bg-amber-300, .bg-amber-400, .bg-amber-200, .bg-yellow-300, .bg-yellow-400, .bg-sky-200, .bg-sky-300, .bg-sky-400, .bg-emerald-200, .bg-emerald-300, .bg-emerald-400, .bg-pink-200, .bg-pink-300, .bg-pink-400, .bg-purple-300, .bg-slate-300, .bg-\[\#c59b27\], .keep-dark-text) :is(.text-slate-950, .text-slate-900, .text-slate-800, .text-amber-950, .text-sky-950, .text-emerald-950, .text-pink-950, svg):not(.game-title-comic):not(.game-platform-comic):not(.game-gen-badge-comic):where(:not(.bg-white):not(.bg-white *):not(#progress-card):not(#progress-card *)),
+html.dark :is(a, button):is(.bg-amber-300, .bg-amber-400, .bg-amber-200, .bg-yellow-300, .bg-yellow-400, .bg-sky-200, .bg-sky-300, .bg-sky-400, .bg-emerald-200, .bg-emerald-300, .bg-emerald-400, .bg-pink-200, .bg-pink-300, .bg-pink-400, .bg-purple-300, .bg-slate-300, .bg-\[\#c59b27\], .keep-dark-text):not(.text-red-950) > span:not(.bg-slate-950):not(.game-title-comic):not(.game-platform-comic):not(.game-gen-badge-comic),
 html.dark #modal-notes-title {
     color: #0f172a !important;
 }
@@ -1529,8 +1529,31 @@ html.dark #btn-game-config:hover > div {
     background-color: #263349 !important;
     border-color: #94a3b8 !important;
 }
+html.dark #btn-game-config svg {
+    color: #f1f5f9 !important;
+}
 html.dark body[data-game="white"] #progress-bar:not(.bg-gradient-to-r) {
     background-color: #e2e8f0 !important;
+}
+html.dark body[data-game="gold"] #progress-card #stat-caught:not(.text-amber-600),
+html.dark body[data-game="heartgold"] #progress-card #stat-caught:not(.text-amber-600) {
+    color: #fbbf24 !important;
+}
+html.dark body[data-game="sapphire"] #progress-card #stat-caught:not(.text-amber-600),
+html.dark body[data-game="diamond"] #progress-card #stat-caught:not(.text-amber-600) {
+    color: #60a5fa !important;
+}
+html.dark body[data-game="emerald"] #progress-card #stat-caught:not(.text-amber-600) {
+    color: #34d399 !important;
+}
+html.dark body[data-game="leafgreen"] #progress-card #stat-caught:not(.text-amber-600) {
+    color: #4ade80 !important;
+}
+html.dark body[data-game="pearl"] #progress-card #stat-caught:not(.text-amber-600) {
+    color: #f472b6 !important;
+}
+html.dark body[data-game="platinum"] #progress-card #stat-caught:not(.text-amber-600) {
+    color: #cbd5e1 !important;
 }
 html.dark body[data-game="white-2"] #progress-card #stat-caught:not(.text-amber-600) {
     color: #f87171 !important;
@@ -1632,6 +1655,7 @@ html.dark #btn-exclusives .text-sky-600,
 html.dark #btn-exclusives .text-sky-700,
 html.dark #btn-transfers [class*="text-[#0f3870]"],
 html.dark #btn-transfers .text-blue-600,
+html.dark #btn-transfers .text-sky-600,
 html.dark #btn-transfers .text-sky-700 {
     color: #7dd3fc !important;
 }
@@ -1649,6 +1673,7 @@ html.dark #btn-transfers .text-orange-600 {
 }
 html.dark #btn-exclusives [class*="text-[#9e7514]"],
 html.dark #btn-exclusives .text-amber-600,
+html.dark #btn-transfers [class*="text-[#9e7514]"],
 html.dark #btn-transfers .text-amber-600 {
     color: #fcd34d !important;
 }
