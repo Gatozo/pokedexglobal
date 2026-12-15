@@ -929,6 +929,7 @@ html.dark .bg-slate-50\/80 {
 }
 
 html.dark .bg-slate-100,
+html.dark .bg-slate-100\/70,
 html.dark .bg-slate-100\/80,
 html.dark .bg-slate-100\/90 {
     background-color: #1e293b !important;
@@ -1492,9 +1493,9 @@ html.dark body[data-game="white"] .status-caught-active *,
 html.dark body[data-game="white-2"] .status-caught-active,
 html.dark body[data-game="white-2"] .status-caught-active *,
 html.dark body[data-game="white"] .comic-header-pattern,
-html.dark body[data-game="white"] .comic-header-pattern :not(#progress-card):not(#progress-card *),
+html.dark body[data-game="white"] .comic-header-pattern :where(:not(#progress-card):not(#progress-card *):not(.bg-white):not(.bg-white *)),
 html.dark body[data-game="white-2"] .comic-header-pattern,
-html.dark body[data-game="white-2"] .comic-header-pattern :not(#progress-card):not(#progress-card *) {
+html.dark body[data-game="white-2"] .comic-header-pattern :where(:not(#progress-card):not(#progress-card *):not(.bg-white):not(.bg-white *)) {
     color: #0f172a !important;
 }
 
@@ -1524,6 +1525,29 @@ html.dark body[data-game="white"] #progress-bar:not(.bg-gradient-to-r) {
 }
 html.dark body[data-game="white-2"] #progress-card #stat-caught:not(.text-amber-600) {
     color: #f87171 !important;
+}
+
+/* Modal Bosque Blanco en modo oscuro: columnas pizarra profunda (#0f172a) y bordes nítidos */
+html.dark #white-forest-modal-card .bg-slate-50\/90 {
+    background-color: #0f172a !important;
+}
+html.dark #white-forest-modal-card .bg-slate-50\/90 > .rounded-xl.border-slate-950,
+html.dark #white-forest-modal-card #wf-results-content > .rounded-xl.border-slate-950 {
+    border-color: #475569 !important;
+}
+html.dark #wf-results-empty {
+    border-color: #64748b !important;
+}
+
+/* Botón Limpiar Filtros en panel avanzado (#filter-panel) */
+html.dark #btn-clear-filters {
+    color: #fb7185 !important;
+}
+html.dark #btn-clear-filters:hover:not(:disabled) {
+    color: #fda4af !important;
+}
+html.dark #btn-clear-filters:disabled {
+    opacity: 0.55 !important;
 }
 
 /* Tarjetas del Game Hub en modo oscuro */
