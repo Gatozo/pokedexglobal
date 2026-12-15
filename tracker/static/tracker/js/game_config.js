@@ -514,8 +514,8 @@ export function renderConfigPreview() {
                 if (gen4CountBadge) {
                     gen4CountBadge.textContent = badgeText;
                     gen4CountBadge.className = isGuaranteed
-                        ? 'text-[9px] font-black px-1.5 py-0.5 rounded border border-slate-950 bg-emerald-300 text-slate-950'
-                        : 'text-[9px] font-black px-1.5 py-0.5 rounded border border-slate-950 bg-purple-200 text-purple-950';
+                        ? 'text-[9px] font-black px-2 py-0.5 rounded border border-slate-950 bg-emerald-300 text-slate-950 whitespace-nowrap shrink-0'
+                        : 'text-[9px] font-black px-2 py-0.5 rounded border border-slate-950 bg-purple-200 text-purple-950 whitespace-nowrap shrink-0';
                 }
 
                 gen4Summary.innerHTML = spots.map((s, idx) => {
