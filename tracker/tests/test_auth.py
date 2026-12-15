@@ -1052,6 +1052,12 @@ class ProfileAndTwoFactorTests(TestCase):
         self.assertIn('aria-controls="profile-panel-pokedex"', profile_html)
         self.assertNotIn('id="profile-nav-pokedex"\n                    disabled', profile_html)
         self.assertIn('id="pokedex-juegos"', profile_html)
+        self.assertIn('id="btn-pokedex-toggle-all-gens"', profile_html)
+        self.assertIn('id="pokedex-gen-panel-1"', profile_html)
+        self.assertIn('data-pokedex-gen-collapse="1"', profile_html)
+        self.assertIn('data-pokedex-gen-counter="1"', profile_html)
+        self.assertIn('/media/pokemon/icons/gen8/10022.png', profile_html)
+        self.assertIn('/media/pokemon/icons/gen8/10023.png', profile_html)
         self.assertIn('id="pokedex-filtros"', profile_html)
         self.assertIn('id="pokedex-capturas"', profile_html)
 

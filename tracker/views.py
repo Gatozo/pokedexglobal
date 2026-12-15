@@ -136,14 +136,15 @@ def _build_pokedex_games_groups(hidden_games_set):
                     continue
                 game_obj = available_by_slug[slug]
                 hub_item = meta_by_slug.get(slug, {})
+                mascot_icon_id = hub_item.get("mascot_home_id") or hub_item.get("mascot_num", 25)
                 gen_games.append({
                     "slug": slug,
                     "name": hub_item.get("name", game_obj.display_name),
                     "generation": game_obj.generation,
                     "platform": hub_item.get("platform", ""),
                     "swatch_class": game_obj.swatch_class,
-                    "mascot_num": hub_item.get("mascot_num", 25),
-                    "mascot_icon": f"/media/pokemon/icons/gen8/{hub_item.get('mascot_num', 25)}.png",
+                    "mascot_num": mascot_icon_id,
+                    "mascot_icon": f"/media/pokemon/icons/gen8/{mascot_icon_id}.png",
                     "is_visible": slug not in hidden_games_set,
                 })
         if gen_games:
@@ -152,6 +153,8 @@ def _build_pokedex_games_groups(hidden_games_set):
                 "region_name": gen_meta["region_name"],
                 "platform": gen_meta["platform"],
                 "games": gen_games,
+                "visible_count": sum(1 for item in gen_games if item["is_visible"]),
+                "total_count": len(gen_games),
             })
 
     return groups

@@ -599,6 +599,7 @@ MAIN_SERIES_ORDER_MAP = {item["slug"]: idx for idx, item in enumerate(MAIN_SERIE
 GAME_SWATCH_CLASSES = {
     item["slug"]: (
         "bg-white" if item["slug"] == "white"
+        else "bg-[#1d5fd6]" if item["slug"] == "sapphire"
         else "bg-gradient-to-br from-slate-900 to-sky-500" if item["slug"] == "black-2"
         else "bg-gradient-to-br from-white to-red-500" if item["slug"] == "white-2"
         else item["progress_color"]

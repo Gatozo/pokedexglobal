@@ -933,14 +933,18 @@
                 }
             }
 
+            const expandedPokedexGens = new Set();
+
             window.initProfilePokedexGamesSection = function() {
                 const formEl = document.getElementById('pokedex-games-form');
                 if (!formEl) return;
 
                 const checkboxes = Array.from(formEl.querySelectorAll('input[data-pokedex-game-checkbox]'));
+                const genGroups = Array.from(formEl.querySelectorAll('[data-pokedex-gen-group]'));
                 const counterEl = document.getElementById('pokedex-visible-counter');
                 const minAlertEl = document.getElementById('pokedex-min-game-alert');
                 const minAlertTextEl = document.getElementById('pokedex-min-game-alert-text');
+                const toggleAllGensBtn = document.getElementById('btn-pokedex-toggle-all-gens');
                 const showAllBtn = document.getElementById('btn-pokedex-show-all-games');
                 const resetBtn = document.getElementById('btn-reset-pokedex-games');
                 const hideUpcomingInput = document.getElementById('id_hide_upcoming_games');
@@ -957,6 +961,27 @@
                     if (minAlertEl) minAlertEl.classList.add('hidden');
                 }
 
+                function setGenExpanded(gen, isExpanded) {
+                    const strGen = String(gen);
+                    const collapseBtn = formEl.querySelector(`[data-pokedex-gen-collapse="${strGen}"]`);
+                    const panel = formEl.querySelector(`[data-pokedex-gen-panel="${strGen}"]`);
+                    const chevron = formEl.querySelector(`[data-pokedex-gen-chevron="${strGen}"]`);
+                    if (isExpanded) {
+                        expandedPokedexGens.add(strGen);
+                    } else {
+                        expandedPokedexGens.delete(strGen);
+                    }
+                    if (panel) panel.classList.toggle('hidden', !isExpanded);
+                    if (collapseBtn) collapseBtn.setAttribute('aria-expanded', isExpanded ? 'true' : 'false');
+                    if (chevron) chevron.classList.toggle('rotate-180', isExpanded);
+                }
+
+                function syncToggleAllGensLabel() {
+                    if (!toggleAllGensBtn || !genGroups.length) return;
+                    const allOpen = genGroups.every((group) => expandedPokedexGens.has(String(group.dataset.pokedexGenGroup)));
+                    toggleAllGensBtn.textContent = allOpen ? 'Contraer todas' : 'Expandir todas';
+                }
+
                 function renderGamesUI() {
                     let visibleCount = 0;
                     checkboxes.forEach((cb) => {
@@ -970,13 +995,50 @@
                                 : 'px-2 py-0.5 rounded-md border text-[9px] font-black uppercase tracking-wider shrink-0 bg-slate-200 text-slate-600 border-slate-400';
                         }
                     });
+                    genGroups.forEach((group) => {
+                        const gen = String(group.dataset.pokedexGenGroup);
+                        const genBoxes = checkboxes.filter((cb) => cb.dataset.gameGen === gen);
+                        const genVisible = genBoxes.filter((cb) => cb.checked).length;
+                        const genCounter = group.querySelector(`[data-pokedex-gen-counter="${gen}"]`);
+                        if (genCounter) {
+                            genCounter.textContent = `${genVisible}/${genBoxes.length} visibles`;
+                            genCounter.className = 'px-2 py-0.5 rounded-md border text-[10px] font-mono font-black shrink-0 ' + (
+                                genVisible === genBoxes.length
+                                    ? 'bg-emerald-100 text-emerald-950 border-slate-950'
+                                    : (genVisible === 0
+                                        ? 'bg-slate-200 text-slate-600 border-slate-400'
+                                        : 'bg-amber-100 text-amber-950 border-slate-950')
+                            );
+                        }
+                    });
                     if (counterEl) {
                         counterEl.textContent = `${visibleCount}/${checkboxes.length} visibles`;
                     }
                     if (hideUpcomingThumb && hideUpcomingInput) {
                         hideUpcomingThumb.classList.toggle('translate-x-5', hideUpcomingInput.checked);
                     }
+                    syncToggleAllGensLabel();
                 }
+
+                genGroups.forEach((group) => {
+                    const gen = String(group.dataset.pokedexGenGroup);
+                    setGenExpanded(gen, expandedPokedexGens.has(gen));
+                    const collapseBtn = group.querySelector(`[data-pokedex-gen-collapse="${gen}"]`);
+                    collapseBtn?.addEventListener('click', () => {
+                        const isCurrentlyOpen = expandedPokedexGens.has(gen);
+                        setGenExpanded(gen, !isCurrentlyOpen);
+                        syncToggleAllGensLabel();
+                    });
+                });
+
+                toggleAllGensBtn?.addEventListener('click', () => {
+                    const allOpen = genGroups.every((group) => expandedPokedexGens.has(String(group.dataset.pokedexGenGroup)));
+                    const targetOpen = !allOpen;
+                    genGroups.forEach((group) => {
+                        setGenExpanded(group.dataset.pokedexGenGroup, targetOpen);
+                    });
+                    syncToggleAllGensLabel();
+                });
 
                 checkboxes.forEach((cb) => {
                     cb.addEventListener('change', () => {
