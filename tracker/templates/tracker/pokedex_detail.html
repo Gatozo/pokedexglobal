@@ -40,6 +40,13 @@
     <script>
         (function() {
             try {
+                var persistFilters = {% if user_pokedex_prefs and not user_pokedex_prefs.persist_filters %}false{% else %}true{% endif %};
+                var gameSlug = '{{ game.slug|escapejs }}';
+                if (!persistFilters) {
+                    sessionStorage.removeItem('pokedex_filters_' + gameSlug + '_reg');
+                    sessionStorage.removeItem('pokedex_filters_' + gameSlug + '_nat');
+                    return;
+                }
                 var raw = sessionStorage.getItem('pokedex_filters_{{ game.slug|escapejs }}_{% if pokedex.is_national %}nat{% else %}reg{% endif %}');
                 if (!raw) return;
                 var parsed = JSON.parse(raw);
@@ -62,6 +69,7 @@
     <link rel="modulepreload" href="{% static 'tracker/js/api.js' %}">
     <link rel="modulepreload" href="{% static 'tracker/js/audio.js' %}">
     <link rel="modulepreload" href="{% static 'tracker/js/cards.js' %}">
+    <link rel="modulepreload" href="{% static 'tracker/js/confirm_release.js' %}">
     <link rel="modulepreload" href="{% static 'tracker/js/filters.js' %}">
     <link rel="modulepreload" href="{% static 'tracker/js/modal_comic.js' %}">
     <link rel="modulepreload" href="{% static 'tracker/js/modal_stones.js' %}">
@@ -93,6 +101,7 @@
     <!-- Modals (Disponibles inmediatamente antes del renderizado de tarjetas para interacción instantánea) -->
     {% include 'tracker/components/_modal_comic.html' %}
     {% include 'tracker/components/_modal_stones.html' %}
+    {% include 'tracker/components/_modal_confirm_release.html' %}
     <div id="pokedex-mode-modals">
         {% include 'tracker/components/_pokedex_mode_modals.html' %}
     </div>

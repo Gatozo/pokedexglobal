@@ -12,6 +12,7 @@ import { updateTransfersCardStatus } from './modal_transfers.js';
 import { updateUnownModalUI } from './modal_unown.js';
 import { invalidateNationalRegionCache } from './national_bar.js';
 import { invalidatePokedexModeCache } from './pokedex_mode.js';
+import { isReleaseConfirmationEnabled, requestReleaseConfirmation } from './confirm_release.js';
 
 export function toggleShinydexMode() {
     state.isShinydexMode = !state.isShinydexMode;
@@ -313,14 +314,103 @@ function getCatchActionButtons(entryId) {
     return buttons;
 }
 
+function resolveReleaseTargetInfo(entryId) {
+    const card = document.getElementById(`card-${entryId}`);
+    if (card) {
+        const isCaught = state.isShinydexMode
+            ? card.dataset.shinyCaught === 'true'
+            : card.dataset.caught === 'true';
+        const img = document.getElementById(`img-${entryId}`);
+        const nameEl = document.getElementById(`card-name-${entryId}`);
+        return {
+            isCaught,
+            name: nameEl ? nameEl.textContent.trim() : (card.dataset.display || card.dataset.name || 'este Pokémon'),
+            number: card.dataset.number || '',
+            spriteSrc: img ? img.getAttribute('src') || '' : '',
+            isPixelArt: Boolean(img && img.classList.contains('pixel-art')),
+        };
+    }
+
+    const exclCard = document.querySelector(`[id^='excl-card-'][data-entry-id='${entryId}']`);
+    if (exclCard) {
+        const nationalNum = exclCard.id.replace('excl-card-', '');
+        const isCaught = state.isShinydexMode
+            ? exclCard.dataset.shinyCaught === 'true'
+            : exclCard.dataset.caught === 'true';
+        const img = document.getElementById(`excl-img-${nationalNum}`);
+        const nameEl = exclCard.querySelector('h4');
+        return {
+            isCaught,
+            name: nameEl ? nameEl.textContent.trim() : 'este Pokémon',
+            number: nationalNum,
+            spriteSrc: img ? img.getAttribute('src') || '' : '',
+            isPixelArt: Boolean(img && img.classList.contains('pixel-art')),
+        };
+    }
+
+    const transferCard = document.querySelector(`[id^='transfer-card-'][data-entry-id='${entryId}']`);
+    if (transferCard) {
+        const nationalNum = transferCard.id.replace('transfer-card-', '');
+        const isCaught = transferCard.dataset.caught === 'true';
+        const img = document.getElementById(`transfer-img-${nationalNum}`);
+        const nameEl = transferCard.querySelector('h4');
+        return {
+            isCaught,
+            name: nameEl ? nameEl.textContent.trim() : 'este Pokémon',
+            number: nationalNum,
+            spriteSrc: img ? img.getAttribute('src') || '' : '',
+            isPixelArt: Boolean(img && img.classList.contains('pixel-art')),
+        };
+    }
+
+    const entryData = getEntryData(entryId);
+    let isCaught = false;
+    if (entryData) {
+        isCaught = state.isShinydexMode ? Boolean(entryData.is_shiny_caught) : Boolean(entryData.is_caught);
+    } else if (state.isShinydexMode) {
+        isCaught = Boolean(state.exclusiveCounterpartShinyCaughtIds?.has(entryId));
+    } else {
+        isCaught = Boolean(
+            state.exclusiveCounterpartCaughtIds?.has(entryId) || state.transferCaughtIds?.has(entryId)
+        );
+    }
+    return {
+        isCaught,
+        name: entryData?.name || 'este Pokémon',
+        number: entryData?.number || '',
+        spriteSrc: '',
+        isPixelArt: false,
+    };
+}
+
 export async function toggleCatch(entryId) {
     if (_catchInFlight.has(entryId)) {
         return;
     }
-    _catchInFlight.add(entryId);
 
     const card = document.getElementById(`card-${entryId}`);
     const actionButtons = getCatchActionButtons(entryId);
+    const targetInfo = resolveReleaseTargetInfo(entryId);
+
+    if (targetInfo.isCaught && isReleaseConfirmationEnabled()) {
+        const confirmed = await requestReleaseConfirmation({
+            name: targetInfo.name,
+            number: targetInfo.number,
+            spriteSrc: targetInfo.spriteSrc,
+            isShiny: state.isShinydexMode,
+            isPixelArt: targetInfo.isPixelArt,
+        });
+        if (!confirmed) {
+            actionButtons.forEach(b => {
+                b.disabled = false;
+                b.classList.remove('opacity-50', 'pointer-events-none');
+            });
+            return;
+        }
+    }
+
+    _catchInFlight.add(entryId);
+
     actionButtons.forEach(b => {
         b.disabled = true;
         b.classList.add('opacity-50', 'pointer-events-none');

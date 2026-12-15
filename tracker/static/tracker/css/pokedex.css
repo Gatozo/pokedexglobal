@@ -1657,11 +1657,16 @@ html.dark #btn-transfers .text-indigo-600 {
     color: #a5b4fc !important;
 }
 
-/* Tarjetas seleccionadas en Preferencias (Modo de color) */
-html.dark .peer:checked ~ .theme-choice-card {
+/* Tarjetas seleccionadas en Preferencias (Modo de color) y Pokédex (Juegos visibles) */
+html.dark .peer:checked ~ .theme-choice-card,
+html.dark .peer:checked ~ .pokedex-game-choice-card {
     background-color: #1e3a5f !important;
     border-color: #fbbf24 !important;
     box-shadow: 3px 3px 0px #020617 !important;
+}
+html.dark .pokedex-game-choice-card {
+    background-color: #0f172a !important;
+    border-color: #334155 !important;
 }
 
 /* Barra de regiones del Modo Nacional (#national-generation-bar) */

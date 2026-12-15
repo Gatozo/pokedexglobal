@@ -19,6 +19,19 @@ import {
 
 let _isRestoringFilters = false;
 
+export function isFilterPersistenceEnabled() {
+    const runtimeCfg = (typeof window !== 'undefined' && window.POKEDEX_CONFIG) || config;
+    return runtimeCfg.persistFiltersOnReload !== false;
+}
+
+export function clearSavedFilterStorageForGame() {
+    const slug = currentGameSlug || 'default';
+    try {
+        sessionStorage.removeItem(`pokedex_filters_${slug}_reg`);
+        sessionStorage.removeItem(`pokedex_filters_${slug}_nat`);
+    } catch (e) {}
+}
+
 export function getFilterStorageKey() {
     const slug = currentGameSlug || 'default';
     const mode = config.isNational ? 'nat' : 'reg';
@@ -28,6 +41,11 @@ export function getFilterStorageKey() {
 export function saveFilterState() {
     if (_isRestoringFilters) return;
     try {
+        const key = getFilterStorageKey();
+        if (!isFilterPersistenceEnabled()) {
+            sessionStorage.removeItem(key);
+            return;
+        }
         const searchInput = document.getElementById('search-input');
         const rawQuery = searchInput ? searchInput.value : '';
         const hasState = Boolean(rawQuery.trim()) ||
@@ -36,7 +54,6 @@ export function saveFilterState() {
             (state.selectedFilterTypes.size > 0) ||
             Boolean(state.isFilterPanelOpen);
 
-        const key = getFilterStorageKey();
         if (!hasState) {
             sessionStorage.removeItem(key);
             return;
@@ -128,6 +145,10 @@ export function resetFilterStateMemory() {
 }
 
 export function restoreFilterState() {
+    if (!isFilterPersistenceEnabled()) {
+        clearSavedFilterStorageForGame();
+        return false;
+    }
     let raw = null;
     try {
         raw = sessionStorage.getItem(getFilterStorageKey());

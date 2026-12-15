@@ -10,6 +10,8 @@
         isShinydexActive: {% if is_shinydex_active %}true{% else %}false{% endif %},
         isModernActive: {% if is_modern_active %}true{% else %}false{% endif %},
         spriteStyle: "{{ sprite_style|default:'retro' }}",
+        persistFiltersOnReload: {% if user_pokedex_prefs and not user_pokedex_prefs.persist_filters %}false{% else %}true{% endif %},
+        confirmRelease: {% if user_pokedex_prefs and user_pokedex_prefs.confirm_release %}true{% else %}false{% endif %},
         stonesApiUrl: "{% url 'tracker:catalog_stones_api' game_slug=game.slug %}",
         hasUnownModal: {% if unown_catalog %}true{% else %}false{% endif %},
         exclusiveCounterpartEntryIds: {{ exclusives_info.counterpart_entry_ids|default:"[]"|safe }},
@@ -235,9 +237,17 @@
         if (e && e.target && e.target.id === 'comic-modal') window.closePokemonModal();
     };
 
-    // Capturar con feedback táctil inmediato
+    // Capturar con feedback táctil inmediato (respetando confirmación de liberación si aplica)
     window.toggleCatch = function(entryId) {
         queueOrRun('toggleCatch', [entryId], function(id) {
+            const cfg = window.POKEDEX_CONFIG || {};
+            const card = document.getElementById('card-' + id);
+            const isCaught = card
+                ? (cfg.isShinydexActive ? card.dataset.shinyCaught === 'true' : card.dataset.caught === 'true')
+                : false;
+            if (cfg.confirmRelease && isCaught) {
+                return;
+            }
             const btn = document.getElementById('btn-' + id);
             if (btn) {
                 btn.disabled = true;

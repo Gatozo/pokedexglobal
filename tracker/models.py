@@ -334,6 +334,14 @@ DEFAULT_SOUND_PREFERENCES = {
 DEFAULT_THEME_PREFERENCE = "light"
 VALID_THEME_PREFERENCES = ("light", "dark", "system")
 
+DEFAULT_POKEDEX_PREFERENCES = {
+    "hidden_games": [],
+    "hide_upcoming_games": False,
+    "persist_filters": True,
+    "always_start_regional": False,
+    "confirm_release": False,
+}
+
 
 def _clamp_volume(value, default):
     try:
@@ -365,6 +373,45 @@ def normalize_theme_preference(raw_prefs):
     return theme if theme in VALID_THEME_PREFERENCES else DEFAULT_THEME_PREFERENCE
 
 
+def normalize_pokedex_preferences(raw_prefs, valid_slugs=None):
+    """Normaliza las preferencias específicas de funcionamiento y visualización de las Pokédex."""
+    dex = raw_prefs.get("pokedex") if isinstance(raw_prefs, dict) else {}
+    if not isinstance(dex, dict):
+        dex = {}
+
+    raw_hidden = dex.get("hidden_games", [])
+    if not isinstance(raw_hidden, list):
+        raw_hidden = []
+
+    allowed = set(valid_slugs) if valid_slugs is not None else None
+    hidden_games = []
+    seen = set()
+    for slug in raw_hidden:
+        clean = str(slug or "").strip().lower()
+        if not clean or clean in seen:
+            continue
+        if allowed is not None and clean not in allowed:
+            continue
+        seen.add(clean)
+        hidden_games.append(clean)
+
+    return {
+        "hidden_games": hidden_games,
+        "hide_upcoming_games": bool(
+            dex.get("hide_upcoming_games", DEFAULT_POKEDEX_PREFERENCES["hide_upcoming_games"])
+        ),
+        "persist_filters": bool(
+            dex.get("persist_filters", DEFAULT_POKEDEX_PREFERENCES["persist_filters"])
+        ),
+        "always_start_regional": bool(
+            dex.get("always_start_regional", DEFAULT_POKEDEX_PREFERENCES["always_start_regional"])
+        ),
+        "confirm_release": bool(
+            dex.get("confirm_release", DEFAULT_POKEDEX_PREFERENCES["confirm_release"])
+        ),
+    }
+
+
 class UserProfile(models.Model):
     """Perfil de cuenta y seguridad del entrenador (2FA TOTP, estado de verificación de correo y preferencias)."""
 
@@ -389,6 +436,10 @@ class UserProfile(models.Model):
     def get_theme_preference(self):
         """Retorna el modo de color normalizado del entrenador."""
         return normalize_theme_preference(self.preferences)
+
+    def get_pokedex_preferences(self, valid_slugs=None):
+        """Retorna las preferencias de Pokédex normalizadas del entrenador."""
+        return normalize_pokedex_preferences(self.preferences, valid_slugs=valid_slugs)
 
     def __str__(self):
         return f"Perfil de {self.user.username}"

@@ -4,7 +4,7 @@ import json
 import re
 from django.conf import settings
 from django.shortcuts import render, get_object_or_404, redirect
-from django.http import JsonResponse, HttpResponse
+from django.http import JsonResponse, HttpResponse, Http404
 from django.template.loader import render_to_string
 from django.views.decorators.http import require_POST
 from django.utils import timezone
@@ -21,7 +21,9 @@ from .models import (
     Pokedex,
     UserPokemonCatch,
     UserProfile,
+    DEFAULT_POKEDEX_PREFERENCES,
     get_user_profile,
+    normalize_pokedex_preferences,
     normalize_sound_preferences,
     normalize_theme_preference,
 )
@@ -36,6 +38,9 @@ from .forms import (
     TwoFactorLoginVerifyForm,
     SoundPreferencesForm,
     ThemePreferencesForm,
+    PokedexGamesVisibilityForm,
+    PokedexFilterPreferencesForm,
+    PokedexCapturePreferencesForm,
 )
 from .catalog_service import (
     get_compiled_catalog,
@@ -62,16 +67,94 @@ from .security import (
 
 
 
-def _get_user_theme_preference(request):
-    """Obtiene el modo de color guardado del usuario autenticado (o None si es invitado)."""
+def _get_user_raw_preferences(request):
+    """Obtiene el diccionario de preferencias crudas del usuario autenticado (o None si es invitado)."""
     if not getattr(request, "user", None) or not request.user.is_authenticated:
         return None
-    raw_prefs = (
+    return (
         UserProfile.objects.filter(user=request.user)
         .values_list("preferences", flat=True)
         .first()
     )
+
+
+def _get_user_theme_preference(request):
+    """Obtiene el modo de color guardado del usuario autenticado (o None si es invitado)."""
+    raw_prefs = _get_user_raw_preferences(request)
+    if raw_prefs is None and (not getattr(request, "user", None) or not request.user.is_authenticated):
+        return None
     return normalize_theme_preference(raw_prefs)
+
+
+def _get_user_pokedex_preferences(request, valid_slugs=None):
+    """Obtiene las preferencias normalizadas de Pokédex del usuario (o valores por defecto para invitados)."""
+    if not getattr(request, "user", None) or not request.user.is_authenticated:
+        return {
+            "hidden_games": [],
+            "hide_upcoming_games": DEFAULT_POKEDEX_PREFERENCES["hide_upcoming_games"],
+            "persist_filters": DEFAULT_POKEDEX_PREFERENCES["persist_filters"],
+            "always_start_regional": DEFAULT_POKEDEX_PREFERENCES["always_start_regional"],
+            "confirm_release": DEFAULT_POKEDEX_PREFERENCES["confirm_release"],
+        }
+    raw_prefs = _get_user_raw_preferences(request)
+    return normalize_pokedex_preferences(raw_prefs, valid_slugs=valid_slugs)
+
+
+def _get_ordered_available_games():
+    """Devuelve los juegos instalados en orden canónico de saga principal."""
+    available_by_slug = {g.slug: g for g in _get_cached_all_games()}
+    ordered = []
+    seen = set()
+    for item in MAIN_SERIES_GAMES:
+        slug = item["slug"]
+        if slug in available_by_slug:
+            ordered.append((available_by_slug[slug], item))
+            seen.add(slug)
+    for slug, game_obj in available_by_slug.items():
+        if slug not in seen:
+            ordered.append((game_obj, {
+                "slug": slug,
+                "name": game_obj.display_name,
+                "generation": game_obj.generation,
+                "platform": "",
+                "mascot_num": 25,
+            }))
+    return ordered
+
+
+def _build_pokedex_games_groups(hidden_games_set):
+    """Agrupa los juegos instalados por generación para la matriz de visibilidad del perfil."""
+    available_by_slug = {g.slug: g for g in _get_cached_all_games()}
+    meta_by_slug = {item["slug"]: item for item in MAIN_SERIES_GAMES}
+    groups = []
+
+    for gen_meta in GENERATIONS_METADATA:
+        gen_games = []
+        for sub in gen_meta["subgroups"]:
+            for slug in sub["slugs"]:
+                if slug not in available_by_slug:
+                    continue
+                game_obj = available_by_slug[slug]
+                hub_item = meta_by_slug.get(slug, {})
+                gen_games.append({
+                    "slug": slug,
+                    "name": hub_item.get("name", game_obj.display_name),
+                    "generation": game_obj.generation,
+                    "platform": hub_item.get("platform", ""),
+                    "swatch_class": game_obj.swatch_class,
+                    "mascot_num": hub_item.get("mascot_num", 25),
+                    "mascot_icon": f"/media/pokemon/icons/gen8/{hub_item.get('mascot_num', 25)}.png",
+                    "is_visible": slug not in hidden_games_set,
+                })
+        if gen_games:
+            groups.append({
+                "generation": gen_meta["generation"],
+                "region_name": gen_meta["region_name"],
+                "platform": gen_meta["platform"],
+                "games": gen_games,
+            })
+
+    return groups
 
 
 def _normalize_legacy_entry_id(game_slug: str, entry_id: int) -> int:
@@ -1172,12 +1255,19 @@ def game_selector_view(request):
 
     # Juegos instalados y disponibles en la base de datos
     available_games = {g.slug: g for g in _get_cached_all_games()}
+    pokedex_prefs = _get_user_pokedex_preferences(request, valid_slugs=available_games.keys())
+    hidden_games = set(pokedex_prefs["hidden_games"])
+    hide_upcoming_games = bool(pokedex_prefs["hide_upcoming_games"])
 
     games_cards = []
 
     for item in MAIN_SERIES_GAMES:
         g_slug = item["slug"]
         is_available = g_slug in available_games
+        if is_available and g_slug in hidden_games:
+            continue
+        if not is_available and hide_upcoming_games:
+            continue
         game_catches = catches_by_game.get(g_slug, set())
         has_started = len(game_catches) > 0
 
@@ -1238,7 +1328,7 @@ def game_selector_view(request):
     for p_num, base_item in base_search_index.items():
         entry_games = {}
         for g_slug, g_info in base_item["games"].items():
-            if g_slug in available_games:
+            if g_slug in available_games and g_slug not in hidden_games:
                 eid = g_info["entry_id"]
                 entry_games[g_slug] = {
                     "is_caught": eid in catches_by_game.get(g_slug, set()),
@@ -1269,15 +1359,16 @@ def game_selector_view(request):
                     "games": subgroup_games,
                     "count": len(subgroup_games),
                 })
-        generation_groups.append(gen_data)
+        if gen_data["subgroups"]:
+            generation_groups.append(gen_data)
 
     context = {
         "games_cards": games_cards,
         "generation_groups": generation_groups,
-        "generations_list": [1, 2, 3, 4, 5, 6, 7, 8, 9],
+        "generations_list": [g["generation"] for g in generation_groups],
         "available_consoles": AVAILABLE_CONSOLES,
         "pokemon_search_json": json.dumps(pokemon_search_list),
-        "total_active_games": len(available_games),
+        "total_active_games": sum(1 for c in games_cards if c["is_available"]),
         "total_main_games": len(MAIN_SERIES_GAMES),
         "user_theme_pref": _get_user_theme_preference(request),
     }
@@ -1376,6 +1467,9 @@ _PROFILE_SECTION_TEMPLATES = {
     "seguridad-2fa": "tracker/components/_profile_section_2fa.html",
     "preferencias-sonido": "tracker/components/_profile_section_sound.html",
     "preferencias-tema": "tracker/components/_profile_section_theme.html",
+    "pokedex-juegos": "tracker/components/_profile_section_pokedex_games.html",
+    "pokedex-filtros": "tracker/components/_profile_section_pokedex_filters.html",
+    "pokedex-capturas": "tracker/components/_profile_section_pokedex_captures.html",
 }
 
 
@@ -1407,6 +1501,31 @@ def profile_view(request):
     })
     theme_pref = profile.get_theme_preference()
     theme_form = ThemePreferencesForm(initial={"theme": theme_pref})
+
+    ordered_available_games = _get_ordered_available_games()
+    available_slugs = [g.slug for g, _ in ordered_available_games]
+    pokedex_prefs = profile.get_pokedex_preferences(valid_slugs=available_slugs)
+    hidden_games_set = set(pokedex_prefs["hidden_games"])
+    visible_available_slugs = [s for s in available_slugs if s not in hidden_games_set]
+    pokedex_games_form = PokedexGamesVisibilityForm(
+        available_slugs=available_slugs,
+        initial={
+            "visible_games": visible_available_slugs,
+            "hide_upcoming_games": pokedex_prefs["hide_upcoming_games"],
+        },
+    )
+    pokedex_filters_form = PokedexFilterPreferencesForm(
+        initial={
+            "persist_filters": pokedex_prefs["persist_filters"],
+            "always_start_regional": pokedex_prefs["always_start_regional"],
+        },
+    )
+    pokedex_captures_form = PokedexCapturePreferencesForm(
+        initial={
+            "confirm_release": pokedex_prefs["confirm_release"],
+        },
+    )
+
     error_section = None
     ajax_section = None
     ajax_ok = False
@@ -1643,6 +1762,114 @@ def profile_view(request):
             else:
                 error_section = "preferencias-tema"
 
+        elif action == "update_pokedex_games":
+            ajax_section = "pokedex-juegos"
+            pokedex_games_form = PokedexGamesVisibilityForm(
+                request.POST, available_slugs=available_slugs
+            )
+            if pokedex_games_form.is_valid():
+                selected_visible = set(pokedex_games_form.cleaned_data["visible_games"])
+                new_hidden_games = [s for s in available_slugs if s not in selected_visible]
+                new_hide_upcoming = bool(pokedex_games_form.cleaned_data["hide_upcoming_games"])
+
+                prefs = dict(profile.preferences) if isinstance(profile.preferences, dict) else {}
+                updated_pokedex = dict(pokedex_prefs)
+                updated_pokedex.update({
+                    "hidden_games": new_hidden_games,
+                    "hide_upcoming_games": new_hide_upcoming,
+                })
+                prefs["pokedex"] = updated_pokedex
+                profile.preferences = prefs
+                profile.save(update_fields=["preferences", "updated_at"])
+
+                pokedex_prefs = profile.get_pokedex_preferences(valid_slugs=available_slugs)
+                hidden_games_set = set(pokedex_prefs["hidden_games"])
+                visible_available_slugs = [s for s in available_slugs if s not in hidden_games_set]
+
+                if request.session.get("last_game_slug") in hidden_games_set:
+                    if visible_available_slugs:
+                        request.session["last_game_slug"] = visible_available_slugs[0]
+                    else:
+                        request.session.pop("last_game_slug", None)
+
+                pokedex_games_form = PokedexGamesVisibilityForm(
+                    available_slugs=available_slugs,
+                    initial={
+                        "visible_games": visible_available_slugs,
+                        "hide_upcoming_games": pokedex_prefs["hide_upcoming_games"],
+                    },
+                )
+                msg = "Visibilidad de juegos y Pokédex actualizada correctamente."
+                if not is_ajax:
+                    messages.success(request, msg, extra_tags="portal")
+                    return redirect(f"{reverse('tracker:profile')}#pokedex-juegos")
+                ajax_ok = True
+                ajax_message = msg
+            else:
+                error_section = "pokedex-juegos"
+                ajax_message = (
+                    pokedex_games_form.errors.get("visible_games", [None])[0]
+                    or "No se pudo guardar la visibilidad de juegos."
+                )
+
+        elif action == "update_pokedex_filters":
+            ajax_section = "pokedex-filtros"
+            pokedex_filters_form = PokedexFilterPreferencesForm(request.POST)
+            if pokedex_filters_form.is_valid():
+                prefs = dict(profile.preferences) if isinstance(profile.preferences, dict) else {}
+                updated_pokedex = dict(pokedex_prefs)
+                updated_pokedex.update({
+                    "persist_filters": bool(pokedex_filters_form.cleaned_data["persist_filters"]),
+                    "always_start_regional": bool(pokedex_filters_form.cleaned_data["always_start_regional"]),
+                })
+                prefs["pokedex"] = updated_pokedex
+                profile.preferences = prefs
+                profile.save(update_fields=["preferences", "updated_at"])
+
+                pokedex_prefs = profile.get_pokedex_preferences(valid_slugs=available_slugs)
+                pokedex_filters_form = PokedexFilterPreferencesForm(
+                    initial={
+                        "persist_filters": pokedex_prefs["persist_filters"],
+                        "always_start_regional": pokedex_prefs["always_start_regional"],
+                    },
+                )
+                msg = "Preferencias de filtros y recarga guardadas correctamente."
+                if not is_ajax:
+                    messages.success(request, msg, extra_tags="portal")
+                    return redirect(f"{reverse('tracker:profile')}#pokedex-filtros")
+                ajax_ok = True
+                ajax_message = msg
+            else:
+                error_section = "pokedex-filtros"
+
+        elif action == "update_pokedex_captures":
+            ajax_section = "pokedex-capturas"
+            pokedex_captures_form = PokedexCapturePreferencesForm(request.POST)
+            if pokedex_captures_form.is_valid():
+                prefs = dict(profile.preferences) if isinstance(profile.preferences, dict) else {}
+                updated_pokedex = dict(pokedex_prefs)
+                updated_pokedex.update({
+                    "confirm_release": bool(pokedex_captures_form.cleaned_data["confirm_release"]),
+                })
+                prefs["pokedex"] = updated_pokedex
+                profile.preferences = prefs
+                profile.save(update_fields=["preferences", "updated_at"])
+
+                pokedex_prefs = profile.get_pokedex_preferences(valid_slugs=available_slugs)
+                pokedex_captures_form = PokedexCapturePreferencesForm(
+                    initial={
+                        "confirm_release": pokedex_prefs["confirm_release"],
+                    },
+                )
+                msg = "Preferencia de confirmación al liberar guardada correctamente."
+                if not is_ajax:
+                    messages.success(request, msg, extra_tags="portal")
+                    return redirect(f"{reverse('tracker:profile')}#pokedex-capturas")
+                ajax_ok = True
+                ajax_message = msg
+            else:
+                error_section = "pokedex-capturas"
+
         if not ajax_ok and action in ("confirm_2fa", "regenerate_backup_codes", "disable_2fa"):
             error_section = "seguridad-2fa"
 
@@ -1655,10 +1882,22 @@ def profile_view(request):
 
     generated_backup_codes = request.session.pop("just_generated_backup_codes", None)
     last_game_slug = request.session.get("last_game_slug")
-    initial_profile_tab = (
-        "preferences"
-        if (error_section and error_section.startswith("preferencias"))
-        else "account"
+    if last_game_slug and last_game_slug not in visible_available_slugs:
+        last_game_slug = visible_available_slugs[0] if visible_available_slugs else None
+
+    if error_section and error_section.startswith("preferencias"):
+        initial_profile_tab = "preferences"
+    elif error_section and error_section.startswith("pokedex"):
+        initial_profile_tab = "pokedex"
+    else:
+        initial_profile_tab = "account"
+
+    if pokedex_games_form.is_bound:
+        form_visible_set = set(pokedex_games_form["visible_games"].value() or [])
+    else:
+        form_visible_set = set(visible_available_slugs)
+    pokedex_games_groups = _build_pokedex_games_groups(
+        {s for s in available_slugs if s not in form_visible_set}
     )
 
     context = {
@@ -1673,6 +1912,13 @@ def profile_view(request):
         "theme_form": theme_form,
         "theme_pref": theme_pref,
         "user_theme_pref": theme_pref,
+        "pokedex_prefs": pokedex_prefs,
+        "pokedex_games_form": pokedex_games_form,
+        "pokedex_filters_form": pokedex_filters_form,
+        "pokedex_captures_form": pokedex_captures_form,
+        "pokedex_games_groups": pokedex_games_groups,
+        "pokedex_visible_count": len(form_visible_set),
+        "pokedex_total_available_count": len(available_slugs),
         "initial_profile_tab": initial_profile_tab,
         "setup_secret": setup_secret,
         "totp_uri": totp_uri,
@@ -1699,9 +1945,11 @@ def profile_view(request):
                 "initial": user.username[:1].upper() if user.username else "E",
                 "email": user.email or "Sin correo electrónico registrado",
                 "twoFactorEnabled": bool(profile.two_factor_enabled),
+                "backToPokedexUrl": reverse("tracker:pokedex_default", kwargs={"game_slug": last_game_slug}) if last_game_slug else "",
             },
             "soundPrefs": sound_prefs,
             "themePref": theme_pref,
+            "pokedexPrefs": pokedex_prefs,
         }, status=200 if ajax_ok else 400)
 
     return render(request, "tracker/profile.html", context)
@@ -1711,6 +1959,18 @@ def profile_view(request):
 def pokedex_view(request, game_slug="red", pokedex_slug=None):
     """Vista principal que lista los Pokémon de la Pokédex de un juego."""
     game = get_object_or_404(Game, slug=game_slug)
+
+    raw_user_prefs = _get_user_raw_preferences(request)
+    user_pokedex_prefs = (
+        normalize_pokedex_preferences(raw_user_prefs)
+        if request.user.is_authenticated
+        else dict(DEFAULT_POKEDEX_PREFERENCES)
+    )
+    hidden_games = set(user_pokedex_prefs["hidden_games"])
+    if game.slug in hidden_games:
+        raise Http404("Esta Pokédex está desactivada en tu Perfil de Entrenador.")
+
+    partial_mode = request.GET.get("partial")
     request.session["last_game_slug"] = game.slug
 
     if pokedex_slug:
@@ -1721,6 +1981,16 @@ def pokedex_view(request, game_slug="red", pokedex_slug=None):
             pokedex = get_object_or_404(Pokedex, game=game)
 
     is_national = bool(pokedex.is_national or pokedex.slug == "national")
+
+    if (
+        user_pokedex_prefs["always_start_regional"]
+        and is_national
+        and not partial_mode
+        and request.headers.get("x-requested-with") != "XMLHttpRequest"
+    ):
+        regional_pokedex = game.pokedexes.filter(is_national=False).first()
+        if regional_pokedex and regional_pokedex.pk != pokedex.pk:
+            return redirect("tracker:pokedex_default", game_slug=game.slug)
 
     # Entradas de la Pokédex obtenidas del catálogo compilado o caché en memoria (0 ms DB)
     force_refresh = request.GET.get("refresh") == "1" or request.GET.get("nocache") == "1"
@@ -1884,7 +2154,8 @@ def pokedex_view(request, game_slug="red", pokedex_slug=None):
         "is_shinydex_active": is_shinydex_active,
         "is_modern_active": is_modern_active,
         "sprite_style": sprite_style,
-        "all_games": _get_cached_all_games(),
+        "all_games": [g for g in _get_cached_all_games() if g.slug not in hidden_games],
+        "user_pokedex_prefs": user_pokedex_prefs,
         "exclusives_info": exclusives_info,
         "transfers_info": transfers_info,
         "is_johto": (game.slug in ["gold", "silver", "crystal", "heartgold", "soulsilver"] or game.generation == 2),
@@ -1902,13 +2173,7 @@ def pokedex_view(request, game_slug="red", pokedex_slug=None):
         "unown_shiny_count": len(unown_shiny_caught),
         "unown_shiny_percent": round((len(unown_shiny_caught) / (len(unown_catalog) if unown_catalog else 26) * 100), 1) if unown_catalog else 0,
     }
-    partial_mode = request.GET.get("partial")
     if not partial_mode and request.user.is_authenticated:
-        raw_user_prefs = (
-            UserProfile.objects.filter(user=request.user)
-            .values_list("preferences", flat=True)
-            .first()
-        )
         context["user_sound_prefs"] = normalize_sound_preferences(raw_user_prefs)
         context["user_theme_pref"] = normalize_theme_preference(raw_user_prefs)
     if partial_mode == "modal_exclusives":
@@ -1964,6 +2229,13 @@ def pokedex_view(request, game_slug="red", pokedex_slug=None):
     return render(request, "tracker/pokedex_detail.html", context)
 
 
+def _is_game_hidden_for_user(request, game_slug: str) -> bool:
+    """Indica si el juego especificado está desactivado/oculto en las preferencias del usuario autenticado."""
+    if not getattr(request, "user", None) or not request.user.is_authenticated:
+        return False
+    return game_slug in set(_get_user_pokedex_preferences(request)["hidden_games"])
+
+
 @require_POST
 def toggle_catch(request):
     """Endpoint AJAX para marcar/desmarcar un Pokémon como capturado (normal o shiny)."""
@@ -1980,6 +2252,8 @@ def toggle_catch(request):
     entry = get_catalog_entry_by_id(entry_id, game_slug=game_slug, is_national=is_national)
     if not entry:
         return JsonResponse({"error": "Entrada de catálogo no encontrada"}, status=404)
+    if _is_game_hidden_for_user(request, entry.game_slug):
+        return JsonResponse({"error": "Esta Pokédex está desactivada en tu Perfil de Entrenador"}, status=404)
 
     user, session_key = _get_user_or_session(request)
 
@@ -2046,6 +2320,8 @@ def toggle_unown_catch(request):
     entry = get_catalog_entry_by_id(entry_id, game_slug=game_slug, is_national=is_national)
     if not entry:
         return JsonResponse({"error": "Entrada de catálogo no encontrada"}, status=404)
+    if _is_game_hidden_for_user(request, entry.game_slug):
+        return JsonResponse({"error": "Esta Pokédex está desactivada en tu Perfil de Entrenador"}, status=404)
 
     user, session_key = _get_user_or_session(request)
 
@@ -2130,6 +2406,8 @@ def catalog_entry_modal(request, entry_id):
     entry = get_catalog_entry_by_id(entry_id, game_slug=game_slug, is_national=is_national)
     if not entry:
         return JsonResponse({"error": "Entrada de catálogo no encontrada"}, status=404)
+    if _is_game_hidden_for_user(request, entry.game_slug):
+        return JsonResponse({"error": "Esta Pokédex está desactivada en tu Perfil de Entrenador"}, status=404)
 
     user, session_key = _get_user_or_session(request)
     owner_filter = {"game_slug": entry.game_slug}
@@ -2153,6 +2431,8 @@ def catalog_stones_api(request, game_slug):
     """
     clean_slug = (game_slug or "").replace("_national", "").strip()
     get_object_or_404(Game, slug=clean_slug)
+    if _is_game_hidden_for_user(request, clean_slug):
+        return JsonResponse({"error": "Esta Pokédex está desactivada en tu Perfil de Entrenador"}, status=404)
     stones = _get_cached_evolution_stones_for_game(clean_slug)
     response = JsonResponse(stones)
     response["Cache-Control"] = "public, max-age=86400"

@@ -419,6 +419,16 @@
                     {% endfor %}
                 </div>
             </section>
+            {% empty %}
+            <div class="bg-[#fffef5] border-4 border-slate-950 rounded-2xl p-8 text-center shadow-[6px_6px_0px_#0f172a] space-y-3">
+                <p class="text-base font-black uppercase text-slate-900">No hay juegos visibles en tu Game Hub</p>
+                <p class="text-xs font-bold text-slate-600">Puedes volver a activar tus Pokédex desde tu Perfil de Entrenador.</p>
+                {% if user.is_authenticated %}
+                <a href="{% url 'tracker:profile' %}#pokedex-juegos" class="inline-flex items-center px-4 py-2 rounded-xl border-2 border-slate-950 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs uppercase shadow-[2px_2px_0px_#0f172a]">
+                    Gestionar juegos visibles
+                </a>
+                {% endif %}
+            </div>
             {% endfor %}
         </div>
     </main>

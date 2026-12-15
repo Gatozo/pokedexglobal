@@ -501,3 +501,76 @@ class ThemePreferencesForm(forms.Form):
             "invalid_choice": "El modo de color seleccionado no es válido.",
         },
     )
+
+
+class PokedexGamesVisibilityForm(forms.Form):
+    """Formulario para gestionar qué juegos están activos/visibles y si ocultar los 'Próximamente'."""
+
+    visible_games = forms.MultipleChoiceField(
+        label="Juegos Visibles",
+        required=False,
+        widget=forms.CheckboxSelectMultiple,
+    )
+    hide_upcoming_games = forms.BooleanField(
+        label="Ocultar juegos 'Próximamente'",
+        required=False,
+        widget=forms.CheckboxInput(attrs={
+            "id": "id_hide_upcoming_games",
+            "role": "switch",
+            "class": "sr-only peer",
+        }),
+    )
+
+    def __init__(self, *args, available_slugs=None, **kwargs):
+        self.available_slugs = [str(s) for s in (available_slugs or [])]
+        super().__init__(*args, **kwargs)
+        self.fields["visible_games"].choices = [(slug, slug) for slug in self.available_slugs]
+
+    def clean_visible_games(self):
+        selected = self.cleaned_data.get("visible_games") or []
+        if self.available_slugs and not selected:
+            raise ValidationError(
+                "Debes mantener al menos un juego visible para evitar errores en el Selector y el Game Hub.",
+                code="at_least_one_game",
+            )
+        return selected
+
+
+class PokedexFilterPreferencesForm(forms.Form):
+    """Formulario para configurar la persistencia de filtros y el modo inicial al recargar la Pokédex."""
+
+    persist_filters = forms.BooleanField(
+        label="Mantener filtros aplicados al recargar",
+        required=False,
+        initial=True,
+        widget=forms.CheckboxInput(attrs={
+            "id": "id_persist_filters",
+            "role": "switch",
+            "class": "sr-only peer",
+        }),
+    )
+    always_start_regional = forms.BooleanField(
+        label="Cargar siempre en Pokédex Regional al recargar",
+        required=False,
+        initial=False,
+        widget=forms.CheckboxInput(attrs={
+            "id": "id_always_start_regional",
+            "role": "switch",
+            "class": "sr-only peer",
+        }),
+    )
+
+
+class PokedexCapturePreferencesForm(forms.Form):
+    """Formulario para opciones de seguridad e interacción al capturar o liberar Pokémon."""
+
+    confirm_release = forms.BooleanField(
+        label="Confirmar antes de liberar un Pokémon capturado",
+        required=False,
+        initial=False,
+        widget=forms.CheckboxInput(attrs={
+            "id": "id_confirm_release",
+            "role": "switch",
+            "class": "sr-only peer",
+        }),
+    )

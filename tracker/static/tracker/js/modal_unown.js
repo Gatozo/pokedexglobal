@@ -16,6 +16,7 @@ import { updateCardUI, updateProgressBarUI, updateNationalRegionsBadgeUI } from 
 import { invalidateNationalRegionCache } from './national_bar.js';
 import { invalidatePokedexModeCache } from './pokedex_mode.js';
 import { openPokemonModalDirect, closePokemonModal } from './modal_comic.js';
+import { isReleaseConfirmationEnabled, requestReleaseConfirmation } from './confirm_release.js';
 
 export async function openUnownModal(updateHistory = true) {
     const ready = await ensureLazyModal('unown', 'unown-modal', 'modal_unown');
@@ -223,6 +224,24 @@ export async function toggleUnownFormCatch(letter) {
     const unownCardMain = document.querySelector(".pokemon-card[data-name='unown']");
     if (!unownCardMain) return;
     const entryId = unownCardMain.dataset.entryId;
+
+    const letterCard = document.getElementById(`unown-card-${letter}`);
+    const isCurrentlyCaught = letterCard
+        ? (state.isShinydexMode ? letterCard.dataset.shinyCaught === 'true' : letterCard.dataset.caught === 'true')
+        : false;
+    if (isCurrentlyCaught && isReleaseConfirmationEnabled()) {
+        const letterLabel = letter === 'exclamation' ? '!' : (letter === 'question' ? '?' : String(letter).toUpperCase());
+        const img = document.getElementById(`unown-img-${letter}`);
+        const confirmed = await requestReleaseConfirmation({
+            name: `Unown ${letterLabel}`,
+            number: '201',
+            spriteSrc: img ? img.getAttribute('src') || '' : '',
+            isShiny: state.isShinydexMode,
+            isPixelArt: Boolean(img && img.classList.contains('pixel-art')),
+            customSubtext: 'Dejará de estar marcada esta forma en tu Unowndex.',
+        });
+        if (!confirmed) return;
+    }
 
     try {
         const resp = await fetch('/api/unown-catch/toggle/', {

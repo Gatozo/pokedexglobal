@@ -58,6 +58,7 @@
 
                 {% if last_game_slug %}
                 <a
+                    id="profile-header-back-pokedex"
                     href="{% url 'tracker:pokedex_default' game_slug=last_game_slug %}"
                     class="hidden sm:inline-flex h-9 items-center gap-1.5 bg-amber-400 hover:bg-amber-300 text-slate-950 border-2 border-slate-950 font-black text-xs uppercase px-3 rounded-xl shadow-[2px_2px_0px_#0f172a] transition-colors"
                 >
@@ -148,17 +149,17 @@
                     <span class="text-xs font-black uppercase tracking-wider leading-tight">Preferencias</span>
                 </button>
 
-                <!-- 3. Pokédex (Deshabilitado por ahora) -->
+                <!-- 3. Pokédex -->
                 <button
                     type="button"
                     id="profile-nav-pokedex"
-                    disabled
-                    aria-disabled="true"
-                    title="Ocultar juegos específicos y gestión de filtros (Próximamente)"
-                    class="w-full sm:w-32 h-28 sm:h-32 rounded-2xl border-2 border-dashed border-slate-400 bg-slate-100 text-slate-500 flex flex-col items-center justify-center gap-2 p-2.5 opacity-80 cursor-not-allowed select-none"
+                    aria-controls="profile-panel-pokedex"
+                    aria-pressed="false"
+                    title="Visibilidad de juegos, filtros al recargar y seguridad en capturas"
+                    class="w-full sm:w-32 h-28 sm:h-32 rounded-2xl border-3 border-slate-950 bg-white hover:bg-amber-50 text-slate-800 shadow-[3px_3px_0px_#0f172a] flex flex-col items-center justify-center gap-2 p-2.5 cursor-pointer transition-colors"
                 >
-                    <div class="w-10 h-10 rounded-xl bg-white/80 border-2 border-slate-300 flex items-center justify-center">
-                        <svg class="w-5 h-5 text-slate-400" viewBox="0 0 24 24" fill="currentColor">
+                    <div data-icon-box class="w-10 h-10 rounded-xl bg-slate-100 border-2 border-slate-950 flex items-center justify-center shadow-[1.5px_1.5px_0px_#0f172a]">
+                        <svg class="w-5 h-5 text-slate-950" viewBox="0 0 24 24" fill="currentColor">
                             <path d="M12 2a10 10 0 0 0-10 10c0 5.18 3.95 9.45 9 9.95V14.83a3.5 3.5 0 0 1-2.5-3.33 3.5 3.5 0 0 1 2.5-3.33V2.05C11.34 2.02 11.67 2 12 2m1 0c.33 0 .66.02 1 .05v6.12a3.5 3.5 0 0 1 2.5 3.33 3.5 3.5 0 0 1-2.5 3.33v7.12c5.05-.5 9-4.77 9-9.95A10 10 0 0 0 13 2m-1 8a2 2 0 0 0-2 2 2 2 0 0 0 2 2 2 2 0 0 0 2-2 2 2 0 0 0-2-2z"/>
                         </svg>
                     </div>
@@ -249,6 +250,32 @@
             <!-- 2. Modo de Color: Claro, Oscuro y Sistema -->
             {% include 'tracker/components/_profile_section_theme.html' %}
         </div>
+
+        <!-- Apartado 3: Pokédex (Columna Vertical Centrada) -->
+        <div id="profile-panel-pokedex" class="hidden max-w-2xl mx-auto space-y-6">
+
+            <!-- Anclas rápidas dentro de Pokédex -->
+            <div class="flex flex-wrap items-center justify-center gap-2">
+                <a href="#pokedex-juegos" class="px-3 py-1.5 rounded-xl bg-white hover:bg-red-100 border-2 border-slate-950 text-[11px] font-black uppercase tracking-wider text-slate-900 shadow-[2px_2px_0px_#0f172a] transition-colors">
+                    Juegos Visibles
+                </a>
+                <a href="#pokedex-filtros" class="px-3 py-1.5 rounded-xl bg-white hover:bg-indigo-100 border-2 border-slate-950 text-[11px] font-black uppercase tracking-wider text-slate-900 shadow-[2px_2px_0px_#0f172a] transition-colors">
+                    Filtros y Recarga
+                </a>
+                <a href="#pokedex-capturas" class="px-3 py-1.5 rounded-xl bg-white hover:bg-rose-100 border-2 border-slate-950 text-[11px] font-black uppercase tracking-wider text-slate-900 shadow-[2px_2px_0px_#0f172a] transition-colors">
+                    Confirmación al Liberar
+                </a>
+            </div>
+
+            <!-- 1. Visibilidad de Juegos (Selector + Game Hub) -->
+            {% include 'tracker/components/_profile_section_pokedex_games.html' %}
+
+            <!-- 2. Filtros y Modo al Recargar -->
+            {% include 'tracker/components/_profile_section_pokedex_filters.html' %}
+
+            <!-- 3. Seguridad en Capturas -->
+            {% include 'tracker/components/_profile_section_pokedex_captures.html' %}
+        </div>
     </main>
 
     {{ sound_prefs|json_script:"profile-sound-prefs-data" }}
@@ -269,17 +296,25 @@
     </footer>
 
     <script>
-        // 0. Navegación entre apartados (Cuenta / Preferencias) y auto-scroll
+        // 0. Navegación entre apartados (Cuenta / Preferencias / Pokédex) y auto-scroll
         (function() {
             const btnAccount = document.getElementById('profile-nav-account');
             const btnPrefs = document.getElementById('profile-nav-preferences');
+            const btnPokedex = document.getElementById('profile-nav-pokedex');
             const panelAccount = document.getElementById('profile-panel-account');
             const panelPrefs = document.getElementById('profile-panel-preferences');
+            const panelPokedex = document.getElementById('profile-panel-pokedex');
             const initialTabFromServer = "{{ initial_profile_tab|default:'account'|escapejs }}";
             const errorSection = "{{ error_section|default:''|escapejs }}";
 
             const ACTIVE_BTN_CLASSES = ['bg-amber-400', 'text-slate-950', 'shadow-[4px_4px_0px_#0f172a]'];
             const INACTIVE_BTN_CLASSES = ['bg-white', 'hover:bg-amber-50', 'text-slate-800', 'shadow-[3px_3px_0px_#0f172a]'];
+
+            const TABS = {
+                account: { btn: btnAccount, panel: panelAccount, hash: '#cuenta' },
+                preferences: { btn: btnPrefs, panel: panelPrefs, hash: '#preferencias' },
+                pokedex: { btn: btnPokedex, panel: panelPokedex, hash: '#pokedex' },
+            };
 
             function setButtonState(btn, isActive) {
                 if (!btn) return;
@@ -302,25 +337,32 @@
             }
 
             function activateTab(tabName, updateHash = false) {
-                const isPrefs = tabName === 'preferences';
-                panelAccount?.classList.toggle('hidden', isPrefs);
-                panelPrefs?.classList.toggle('hidden', !isPrefs);
-                setButtonState(btnAccount, !isPrefs);
-                setButtonState(btnPrefs, isPrefs);
+                const targetTab = TABS[tabName] ? tabName : 'account';
+                Object.entries(TABS).forEach(([name, entry]) => {
+                    const isActive = name === targetTab;
+                    entry.panel?.classList.toggle('hidden', !isActive);
+                    setButtonState(entry.btn, isActive);
+                });
                 if (updateHash && window.history?.replaceState) {
-                    history.replaceState(null, '', isPrefs ? '#preferencias' : '#cuenta');
+                    history.replaceState(null, '', TABS[targetTab].hash);
                 }
             }
 
             const hash = window.location.hash || '';
-            const startsInPrefs = initialTabFromServer === 'preferences' || hash.startsWith('#preferencias');
-            activateTab(startsInPrefs ? 'preferences' : 'account', false);
+            let startTab = 'account';
+            if (initialTabFromServer === 'pokedex' || hash.startsWith('#pokedex')) {
+                startTab = 'pokedex';
+            } else if (initialTabFromServer === 'preferences' || hash.startsWith('#preferencias')) {
+                startTab = 'preferences';
+            }
+            activateTab(startTab, false);
 
             btnAccount?.addEventListener('click', () => activateTab('account', true));
             btnPrefs?.addEventListener('click', () => activateTab('preferences', true));
+            btnPokedex?.addEventListener('click', () => activateTab('pokedex', true));
 
             const scrollTargetId = errorSection || (hash.length > 1 ? hash.slice(1) : '');
-            if (scrollTargetId && scrollTargetId !== 'cuenta' && scrollTargetId !== 'preferencias') {
+            if (scrollTargetId && !['cuenta', 'preferencias', 'pokedex'].includes(scrollTargetId)) {
                 const target = document.getElementById(scrollTargetId);
                 if (target) {
                     requestAnimationFrame(() => {
@@ -848,6 +890,7 @@
                     toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-2');
                 }, 4000);
             }
+            window.__showProfileToast = showProfileToast;
 
             function updateProfileHeader(header) {
                 if (!header) return;
@@ -866,6 +909,10 @@
                     badgeEl.classList.toggle('bg-slate-700', !header.twoFactorEnabled);
                     badgeEl.classList.toggle('text-slate-200', !header.twoFactorEnabled);
                 }
+                const backLink = document.getElementById('profile-header-back-pokedex');
+                if (backLink && header.backToPokedexUrl) {
+                    backLink.setAttribute('href', header.backToPokedexUrl);
+                }
             }
 
             function reinitSection(sectionId, data) {
@@ -877,8 +924,178 @@
                     window.initProfileSoundSection?.(data?.soundPrefs);
                 } else if (sectionId === 'preferencias-tema') {
                     window.initProfileThemeSection?.(data?.ok ? data?.themePref : null);
+                } else if (sectionId === 'pokedex-juegos') {
+                    window.initProfilePokedexGamesSection?.();
+                } else if (sectionId === 'pokedex-filtros') {
+                    window.initProfilePokedexFiltersSection?.();
+                } else if (sectionId === 'pokedex-capturas') {
+                    window.initProfilePokedexCapturesSection?.();
                 }
             }
+
+            window.initProfilePokedexGamesSection = function() {
+                const formEl = document.getElementById('pokedex-games-form');
+                if (!formEl) return;
+
+                const checkboxes = Array.from(formEl.querySelectorAll('input[data-pokedex-game-checkbox]'));
+                const counterEl = document.getElementById('pokedex-visible-counter');
+                const minAlertEl = document.getElementById('pokedex-min-game-alert');
+                const minAlertTextEl = document.getElementById('pokedex-min-game-alert-text');
+                const showAllBtn = document.getElementById('btn-pokedex-show-all-games');
+                const resetBtn = document.getElementById('btn-reset-pokedex-games');
+                const hideUpcomingInput = document.getElementById('id_hide_upcoming_games');
+                const hideUpcomingThumb = document.getElementById('hide-upcoming-thumb');
+
+                function showMinGameWarning(msg) {
+                    const text = msg || 'Debes mantener al menos un juego visible para usar el Selector y el Game Hub.';
+                    if (minAlertTextEl) minAlertTextEl.textContent = text;
+                    if (minAlertEl) minAlertEl.classList.remove('hidden');
+                    window.__showProfileToast?.(text, 'error');
+                }
+
+                function hideMinGameWarning() {
+                    if (minAlertEl) minAlertEl.classList.add('hidden');
+                }
+
+                function renderGamesUI() {
+                    let visibleCount = 0;
+                    checkboxes.forEach((cb) => {
+                        const card = cb.closest('label')?.querySelector('.pokedex-game-choice-card');
+                        const pill = card?.querySelector('[data-game-status-pill]');
+                        if (cb.checked) visibleCount++;
+                        if (pill) {
+                            pill.textContent = cb.checked ? 'Visible' : 'Oculto';
+                            pill.className = cb.checked
+                                ? 'px-2 py-0.5 rounded-md border text-[9px] font-black uppercase tracking-wider shrink-0 bg-emerald-500 text-white border-slate-950'
+                                : 'px-2 py-0.5 rounded-md border text-[9px] font-black uppercase tracking-wider shrink-0 bg-slate-200 text-slate-600 border-slate-400';
+                        }
+                    });
+                    if (counterEl) {
+                        counterEl.textContent = `${visibleCount}/${checkboxes.length} visibles`;
+                    }
+                    if (hideUpcomingThumb && hideUpcomingInput) {
+                        hideUpcomingThumb.classList.toggle('translate-x-5', hideUpcomingInput.checked);
+                    }
+                }
+
+                checkboxes.forEach((cb) => {
+                    cb.addEventListener('change', () => {
+                        const checkedCount = checkboxes.filter((item) => item.checked).length;
+                        if (checkedCount === 0) {
+                            cb.checked = true;
+                            showMinGameWarning('No puedes ocultar todos los juegos. Debe quedar al menos 1 juego visible.');
+                        } else {
+                            hideMinGameWarning();
+                        }
+                        renderGamesUI();
+                    });
+                });
+
+                formEl.querySelectorAll('[data-pokedex-gen-toggle]').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        const gen = btn.dataset.pokedexGenToggle;
+                        const genBoxes = checkboxes.filter((cb) => cb.dataset.gameGen === gen);
+                        const allChecked = genBoxes.every((cb) => cb.checked);
+                        if (allChecked) {
+                            const remainingOutside = checkboxes.filter((cb) => cb.dataset.gameGen !== gen && cb.checked).length;
+                            if (remainingOutside === 0) {
+                                genBoxes.forEach((cb, idx) => {
+                                    cb.checked = (idx === 0);
+                                });
+                                showMinGameWarning('Debe quedar al menos 1 juego visible en toda tu Pokédex.');
+                            } else {
+                                genBoxes.forEach((cb) => { cb.checked = false; });
+                                hideMinGameWarning();
+                            }
+                        } else {
+                            genBoxes.forEach((cb) => { cb.checked = true; });
+                            hideMinGameWarning();
+                        }
+                        renderGamesUI();
+                    });
+                });
+
+                showAllBtn?.addEventListener('click', () => {
+                    checkboxes.forEach((cb) => { cb.checked = true; });
+                    hideMinGameWarning();
+                    renderGamesUI();
+                });
+
+                hideUpcomingInput?.addEventListener('change', renderGamesUI);
+
+                resetBtn?.addEventListener('click', () => {
+                    checkboxes.forEach((cb) => { cb.checked = true; });
+                    if (hideUpcomingInput) hideUpcomingInput.checked = false;
+                    hideMinGameWarning();
+                    renderGamesUI();
+                });
+
+                formEl.addEventListener('submit', (ev) => {
+                    const checkedCount = checkboxes.filter((item) => item.checked).length;
+                    if (checkedCount === 0) {
+                        ev.preventDefault();
+                        ev.stopImmediatePropagation();
+                        showMinGameWarning('Debes mantener al menos un juego visible antes de guardar.');
+                    }
+                }, { capture: true });
+
+                renderGamesUI();
+            };
+
+            window.initProfilePokedexFiltersSection = function() {
+                const formEl = document.getElementById('pokedex-filters-form');
+                if (!formEl) return;
+                const persistInput = document.getElementById('id_persist_filters');
+                const persistThumb = document.getElementById('persist-filters-thumb');
+                const regionalInput = document.getElementById('id_always_start_regional');
+                const regionalThumb = document.getElementById('always-regional-thumb');
+                const resetBtn = document.getElementById('btn-reset-pokedex-filters');
+
+                function renderFiltersUI() {
+                    if (persistThumb && persistInput) {
+                        persistThumb.classList.toggle('translate-x-5', persistInput.checked);
+                    }
+                    if (regionalThumb && regionalInput) {
+                        regionalThumb.classList.toggle('translate-x-5', regionalInput.checked);
+                    }
+                }
+
+                persistInput?.addEventListener('change', renderFiltersUI);
+                regionalInput?.addEventListener('change', renderFiltersUI);
+                resetBtn?.addEventListener('click', () => {
+                    if (persistInput) persistInput.checked = true;
+                    if (regionalInput) regionalInput.checked = false;
+                    renderFiltersUI();
+                });
+
+                renderFiltersUI();
+            };
+
+            window.initProfilePokedexCapturesSection = function() {
+                const formEl = document.getElementById('pokedex-captures-form');
+                if (!formEl) return;
+                const confirmInput = document.getElementById('id_confirm_release');
+                const confirmThumb = document.getElementById('confirm-release-thumb');
+                const resetBtn = document.getElementById('btn-reset-pokedex-captures');
+
+                function renderCapturesUI() {
+                    if (confirmThumb && confirmInput) {
+                        confirmThumb.classList.toggle('translate-x-5', confirmInput.checked);
+                    }
+                }
+
+                confirmInput?.addEventListener('change', renderCapturesUI);
+                resetBtn?.addEventListener('click', () => {
+                    if (confirmInput) confirmInput.checked = false;
+                    renderCapturesUI();
+                });
+
+                renderCapturesUI();
+            };
+
+            window.initProfilePokedexGamesSection();
+            window.initProfilePokedexFiltersSection();
+            window.initProfilePokedexCapturesSection();
 
             document.addEventListener('submit', async (event) => {
                 const form = event.target.closest('form[data-async-profile-form]');

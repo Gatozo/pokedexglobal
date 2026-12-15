@@ -1,0 +1,71 @@
+<!-- Modal de Confirmación de Liberación (Seguridad en Capturas) -->
+<div
+    id="confirm-release-modal"
+    role="alertdialog"
+    aria-modal="true"
+    aria-labelledby="confirm-release-title"
+    aria-describedby="confirm-release-message"
+    class="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs hidden opacity-0 pointer-events-none items-center justify-center p-4 transition-opacity duration-150"
+>
+    <div
+        id="confirm-release-modal-card"
+        class="w-full max-w-md bg-[#fffef5] border-4 border-slate-950 rounded-2xl shadow-[8px_8px_0px_0px_#0f172a] overflow-hidden scale-95 transition-transform duration-150"
+    >
+        <!-- Cabecera Cómic de Alerta -->
+        <div class="bg-rose-600 border-b-4 border-slate-950 px-5 py-3.5 flex items-center justify-between gap-3 text-white">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-8 h-8 rounded-xl bg-white keep-light border-2 border-slate-950 shadow-[2px_2px_0px_#0f172a] flex items-center justify-center shrink-0">
+                    <img src="/media/items/poke-ball.png" alt="" class="w-5 h-5 object-contain pixel-art">
+                </span>
+                <div class="min-w-0">
+                    <h3 id="confirm-release-title" class="text-sm sm:text-base font-black uppercase tracking-wide [text-shadow:1px_1px_0px_#0f172a] truncate">
+                        Confirmar Liberación
+                    </h3>
+                    <p class="text-[10px] font-bold text-rose-100 uppercase tracking-wider">Seguridad en capturas</p>
+                </div>
+            </div>
+            <button
+                type="button"
+                id="confirm-release-close-btn"
+                aria-label="Cerrar confirmación"
+                class="w-8 h-8 rounded-lg bg-rose-700 hover:bg-rose-800 border-2 border-slate-950 text-white font-black flex items-center justify-center cursor-pointer transition-colors shrink-0"
+            >
+                ✕
+            </button>
+        </div>
+
+        <!-- Cuerpo -->
+        <div class="p-5 space-y-4">
+            <div class="bg-white border-2 border-slate-950 rounded-xl p-3.5 shadow-[3px_3px_0px_#0f172a] flex items-center gap-3.5">
+                <div id="confirm-release-sprite-wrap" class="w-16 h-16 rounded-xl bg-slate-100 border-2 border-slate-950 flex items-center justify-center shrink-0 hidden">
+                    <img id="confirm-release-sprite" src="" alt="" class="w-14 h-14 object-contain">
+                </div>
+                <div class="min-w-0 flex-1 space-y-1">
+                    <p id="confirm-release-message" class="text-xs sm:text-sm font-black text-slate-950 leading-snug">
+                        ¿Estás seguro de querer liberar este Pokémon?
+                    </p>
+                    <p id="confirm-release-subtext" class="text-[11px] font-bold text-slate-600 leading-snug">
+                        Dejará de estar marcado como capturado en esta Pokédex.
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex flex-col-reverse sm:flex-row gap-2.5">
+                <button
+                    type="button"
+                    id="confirm-release-cancel-btn"
+                    class="flex-1 py-2.5 px-4 rounded-xl border-2 border-slate-950 bg-slate-200 hover:bg-slate-300 text-slate-950 font-black text-xs uppercase tracking-wider shadow-[2px_2px_0px_#0f172a] transition-colors cursor-pointer"
+                >
+                    Cancelar
+                </button>
+                <button
+                    type="button"
+                    id="confirm-release-accept-btn"
+                    class="flex-1 py-2.5 px-4 rounded-xl border-2 border-slate-950 bg-rose-600 hover:bg-rose-500 text-white font-black text-xs uppercase tracking-wider shadow-[3px_3px_0px_#0f172a] transition-colors cursor-pointer"
+                >
+                    Sí, liberar
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

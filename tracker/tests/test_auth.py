@@ -1018,5 +1018,178 @@ class ProfileAndTwoFactorTests(TestCase):
         self.assertNotIn("Preferencias de sonido guardadas correctamente.", get_after.content.decode("utf-8"))
         self.assertNotIn("Modo de color actualizado correctamente.", get_after.content.decode("utf-8"))
 
+    def test_profile_pokedex_section_visibility_filters_and_release_confirmation(self):
+        from django.core.cache import cache
+        from tracker.models import Game, Pokedex, get_user_profile
+
+        red, _ = Game.objects.get_or_create(slug="red", defaults={"name": "Pokémon Rojo", "generation": 1})
+        Pokedex.objects.get_or_create(
+            game=red, slug="kanto", defaults={"name": "Pokédex de Kanto", "is_national": False}
+        )
+        blue, _ = Game.objects.get_or_create(slug="blue", defaults={"name": "Pokémon Azul", "generation": 1})
+        Pokedex.objects.get_or_create(
+            game=blue, slug="kanto", defaults={"name": "Pokédex de Kanto", "is_national": False}
+        )
+        emerald, _ = Game.objects.get_or_create(
+            slug="emerald", defaults={"name": "Pokémon Esmeralda", "generation": 3}
+        )
+        Pokedex.objects.get_or_create(
+            game=emerald, slug="hoenn", defaults={"name": "Pokédex de Hoenn", "is_national": False}
+        )
+        Pokedex.objects.get_or_create(
+            game=emerald, slug="national", defaults={"name": "Pokédex Nacional", "is_national": True}
+        )
+        cache.delete("all_games_catalog")
+
+        self.client.login(username="Gatoz", password="TrainerPassword123!")
+        ajax_headers = {"HTTP_X_REQUESTED_WITH": "XMLHttpRequest"}
+
+        # 1. Sección Pokédex habilitada en perfil
+        profile_res = self.client.get(reverse("tracker:profile"))
+        self.assertEqual(profile_res.status_code, 200)
+        profile_html = profile_res.content.decode("utf-8")
+        self.assertIn('id="profile-nav-pokedex"', profile_html)
+        self.assertIn('aria-controls="profile-panel-pokedex"', profile_html)
+        self.assertNotIn('id="profile-nav-pokedex"\n                    disabled', profile_html)
+        self.assertIn('id="pokedex-juegos"', profile_html)
+        self.assertIn('id="pokedex-filtros"', profile_html)
+        self.assertIn('id="pokedex-capturas"', profile_html)
+
+        # 2. No permitir ocultar todos los juegos disponibles
+        empty_games_res = self.client.post(
+            reverse("tracker:profile"),
+            {"action": "update_pokedex_games"},
+            **ajax_headers,
+        )
+        self.assertEqual(empty_games_res.status_code, 400)
+        empty_data = empty_games_res.json()
+        self.assertFalse(empty_data["ok"])
+        self.assertEqual(empty_data["sectionId"], "pokedex-juegos")
+        self.assertIn("al menos un juego visible", empty_data["message"])
+
+        # POST tradicional con 0 juegos mantiene pestaña Pokédex activa
+        empty_post_res = self.client.post(
+            reverse("tracker:profile"),
+            {"action": "update_pokedex_games"},
+        )
+        self.assertEqual(empty_post_res.status_code, 200)
+        self.assertEqual(empty_post_res.context["initial_profile_tab"], "pokedex")
+        self.assertEqual(empty_post_res.context["error_section"], "pokedex-juegos")
+
+        # 3. Ocultar 'red' y activar ocultar juegos 'Próximamente'
+        all_db_slugs = list(Game.objects.values_list("slug", flat=True))
+        visible_without_red = [s for s in all_db_slugs if s != "red"]
+        hide_res = self.client.post(
+            reverse("tracker:profile"),
+            {
+                "action": "update_pokedex_games",
+                "visible_games": visible_without_red,
+                "hide_upcoming_games": "on",
+            },
+            **ajax_headers,
+        )
+        self.assertEqual(hide_res.status_code, 200)
+        hide_data = hide_res.json()
+        self.assertTrue(hide_data["ok"])
+        self.assertEqual(hide_data["pokedexPrefs"]["hidden_games"], ["red"])
+        self.assertTrue(hide_data["pokedexPrefs"]["hide_upcoming_games"])
+
+        # Game Hub oculta 'red' y oculta tarjetas 'Próximamente' (ej. 'scarlet')
+        hub_res = self.client.get(reverse("tracker:game_selector"))
+        self.assertEqual(hub_res.status_code, 200)
+        hub_html = hub_res.content.decode("utf-8")
+        self.assertNotIn('id="card-game-red"', hub_html)
+        self.assertNotIn('id="card-game-scarlet"', hub_html)
+        self.assertIn('id="card-game-blue"', hub_html)
+        self.assertIn('id="card-game-emerald"', hub_html)
+
+        # Selector del header en /blue/ tampoco muestra 'red'
+        blue_res = self.client.get(reverse("tracker:pokedex_default", kwargs={"game_slug": "blue"}))
+        self.assertEqual(blue_res.status_code, 200)
+        self.assertNotIn('data-game-option="red"', blue_res.content.decode("utf-8"))
+
+        # Acceso directo por URL o API a juego oculto ('red') queda bloqueado (404) solo para este usuario
+        hidden_dex_res = self.client.get(reverse("tracker:pokedex_default", kwargs={"game_slug": "red"}))
+        self.assertEqual(hidden_dex_res.status_code, 404)
+        hidden_stones_res = self.client.get(reverse("tracker:catalog_stones_api", kwargs={"game_slug": "red"}))
+        self.assertEqual(hidden_stones_res.status_code, 404)
+        hidden_catch_res = self.client.post(
+            reverse("tracker:toggle_catch"),
+            data='{"entry_id": 1, "game_slug": "red", "is_national": false}',
+            content_type="application/json",
+        )
+        self.assertEqual(hidden_catch_res.status_code, 404)
+
+        # Otro usuario sí ve 'red' normalmente
+        other_client = self.client.__class__()
+        other_client.login(username="BrockPewter", password="TrainerPassword123!")
+        self.assertEqual(
+            other_client.get(reverse("tracker:pokedex_default", kwargs={"game_slug": "red"})).status_code,
+            200,
+        )
+
+        # 4. Desactivar persistencia de filtros + activar siempre Regional al recargar
+        filters_res = self.client.post(
+            reverse("tracker:profile"),
+            {
+                "action": "update_pokedex_filters",
+                "always_start_regional": "on",
+            },
+            **ajax_headers,
+        )
+        self.assertEqual(filters_res.status_code, 200)
+        filters_data = filters_res.json()
+        self.assertFalse(filters_data["pokedexPrefs"]["persist_filters"])
+        self.assertTrue(filters_data["pokedexPrefs"]["always_start_regional"])
+
+        # Recargar Nacional con always_start_regional=True redirige a Regional
+        nat_reload = self.client.get(
+            reverse("tracker:pokedex_detail", kwargs={"game_slug": "emerald", "pokedex_slug": "national"})
+        )
+        self.assertRedirects(nat_reload, reverse("tracker:pokedex_default", kwargs={"game_slug": "emerald"}))
+
+        # Cambiar a Nacional vía SPA (?partial=pokedex_mode) sigue funcionando
+        nat_spa = self.client.get(
+            reverse("tracker:pokedex_detail", kwargs={"game_slug": "emerald", "pokedex_slug": "national"}),
+            {"partial": "pokedex_mode"},
+            **ajax_headers,
+        )
+        self.assertEqual(nat_spa.status_code, 200)
+        self.assertTrue(nat_spa.json()["isNational"])
+
+        # Desactivar always_start_regional manteniendo persist_filters=False -> recargar Nacional sigue en Nacional
+        filters_res2 = self.client.post(
+            reverse("tracker:profile"),
+            {"action": "update_pokedex_filters"},
+            **ajax_headers,
+        )
+        self.assertEqual(filters_res2.status_code, 200)
+        nat_stay = self.client.get(
+            reverse("tracker:pokedex_detail", kwargs={"game_slug": "emerald", "pokedex_slug": "national"})
+        )
+        self.assertEqual(nat_stay.status_code, 200)
+        nat_stay_html = nat_stay.content.decode("utf-8")
+        self.assertIn("var persistFilters = false;", nat_stay_html)
+        self.assertIn("persistFiltersOnReload: false,", nat_stay_html)
+
+        # 5. Confirmación de seguridad al liberar
+        cap_res = self.client.post(
+            reverse("tracker:profile"),
+            {"action": "update_pokedex_captures", "confirm_release": "on"},
+            **ajax_headers,
+        )
+        self.assertEqual(cap_res.status_code, 200)
+        self.assertTrue(cap_res.json()["pokedexPrefs"]["confirm_release"])
+
+        emerald_res = self.client.get(reverse("tracker:pokedex_default", kwargs={"game_slug": "emerald"}))
+        emerald_html = emerald_res.content.decode("utf-8")
+        self.assertIn('id="confirm-release-modal"', emerald_html)
+        self.assertIn("confirmRelease: true,", emerald_html)
+
+        profile = get_user_profile(self.user)
+        self.assertEqual(profile.get_pokedex_preferences()["hidden_games"], ["red"])
+        self.assertTrue(profile.get_pokedex_preferences()["confirm_release"])
+
+
 
 

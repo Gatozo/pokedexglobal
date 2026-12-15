@@ -1,0 +1,64 @@
+<section id="pokedex-filtros" data-profile-async-section="pokedex-filtros" class="scroll-mt-24 bg-[#fffef5] border-4 border-slate-950 rounded-2xl shadow-[6px_6px_0px_0px_#0f172a] overflow-hidden">
+    <div class="bg-indigo-600 border-b-4 border-slate-950 px-5 py-3.5 text-white">
+        <h3 class="text-base font-black uppercase tracking-wide [text-shadow:1px_1px_0px_#0f172a]">Filtros y Recarga de Pokédex</h3>
+        <p class="text-[11px] font-bold text-indigo-100">Controla si los filtros aplicados y la Pokédex Nacional se conservan o se restablecen al recargar la página.</p>
+    </div>
+
+    <form method="post" action="{% url 'tracker:profile' %}" id="pokedex-filters-form" data-async-profile-form="pokedex-filtros" class="p-5 space-y-4">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="update_pokedex_filters">
+
+        {% if pokedex_filters_form.non_field_errors %}
+        <div class="border-2 border-slate-950 bg-rose-50 text-rose-900 rounded-xl p-3 text-xs font-bold">
+            {% for err in pokedex_filters_form.non_field_errors %}
+                <p>{{ err }}</p>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- Switch 1: Persistencia de filtros al recargar -->
+        <div class="bg-white border-2 border-slate-950 rounded-xl p-3.5 flex items-center justify-between gap-3 shadow-[2px_2px_0px_#0f172a]">
+            <div class="min-w-0">
+                <label for="id_persist_filters" class="block text-xs font-black uppercase tracking-wider text-slate-950 cursor-pointer">
+                    {{ pokedex_filters_form.persist_filters.label }}
+                </label>
+                <p class="text-[11px] font-bold text-slate-600 mt-0.5 leading-relaxed">
+                    Si está activado, al recargar la Pokédex se conservan la búsqueda, tipos, etiquetas y estado. Si lo desactivas, al recargar se limpian automáticamente los filtros y se carga normal la Pokédex en uso (manteniendo Regional o Nacional).
+                </p>
+            </div>
+            <label for="id_persist_filters" class="relative inline-flex items-center cursor-pointer shrink-0">
+                {{ pokedex_filters_form.persist_filters }}
+                <span class="w-12 h-7 bg-slate-200 border-2 border-slate-950 rounded-full peer-checked:bg-emerald-500 peer-focus-visible:ring-2 peer-focus-visible:ring-amber-400 transition-colors flex items-center px-0.5">
+                    <span id="persist-filters-thumb" class="w-5 h-5 bg-white keep-light border-2 border-slate-950 rounded-full shadow-sm transition-transform {% if pokedex_filters_form.persist_filters.value %}translate-x-5{% endif %}"></span>
+                </span>
+            </label>
+        </div>
+
+        <!-- Switch 2 (Opción adicional debajo): Volver siempre a la Regional al recargar -->
+        <div class="bg-white border-2 border-slate-950 rounded-xl p-3.5 flex items-center justify-between gap-3 shadow-[2px_2px_0px_#0f172a]">
+            <div class="min-w-0">
+                <label for="id_always_start_regional" class="block text-xs font-black uppercase tracking-wider text-slate-950 cursor-pointer">
+                    {{ pokedex_filters_form.always_start_regional.label }}
+                </label>
+                <p class="text-[11px] font-bold text-slate-600 mt-0.5 leading-relaxed">
+                    Si está activado, al recargar la página mientras estás en la Pokédex Nacional volverás automáticamente a la Pokédex Regional del juego (en Gen 3+).
+                </p>
+            </div>
+            <label for="id_always_start_regional" class="relative inline-flex items-center cursor-pointer shrink-0">
+                {{ pokedex_filters_form.always_start_regional }}
+                <span class="w-12 h-7 bg-slate-200 border-2 border-slate-950 rounded-full peer-checked:bg-indigo-500 peer-focus-visible:ring-2 peer-focus-visible:ring-amber-400 transition-colors flex items-center px-0.5">
+                    <span id="always-regional-thumb" class="w-5 h-5 bg-white keep-light border-2 border-slate-950 rounded-full shadow-sm transition-transform {% if pokedex_filters_form.always_start_regional.value %}translate-x-5{% endif %}"></span>
+                </span>
+            </label>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2.5">
+            <button type="submit" class="flex-1 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white font-black text-xs sm:text-sm uppercase tracking-wider rounded-xl border-2 border-slate-950 shadow-[3px_3px_0px_#0f172a] transition-colors cursor-pointer">
+                Guardar Cambios
+            </button>
+            <button type="button" id="btn-reset-pokedex-filters" class="py-2.5 px-4 bg-slate-200 hover:bg-slate-300 text-slate-900 font-black text-xs uppercase tracking-wider rounded-xl border-2 border-slate-950 shadow-[2px_2px_0px_#0f172a] transition-colors cursor-pointer">
+                Restablecer
+            </button>
+        </div>
+    </form>
+</section>

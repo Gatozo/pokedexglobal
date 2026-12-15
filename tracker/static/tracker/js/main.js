@@ -36,8 +36,14 @@ import {
     toggleFilterType, 
     clearAllFilters, 
     filterCards,
-    restoreFilterState
+    restoreFilterState,
+    isFilterPersistenceEnabled,
+    clearSavedFilterStorageForGame
 } from './filters.js';
+import {
+    isConfirmReleaseModalOpen,
+    resolveReleaseConfirmation
+} from './confirm_release.js';
 import { 
     openStoneModal, 
     closeStoneModal, 
@@ -293,6 +299,11 @@ document.addEventListener('keydown', (e) => {
     }
 
     if (e.key === 'Escape') {
+        if (isConfirmReleaseModalOpen()) {
+            e.preventDefault();
+            resolveReleaseConfirmation(false);
+            return;
+        }
         const unownModal = document.getElementById('unown-modal');
         if (unownModal && !unownModal.classList.contains('opacity-0')) {
             closeUnownModal();
@@ -441,9 +452,14 @@ onDOMReady(async () => {
 
     const wasRestoringFilters = document.documentElement.classList.contains('pokedex-restoring-filters');
     try {
-        restoreFilterState();
-        updateFilterUI();
-        await filterCards();
+        if (isFilterPersistenceEnabled()) {
+            restoreFilterState();
+            updateFilterUI();
+            await filterCards();
+        } else {
+            clearSavedFilterStorageForGame();
+            updateFilterUI();
+        }
     } catch (e) {
     } finally {
         if (wasRestoringFilters) {
