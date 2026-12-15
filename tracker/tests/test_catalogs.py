@@ -2447,7 +2447,11 @@ class PokemonPlatinumGen4Tests(TestCase):
                 self.assertNotIn("swarm", onix.filter_tags, "Onix (#95) no debe tener tag 'swarm'")
 
     def test_platinum_missing_counterpart_exclusives(self):
-        from tracker.exclusives import THIRD_VERSION_COUNTERPART_EXCLUSIVES, get_version_exclusives_context
+        from tracker.exclusives import (
+            THIRD_VERSION_COUNTERPART_EXCLUSIVES,
+            VERSION_EXCLUSIVES_CATALOG,
+            get_version_exclusives_context,
+        )
 
         self.assertIn("platinum", THIRD_VERSION_COUNTERPART_EXCLUSIVES)
         conf = THIRD_VERSION_COUNTERPART_EXCLUSIVES["platinum"]
@@ -2456,11 +2460,28 @@ class PokemonPlatinumGen4Tests(TestCase):
         expected_missing = [198, 200, 429, 430, 431, 432, 434, 435]
         self.assertEqual(sorted(conf["exclusive_nums"]), expected_missing)
 
-        info = get_version_exclusives_context(self.game, self.pk_sinnoh, set())
-        self.assertIsNotNone(info)
-        self.assertTrue(info["has_exclusives"])
-        self.assertEqual(info["counterpart_total"], 8)
-        self.assertEqual(info["counterpart_theme"], "diamond_pearl")
+        self.assertIn("platinum", VERSION_EXCLUSIVES_CATALOG)
+        expected_own = [114, 125, 126, 144, 145, 146, 207, 239, 240, 357, 377, 378, 379, 465, 466, 467, 472]
+        self.assertEqual(sorted(VERSION_EXCLUSIVES_CATALOG["platinum"]), expected_own)
+
+        info_reg = get_version_exclusives_context(self.game, self.pk_sinnoh, set())
+        self.assertIsNotNone(info_reg)
+        self.assertTrue(info_reg["has_exclusives"])
+        self.assertEqual(info_reg["counterpart_total"], 8)
+        self.assertEqual(info_reg["counterpart_theme"], "diamond_pearl")
+        self.assertTrue(info_reg["is_regional_filtered"])
+        self.assertEqual(info_reg["own_total"], 11)
+        self.assertEqual(info_reg["hidden_national_own_count"], 6)
+        reg_own_nums = {item["national_number"] for item in info_reg["own_list"]}
+        self.assertEqual(reg_own_nums, {114, 125, 126, 207, 239, 240, 357, 465, 466, 467, 472})
+
+        info_nat = get_version_exclusives_context(self.game, self.pk_nat, set())
+        self.assertIsNotNone(info_nat)
+        self.assertFalse(info_nat["is_regional_filtered"])
+        self.assertEqual(info_nat["own_total"], 17)
+        self.assertEqual(info_nat["hidden_national_own_count"], 0)
+        nat_own_nums = {item["national_number"] for item in info_nat["own_list"]}
+        self.assertEqual(nat_own_nums, set(expected_own))
 
     def test_platinum_transfers(self):
         from tracker.exclusives import VERSION_TRANSFERS_CATALOG, VERSION_TRANSFERS_META, get_version_transfers_context

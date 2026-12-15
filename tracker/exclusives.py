@@ -332,6 +332,28 @@ VERSION_EXCLUSIVES_CATALOG: Dict[str, List[int]] = {
 
     ],
 
+    'platinum': [
+
+        # Ausentes por completo en Diamante y Perla (3 en Dex Regional de Sinnoh, 6 solo en Nacional)
+
+        114, 465,         # Tangela (Gran Pantano), Tangrowth (evolución nueva de 4.ª Gen)
+
+        357,              # Tropius (Gran Pantano)
+
+        144, 145, 146,    # Articuno, Zapdos, Moltres (Errantes en Sinnoh tras hablar con el Prof. Oak)
+
+        377, 378, 379,    # Regirock, Regice, Registeel (Ruinas en Platino con Regigigas de evento)
+
+        # Nativos en Platino que en Diamante/Perla exigen Inserción Dual (Ranura 2 de GBA)
+
+        239, 125, 466,    # Elekid, Electabuzz (Ruta 222), Electivire (D/P: Rojo Fuego en Ranura 2)
+
+        240, 126, 467,    # Magby, Magmar (Forja Fuego), Magmortar (D/P: Verde Hoja en Ranura 2)
+
+        207, 472,         # Gligar (Ruta 206), Gliscor (D/P: Esmeralda en Ranura 2)
+
+    ],
+
     'heartgold': [
 
         56, 57,           # Mankey, Primeape

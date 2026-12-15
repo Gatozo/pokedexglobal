@@ -82,7 +82,12 @@
             {% if exclusives_info.is_regional_filtered %}
             <div id="exclusives-regional-filter-note" class="bg-sky-50 border-2 border-slate-950 rounded-xl px-3 py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-[2px_2px_0px_0px_#0f172a] text-xs">
                 <p class="font-bold text-slate-800 leading-snug">
-                    Mostrando solo exclusivos de la <span class="font-black text-sky-900">Pokédex Regional</span>. Cambia al modo <span class="font-black text-sky-900">Nacional</span> para ver también <span class="font-black">{{ exclusives_info.hidden_national_total }}</span> exclusivos adicionales de post-juego{% if exclusives_info.hidden_national_counterpart_count or exclusives_info.hidden_national_own_count %} ({{ exclusives_info.hidden_national_counterpart_count }} de {{ exclusives_info.counterpart_short_name }} y {{ exclusives_info.hidden_national_own_count }} de tu edición){% endif %}.
+                    Mostrando solo exclusivos de la <span class="font-black text-sky-900">Pokédex Regional</span>. Cambia al modo <span class="font-black text-sky-900">Nacional</span> para ver también <span class="font-black">{{ exclusives_info.hidden_national_total }}</span> exclusivos adicionales de post-juego{% if exclusives_info.hidden_national_counterpart_count and exclusives_info.hidden_national_own_count %} ({{ exclusives_info.hidden_national_counterpart_count }} de {{ exclusives_info.counterpart_short_name }} y {{ exclusives_info.hidden_national_own_count }} de tu edición){% endif %}.
+                    {% if game.slug == 'platinum' %}
+                    <span class="block mt-1 text-[11px] font-bold text-sky-900">
+                        Aclaración: los Pokémon obtenidos en la Pokédex Regional ampliada de Platino corresponden a la Pokédex Nacional de Diamante y Perla.
+                    </span>
+                    {% endif %}
                 </p>
                 <a
                     href="{% url 'tracker:pokedex_detail' game.slug 'national' %}#exclusivos"
@@ -274,13 +279,21 @@
                             </p>
                         </div>
                         {% elif game.slug == 'platinum' %}
-                        <div class="space-y-1">
-                            <h4 class="font-black text-sm uppercase">Edición Platino y Especies Faltantes</h4>
+                        <div class="space-y-1.5">
+                            <h4 class="font-black text-sm uppercase">Nativos de Platino Transferibles a Diamante y Perla</h4>
                             <p class="font-medium text-slate-700">
-                                <strong>Pokémon Platino</strong> incluye tanto la Pokédex de Sinnoh ampliada a 210 especies como la posibilidad de capturar a Dialga y Palkia en la Columna Lanza durante el postgame.
+                                Estos <strong>{{ exclusives_info.own_total }} Pokémon</strong> pueden conseguirse de forma nativa en <strong>Pokémon Platino</strong>, mientras que los jugadores de <strong>Pokémon Diamante</strong> y <strong>Pokémon Perla</strong> no disponen de ellos en una partida estándar de DS y los necesitan mediante intercambio para completar su <strong>Pokédex Nacional</strong>.
+                            </p>
+                            {% if exclusives_info.is_regional_filtered %}
+                            <p class="font-medium text-slate-700">
+                                <strong>Aclaración de Modo Regional:</strong> Los Pokémon obtenidos en la Pokédex Regional ampliada de Platino corresponden a la Pokédex Nacional de Diamante y Perla.
+                            </p>
+                            {% endif %}
+                            <p class="font-medium text-slate-700">
+                                <strong>Especies de Ranura 2 de GBA en D/P:</strong> Las familias de <strong>Elekid / Electabuzz / Electivire</strong>, <strong>Magby / Magmar / Magmortar</strong> y <strong>Gligar / Gliscor</strong> aparecen de forma nativa en Platino, mientras que en Diamante y Perla exigen insertar físicamente un cartucho original de GBA en la Ranura 2 (<em>Rojo Fuego</em>, <em>Verde Hoja</em> o <em>Esmeralda</em>).
                             </p>
                             <p class="font-medium text-slate-700">
-                                Las únicas <strong>8 especies ausentes</strong> en estado salvaje deben ser transferidas o intercambiadas desde <strong>Pokémon Diamante</strong> o <strong>Pokémon Perla</strong>.
+                                <strong>Nota sobre los Regis:</strong> <strong>Regirock</strong>, <strong>Regice</strong> y <strong>Registeel</strong> están ausentes en Diamante y Perla; en Platino pueden capturarse <strong>llevando en el equipo al Regigigas de evento</strong>.
                             </p>
                         </div>
                         {% else %}
