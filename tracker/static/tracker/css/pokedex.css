@@ -1492,9 +1492,9 @@ html.dark body[data-game="white"] .status-caught-active *,
 html.dark body[data-game="white-2"] .status-caught-active,
 html.dark body[data-game="white-2"] .status-caught-active *,
 html.dark body[data-game="white"] .comic-header-pattern,
-html.dark body[data-game="white"] .comic-header-pattern *,
+html.dark body[data-game="white"] .comic-header-pattern :not(#progress-card):not(#progress-card *),
 html.dark body[data-game="white-2"] .comic-header-pattern,
-html.dark body[data-game="white-2"] .comic-header-pattern * {
+html.dark body[data-game="white-2"] .comic-header-pattern :not(#progress-card):not(#progress-card *) {
     color: #0f172a !important;
 }
 
@@ -1504,6 +1504,26 @@ html.dark body[data-game="white-2"] #exclusives-modal .comic-header-pattern *,
 html.dark body[data-game="white"] #exclusives-modal .comic-header-pattern,
 html.dark body[data-game="white"] #exclusives-modal .comic-header-pattern * {
     color: #f8fafc !important;
+}
+
+/* Tarjeta y barra de progreso en modo oscuro (contraste en Blanco / Blanco 2 y botón de configuración) */
+html.dark #progress-card > .rounded-full.border-2 {
+    background-color: #0f172a !important;
+    border-color: #64748b !important;
+}
+html.dark #btn-game-config > div {
+    background-color: #1e293b !important;
+    border-color: #64748b !important;
+}
+html.dark #btn-game-config:hover > div {
+    background-color: #263349 !important;
+    border-color: #94a3b8 !important;
+}
+html.dark body[data-game="white"] #progress-bar:not(.bg-gradient-to-r) {
+    background-color: #e2e8f0 !important;
+}
+html.dark body[data-game="white-2"] #progress-card #stat-caught:not(.text-amber-600) {
+    color: #f87171 !important;
 }
 
 /* Tarjetas del Game Hub en modo oscuro */
