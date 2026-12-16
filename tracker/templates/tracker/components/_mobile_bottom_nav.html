@@ -1,0 +1,255 @@
+{% comment %}
+Barra de navegación inferior exclusiva para móviles (< 640px) con auto-ocultado al hacer scroll hacia abajo
+y menú contextual nativo ("Más") en popover="auto". Nunca altera la vista de escritorio (sm:hidden).
+Parámetros esperados:
+- mobile_nav_context: 'profile' | 'game_hub' | 'pokedex' (opcional, por defecto 'profile')
+{% endcomment %}
+{% with nav_ctx=mobile_nav_context|default:'profile' %}
+<nav
+    id="mobile-bottom-nav"
+    aria-label="Navegación móvil"
+    class="mobile-bottom-nav sm:hidden fixed inset-x-0 bottom-0 z-40 bg-slate-900/95 backdrop-blur-md border-t-4 border-slate-950 shadow-[0_-4px_16px_rgba(2,6,23,0.35)]"
+>
+    <div class="grid grid-cols-3 items-stretch gap-1.5 px-3 pt-2">
+        <!-- 1. Izquierda: Selector de Juegos -->
+        <a
+            href="{% url 'tracker:game_selector' %}"
+            {% if nav_ctx == 'game_hub' %}aria-current="page"{% endif %}
+            class="min-h-[44px] rounded-xl border-2 px-2 py-1.5 flex flex-col items-center justify-center gap-0.5 text-[11px] font-black uppercase tracking-wide transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 {% if nav_ctx == 'game_hub' %}bg-amber-400 text-slate-950 border-slate-950 shadow-[2px_2px_0px_#0f172a]{% else %}bg-slate-800 hover:bg-slate-700 text-amber-300 border-slate-950 shadow-[2px_2px_0px_#0f172a]{% endif %}"
+        >
+            <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 4h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zM4 10h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zM4 16h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4z"/>
+            </svg>
+            <span class="leading-none">Juegos</span>
+        </a>
+
+        <!-- 2. Centro: Destino principal contextual (Pokédex activa o Perfil) -->
+        {% if nav_ctx == 'profile' %}
+            {% if last_game_slug %}
+            <a
+                href="{% url 'tracker:pokedex_default' game_slug=last_game_slug %}"
+                data-back-pokedex-link
+                class="min-h-[44px] rounded-xl border-2 border-slate-950 bg-amber-400 hover:bg-amber-300 text-slate-950 shadow-[2px_2px_0px_#0f172a] px-2 py-1.5 flex flex-col items-center justify-center gap-0.5 text-[11px] font-black uppercase tracking-wide transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+            >
+                <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 2a10 10 0 0 0-10 10c0 5.18 3.95 9.45 9 9.95V14.83a3.5 3.5 0 0 1-2.5-3.33 3.5 3.5 0 0 1 2.5-3.33V2.05C11.34 2.02 11.67 2 12 2m1 0c.33 0 .66.02 1 .05v6.12a3.5 3.5 0 0 1 2.5 3.33 3.5 3.5 0 0 1-2.5 3.33v7.12c5.05-.5 9-4.77 9-9.95A10 10 0 0 0 13 2m-1 8a2 2 0 0 0-2 2 2 2 0 0 0 2 2 2 2 0 0 0 2-2 2 2 0 0 0-2-2z"/>
+                </svg>
+                <span class="leading-none">Pokédex</span>
+            </a>
+            {% else %}
+            <a
+                href="#top"
+                aria-current="page"
+                class="min-h-[44px] rounded-xl border-2 border-slate-950 bg-amber-400 text-slate-950 shadow-[2px_2px_0px_#0f172a] px-2 py-1.5 flex flex-col items-center justify-center gap-0.5 text-[11px] font-black uppercase tracking-wide transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+            >
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.4" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+                </svg>
+                <span class="leading-none">Perfil</span>
+            </a>
+            {% endif %}
+        {% else %}
+            {% if request.user.is_authenticated or user.is_authenticated %}
+            <a
+                href="{% url 'tracker:profile' %}"
+                class="min-h-[44px] rounded-xl border-2 border-slate-950 bg-slate-800 hover:bg-slate-700 text-slate-100 shadow-[2px_2px_0px_#0f172a] px-2 py-1.5 flex flex-col items-center justify-center gap-0.5 text-[11px] font-black uppercase tracking-wide transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+            >
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.4" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+                </svg>
+                <span class="leading-none">Perfil</span>
+            </a>
+            {% else %}
+            <a
+                href="{% url 'tracker:login' %}"
+                class="min-h-[44px] rounded-xl border-2 border-slate-950 bg-amber-400 hover:bg-amber-300 text-slate-950 shadow-[2px_2px_0px_#0f172a] px-2 py-1.5 flex flex-col items-center justify-center gap-0.5 text-[11px] font-black uppercase tracking-wide transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+            >
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.4" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9" />
+                </svg>
+                <span class="leading-none">Entrar</span>
+            </a>
+            {% endif %}
+        {% endif %}
+
+        <!-- 3. Derecha: Botón "Más" (Popover Bottom Sheet contextual) -->
+        <button
+            type="button"
+            id="mobile-more-btn"
+            popovertarget="mobile-more-sheet"
+            popovertargetaction="toggle"
+            aria-controls="mobile-more-sheet"
+            aria-expanded="false"
+            class="min-h-[44px] rounded-xl border-2 border-slate-950 bg-slate-800 hover:bg-slate-700 text-slate-100 shadow-[2px_2px_0px_#0f172a] px-2 py-1.5 flex flex-col items-center justify-center gap-0.5 text-[11px] font-black uppercase tracking-wide cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+        >
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 12a.75.75 0 11-1.5 0 .75.75 0 011.5 0zM12.75 12a.75.75 0 11-1.5 0 .75.75 0 011.5 0zM18.75 12a.75.75 0 11-1.5 0 .75.75 0 011.5 0z" />
+            </svg>
+            <span class="leading-none">Más</span>
+        </button>
+    </div>
+</nav>
+
+<!-- Panel desplegable nativo ("Bottom Sheet") para opciones secundarias en móvil -->
+<div
+    id="mobile-more-sheet"
+    popover="auto"
+    role="dialog"
+    aria-modal="false"
+    aria-labelledby="mobile-more-sheet-title"
+    class="mobile-more-sheet sm:hidden w-full max-w-none bg-[#fffef5] border-t-4 border-x-4 border-slate-950 rounded-t-3xl shadow-[0_-8px_24px_rgba(2,6,23,0.45)] text-slate-900"
+>
+    <div class="w-10 h-1.5 rounded-full bg-slate-300 mx-auto mt-2.5 mb-1" aria-hidden="true"></div>
+
+    <div class="px-5 pt-2 pb-3 border-b-2 border-slate-950/15 flex items-center justify-between gap-3">
+        <div>
+            <h2 id="mobile-more-sheet-title" class="text-sm font-black uppercase tracking-wider text-slate-900">
+                Opciones
+            </h2>
+            <p class="text-[11px] font-bold text-slate-500">
+                {% if nav_ctx == 'profile' %}Cuenta de Entrenador{% elif nav_ctx == 'pokedex' %}Pokédex Actual{% else %}Hub de Juegos{% endif %}
+            </p>
+        </div>
+        <button
+            type="button"
+            popovertarget="mobile-more-sheet"
+            popovertargetaction="hide"
+            aria-label="Cerrar menú de opciones"
+            class="min-w-[44px] min-h-[44px] rounded-xl border-2 border-slate-950 bg-white hover:bg-slate-100 text-slate-900 shadow-[2px_2px_0px_#0f172a] inline-flex items-center justify-center cursor-pointer transition-colors"
+        >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+        </button>
+    </div>
+
+    <div class="p-4 space-y-2.5">
+        <!-- Switch de Modo Claro / Oscuro -->
+        <div class="min-h-[52px] rounded-2xl border-2 border-slate-950 bg-white px-3.5 py-2.5 shadow-[2px_2px_0px_#0f172a] flex items-center justify-between gap-3">
+            <div class="min-w-0">
+                <p class="text-xs font-black uppercase tracking-wide text-slate-900">Modo oscuro</p>
+                <p class="text-[11px] font-bold text-slate-500">Cambiar apariencia visual</p>
+            </div>
+            {% include 'tracker/components/_theme_switch.html' %}
+        </div>
+
+        <!-- Opciones contextuales según la página -->
+        {% if nav_ctx == 'profile' and last_game_slug %}
+        <a
+            href="{% url 'tracker:pokedex_default' game_slug=last_game_slug %}"
+            data-back-pokedex-link
+            class="min-h-[48px] w-full rounded-2xl border-2 border-slate-950 bg-amber-400 hover:bg-amber-300 text-slate-950 px-3.5 py-2.5 shadow-[2px_2px_0px_#0f172a] flex items-center justify-between gap-3 text-xs font-black uppercase tracking-wide transition-colors"
+        >
+            <span class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 2a10 10 0 0 0-10 10c0 5.18 3.95 9.45 9 9.95V14.83a3.5 3.5 0 0 1-2.5-3.33 3.5 3.5 0 0 1 2.5-3.33V2.05C11.34 2.02 11.67 2 12 2m1 0c.33 0 .66.02 1 .05v6.12a3.5 3.5 0 0 1 2.5 3.33 3.5 3.5 0 0 1-2.5 3.33v7.12c5.05-.5 9-4.77 9-9.95A10 10 0 0 0 13 2m-1 8a2 2 0 0 0-2 2 2 2 0 0 0 2 2 2 2 0 0 0 2-2 2 2 0 0 0-2-2z"/>
+                </svg>
+                <span>Volver a Pokédex</span>
+            </span>
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+            </svg>
+        </a>
+        {% endif %}
+
+        {% if nav_ctx != 'game_hub' %}
+        <a
+            href="{% url 'tracker:game_selector' %}"
+            class="min-h-[48px] w-full rounded-2xl border-2 border-slate-950 bg-white hover:bg-amber-50 text-slate-900 px-3.5 py-2.5 shadow-[2px_2px_0px_#0f172a] flex items-center justify-between gap-3 text-xs font-black uppercase tracking-wide transition-colors"
+        >
+            <span class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 fill-current text-amber-500 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 4h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zM4 10h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zM4 16h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4z"/>
+                </svg>
+                <span>Selector de Juegos</span>
+            </span>
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+            </svg>
+        </a>
+        {% endif %}
+
+        <!-- Salir al final de la lista, separado para evitar toques accidentales -->
+        {% if request.user.is_authenticated or user.is_authenticated %}
+        <div class="pt-2 border-t-2 border-slate-950/15">
+            <form method="post" action="{% url 'tracker:logout' %}">
+                {% csrf_token %}
+                <button
+                    type="submit"
+                    class="min-h-[48px] w-full rounded-2xl border-2 border-slate-950 bg-rose-600 hover:bg-rose-500 text-white px-4 py-2.5 shadow-[2px_2px_0px_#0f172a] flex items-center justify-center gap-2 text-xs font-black uppercase tracking-wider cursor-pointer transition-colors"
+                >
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9" />
+                    </svg>
+                    <span>Salir (Cerrar sesión)</span>
+                </button>
+            </form>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<script>
+(function() {
+    if (window.__mobileBottomNavInitialized) return;
+    window.__mobileBottomNavInitialized = true;
+
+    if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
+        var s = document.createElement('script');
+        s.type = 'module';
+        s.src = 'https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js';
+        document.head.appendChild(s);
+    }
+
+    var nav = document.getElementById('mobile-bottom-nav');
+    var moreBtn = document.getElementById('mobile-more-btn');
+    var sheet = document.getElementById('mobile-more-sheet');
+    if (!nav) return;
+
+    document.documentElement.classList.add('has-mobile-bottom-nav');
+    document.body.classList.add('has-mobile-bottom-nav');
+
+    var isSheetOpen = false;
+    if (sheet && moreBtn) {
+        sheet.addEventListener('toggle', function(ev) {
+            isSheetOpen = ev.newState === 'open';
+            moreBtn.setAttribute('aria-expanded', isSheetOpen ? 'true' : 'false');
+            if (isSheetOpen) {
+                nav.classList.remove('is-hidden');
+            }
+        });
+    }
+
+    var lastY = window.scrollY || 0;
+    var ticking = false;
+    function onScroll() {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(function() {
+            ticking = false;
+            if (window.matchMedia('(min-width: 640px)').matches || isSheetOpen) {
+                nav.classList.remove('is-hidden');
+                lastY = window.scrollY || 0;
+                return;
+            }
+            var maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+            var y = Math.max(0, Math.min(window.scrollY || 0, maxScroll));
+            if (y <= 16) {
+                nav.classList.remove('is-hidden');
+                lastY = y;
+                return;
+            }
+            var delta = y - lastY;
+            if (delta > 6 && y > nav.offsetHeight) {
+                nav.classList.add('is-hidden');
+            } else if (delta < -6) {
+                nav.classList.remove('is-hidden');
+            }
+            lastY = y;
+        });
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+})();
+</script>
+{% endwith %}

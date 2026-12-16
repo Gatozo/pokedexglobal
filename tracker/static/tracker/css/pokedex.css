@@ -1841,3 +1841,125 @@ html.dark .theme-quick-icon-dark {
     filter: drop-shadow(0 1px 2px rgba(56, 189, 248, 0.5));
 }
 
+/* ==========================================================================
+   Barra de navegación inferior móvil y hoja contextual ("Más")
+   Solo activa en < 640px; escritorio (>= 640px) permanece intacto.
+   ========================================================================== */
+
+@media (max-width: 639px) {
+    html.has-mobile-bottom-nav {
+        scroll-padding-bottom: calc(5.75rem + env(safe-area-inset-bottom, 0px));
+    }
+}
+
+.mobile-bottom-nav {
+    padding-bottom: max(0.5rem, env(safe-area-inset-bottom, 0px));
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+}
+
+.mobile-bottom-nav.is-hidden:not(:focus-within) {
+    transform: translateY(calc(100% + 1rem));
+}
+
+@supports not selector(:popover-open) {
+    .mobile-more-sheet[popover]:not(.\:popover-open) {
+        display: none;
+    }
+}
+
+.mobile-more-sheet[popover] {
+    position: fixed;
+    inset: auto 0 0 0;
+    margin: 0;
+    width: 100%;
+    max-width: 100%;
+    max-height: 85dvh;
+    overflow-y: auto;
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+    opacity: 0;
+    transform: translateY(100%);
+    transition:
+        display 220ms,
+        overlay 220ms,
+        opacity 200ms ease-out,
+        transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition-behavior: allow-discrete;
+}
+
+.mobile-more-sheet[popover]:is(:popover-open, .\:popover-open) {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@starting-style {
+    .mobile-more-sheet[popover]:is(:popover-open, .\:popover-open) {
+        opacity: 0;
+        transform: translateY(100%);
+    }
+}
+
+.mobile-more-sheet[popover]::backdrop {
+    background: rgba(2, 6, 23, 0.58);
+    backdrop-filter: blur(2px);
+    opacity: 0;
+    transition:
+        display 220ms,
+        overlay 220ms,
+        opacity 200ms ease-out;
+    transition-behavior: allow-discrete;
+}
+
+.mobile-more-sheet[popover]:is(:popover-open, .\:popover-open)::backdrop {
+    opacity: 1;
+}
+
+@starting-style {
+    .mobile-more-sheet[popover]:is(:popover-open, .\:popover-open)::backdrop {
+        opacity: 0;
+    }
+}
+
+html.dark .mobile-bottom-nav {
+    border-top-color: #334155 !important;
+    background-color: rgba(15, 23, 42, 0.96) !important;
+}
+
+html.dark .mobile-more-sheet {
+    border-color: #334155 !important;
+    color: #f1f5f9 !important;
+}
+
+html.dark .mobile-more-sheet .bg-slate-300 {
+    background-color: #475569 !important;
+}
+
+@media (min-width: 640px) {
+    .mobile-bottom-nav,
+    .mobile-more-sheet,
+    .mobile-more-sheet[popover]:is(:popover-open, .\:popover-open) {
+        display: none !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mobile-bottom-nav {
+        transition-duration: 0.01ms;
+    }
+    .mobile-more-sheet[popover],
+    .mobile-more-sheet[popover]::backdrop {
+        transform: none !important;
+        transition-duration: 0.1s;
+    }
+    @starting-style {
+        .mobile-more-sheet[popover]:is(:popover-open, .\:popover-open) {
+            transform: none !important;
+        }
+    }
+}
+

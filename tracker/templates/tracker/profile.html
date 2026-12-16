@@ -3,7 +3,7 @@
 <html lang="es" class="h-full scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     {% include 'tracker/components/_theme_head.html' %}
     <title>Perfil de Entrenador | Pokédex Global</title>
     <link rel="icon" type="image/png" href="{% static 'tracker/img/favicon.png' %}">
@@ -45,7 +45,7 @@
                 </a>
             </div>
 
-            <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+            <div class="hidden sm:flex items-center gap-2 sm:gap-2.5 shrink-0">
                 <a
                     href="{% url 'tracker:game_selector' %}"
                     class="h-9 inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-amber-300 border-2 border-slate-950 font-black text-xs uppercase px-3 rounded-xl shadow-[2px_2px_0px_#0f172a] transition-colors"
@@ -101,8 +101,8 @@
                                 {% if profile.two_factor_enabled %}2FA Activo{% else %}2FA Inactivo{% endif %}
                             </span>
                         </div>
-                        <h2 class="text-2xl sm:text-3xl font-black uppercase tracking-wide text-white [text-shadow:2px_2px_0px_#000] mt-1 truncate">
-                            Entrenador: <span id="profile-header-username" class="text-amber-300">{{ request.user.username }}</span>
+                        <h2 class="text-xl sm:text-3xl font-black uppercase tracking-wide text-white [text-shadow:2px_2px_0px_#000] mt-1.5 sm:mt-1 sm:truncate break-words">
+                            <span class="block sm:inline text-[11px] sm:text-3xl font-black tracking-widest sm:tracking-wide text-slate-300 sm:text-white leading-none mb-0.5 sm:mb-0">Entrenador:</span> <span id="profile-header-username" class="text-amber-300 block sm:inline leading-tight sm:leading-normal">{{ request.user.username }}</span>
                         </h2>
                         <p id="profile-header-email" class="text-xs sm:text-sm font-bold text-slate-300 truncate">
                             {{ request.user.email|default:"Sin correo electrónico registrado" }}
@@ -292,15 +292,17 @@
         id="profile-toast"
         role="status"
         aria-live="polite"
-        class="fixed bottom-5 right-5 z-50 max-w-sm border-3 border-slate-950 rounded-2xl px-4 py-3 text-xs sm:text-sm font-bold flex items-center gap-2.5 shadow-[4px_4px_0px_#0f172a] bg-emerald-100 text-emerald-950 opacity-0 pointer-events-none translate-y-2 transition-all duration-200"
+        class="fixed bottom-24 sm:bottom-5 right-4 sm:right-5 z-50 max-w-sm border-3 border-slate-950 rounded-2xl px-4 py-3 text-xs sm:text-sm font-bold flex items-center gap-2.5 shadow-[4px_4px_0px_#0f172a] bg-emerald-100 text-emerald-950 opacity-0 pointer-events-none translate-y-2 transition-all duration-200"
     >
         <img id="profile-toast-icon" src="/media/items/poke-ball.png" alt="" class="w-5 h-5 object-contain pixel-art shrink-0">
         <span id="profile-toast-message" class="leading-snug"></span>
     </div>
 
-    <footer class="border-t-2 border-slate-950/15 py-6 text-center text-xs font-bold text-slate-600">
+    <footer class="border-t-2 border-slate-950/15 pt-6 pb-24 sm:py-6 text-center text-xs font-bold text-slate-600">
         Pokédex Global • Perfil de Entrenador y Seguridad de Cuenta
     </footer>
+
+    {% include 'tracker/components/_mobile_bottom_nav.html' with mobile_nav_context='profile' %}
 
     <script>
         // 0. Navegación entre apartados (Cuenta / Preferencias / Pokédex / Eliminar Cuenta) y auto-scroll
@@ -929,6 +931,11 @@
                 const backLink = document.getElementById('profile-header-back-pokedex');
                 if (backLink && header.backToPokedexUrl) {
                     backLink.setAttribute('href', header.backToPokedexUrl);
+                }
+                if (header.backToPokedexUrl) {
+                    document.querySelectorAll('[data-back-pokedex-link]').forEach((el) => {
+                        el.setAttribute('href', header.backToPokedexUrl);
+                    });
                 }
             }
 
