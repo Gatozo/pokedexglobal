@@ -1596,6 +1596,10 @@ html.dark .game-card .bg-white\/80 {
 /* Mantener caja de icono nítida dentro del botón activo ámbar en Perfil */
 html.dark .bg-amber-400 [data-icon-box] {
     background-color: #ffffff !important;
+    color: #0f172a !important;
+}
+html.dark .bg-amber-400 [data-icon-box] svg {
+    color: #0f172a !important;
 }
 
 /* Mantener iconos y botón cerrar claros sobre cajas oscuras en cabeceras de modales */
