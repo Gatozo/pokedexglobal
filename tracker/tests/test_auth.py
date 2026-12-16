@@ -1196,6 +1196,189 @@ class ProfileAndTwoFactorTests(TestCase):
         self.assertEqual(profile.get_pokedex_preferences()["hidden_games"], ["red"])
         self.assertTrue(profile.get_pokedex_preferences()["confirm_release"])
 
+    def test_profile_delete_account_ui_validation_and_hard_delete(self):
+        from tracker.models import UserPokemonCatch, UserProfile
+
+        self.client.login(username="Gatoz", password="TrainerPassword123!")
+        UserPokemonCatch.objects.create(
+            user=self.user,
+            game_slug="red",
+            entry_number=25,
+            entry_id=25,
+            is_caught=True,
+        )
+
+        res = self.client.get(reverse("tracker:profile"))
+        self.assertEqual(res.status_code, 200)
+        html = res.content.decode("utf-8")
+        self.assertIn('id="profile-nav-delete-account"', html)
+        self.assertIn('aria-controls="profile-panel-delete-account"', html)
+        self.assertIn('id="profile-panel-delete-account"', html)
+        self.assertIn('id="delete-account-form"', html)
+        self.assertIn('id="confirm-delete-account-modal"', html)
+        self.assertNotIn('id="id_delete_account_2fa_code"', html)
+
+        # Falta confirmación explícita del modal
+        no_confirm = self.client.post(reverse("tracker:profile"), {
+            "action": "delete_account",
+            "current_password": "TrainerPassword123!",
+            "confirm_delete": "0",
+        })
+        self.assertEqual(no_confirm.status_code, 200)
+        self.assertTrue(User.objects.filter(pk=self.user.pk).exists())
+        self.assertEqual(no_confirm.context["error_section"], "cuenta-eliminar")
+        self.assertEqual(no_confirm.context["initial_profile_tab"], "delete_account")
+
+        # Contraseña incorrecta
+        bad_pwd = self.client.post(reverse("tracker:profile"), {
+            "action": "delete_account",
+            "current_password": "WrongPassword999!",
+            "confirm_delete": "1",
+        })
+        self.assertEqual(bad_pwd.status_code, 200)
+        self.assertIn("La contraseña actual ingresada es incorrecta.", bad_pwd.content.decode("utf-8"))
+        self.assertTrue(User.objects.filter(pk=self.user.pk).exists())
+        self.assertTrue(UserPokemonCatch.objects.filter(user=self.user).exists())
+
+        # Eliminación válida en cascada (User + UserProfile + UserPokemonCatch + logout)
+        deleted_pk = self.user.pk
+        ok_res = self.client.post(
+            reverse("tracker:profile"),
+            {
+                "action": "delete_account",
+                "current_password": "TrainerPassword123!",
+                "confirm_delete": "1",
+            },
+            follow=True,
+        )
+        self.assertRedirects(ok_res, reverse("tracker:home"))
+        self.assertIn("eliminados permanentemente", ok_res.content.decode("utf-8"))
+        self.assertFalse(User.objects.filter(pk=deleted_pk).exists())
+        self.assertFalse(UserProfile.objects.filter(user_id=deleted_pk).exists())
+        self.assertFalse(UserPokemonCatch.objects.filter(user_id=deleted_pk).exists())
+        self.assertTrue(User.objects.filter(pk=self.other_user.pk).exists())
+
+        # La sesión quedó cerrada
+        self.assertRedirects(
+            self.client.get(reverse("tracker:profile")),
+            f"{reverse('tracker:login')}?next={reverse('tracker:profile')}",
+        )
+
+    def test_profile_delete_account_ajax_flow(self):
+        self.client.login(username="Gatoz", password="TrainerPassword123!")
+        ajax_headers = {"HTTP_X_REQUESTED_WITH": "XMLHttpRequest"}
+
+        bad_res = self.client.post(
+            reverse("tracker:profile"),
+            {
+                "action": "delete_account",
+                "current_password": "WrongPassword999!",
+                "confirm_delete": "1",
+            },
+            **ajax_headers,
+        )
+        self.assertEqual(bad_res.status_code, 400)
+        bad_data = bad_res.json()
+        self.assertFalse(bad_data["ok"])
+        self.assertEqual(bad_data["sectionId"], "cuenta-eliminar")
+        self.assertIn("La contraseña actual ingresada es incorrecta.", bad_data["sectionHtml"])
+        self.assertTrue(User.objects.filter(pk=self.user.pk).exists())
+
+        deleted_pk = self.user.pk
+        ok_res = self.client.post(
+            reverse("tracker:profile"),
+            {
+                "action": "delete_account",
+                "current_password": "TrainerPassword123!",
+                "confirm_delete": "1",
+            },
+            **ajax_headers,
+        )
+        self.assertEqual(ok_res.status_code, 200)
+        ok_data = ok_res.json()
+        self.assertTrue(ok_data["ok"])
+        self.assertEqual(ok_data["redirectUrl"], reverse("tracker:home"))
+        self.assertFalse(User.objects.filter(pk=deleted_pk).exists())
+
+    def test_profile_delete_account_requires_2fa_when_enabled_and_enforces_lockout(self):
+        import pyotp
+        from django.core.cache import cache
+        from tracker.models import get_user_profile
+        from tracker.security import encrypt_totp_secret, generate_backup_codes
+
+        secret = pyotp.random_base32()
+        plain_codes, hashed_codes = generate_backup_codes(4)
+        profile = get_user_profile(self.user)
+        profile.two_factor_enabled = True
+        profile.totp_secret = encrypt_totp_secret(secret)
+        profile.backup_codes = hashed_codes
+        profile.save()
+
+        self.client.login(username="Gatoz", password="TrainerPassword123!")
+        # Completar paso 2FA de login
+        self.client.post(reverse("tracker:login"), {
+            "action": "verify_2fa",
+            "code": pyotp.TOTP(secret).now(),
+        })
+
+        res = self.client.get(reverse("tracker:profile"))
+        self.assertIn('id="id_delete_account_2fa_code"', res.content.decode("utf-8"))
+
+        # Sin código 2FA -> rechazado
+        missing_code = self.client.post(reverse("tracker:profile"), {
+            "action": "delete_account",
+            "current_password": "TrainerPassword123!",
+            "confirm_delete": "1",
+        })
+        self.assertEqual(missing_code.status_code, 200)
+        self.assertTrue(User.objects.filter(pk=self.user.pk).exists())
+
+        # 5 intentos fallidos de código -> bloqueo temporal
+        for _ in range(5):
+            self.client.post(reverse("tracker:profile"), {
+                "action": "delete_account",
+                "current_password": "TrainerPassword123!",
+                "code": "000000",
+                "confirm_delete": "1",
+            })
+
+        locked = self.client.post(reverse("tracker:profile"), {
+            "action": "delete_account",
+            "current_password": "TrainerPassword123!",
+            "code": plain_codes[0],
+            "confirm_delete": "1",
+        })
+        self.assertEqual(locked.status_code, 200)
+        self.assertIn("Demasiados intentos fallidos", locked.content.decode("utf-8"))
+        self.assertTrue(User.objects.filter(pk=self.user.pk).exists())
+
+        # Tras limpiar caché, un código de respaldo válido permite eliminar la cuenta
+        cache.clear()
+        deleted_pk = self.user.pk
+        ok = self.client.post(reverse("tracker:profile"), {
+            "action": "delete_account",
+            "current_password": "TrainerPassword123!",
+            "code": plain_codes[0],
+            "confirm_delete": "1",
+        })
+        self.assertRedirects(ok, reverse("tracker:home"))
+        self.assertFalse(User.objects.filter(pk=deleted_pk).exists())
+
+    def test_profile_delete_account_blocks_superuser(self):
+        self.user.is_superuser = True
+        self.user.is_staff = True
+        self.user.save(update_fields=["is_superuser", "is_staff"])
+
+        self.client.login(username="Gatoz", password="TrainerPassword123!")
+        res = self.client.post(reverse("tracker:profile"), {
+            "action": "delete_account",
+            "current_password": "TrainerPassword123!",
+            "confirm_delete": "1",
+        })
+        self.assertEqual(res.status_code, 200)
+        self.assertIn("Las cuentas de superusuario no pueden eliminarse", res.content.decode("utf-8"))
+        self.assertTrue(User.objects.filter(pk=self.user.pk).exists())
+
 
 
 

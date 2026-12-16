@@ -41,6 +41,7 @@ from .forms import (
     PokedexGamesVisibilityForm,
     PokedexFilterPreferencesForm,
     PokedexCapturePreferencesForm,
+    DeleteAccountForm,
 )
 from .catalog_service import (
     get_compiled_catalog,
@@ -55,6 +56,9 @@ from .security import (
     is_2fa_locked_out,
     record_failed_2fa,
     reset_2fa_attempts,
+    is_delete_account_locked_out,
+    record_failed_delete_account,
+    reset_delete_account_attempts,
     generate_totp_secret,
     get_totp_provisioning_uri,
     generate_totp_qr_svg_data_uri,
@@ -1473,6 +1477,7 @@ _PROFILE_SECTION_TEMPLATES = {
     "pokedex-juegos": "tracker/components/_profile_section_pokedex_games.html",
     "pokedex-filtros": "tracker/components/_profile_section_pokedex_filters.html",
     "pokedex-capturas": "tracker/components/_profile_section_pokedex_captures.html",
+    "cuenta-eliminar": "tracker/components/_profile_section_delete_account.html",
 }
 
 
@@ -1528,12 +1533,17 @@ def profile_view(request):
             "confirm_release": pokedex_prefs["confirm_release"],
         },
     )
+    delete_account_form = DeleteAccountForm(
+        user=user,
+        require_2fa=profile.two_factor_enabled,
+    )
 
     error_section = None
     ajax_section = None
     ajax_ok = False
     ajax_message = ""
     ajax_level = "success"
+    delete_account_error = ""
 
     if request.method == "POST":
         action = request.POST.get("action", "")
@@ -1873,6 +1883,61 @@ def profile_view(request):
             else:
                 error_section = "pokedex-capturas"
 
+        elif action == "delete_account":
+            ajax_section = "cuenta-eliminar"
+            if user.is_superuser:
+                delete_account_error = (
+                    "Las cuentas de superusuario no pueden eliminarse desde el perfil web. "
+                    "Usa el panel de administración."
+                )
+                error_section = "cuenta-eliminar"
+            elif is_delete_account_locked_out(request, user.pk) or (
+                profile.two_factor_enabled and is_2fa_locked_out(request, user.pk)
+            ):
+                delete_account_error = (
+                    "Demasiados intentos fallidos al intentar eliminar la cuenta. "
+                    "Espera 10 minutos antes de volver a intentarlo."
+                )
+                error_section = "cuenta-eliminar"
+            else:
+                delete_account_form = DeleteAccountForm(
+                    request.POST,
+                    user=user,
+                    require_2fa=profile.two_factor_enabled,
+                )
+                if delete_account_form.is_valid():
+                    code_ok = True
+                    if profile.two_factor_enabled:
+                        code = delete_account_form.cleaned_data["code"]
+                        if not _verify_active_2fa_code(profile, code):
+                            code_ok = False
+                            record_failed_2fa(request, user.pk)
+                            record_failed_delete_account(request, user.pk)
+                            delete_account_form.add_error("code", "Código 2FA o de respaldo inválido.")
+                            error_section = "cuenta-eliminar"
+
+                    if code_ok:
+                        reset_delete_account_attempts(request, user.pk)
+                        reset_2fa_attempts(request, user.pk)
+                        deleted_username = user.username
+                        with transaction.atomic():
+                            user.delete()
+                        logout(request)
+                        msg = f"La cuenta del entrenador '{deleted_username}' y todos sus datos fueron eliminados permanentemente."
+                        messages.info(request, msg, extra_tags="portal")
+                        home_url = reverse("tracker:home")
+                        if is_ajax:
+                            return JsonResponse({
+                                "ok": True,
+                                "redirectUrl": home_url,
+                                "message": msg,
+                            })
+                        return redirect(home_url)
+                else:
+                    if delete_account_form.errors.get("current_password") and request.POST.get("current_password"):
+                        record_failed_delete_account(request, user.pk)
+                    error_section = "cuenta-eliminar"
+
         if not ajax_ok and action in ("confirm_2fa", "regenerate_backup_codes", "disable_2fa"):
             error_section = "seguridad-2fa"
 
@@ -1888,7 +1953,9 @@ def profile_view(request):
     if last_game_slug and last_game_slug not in visible_available_slugs:
         last_game_slug = visible_available_slugs[0] if visible_available_slugs else None
 
-    if error_section and error_section.startswith("preferencias"):
+    if error_section == "cuenta-eliminar":
+        initial_profile_tab = "delete_account"
+    elif error_section and error_section.startswith("preferencias"):
         initial_profile_tab = "preferences"
     elif error_section and error_section.startswith("pokedex"):
         initial_profile_tab = "pokedex"
@@ -1919,6 +1986,8 @@ def profile_view(request):
         "pokedex_games_form": pokedex_games_form,
         "pokedex_filters_form": pokedex_filters_form,
         "pokedex_captures_form": pokedex_captures_form,
+        "delete_account_form": delete_account_form,
+        "delete_account_error": delete_account_error,
         "pokedex_games_groups": pokedex_games_groups,
         "pokedex_visible_count": len(form_visible_set),
         "pokedex_total_available_count": len(available_slugs),

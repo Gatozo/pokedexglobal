@@ -17,6 +17,8 @@ LOGIN_MAX_ATTEMPTS = 5
 LOGIN_LOCKOUT_SECONDS = 600  # 10 minutos
 TFA_MAX_ATTEMPTS = 5
 TFA_LOCKOUT_SECONDS = 600  # 10 minutos
+DELETE_ACCOUNT_MAX_ATTEMPTS = 5
+DELETE_ACCOUNT_LOCKOUT_SECONDS = 600  # 10 minutos
 CHECK_USERNAME_LIMIT = 20
 CHECK_USERNAME_WINDOW = 60  # 60 segundos
 
@@ -136,6 +138,27 @@ def record_failed_2fa(request, user_id):
 def reset_2fa_attempts(request, user_id):
     """Restablece los contadores de fallos 2FA tras verificación exitosa."""
     _reset_scope_attempts(request, "2fa", str(user_id or ""))
+
+
+def is_delete_account_locked_out(request, user_id) -> bool:
+    """Comprueba si la eliminación de cuenta está bloqueada temporalmente por demasiados fallos."""
+    return _is_scope_locked_out(request, "delete_account", str(user_id or ""))
+
+
+def record_failed_delete_account(request, user_id):
+    """Registra un intento fallido de verificación al intentar eliminar la cuenta."""
+    _record_scope_failure(
+        request,
+        "delete_account",
+        str(user_id or ""),
+        DELETE_ACCOUNT_MAX_ATTEMPTS,
+        DELETE_ACCOUNT_LOCKOUT_SECONDS,
+    )
+
+
+def reset_delete_account_attempts(request, user_id):
+    """Restablece los contadores de fallos tras una eliminación de cuenta exitosa."""
+    _reset_scope_attempts(request, "delete_account", str(user_id or ""))
 
 
 def check_username_rate_limit(request) -> bool:

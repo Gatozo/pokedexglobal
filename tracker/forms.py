@@ -431,6 +431,62 @@ class TwoFactorLoginVerifyForm(forms.Form):
         return code
 
 
+class DeleteAccountForm(_CurrentPasswordCheckMixin, forms.Form):
+    """Valida contraseña actual, código 2FA condicional y confirmación explícita para eliminar la cuenta."""
+
+    current_password = forms.CharField(
+        label="Contraseña Actual",
+        widget=forms.PasswordInput(attrs={
+            "id": "id_delete_account_password",
+            "placeholder": "••••••••",
+            "autocomplete": "current-password",
+            "class": COMIC_INPUT_CLASS,
+        }),
+    )
+    code = forms.CharField(
+        label="Código de Doble Factor (2FA) o Respaldo",
+        max_length=16,
+        required=False,
+        widget=forms.TextInput(attrs={
+            "id": "id_delete_account_2fa_code",
+            "placeholder": "123456",
+            "autocomplete": "one-time-code",
+            "class": COMIC_INPUT_CLASS + " font-mono uppercase tracking-wider text-center",
+        }),
+    )
+    confirm_delete = forms.CharField(
+        required=False,
+        widget=forms.HiddenInput(attrs={
+            "id": "id_delete_account_confirm",
+            "value": "0",
+        }),
+    )
+
+    def __init__(self, *args, user=None, require_2fa=False, **kwargs):
+        self.require_2fa = bool(require_2fa)
+        super().__init__(*args, user=user, **kwargs)
+        if self.require_2fa:
+            self.fields["code"].required = True
+
+    def clean_code(self):
+        code = (self.cleaned_data.get("code") or "").strip()
+        if self.require_2fa and not code:
+            raise ValidationError(
+                "Ingresa el código de 6 dígitos de tu app autenticadora o un código de respaldo.",
+                code="2fa_required",
+            )
+        return code
+
+    def clean_confirm_delete(self):
+        val = (self.cleaned_data.get("confirm_delete") or "").strip().lower()
+        if val not in ("1", "true", "yes"):
+            raise ValidationError(
+                "Debes confirmar la eliminación en la alerta de seguridad antes de continuar.",
+                code="confirm_required",
+            )
+        return val
+
+
 class SoundPreferencesForm(forms.Form):
     """Formulario para configurar las preferencias globales de sonido del entrenador."""
 

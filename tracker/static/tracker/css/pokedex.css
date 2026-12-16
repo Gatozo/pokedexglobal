@@ -1602,6 +1602,29 @@ html.dark .bg-amber-400 [data-icon-box] svg {
     color: #0f172a !important;
 }
 
+/* Botón, sección y modal de Eliminar Cuenta en modo oscuro */
+html.dark #profile-nav-delete-account:not(.bg-rose-600),
+html.dark #profile-nav-delete-account:not(.bg-rose-600) svg {
+    color: #fda4af !important;
+}
+html.dark #profile-nav-delete-account:not(.bg-rose-600):hover {
+    background-color: #24334d !important;
+}
+html.dark #profile-nav-delete-account.bg-rose-600 {
+    background-color: #e11d48 !important;
+    color: #ffffff !important;
+}
+html.dark #profile-nav-delete-account.bg-rose-600 [data-icon-box] {
+    background-color: #ffffff !important;
+}
+html.dark #profile-nav-delete-account.bg-rose-600 [data-icon-box] svg {
+    color: #e11d48 !important;
+}
+html.dark #cuenta-eliminar .text-rose-600,
+html.dark #confirm-delete-account-modal-card .text-rose-600 {
+    color: #fda4af !important;
+}
+
 /* Mantener iconos y botón cerrar claros sobre cajas oscuras en cabeceras de modales */
 html.dark :is(#game-config-modal-card, #feebas-map-modal-card, #white-forest-modal-card) .comic-header-pattern .bg-white:not([data-icon-box]),
 html.dark :is(#game-config-modal-card, #feebas-map-modal-card, #white-forest-modal-card) .comic-header-pattern .bg-white:not([data-icon-box]) svg,

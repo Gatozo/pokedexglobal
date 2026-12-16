@@ -166,17 +166,17 @@
                     <span class="text-xs font-black uppercase tracking-wider leading-tight">Pokédex</span>
                 </button>
 
-                <!-- 4. Eliminar Cuenta (Último a la derecha, deshabilitado por ahora) -->
+                <!-- 4. Eliminar Cuenta -->
                 <button
                     type="button"
                     id="profile-nav-delete-account"
-                    disabled
-                    aria-disabled="true"
-                    title="Eliminación permanente de cuenta (Próximamente)"
-                    class="w-full sm:w-32 h-28 sm:h-32 rounded-2xl border-2 border-dashed border-rose-300 bg-rose-50/70 text-rose-400 flex flex-col items-center justify-center gap-2 p-2.5 opacity-85 cursor-not-allowed select-none"
+                    aria-controls="profile-panel-delete-account"
+                    aria-pressed="false"
+                    title="Eliminar permanentemente tu cuenta de entrenador y tus datos"
+                    class="w-full sm:w-32 h-28 sm:h-32 rounded-2xl border-3 border-slate-950 bg-white hover:bg-rose-100 text-rose-700 shadow-[3px_3px_0px_#0f172a] flex flex-col items-center justify-center gap-2 p-2.5 cursor-pointer transition-colors"
                 >
-                    <div class="w-10 h-10 rounded-xl bg-white/80 border-2 border-rose-200 flex items-center justify-center">
-                        <svg class="w-5 h-5 text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                    <div data-icon-box class="w-10 h-10 rounded-xl bg-slate-100 border-2 border-slate-950 flex items-center justify-center shadow-[1.5px_1.5px_0px_#0f172a]">
+                        <svg class="w-5 h-5 text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
                         </svg>
                     </div>
@@ -276,7 +276,14 @@
             <!-- 3. Seguridad en Capturas -->
             {% include 'tracker/components/_profile_section_pokedex_captures.html' %}
         </div>
+
+        <!-- Apartado 4: Eliminar Cuenta (Zona de Peligro) -->
+        <div id="profile-panel-delete-account" class="hidden max-w-2xl mx-auto space-y-6">
+            {% include 'tracker/components/_profile_section_delete_account.html' %}
+        </div>
     </main>
+
+    {% include 'tracker/components/_modal_confirm_delete_account.html' %}
 
     {{ sound_prefs|json_script:"profile-sound-prefs-data" }}
 
@@ -296,39 +303,46 @@
     </footer>
 
     <script>
-        // 0. Navegación entre apartados (Cuenta / Preferencias / Pokédex) y auto-scroll
+        // 0. Navegación entre apartados (Cuenta / Preferencias / Pokédex / Eliminar Cuenta) y auto-scroll
         (function() {
             const btnAccount = document.getElementById('profile-nav-account');
             const btnPrefs = document.getElementById('profile-nav-preferences');
             const btnPokedex = document.getElementById('profile-nav-pokedex');
+            const btnDeleteAccount = document.getElementById('profile-nav-delete-account');
             const panelAccount = document.getElementById('profile-panel-account');
             const panelPrefs = document.getElementById('profile-panel-preferences');
             const panelPokedex = document.getElementById('profile-panel-pokedex');
+            const panelDeleteAccount = document.getElementById('profile-panel-delete-account');
             const initialTabFromServer = "{{ initial_profile_tab|default:'account'|escapejs }}";
             const errorSection = "{{ error_section|default:''|escapejs }}";
 
             const ACTIVE_BTN_CLASSES = ['bg-amber-400', 'text-slate-950', 'shadow-[4px_4px_0px_#0f172a]'];
             const INACTIVE_BTN_CLASSES = ['bg-white', 'hover:bg-amber-50', 'text-slate-800', 'shadow-[3px_3px_0px_#0f172a]'];
+            const DELETE_ACTIVE_BTN_CLASSES = ['bg-rose-600', 'text-white', 'shadow-[4px_4px_0px_#0f172a]'];
+            const DELETE_INACTIVE_BTN_CLASSES = ['bg-white', 'hover:bg-rose-100', 'text-rose-700', 'shadow-[3px_3px_0px_#0f172a]'];
 
             const TABS = {
-                account: { btn: btnAccount, panel: panelAccount, hash: '#cuenta' },
-                preferences: { btn: btnPrefs, panel: panelPrefs, hash: '#preferencias' },
-                pokedex: { btn: btnPokedex, panel: panelPokedex, hash: '#pokedex' },
+                account: { btn: btnAccount, panel: panelAccount, hash: '#cuenta', activeClasses: ACTIVE_BTN_CLASSES, inactiveClasses: INACTIVE_BTN_CLASSES },
+                preferences: { btn: btnPrefs, panel: panelPrefs, hash: '#preferencias', activeClasses: ACTIVE_BTN_CLASSES, inactiveClasses: INACTIVE_BTN_CLASSES },
+                pokedex: { btn: btnPokedex, panel: panelPokedex, hash: '#pokedex', activeClasses: ACTIVE_BTN_CLASSES, inactiveClasses: INACTIVE_BTN_CLASSES },
+                delete_account: { btn: btnDeleteAccount, panel: panelDeleteAccount, hash: '#eliminar-cuenta', activeClasses: DELETE_ACTIVE_BTN_CLASSES, inactiveClasses: DELETE_INACTIVE_BTN_CLASSES },
             };
 
-            function setButtonState(btn, isActive) {
+            function setButtonState(btn, isActive, entry) {
                 if (!btn) return;
+                const activeClasses = entry?.activeClasses || ACTIVE_BTN_CLASSES;
+                const inactiveClasses = entry?.inactiveClasses || INACTIVE_BTN_CLASSES;
                 const iconBox = btn.querySelector('[data-icon-box]');
                 if (isActive) {
-                    btn.classList.remove(...INACTIVE_BTN_CLASSES);
-                    btn.classList.add(...ACTIVE_BTN_CLASSES);
+                    btn.classList.remove(...inactiveClasses);
+                    btn.classList.add(...activeClasses);
                     btn.setAttribute('aria-current', 'page');
                     btn.setAttribute('aria-pressed', 'true');
                     iconBox?.classList.remove('bg-slate-100');
                     iconBox?.classList.add('bg-white');
                 } else {
-                    btn.classList.remove(...ACTIVE_BTN_CLASSES);
-                    btn.classList.add(...INACTIVE_BTN_CLASSES);
+                    btn.classList.remove(...activeClasses);
+                    btn.classList.add(...inactiveClasses);
                     btn.removeAttribute('aria-current');
                     btn.setAttribute('aria-pressed', 'false');
                     iconBox?.classList.remove('bg-white');
@@ -341,7 +355,7 @@
                 Object.entries(TABS).forEach(([name, entry]) => {
                     const isActive = name === targetTab;
                     entry.panel?.classList.toggle('hidden', !isActive);
-                    setButtonState(entry.btn, isActive);
+                    setButtonState(entry.btn, isActive, entry);
                 });
                 if (updateHash && window.history?.replaceState) {
                     history.replaceState(null, '', TABS[targetTab].hash);
@@ -350,7 +364,9 @@
 
             const hash = window.location.hash || '';
             let startTab = 'account';
-            if (initialTabFromServer === 'pokedex' || hash.startsWith('#pokedex')) {
+            if (initialTabFromServer === 'delete_account' || hash.startsWith('#eliminar-cuenta') || hash === '#cuenta-eliminar') {
+                startTab = 'delete_account';
+            } else if (initialTabFromServer === 'pokedex' || hash.startsWith('#pokedex')) {
                 startTab = 'pokedex';
             } else if (initialTabFromServer === 'preferences' || hash.startsWith('#preferencias')) {
                 startTab = 'preferences';
@@ -360,9 +376,10 @@
             btnAccount?.addEventListener('click', () => activateTab('account', true));
             btnPrefs?.addEventListener('click', () => activateTab('preferences', true));
             btnPokedex?.addEventListener('click', () => activateTab('pokedex', true));
+            btnDeleteAccount?.addEventListener('click', () => activateTab('delete_account', true));
 
             const scrollTargetId = errorSection || (hash.length > 1 ? hash.slice(1) : '');
-            if (scrollTargetId && !['cuenta', 'preferencias', 'pokedex'].includes(scrollTargetId)) {
+            if (scrollTargetId && !['cuenta', 'preferencias', 'pokedex', 'eliminar-cuenta'].includes(scrollTargetId)) {
                 const target = document.getElementById(scrollTargetId);
                 if (target) {
                     requestAnimationFrame(() => {
@@ -930,6 +947,8 @@
                     window.initProfilePokedexFiltersSection?.();
                 } else if (sectionId === 'pokedex-capturas') {
                     window.initProfilePokedexCapturesSection?.();
+                } else if (sectionId === 'cuenta-eliminar') {
+                    window.initProfileDeleteAccountSection?.();
                 }
             }
 
@@ -1159,6 +1178,94 @@
             window.initProfilePokedexFiltersSection();
             window.initProfilePokedexCapturesSection();
 
+            // 4. Confirmación modal previa a la eliminación permanente de la cuenta
+            (function() {
+                const modal = document.getElementById('confirm-delete-account-modal');
+                const modalCard = document.getElementById('confirm-delete-account-modal-card');
+                const closeBtn = document.getElementById('confirm-delete-account-close-btn');
+                const cancelBtn = document.getElementById('confirm-delete-account-cancel-btn');
+                const acceptBtn = document.getElementById('confirm-delete-account-accept-btn');
+                let pendingForm = null;
+                let lastFocusedEl = null;
+
+                function openModal(formEl) {
+                    if (!modal || !modalCard) return;
+                    pendingForm = formEl;
+                    lastFocusedEl = document.activeElement;
+                    modal.classList.remove('hidden');
+                    modal.classList.add('flex');
+                    requestAnimationFrame(() => {
+                        modal.classList.remove('opacity-0', 'pointer-events-none');
+                        modal.classList.add('opacity-100');
+                        modalCard.classList.remove('scale-95');
+                        modalCard.classList.add('scale-100');
+                    });
+                    cancelBtn?.focus();
+                }
+
+                function closeModal(restoreFocus = true) {
+                    if (!modal || !modalCard) return;
+                    modal.classList.remove('opacity-100');
+                    modal.classList.add('opacity-0', 'pointer-events-none');
+                    modalCard.classList.remove('scale-100');
+                    modalCard.classList.add('scale-95');
+                    setTimeout(() => {
+                        modal.classList.remove('flex');
+                        modal.classList.add('hidden');
+                    }, 150);
+                    if (restoreFocus && lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+                        lastFocusedEl.focus();
+                    }
+                    lastFocusedEl = null;
+                }
+
+                closeBtn?.addEventListener('click', () => closeModal(true));
+                cancelBtn?.addEventListener('click', () => closeModal(true));
+                modal?.addEventListener('click', (ev) => {
+                    if (ev.target === modal) closeModal(true);
+                });
+                document.addEventListener('keydown', (ev) => {
+                    if (ev.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+                        closeModal(true);
+                    }
+                });
+
+                acceptBtn?.addEventListener('click', () => {
+                    const formEl = pendingForm || document.getElementById('delete-account-form');
+                    const confirmInput = document.getElementById('id_delete_account_confirm');
+                    if (confirmInput) confirmInput.value = '1';
+                    closeModal(false);
+                    if (formEl) {
+                        if (typeof formEl.requestSubmit === 'function') {
+                            formEl.requestSubmit();
+                        } else {
+                            formEl.submit();
+                        }
+                    }
+                });
+
+                window.initProfileDeleteAccountSection = function() {
+                    const formEl = document.getElementById('delete-account-form');
+                    const confirmInput = document.getElementById('id_delete_account_confirm');
+                    if (!formEl) return;
+                    if (confirmInput) confirmInput.value = '0';
+
+                    formEl.addEventListener('submit', (ev) => {
+                        const currentConfirm = document.getElementById('id_delete_account_confirm');
+                        if (!currentConfirm || currentConfirm.value !== '1') {
+                            ev.preventDefault();
+                            ev.stopImmediatePropagation();
+                            if (!formEl.reportValidity()) {
+                                return;
+                            }
+                            openModal(formEl);
+                        }
+                    }, { capture: true });
+                };
+            })();
+
+            window.initProfileDeleteAccountSection?.();
+
             document.addEventListener('submit', async (event) => {
                 const form = event.target.closest('form[data-async-profile-form]');
                 if (!form) return;
@@ -1193,6 +1300,10 @@
                     }
 
                     const data = await response.json();
+                    if (data.ok && data.redirectUrl) {
+                        window.location.assign(data.redirectUrl);
+                        return;
+                    }
                     if (data.sectionId && data.sectionHtml) {
                         const currentSection = document.getElementById(data.sectionId);
                         if (currentSection) {

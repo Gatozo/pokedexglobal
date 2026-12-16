@@ -1,0 +1,81 @@
+<section id="cuenta-eliminar" data-profile-async-section="cuenta-eliminar" class="scroll-mt-24 bg-[#fffef5] border-4 border-slate-950 rounded-2xl shadow-[6px_6px_0px_0px_#0f172a] overflow-hidden">
+    <div class="bg-rose-600 border-b-4 border-slate-950 px-5 py-3.5 text-white">
+        <h3 class="text-base font-black uppercase tracking-wide [text-shadow:1px_1px_0px_#0f172a]">Eliminar Cuenta de Entrenador</h3>
+        <p class="text-[11px] font-bold text-rose-100">Acción irreversible: elimina tu cuenta, perfil y todo tu progreso guardado.</p>
+    </div>
+
+    <div class="p-5 space-y-5">
+        <div class="bg-rose-50 border-2 border-slate-950 rounded-xl p-4 space-y-2 shadow-[2.5px_2.5px_0px_#0f172a]">
+            <p class="text-xs font-black uppercase tracking-wider text-rose-900">
+                ¿Qué ocurrirá al confirmar la eliminación?
+            </p>
+            <ul class="text-xs font-bold text-rose-950 space-y-1 list-disc list-inside leading-relaxed">
+                <li>Se eliminará permanentemente tu cuenta de entrenador (<span class="font-black">{{ request.user.username }}</span>).</li>
+                <li>Se borrarán todas tus capturas, shinies y formas registradas en todas las Pokédex.</li>
+                <li>Se eliminarán tus preferencias (tema, sonido, juegos visibles) y tu configuración 2FA.</li>
+                <li>Se cerrará tu sesión actual y esta operación no podrá deshacerse.</li>
+            </ul>
+        </div>
+
+        <form id="delete-account-form" method="post" action="{% url 'tracker:profile' %}" data-async-profile-form="cuenta-eliminar" class="space-y-4">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="delete_account">
+            <input type="hidden" name="confirm_delete" id="id_delete_account_confirm" value="0">
+
+            {% if delete_account_error or delete_account_form.non_field_errors %}
+            <div class="border-2 border-slate-950 bg-rose-100 text-rose-950 rounded-xl p-3 text-xs font-black space-y-1">
+                {% if delete_account_error %}
+                    <p>{{ delete_account_error }}</p>
+                {% endif %}
+                {% for err in delete_account_form.non_field_errors %}
+                    <p>{{ err }}</p>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            {% if delete_account_form.confirm_delete.errors %}
+            <div class="border-2 border-slate-950 bg-rose-100 text-rose-950 rounded-xl p-3 text-xs font-black">
+                <p>{{ delete_account_form.confirm_delete.errors.0 }}</p>
+            </div>
+            {% endif %}
+
+            <div>
+                <label for="{{ delete_account_form.current_password.id_for_label }}" class="block text-xs font-black uppercase tracking-wider text-slate-800 mb-1">
+                    {{ delete_account_form.current_password.label }}
+                </label>
+                {{ delete_account_form.current_password }}
+                {% if delete_account_form.current_password.errors %}
+                <p class="text-xs text-rose-600 font-black mt-1">{{ delete_account_form.current_password.errors.0 }}</p>
+                {% endif %}
+            </div>
+
+            {% if profile.two_factor_enabled %}
+            <div>
+                <label for="{{ delete_account_form.code.id_for_label }}" class="block text-xs font-black uppercase tracking-wider text-slate-800 mb-1">
+                    {{ delete_account_form.code.label }}
+                </label>
+                {{ delete_account_form.code }}
+                <p class="text-[11px] font-bold text-slate-500 mt-1">
+                    Tu cuenta tiene doble factor activo: ingresa el código de 6 dígitos de tu app autenticadora o un código de respaldo.
+                </p>
+                {% if delete_account_form.code.errors %}
+                <p class="text-xs text-rose-600 font-black mt-1">{{ delete_account_form.code.errors.0 }}</p>
+                {% endif %}
+            </div>
+            {% endif %}
+
+            <button
+                type="submit"
+                id="btn-open-delete-account-modal"
+                {% if request.user.is_superuser %}disabled aria-disabled="true"{% endif %}
+                class="w-full py-2.5 bg-rose-600 hover:bg-rose-500 disabled:bg-slate-300 disabled:text-slate-600 disabled:cursor-not-allowed text-white font-black text-xs sm:text-sm uppercase tracking-wider rounded-xl border-2 border-slate-950 shadow-[3px_3px_0px_#0f172a] transition-colors cursor-pointer"
+            >
+                {% if request.user.is_superuser %}
+                    Superusuario protegido (usar Admin/CLI)
+                {% else %}
+                    Eliminar Cuenta Permanentemente
+                {% endif %}
+            </button>
+        </form>
+    </div>
+</section>
