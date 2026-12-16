@@ -57,13 +57,13 @@
         <div class="space-y-2.5">
             {% for group in pokedex_games_groups %}
             <div class="border-2 border-slate-950 rounded-xl bg-white shadow-[2px_2px_0px_#0f172a] overflow-hidden" data-pokedex-gen-group="{{ group.generation }}">
-                <div class="px-3.5 py-2.5 flex items-center justify-between gap-2">
+                <div class="px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-2">
                     <button
                         type="button"
                         data-pokedex-gen-collapse="{{ group.generation }}"
                         aria-expanded="false"
                         aria-controls="pokedex-gen-panel-{{ group.generation }}"
-                        class="flex-1 min-w-0 flex items-center justify-between gap-2 text-left cursor-pointer group focus:outline-none"
+                        class="w-full sm:w-auto sm:flex-1 min-w-0 flex items-center justify-between gap-2 text-left cursor-pointer group focus:outline-none"
                     >
                         <span class="flex items-center gap-2 min-w-0">
                             <svg
@@ -78,7 +78,7 @@
                             <span class="px-2 py-0.5 rounded-md bg-amber-400 text-slate-950 border border-slate-950 text-[10px] font-black uppercase tracking-wider shrink-0">
                                 Gen {{ group.generation }}
                             </span>
-                            <span class="text-xs font-black uppercase tracking-wide text-slate-900 truncate group-hover:text-red-600 transition-colors">
+                            <span class="hidden sm:inline text-xs font-black uppercase tracking-wide text-slate-900 truncate group-hover:text-red-600 transition-colors">
                                 {{ group.region_name }}
                             </span>
                         </span>
@@ -89,13 +89,15 @@
                             {{ group.visible_count }}/{{ group.total_count }} visibles
                         </span>
                     </button>
-                    <button
-                        type="button"
-                        data-pokedex-gen-toggle="{{ group.generation }}"
-                        class="px-2 py-1 rounded-md bg-slate-100 hover:bg-amber-100 text-slate-800 border border-slate-950 text-[10px] font-black uppercase tracking-wider cursor-pointer transition-colors shrink-0"
-                    >
-                        Alternar Gen {{ group.generation }}
-                    </button>
+                    <div class="w-full sm:w-auto pt-2 border-t border-slate-950/10 sm:pt-0 sm:border-t-0 shrink-0">
+                        <button
+                            type="button"
+                            data-pokedex-gen-toggle="{{ group.generation }}"
+                            class="w-full sm:w-auto px-2 py-1.5 sm:py-1 rounded-md bg-slate-100 hover:bg-amber-100 text-slate-800 border border-slate-950 text-[10px] font-black uppercase tracking-wider cursor-pointer transition-colors text-center"
+                        >
+                            Alternar Gen {{ group.generation }}
+                        </button>
+                    </div>
                 </div>
 
                 <div

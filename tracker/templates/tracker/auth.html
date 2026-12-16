@@ -3,7 +3,7 @@
 <html lang="es" class="h-full bg-slate-950 text-slate-100">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     {% include 'tracker/components/_theme_head.html' %}
     <title>Acceso y Registro | Pokédex Global</title>
     <!-- Favicon -->
@@ -54,7 +54,7 @@
         }
     </style>
 </head>
-<body data-page="auth" class="min-h-full flex flex-col justify-center items-center py-8 px-4 sm:px-6 font-sans selection:bg-red-500 selection:text-white">
+<body data-page="auth" class="min-h-full flex flex-col justify-center items-center py-6 pb-24 sm:py-8 px-4 sm:px-6 font-sans selection:bg-red-500 selection:text-white">
 
     <!-- Tarjeta Principal Pokédex Cómic -->
     <div class="w-full max-w-md bg-[#fffef5] text-slate-900 comic-border rounded-3xl comic-shadow overflow-hidden transition-all duration-300">
@@ -661,5 +661,8 @@
 
     </script>
 
+    {% if not pending_2fa %}
+        {% include 'tracker/components/_mobile_bottom_nav.html' with mobile_nav_context='auth' %}
+    {% endif %}
 </body>
 </html>

@@ -97,14 +97,14 @@
                             <span class="px-2 py-0.5 rounded-md bg-amber-400 text-slate-950 border border-slate-950 text-[10px] font-black uppercase tracking-wider">
                                 Perfil de Entrenador
                             </span>
-                            <span id="profile-header-2fa-badge" class="px-2 py-0.5 rounded-md border border-slate-950 text-[10px] font-black uppercase tracking-wider {% if profile.two_factor_enabled %}bg-emerald-500 text-white{% else %}bg-slate-700 text-slate-200{% endif %}">
+                            <span id="profile-header-2fa-badge" class="hidden sm:inline-block px-2 py-0.5 rounded-md border border-slate-950 text-[10px] font-black uppercase tracking-wider {% if profile.two_factor_enabled %}bg-emerald-500 text-white{% else %}bg-slate-700 text-slate-200{% endif %}">
                                 {% if profile.two_factor_enabled %}2FA Activo{% else %}2FA Inactivo{% endif %}
                             </span>
                         </div>
                         <h2 class="text-xl sm:text-3xl font-black uppercase tracking-wide text-white [text-shadow:2px_2px_0px_#000] mt-1.5 sm:mt-1 sm:truncate break-words">
                             <span class="block sm:inline text-[11px] sm:text-3xl font-black tracking-widest sm:tracking-wide text-slate-300 sm:text-white leading-none mb-0.5 sm:mb-0">Entrenador:</span> <span id="profile-header-username" class="text-amber-300 block sm:inline leading-tight sm:leading-normal">{{ request.user.username }}</span>
                         </h2>
-                        <p id="profile-header-email" class="text-xs sm:text-sm font-bold text-slate-300 truncate">
+                        <p id="profile-header-email" class="hidden sm:block text-xs sm:text-sm font-bold text-slate-300 truncate">
                             {{ request.user.email|default:"Sin correo electrónico registrado" }}
                         </p>
                     </div>

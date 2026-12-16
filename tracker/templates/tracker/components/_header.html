@@ -11,7 +11,7 @@
                     <h1 class="text-xl sm:text-2xl font-black tracking-wider uppercase text-white flex items-center gap-1.5 antialiased [text-shadow:2px_2px_0px_#0f172a]">
                         Pokédex <span class="{% if game.slug == 'blue' %}text-blue-500{% elif game.slug == 'yellow' %}text-amber-400{% elif game.slug == 'gold' %}text-[#c59b27]{% elif game.slug == 'silver' %}text-slate-300{% elif game.slug == 'crystal' %}text-sky-400{% elif game.slug == 'ruby' %}text-rose-400{% elif game.slug == 'sapphire' %}text-sky-400{% elif game.slug == 'emerald' %}text-emerald-400{% elif game.slug == 'firered' %}text-orange-500{% elif game.slug == 'leafgreen' %}text-emerald-400{% elif game.slug == 'diamond' %}text-blue-400{% elif game.slug == 'pearl' %}text-pink-400{% elif game.slug == 'platinum' %}text-slate-300{% elif game.slug == 'heartgold' %}text-amber-400{% elif game.slug == 'black' %}text-slate-200{% elif game.slug == 'white' %}text-white{% elif game.slug == 'black-2' %}text-sky-400{% elif game.slug == 'white-2' %}text-red-400{% else %}text-red-500{% endif %}">Global</span>
                     </h1>
-                    <p class="text-[11px] font-bold text-slate-400 uppercase tracking-widest">Gestor Coleccionista • Gen {{ game.generation }}</p>
+                    <p class="text-[11px] font-bold text-slate-400 uppercase tracking-widest">Gestor Coleccionista<span class="hidden sm:inline"> • Gen {{ game.generation }}</span></p>
                 </div>
             </a>
         </div>
@@ -20,7 +20,7 @@
         <div class="order-3 lg:order-2 w-full lg:w-auto flex flex-wrap sm:flex-nowrap items-center justify-center gap-2.5 sm:gap-3 pt-2 lg:pt-0 border-t border-slate-800/80 lg:border-t-0">
             <a 
                 href="{% url 'tracker:game_selector' %}" 
-                class="h-9 flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-amber-300 border-2 border-slate-950 font-black text-xs uppercase px-3 rounded-xl shadow-[2px_2px_0px_#0f172a] transition-all shrink-0"
+                class="h-9 hidden sm:flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-amber-300 border-2 border-slate-950 font-black text-xs uppercase px-3 rounded-xl shadow-[2px_2px_0px_#0f172a] transition-all shrink-0"
                 title="Ir al Selector de Juegos"
             >
                 <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24">
@@ -143,11 +143,11 @@
         </div>
 
         <!-- Zona 3: Perfil de Entrenador / Sesión -->
-        <div class="order-2 lg:order-3 flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        <div class="order-2 lg:order-3 {% if not request.user.is_authenticated %}hidden sm:flex{% else %}flex{% endif %} items-center gap-1.5 sm:gap-2.5 shrink-0">
             {% if request.user.is_authenticated %}
                 <a
                     href="{% url 'tracker:profile' %}"
-                    class="h-9 inline-flex items-center gap-2 px-2.5 sm:px-3 bg-slate-800 hover:bg-slate-700 border-2 border-slate-950 hover:border-amber-400 rounded-xl text-xs shadow-[2px_2px_0px_#0f172a] transition-all cursor-pointer group"
+                    class="h-9 hidden sm:inline-flex items-center gap-2 px-2.5 sm:px-3 bg-slate-800 hover:bg-slate-700 border-2 border-slate-950 hover:border-amber-400 rounded-xl text-xs shadow-[2px_2px_0px_#0f172a] transition-all cursor-pointer group"
                     title="Ir a Mi Perfil de Entrenador ({{ request.user.username }})"
                 >
                     <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
@@ -157,7 +157,9 @@
                     </span>
                 </a>
 
-                {% include 'tracker/components/_theme_switch.html' %}
+                <div class="hidden sm:inline-flex">
+                    {% include 'tracker/components/_theme_switch.html' %}
+                </div>
 
                 <!-- Botón de Notificaciones con Dropdown -->
                 <div class="relative" id="notifications-widget">
@@ -216,7 +218,7 @@
                     </div>
                 </div>
 
-                <form method="post" action="{% url 'tracker:logout' %}" class="inline">
+                <form method="post" action="{% url 'tracker:logout' %}" class="hidden sm:inline">
                     {% csrf_token %}
                     <button type="submit" class="h-9 px-3 bg-rose-600 hover:bg-rose-500 text-white text-xs font-black uppercase rounded-xl border-2 border-slate-950 shadow-[2px_2px_0px_#0f172a] inline-flex items-center justify-center transition-transform cursor-pointer" title="Cerrar Sesión">
                         Salir
@@ -226,8 +228,10 @@
                 <span class="hidden md:inline-flex h-9 items-center gap-1 px-2.5 bg-slate-800 text-amber-300 border-2 border-slate-950 rounded-xl text-[11px] font-bold shadow-[2px_2px_0px_#0f172a]">
                     Invitado
                 </span>
-                {% include 'tracker/components/_theme_switch.html' %}
-                <a href="{% url 'tracker:login' %}" class="h-9 px-3 bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black uppercase rounded-xl border-2 border-slate-950 shadow-[2px_2px_0px_#0f172a] inline-flex items-center justify-center transition-transform whitespace-nowrap">
+                <div class="hidden sm:inline-flex">
+                    {% include 'tracker/components/_theme_switch.html' %}
+                </div>
+                <a href="{% url 'tracker:login' %}" class="h-9 px-3 bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black uppercase rounded-xl border-2 border-slate-950 shadow-[2px_2px_0px_#0f172a] hidden sm:inline-flex items-center justify-center transition-transform whitespace-nowrap">
                     Iniciar Sesión
                 </a>
             {% endif %}

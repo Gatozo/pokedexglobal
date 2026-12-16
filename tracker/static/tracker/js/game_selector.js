@@ -19,6 +19,24 @@
     const searchFeedback = document.getElementById('search-feedback');
     const gameCards = document.querySelectorAll('.game-card');
 
+    if (searchInput && window.matchMedia) {
+        const desktopMq = window.matchMedia('(min-width: 640px)');
+        const syncSearchPlaceholder = function () {
+            const next = desktopMq.matches
+                ? searchInput.dataset.desktopPlaceholder
+                : searchInput.dataset.mobilePlaceholder;
+            if (next) {
+                searchInput.placeholder = next;
+            }
+        };
+        syncSearchPlaceholder();
+        if (desktopMq.addEventListener) {
+            desktopMq.addEventListener('change', syncSearchPlaceholder);
+        } else if (desktopMq.addListener) {
+            desktopMq.addListener(syncSearchPlaceholder);
+        }
+    }
+
     const hubFilterPanel = document.getElementById('hub-filter-panel');
     const hubFilterBtn = document.getElementById('btn-hub-filter-toggle');
     const activeFiltersBadge = document.getElementById('active-filters-badge');

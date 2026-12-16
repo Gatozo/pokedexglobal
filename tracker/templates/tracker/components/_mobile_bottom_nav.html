@@ -2,7 +2,7 @@
 Barra de navegación inferior exclusiva para móviles (< 640px) con auto-ocultado al hacer scroll hacia abajo
 y menú contextual nativo ("Más") en popover="auto". Nunca altera la vista de escritorio (sm:hidden).
 Parámetros esperados:
-- mobile_nav_context: 'profile' | 'game_hub' | 'pokedex' (opcional, por defecto 'profile')
+- mobile_nav_context: 'profile' | 'game_hub' | 'pokedex' | 'auth' (opcional, por defecto 'profile')
 {% endcomment %}
 {% with nav_ctx=mobile_nav_context|default:'profile' %}
 <nav
@@ -23,7 +23,7 @@ Parámetros esperados:
             <span class="leading-none">Juegos</span>
         </a>
 
-        <!-- 2. Centro: Destino principal contextual (Pokédex activa o Perfil) -->
+        <!-- 2. Centro: Destino principal contextual (Pokédex activa, Perfil o Entrar) -->
         {% if nav_ctx == 'profile' %}
             {% if last_game_slug %}
             <a
@@ -61,7 +61,8 @@ Parámetros esperados:
             </a>
             {% else %}
             <a
-                href="{% url 'tracker:login' %}"
+                href="{% if nav_ctx == 'auth' %}#top{% else %}{% url 'tracker:login' %}{% endif %}"
+                {% if nav_ctx == 'auth' %}aria-current="page"{% endif %}
                 class="min-h-[44px] rounded-xl border-2 border-slate-950 bg-amber-400 hover:bg-amber-300 text-slate-950 shadow-[2px_2px_0px_#0f172a] px-2 py-1.5 flex flex-col items-center justify-center gap-0.5 text-[11px] font-black uppercase tracking-wide transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
             >
                 <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.4" aria-hidden="true">
@@ -107,7 +108,7 @@ Parámetros esperados:
                 Opciones
             </h2>
             <p class="text-[11px] font-bold text-slate-500">
-                {% if nav_ctx == 'profile' %}Cuenta de Entrenador{% elif nav_ctx == 'pokedex' %}Pokédex Actual{% else %}Hub de Juegos{% endif %}
+                {% if nav_ctx == 'profile' %}Cuenta de Entrenador{% elif nav_ctx == 'pokedex' %}{{ game.display_name|default:"Pokédex Actual" }}{% elif nav_ctx == 'auth' %}Acceso y Registro{% else %}Hub de Juegos{% endif %}
             </p>
         </div>
         <button
@@ -150,6 +151,53 @@ Parámetros esperados:
                 <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
             </svg>
         </a>
+        {% elif nav_ctx == 'game_hub' %}
+        <button
+            type="button"
+            data-mobile-hub-search
+            class="min-h-[48px] w-full rounded-2xl border-2 border-slate-950 bg-white hover:bg-amber-50 text-slate-900 px-3.5 py-2.5 shadow-[2px_2px_0px_#0f172a] flex items-center justify-between gap-3 text-xs font-black uppercase tracking-wide cursor-pointer transition-colors"
+        >
+            <span class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 text-amber-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+                <span>Buscar Pokémon y Filtros</span>
+            </span>
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+            </svg>
+        </button>
+        {% elif nav_ctx == 'pokedex' %}
+        <button
+            type="button"
+            data-mobile-pokedex-search
+            class="min-h-[48px] w-full rounded-2xl border-2 border-slate-950 bg-white hover:bg-amber-50 text-slate-900 px-3.5 py-2.5 shadow-[2px_2px_0px_#0f172a] flex items-center justify-between gap-3 text-xs font-black uppercase tracking-wide cursor-pointer transition-colors"
+        >
+            <span class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 text-amber-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+                <span>Buscador y Filtros</span>
+            </span>
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+            </svg>
+        </button>
+        <button
+            type="button"
+            data-mobile-scroll-top
+            class="min-h-[48px] w-full rounded-2xl border-2 border-slate-950 bg-white hover:bg-amber-50 text-slate-900 px-3.5 py-2.5 shadow-[2px_2px_0px_#0f172a] flex items-center justify-between gap-3 text-xs font-black uppercase tracking-wide cursor-pointer transition-colors"
+        >
+            <span class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 text-slate-700 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" />
+                </svg>
+                <span>Subir al inicio</span>
+            </span>
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+            </svg>
+        </button>
         {% endif %}
 
         {% if nav_ctx != 'game_hub' %}
@@ -209,6 +257,12 @@ Parámetros esperados:
     document.documentElement.classList.add('has-mobile-bottom-nav');
     document.body.classList.add('has-mobile-bottom-nav');
 
+    function closeSheet() {
+        if (sheet && typeof sheet.hidePopover === 'function') {
+            try { sheet.hidePopover(); } catch (e) {}
+        }
+    }
+
     var isSheetOpen = false;
     if (sheet && moreBtn) {
         sheet.addEventListener('toggle', function(ev) {
@@ -217,6 +271,46 @@ Parámetros esperados:
             if (isSheetOpen) {
                 nav.classList.remove('is-hidden');
             }
+        });
+    }
+
+    var hubSearchBtn = document.querySelector('[data-mobile-hub-search]');
+    if (hubSearchBtn) {
+        hubSearchBtn.addEventListener('click', function() {
+            closeSheet();
+            var input = document.getElementById('pokemon-search-input');
+            var panel = document.getElementById('hub-filter-panel');
+            if (panel && panel.classList.contains('hidden') && typeof window.toggleHubFilterPanel === 'function') {
+                window.toggleHubFilterPanel();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (input) {
+                setTimeout(function() { input.focus(); }, 250);
+            }
+        });
+    }
+
+    var dexSearchBtn = document.querySelector('[data-mobile-pokedex-search]');
+    if (dexSearchBtn) {
+        dexSearchBtn.addEventListener('click', function() {
+            closeSheet();
+            var input = document.getElementById('search-input');
+            var panel = document.getElementById('filter-panel');
+            if (panel && panel.classList.contains('hidden') && typeof window.toggleFilterPanel === 'function') {
+                window.toggleFilterPanel();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (input) {
+                setTimeout(function() { input.focus(); }, 250);
+            }
+        });
+    }
+
+    var scrollTopBtn = document.querySelector('[data-mobile-scroll-top]');
+    if (scrollTopBtn) {
+        scrollTopBtn.addEventListener('click', function() {
+            closeSheet();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         });
     }
 

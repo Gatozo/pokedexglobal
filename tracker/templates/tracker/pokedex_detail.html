@@ -3,7 +3,7 @@
 <html lang="es" class="h-full bg-slate-950 text-slate-100">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     {% include 'tracker/components/_theme_head.html' %}
     <title>{{ pokedex.name }} - {{ game.display_name }} | Pokédex Global</title>
     <!-- Favicon -->
@@ -136,9 +136,9 @@
     {% include 'tracker/components/_header.html' %}
 
     <!-- Main Container -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
         <!-- Hero & Progress Banner Container (Estilo Panel de Cómic / Pokédex Física) -->
-        <div id="pokedex-hero-shell" class="bg-[#fffef5] border-4 border-slate-950 rounded-2xl mb-8 shadow-[6px_6px_0px_0px_#0f172a] overflow-hidden">
+        <div id="pokedex-hero-shell" class="bg-[#fffef5] border-4 border-slate-950 rounded-2xl mb-5 sm:mb-8 shadow-[6px_6px_0px_0px_#0f172a] overflow-hidden">
             {% include 'tracker/components/_pokedex_hero_shell.html' %}
         </div>
 
@@ -157,8 +157,10 @@
     </main>
 
     <!-- Footer -->
-    <footer class="border-t-2 border-slate-950/15 py-6 text-center text-xs font-bold text-slate-600">
+    <footer class="border-t-2 border-slate-950/15 pt-6 pb-24 sm:py-6 text-center text-xs font-bold text-slate-600">
         Pokédex Global • Diseñado para coleccionistas y entrenadores Pokémon. Datos provistos por PokeAPI.
     </footer>
+
+    {% include 'tracker/components/_mobile_bottom_nav.html' with mobile_nav_context='pokedex' %}
 </body>
 </html>
