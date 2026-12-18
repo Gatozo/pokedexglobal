@@ -188,17 +188,30 @@
             }
 
             if (card) {
-                const isCaught = window.POKEDEX_CONFIG?.isShinydexActive 
+                const isShiny = Boolean(window.POKEDEX_CONFIG?.isShinydexActive);
+                const isCaught = isShiny
                     ? (card.dataset.shinyCaught === 'true')
                     : (card.dataset.caught === 'true');
                 if (catchBtnText) catchBtnText.textContent = isCaught ? 'Liberar' : 'Capturar';
                 if (catchBtn) {
                     catchBtn.className = isCaught
-                        ? 'py-1.5 px-4 rounded-lg text-xs font-black uppercase tracking-wider border-2 border-slate-950 shadow-[2px_2px_0px_0px_#0f172a] bg-rose-500 hover:bg-rose-600 text-white transition-all flex items-center gap-1.5'
-                        : 'py-1.5 px-4 rounded-lg text-xs font-black uppercase tracking-wider border-2 border-slate-950 shadow-[2px_2px_0px_0px_#0f172a] bg-emerald-500 hover:bg-emerald-400 text-white transition-all flex items-center gap-1.5';
+                        ? 'py-1.5 px-3 sm:px-4 rounded-lg text-[11px] sm:text-xs font-black uppercase tracking-wider border-2 border-slate-950 shadow-[2px_2px_0px_0px_#0f172a] bg-rose-500 hover:bg-rose-600 text-white transition-all flex items-center gap-1.5 whitespace-nowrap shrink-0'
+                        : 'py-1.5 px-3 sm:px-4 rounded-lg text-[11px] sm:text-xs font-black uppercase tracking-wider border-2 border-slate-950 shadow-[2px_2px_0px_0px_#0f172a] bg-emerald-500 hover:bg-emerald-400 text-white transition-all flex items-center gap-1.5 whitespace-nowrap shrink-0';
                 }
                 if (statusBadge) {
-                    statusBadge.textContent = isCaught ? '✓ Atrapado en tu partida' : 'Pendiente de capturar';
+                    const mobileLabel = isCaught
+                        ? (isShiny ? '★ Shiny atrapado' : '✓ Atrapado')
+                        : (isShiny ? 'Shiny pendiente' : 'Pendiente');
+                    const desktopLabel = isCaught
+                        ? (isShiny ? '★ Variocolor atrapado' : '✓ Atrapado en tu partida')
+                        : (isShiny ? 'Variocolor pendiente' : 'Pendiente de capturar');
+                    const mSpan = document.createElement('span');
+                    mSpan.className = 'sm:hidden';
+                    mSpan.textContent = mobileLabel;
+                    const dSpan = document.createElement('span');
+                    dSpan.className = 'hidden sm:inline';
+                    dSpan.textContent = desktopLabel;
+                    statusBadge.replaceChildren(mSpan, dSpan);
                 }
             }
         });

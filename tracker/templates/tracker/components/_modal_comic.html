@@ -1,15 +1,15 @@
 <!-- Comic Book Style Modal -->
-<div id="comic-modal" class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 pt-20 sm:pt-24 pb-6 bg-slate-950/80 opacity-0 pointer-events-none transition-opacity duration-200 hidden" onclick="handleModalBackdropClick(event)">
+<div id="comic-modal" class="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 sm:pt-24 sm:pb-6 bg-slate-950/80 opacity-0 pointer-events-none transition-opacity duration-200 hidden" onclick="handleModalBackdropClick(event)">
     
-    <!-- Modal Wrapper with Side Navigation Arrows -->
-    <div id="comic-modal-wrapper" class="relative w-full max-w-3xl px-10 sm:px-12 lg:px-0 flex items-center justify-center">
+    <!-- Modal Wrapper with Side Navigation Arrows (Desktop) & Bottom Bar (Mobile) -->
+    <div id="comic-modal-wrapper" class="relative w-full max-w-3xl px-0 sm:px-12 lg:px-0 flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-0">
 
-        <!-- Botón Flecha Izquierda (Anterior) -->
+        <!-- Botón Flecha Izquierda (Anterior - Tablet/PC) -->
         <button 
             type="button" 
             id="modal-prev-pokemon-btn"
             onclick="event.stopPropagation(); navigatePokemonModal(-1)" 
-            class="modal-nav-btn absolute left-0 sm:left-1 lg:-left-16 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-11 sm:h-11 md:w-12 md:h-12 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-black border-2 border-slate-950 shadow-[2px_2px_0px_#0f172a] flex items-center justify-center transition-all hover:scale-110 cursor-pointer disabled:opacity-25 disabled:pointer-events-none select-none"
+            class="modal-nav-btn hidden sm:flex absolute left-0 sm:left-1 lg:-left-16 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-11 sm:h-11 md:w-12 md:h-12 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-black border-2 border-slate-950 shadow-[2px_2px_0px_#0f172a] items-center justify-center transition-all hover:scale-110 cursor-pointer disabled:opacity-25 disabled:pointer-events-none select-none"
             title="Pokémon anterior (Flecha Izquierda ←)"
             aria-label="Pokémon anterior"
         >
@@ -19,23 +19,23 @@
         </button>
 
         <!-- Modal Panel Window -->
-        <div id="comic-modal-card" class="relative w-full bg-[#fffef5] text-slate-900 rounded-2xl comic-panel overflow-hidden transform scale-95 transition-all duration-200 shadow-2xl flex flex-col max-h-[85vh]">
+        <div id="comic-modal-card" class="relative w-full bg-[#fffef5] text-slate-900 rounded-2xl comic-panel overflow-hidden transform scale-95 transition-all duration-200 shadow-2xl flex flex-col max-h-[calc(100dvh-5.5rem)] sm:max-h-[85vh]">
         
             <!-- Comic Header Stripe / Title Bar -->
-            <div class="{% if game.slug == 'blue' %}bg-blue-600{% elif game.slug == 'yellow' %}bg-amber-500{% elif game.slug == 'gold' %}bg-[#c59b27]{% elif game.slug == 'silver' %}bg-slate-600{% elif game.slug == 'crystal' %}bg-sky-600{% elif game.slug == 'ruby' %}bg-rose-900{% elif game.slug == 'sapphire' %}bg-[#0f3870]{% elif game.slug == 'emerald' %}bg-[#059669]{% elif game.slug == 'diamond' %}bg-[#1e3a8a]{% elif game.slug == 'pearl' %}bg-[#be185d]{% elif game.slug == 'platinum' %}bg-[#475569]{% elif game.slug == 'heartgold' %}bg-[#b45309]{% elif game.slug == 'black' %}bg-slate-900{% elif game.slug == 'white' %}bg-slate-200{% elif game.slug == 'black-2' %}bg-[#0f172a]{% elif game.slug == 'white-2' %}bg-gradient-to-r from-[#f8fafc] via-[#fee2e2] to-[#b91c1c]{% else %}bg-red-600{% endif %} border-b-4 border-slate-950 px-4 sm:px-5 py-3 flex items-center justify-between comic-header-pattern relative overflow-hidden">
-                <div class="flex items-center gap-2.5 z-10">
-                    <span class="border-2 border-slate-950 bg-amber-300 text-slate-950 font-black text-[10px] sm:text-xs uppercase px-2 py-0.5 rounded shadow-[2px_2px_0px_0px_#0f172a] transform -rotate-2">
+            <div class="{% if game.slug == 'blue' %}bg-blue-600{% elif game.slug == 'yellow' %}bg-amber-500{% elif game.slug == 'gold' %}bg-[#c59b27]{% elif game.slug == 'silver' %}bg-slate-600{% elif game.slug == 'crystal' %}bg-sky-600{% elif game.slug == 'ruby' %}bg-rose-900{% elif game.slug == 'sapphire' %}bg-[#0f3870]{% elif game.slug == 'emerald' %}bg-[#059669]{% elif game.slug == 'diamond' %}bg-[#1e3a8a]{% elif game.slug == 'pearl' %}bg-[#be185d]{% elif game.slug == 'platinum' %}bg-[#475569]{% elif game.slug == 'heartgold' %}bg-[#b45309]{% elif game.slug == 'black' %}bg-slate-900{% elif game.slug == 'white' %}bg-slate-200{% elif game.slug == 'black-2' %}bg-[#0f172a]{% elif game.slug == 'white-2' %}bg-gradient-to-r from-[#f8fafc] via-[#fee2e2] to-[#b91c1c]{% else %}bg-red-600{% endif %} border-b-4 border-slate-950 px-3 sm:px-5 py-2.5 sm:py-3 flex items-center justify-between gap-2 comic-header-pattern relative overflow-hidden shrink-0">
+                <div class="flex flex-col items-start sm:flex-row sm:items-center gap-1 sm:gap-2.5 z-10 min-w-0 flex-1">
+                    <span class="border-2 border-slate-950 bg-amber-300 text-slate-950 font-black text-[9.5px] sm:text-xs uppercase px-1.5 sm:px-2 py-0.5 rounded shadow-[2px_2px_0px_0px_#0f172a] transform -rotate-2 whitespace-nowrap max-w-full truncate shrink-0">
                         {{ game.display_name|upper }}
                     </span>
-                    <h3 id="modal-pokemon-title" class="{% if game.slug == 'white' %}text-slate-950{% elif game.slug == 'white-2' %}text-red-950{% elif game.slug == 'black-2' %}text-sky-200 [text-shadow:2px_2px_0px_#020617]{% else %}text-white [text-shadow:2px_2px_0px_#0f172a]{% endif %} font-black text-lg sm:text-xl tracking-wide uppercase antialiased flex items-center gap-1.5">
-                        <span id="modal-pokemon-number" class="{% if game.slug == 'white' %}text-slate-700{% elif game.slug == 'white-2' %}text-red-700{% elif game.slug == 'black-2' %}text-sky-300{% else %}text-amber-300{% endif %} font-mono">#001</span>
-                        <span id="modal-pokemon-name">BULBASAUR</span>
+                    <h3 id="modal-pokemon-title" class="{% if game.slug == 'white' %}text-slate-950{% elif game.slug == 'white-2' %}text-red-950{% elif game.slug == 'black-2' %}text-sky-200 [text-shadow:2px_2px_0px_#020617]{% else %}text-white [text-shadow:2px_2px_0px_#0f172a]{% endif %} font-black text-base sm:text-xl tracking-wide uppercase antialiased flex items-center gap-1.5 min-w-0 max-w-full">
+                        <span id="modal-pokemon-number" class="{% if game.slug == 'white' %}text-slate-700{% elif game.slug == 'white-2' %}text-red-700{% elif game.slug == 'black-2' %}text-sky-300{% else %}text-amber-300{% endif %} font-mono shrink-0">#001</span>
+                        <span id="modal-pokemon-name" class="truncate">BULBASAUR</span>
                         <button 
                             type="button" 
                             id="modal-cry-btn"
                             title="Escuchar sonido retro de Game Boy" 
                             onclick="playModalCry(this)"
-                            class="ml-1 p-1 rounded-md {% if game.slug == 'white' %}text-slate-700 hover:text-slate-950 hover:bg-slate-950/10{% elif game.slug == 'white-2' %}text-red-800 hover:text-red-950 hover:bg-red-950/10{% elif game.slug == 'black-2' %}text-sky-300 hover:text-white hover:bg-slate-950/40{% else %}text-amber-300 hover:text-white hover:bg-slate-950/40{% endif %} transition-all flex items-center justify-center"
+                            class="ml-0.5 sm:ml-1 p-1 rounded-md shrink-0 {% if game.slug == 'white' %}text-slate-700 hover:text-slate-950 hover:bg-slate-950/10{% elif game.slug == 'white-2' %}text-red-800 hover:text-red-950 hover:bg-red-950/10{% elif game.slug == 'black-2' %}text-sky-300 hover:text-white hover:bg-slate-950/40{% else %}text-amber-300 hover:text-white hover:bg-slate-950/40{% endif %} transition-all flex items-center justify-center"
                         >
                             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
                                 <path d="M14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77zm-2.5 0L6.5 7H3v10h3.5l5 3.77V3.23zM16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/>
@@ -44,7 +44,7 @@
                     </h3>
                 </div>
 
-                <div class="flex items-center gap-2 z-10">
+                <div class="flex items-center gap-1.5 sm:gap-2 z-10 shrink-0">
                     <!-- Botón de retorno al Bloc Unown (solo activo en la ficha de Unown) -->
                     <button 
                         id="modal-unowndex-header-btn"
@@ -70,12 +70,12 @@
             </div>
 
         <!-- Scrollable Content -->
-        <div class="p-4 sm:p-5 overflow-y-auto space-y-4 flex-1 min-h-0 [scrollbar-gutter:stable]">
+        <div class="p-3 sm:p-5 overflow-y-auto space-y-3 sm:space-y-4 flex-1 min-h-0 [scrollbar-gutter:stable]">
             <!-- Top Section: Left Sprite Box + Right Info & Speech Bubble -->
-            <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-stretch">
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-4 items-stretch">
                 
                 <!-- Sprite Box (Left / Top in Mobile) -->
-                <div class="sm:col-span-5 bg-white border-2 border-slate-950 rounded-xl px-3.5 sm:px-4 pt-2.5 sm:pt-3 pb-3 sm:pb-3.5 flex flex-col justify-between items-center comic-card-inner relative overflow-hidden comic-dots min-h-[255px] sm:min-h-[265px]">
+                <div class="sm:col-span-5 bg-white border-2 border-slate-950 rounded-xl px-3 sm:px-4 pt-2.5 sm:pt-3 pb-2.5 sm:pb-3.5 flex flex-col justify-between items-center comic-card-inner relative overflow-hidden comic-dots min-h-[225px] sm:min-h-[265px]">
                     <!-- Category Banner & Gender Selector (Gen 4+) -->
                     <div class="w-full flex items-start justify-between gap-1.5 z-10 shrink-0 mb-1">
                         <div class="flex flex-col items-start gap-1 min-w-0 select-none pointer-events-none">
@@ -202,23 +202,24 @@
             </div>
 
             <!-- Bottom Section: Obtaining Method & Location (Comic Panel with Accordion) -->
-            <div id="modal-obtaining-section" class="bg-white border-2 border-slate-950 rounded-xl p-3.5 comic-card-inner">
+            <div id="modal-obtaining-section" class="bg-white border-2 border-slate-950 rounded-xl p-3 sm:p-3.5 comic-card-inner">
                 <button 
                     type="button" 
                     id="modal-obtaining-accordion-btn"
                     onclick="toggleModalObtainingAccordion()"
-                    class="w-full flex items-center justify-between text-left group cursor-pointer focus:outline-none select-none mb-2"
+                    class="w-full flex flex-wrap items-center justify-between gap-1.5 sm:gap-2 text-left group cursor-pointer focus:outline-none select-none mb-2"
                     aria-expanded="false"
                 >
-                    <span class="bg-emerald-300 text-slate-950 border-2 border-slate-950 font-black text-[10px] sm:text-xs uppercase px-2 py-0.5 rounded shadow-[1.5px_1.5px_0px_0px_#0f172a] flex items-center gap-1">
-                        <img src="/media/items/town-map.png" alt="Mapa" class="w-3.5 h-3.5 object-contain pixel-art inline-block">
-                        Cómo conseguirlo en {{ game.display_name }}
+                    <span class="bg-emerald-300 text-slate-950 border-2 border-slate-950 font-black text-[10px] sm:text-xs uppercase px-2 py-0.5 rounded shadow-[1.5px_1.5px_0px_0px_#0f172a] inline-flex items-center gap-1 max-w-full leading-tight">
+                        <img src="/media/items/town-map.png" alt="Mapa" class="w-3.5 h-3.5 object-contain pixel-art inline-block shrink-0">
+                        <span class="sm:hidden">Cómo conseguirlo</span>
+                        <span class="hidden sm:inline">Cómo conseguirlo en {{ game.display_name }}</span>
                     </span>
-                    <div class="flex items-center gap-1.5">
-                        <span id="modal-unique-badge" class="hidden border-2 border-slate-950 font-black text-[10px] sm:text-xs uppercase px-2.5 py-0.5 rounded shadow-[1.5px_1.5px_0px_0px_#0f172a] bg-rose-500 text-white">
+                    <div class="flex items-center flex-wrap gap-1.5 shrink-0">
+                        <span id="modal-unique-badge" class="hidden border-2 border-slate-950 font-black text-[10px] sm:text-xs uppercase px-2 sm:px-2.5 py-0.5 rounded shadow-[1.5px_1.5px_0px_0px_#0f172a] bg-rose-500 text-white whitespace-nowrap">
                             Único
                         </span>
-                        <span id="modal-obtaining-badge" class="border-2 border-slate-950 font-black text-[10px] sm:text-xs uppercase px-2.5 py-0.5 rounded shadow-[1.5px_1.5px_0px_0px_#0f172a] bg-emerald-400 text-slate-950">
+                        <span id="modal-obtaining-badge" class="border-2 border-slate-950 font-black text-[10px] sm:text-xs uppercase px-2 sm:px-2.5 py-0.5 rounded shadow-[1.5px_1.5px_0px_0px_#0f172a] bg-emerald-400 text-slate-950 whitespace-nowrap">
                             Regalo / Inicial
                         </span>
                     </div>
@@ -245,19 +246,19 @@
             </div>
 
             <!-- Notes & Mechanics Accordion Panel (Visible when Pokemon or active form has notes) -->
-            <div id="modal-notes-section" class="hidden bg-white border-2 border-slate-950 rounded-xl p-3.5 comic-card-inner">
+            <div id="modal-notes-section" class="hidden bg-white border-2 border-slate-950 rounded-xl p-3 sm:p-3.5 comic-card-inner">
                 <button 
                     type="button" 
                     id="modal-notes-accordion-btn"
                     onclick="toggleModalNotesAccordion()"
-                    class="w-full flex items-center justify-between text-left group cursor-pointer focus:outline-none select-none"
+                    class="w-full flex items-center justify-between gap-2 text-left group cursor-pointer focus:outline-none select-none"
                     aria-expanded="false"
                 >
-                    <span class="bg-amber-300 text-slate-950 border-2 border-slate-950 font-black text-[10px] sm:text-xs uppercase px-2 py-0.5 rounded shadow-[1.5px_1.5px_0px_0px_#0f172a] flex items-center gap-1.5">
-                        <img id="modal-notes-icon" src="/media/items/journal.png" alt="" class="w-3.5 h-3.5 object-contain pixel-art inline-block">
-                        <span id="modal-notes-title">Notas y Detalles</span>
+                    <span class="bg-amber-300 text-slate-950 border-2 border-slate-950 font-black text-[10px] sm:text-xs uppercase px-2 py-0.5 rounded shadow-[1.5px_1.5px_0px_0px_#0f172a] inline-flex items-center gap-1.5 min-w-0 max-w-full">
+                        <img id="modal-notes-icon" src="/media/items/journal.png" alt="" class="w-3.5 h-3.5 object-contain pixel-art inline-block shrink-0">
+                        <span id="modal-notes-title" class="truncate">Notas y Detalles</span>
                     </span>
-                    <span class="flex items-center gap-1.5 text-[11px] font-black text-slate-700 group-hover:text-amber-600 transition-colors">
+                    <span class="flex items-center gap-1.5 text-[11px] font-black text-slate-700 group-hover:text-amber-600 transition-colors shrink-0">
                         <span id="modal-notes-counter" class="text-[10px] bg-slate-100 border border-slate-900 rounded px-1.5 py-0.2 font-mono">1</span>
                         <svg id="modal-notes-chevron" class="w-4 h-4 transform transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
                             <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
@@ -271,16 +272,17 @@
         </div>
 
         <!-- Footer Bar with Quick Catch Toggle -->
-        <div class="bg-slate-100 border-t-2 border-slate-950 px-4 sm:px-5 py-3 flex items-center justify-between">
-            <div class="flex items-center gap-2">
-                <span id="modal-status-badge" class="px-2.5 py-1 rounded-md text-xs font-black uppercase tracking-wider border-2 border-slate-950">
-                    ✓ Atrapado en tu partida
+        <div class="bg-slate-100 border-t-2 border-slate-950 px-3 sm:px-5 py-2.5 sm:py-3 flex items-center justify-between gap-2 shrink-0">
+            <div class="flex items-center gap-1.5 sm:gap-2 min-w-0 flex-wrap">
+                <span id="modal-status-badge" class="px-2 sm:px-2.5 py-1 rounded-md text-[10px] sm:text-xs font-black uppercase tracking-wide sm:tracking-wider border-2 border-slate-950 whitespace-nowrap shrink-0">
+                    <span class="sm:hidden">✓ Atrapado</span>
+                    <span class="hidden sm:inline">✓ Atrapado en tu partida</span>
                 </span>
                 <button 
                     id="modal-unowndex-btn"
                     type="button" 
                     onclick="switchToUnownModal()"
-                    class="hidden py-1.5 px-3 rounded-lg text-xs font-black uppercase tracking-wider border-2 border-slate-950 shadow-[1.5px_1.5px_0px_0px_#0f172a] bg-amber-400 hover:bg-amber-300 text-slate-950 items-center gap-1.5 transition-all cursor-pointer"
+                    class="hidden py-1 sm:py-1.5 px-2 sm:px-3 rounded-lg text-[10px] sm:text-xs font-black uppercase tracking-wider border-2 border-slate-950 shadow-[1.5px_1.5px_0px_0px_#0f172a] bg-amber-400 hover:bg-amber-300 text-slate-950 items-center gap-1 sm:gap-1.5 transition-all cursor-pointer whitespace-nowrap shrink-0"
                     title="Volver al Bloc de Notas Unown (Unowndex)"
                 >
                     <img src="/media/pokemon/icons/gen2/201-f.png" alt="Unown" class="w-4 h-4 object-contain pixel-art">
@@ -291,10 +293,10 @@
                 id="modal-toggle-catch-btn"
                 type="button" 
                 onclick="modalToggleCatch()" 
-                class="py-1.5 px-4 rounded-lg text-xs font-black uppercase tracking-wider border-2 border-slate-950 shadow-[2px_2px_0px_0px_#0f172a] transition-all flex items-center gap-1.5"
+                class="py-1.5 px-3 sm:px-4 rounded-lg text-[11px] sm:text-xs font-black uppercase tracking-wider border-2 border-slate-950 shadow-[2px_2px_0px_0px_#0f172a] transition-all flex items-center gap-1.5 whitespace-nowrap shrink-0"
             >
                 <!-- Pokeball svg -->
-                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M12 2a10 10 0 0 0-10 10c0 5.18 3.95 9.45 9 9.95V14.83a3.5 3.5 0 0 1-2.5-3.33 3.5 3.5 0 0 1 2.5-3.33V2.05C11.34 2.02 11.67 2 12 2m1 0c.33 0 .66.02 1 .05v6.12a3.5 3.5 0 0 1 2.5 3.33 3.5 3.5 0 0 1-2.5 3.33v7.12c5.05-.5 9-4.77 9-9.95A10 10 0 0 0 13 2m-1 8a2 2 0 0 0-2 2 2 2 0 0 0 2 2 2 2 0 0 0 2-2 2 2 0 0 0 2-2z"/>
                 </svg>
                 <span id="modal-toggle-text">Capturar</span>
@@ -305,12 +307,46 @@
     </div>
     <!-- Modal Panel Window END -->
 
-    <!-- Botón Flecha Derecha (Siguiente) -->
+    <!-- Barra de Navegación Móvil (< 640px) debajo de la tarjeta para alcance cómodo con el pulgar -->
+    <div
+        id="modal-mobile-nav-bar"
+        onclick="event.stopPropagation()"
+        class="sm:hidden w-full flex items-center justify-between gap-2.5 shrink-0"
+    >
+        <button
+            type="button"
+            id="modal-prev-pokemon-btn-mobile"
+            onclick="event.stopPropagation(); navigatePokemonModal(-1)"
+            class="modal-nav-btn flex-1 min-h-[44px] px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 active:translate-y-0.5 text-slate-950 font-black text-xs uppercase tracking-wider border-2 border-slate-950 shadow-[3px_3px_0px_#0f172a] flex items-center justify-center gap-1.5 transition-all cursor-pointer disabled:opacity-35 disabled:pointer-events-none select-none"
+            title="Pokémon anterior"
+            aria-label="Pokémon anterior"
+        >
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+            </svg>
+            <span>Anterior</span>
+        </button>
+        <button
+            type="button"
+            id="modal-next-pokemon-btn-mobile"
+            onclick="event.stopPropagation(); navigatePokemonModal(1)"
+            class="modal-nav-btn flex-1 min-h-[44px] px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 active:translate-y-0.5 text-slate-950 font-black text-xs uppercase tracking-wider border-2 border-slate-950 shadow-[3px_3px_0px_#0f172a] flex items-center justify-center gap-1.5 transition-all cursor-pointer disabled:opacity-35 disabled:pointer-events-none select-none"
+            title="Pokémon siguiente"
+            aria-label="Pokémon siguiente"
+        >
+            <span>Siguiente</span>
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Botón Flecha Derecha (Siguiente - Tablet/PC) -->
     <button 
         type="button" 
         id="modal-next-pokemon-btn"
         onclick="event.stopPropagation(); navigatePokemonModal(1)" 
-        class="modal-nav-btn absolute right-0 sm:right-1 lg:-right-16 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-11 sm:h-11 md:w-12 md:h-12 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-black border-2 border-slate-950 shadow-[2px_2px_0px_#0f172a] flex items-center justify-center transition-all hover:scale-110 cursor-pointer disabled:opacity-25 disabled:pointer-events-none select-none"
+        class="modal-nav-btn hidden sm:flex absolute right-0 sm:right-1 lg:-right-16 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-11 sm:h-11 md:w-12 md:h-12 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-black border-2 border-slate-950 shadow-[2px_2px_0px_#0f172a] items-center justify-center transition-all hover:scale-110 cursor-pointer disabled:opacity-25 disabled:pointer-events-none select-none"
         title="Pokémon siguiente (Flecha Derecha →)"
         aria-label="Pokémon siguiente"
     >

@@ -591,7 +591,7 @@ export function renderModalObtaining(data, activeForm = null) {
             'slate': 'bg-slate-300 text-slate-900',
         };
         const badgeColorClass = badgeColorMap[obt.badge_color] || 'bg-amber-300 text-slate-950';
-        badgeElem.className = `border-2 border-slate-950 font-black text-[10px] sm:text-xs uppercase px-2.5 py-0.5 rounded shadow-[1.5px_1.5px_0px_0px_#0f172a] ${badgeColorClass}`;
+        badgeElem.className = `border-2 border-slate-950 font-black text-[10px] sm:text-xs uppercase px-2 sm:px-2.5 py-0.5 rounded shadow-[1.5px_1.5px_0px_0px_#0f172a] whitespace-nowrap ${badgeColorClass}`;
     }
 
     const summaryEl = document.getElementById('modal-obtaining-summary');
@@ -2169,20 +2169,24 @@ export function updateModalNavButtons() {
     const hasPrev = currentIndex > 0;
     const hasNext = currentIndex >= 0 && currentIndex < cards.length - 1;
 
-    const prevBtn = document.getElementById('modal-prev-pokemon-btn');
-    const nextBtn = document.getElementById('modal-next-pokemon-btn');
+    const prevButtons = [
+        document.getElementById('modal-prev-pokemon-btn'),
+        document.getElementById('modal-prev-pokemon-btn-mobile')
+    ];
+    const nextButtons = [
+        document.getElementById('modal-next-pokemon-btn'),
+        document.getElementById('modal-next-pokemon-btn-mobile')
+    ];
 
-    if (prevBtn) {
-        prevBtn.disabled = !hasPrev;
-        prevBtn.style.opacity = hasPrev ? '1' : '0.25';
-        prevBtn.style.pointerEvents = hasPrev ? 'auto' : 'none';
-    }
+    const applyNavState = (btn, enabled) => {
+        if (!btn) return;
+        btn.disabled = !enabled;
+        btn.style.opacity = enabled ? '1' : '0.25';
+        btn.style.pointerEvents = enabled ? 'auto' : 'none';
+    };
 
-    if (nextBtn) {
-        nextBtn.disabled = !hasNext;
-        nextBtn.style.opacity = hasNext ? '1' : '0.25';
-        nextBtn.style.pointerEvents = hasNext ? 'auto' : 'none';
-    }
+    prevButtons.forEach(btn => applyNavState(btn, hasPrev));
+    nextButtons.forEach(btn => applyNavState(btn, hasNext));
 }
 
 export function navigatePokemonModal(direction) {
@@ -2255,17 +2259,36 @@ export function updateModalCatchStatus(isCaught) {
     const text = document.getElementById('modal-toggle-text');
 
     if (badge && btn && text) {
+        const baseBadgeCls = 'px-2 sm:px-2.5 py-1 rounded-md text-[10px] sm:text-xs font-black uppercase tracking-wide sm:tracking-wider border-2 border-slate-950 whitespace-nowrap shrink-0';
+        const baseBtnCls = 'py-1.5 px-3 sm:px-4 rounded-lg text-[11px] sm:text-xs font-black uppercase tracking-wider border-2 border-slate-950 shadow-[2px_2px_0px_0px_#0f172a] transition-all flex items-center gap-1.5 whitespace-nowrap shrink-0';
+        const setResponsiveBadgeLabel = (mobileLabel, desktopLabel) => {
+            badge.replaceChildren();
+            const mobileSpan = document.createElement('span');
+            mobileSpan.className = 'sm:hidden';
+            mobileSpan.textContent = mobileLabel;
+            const desktopSpan = document.createElement('span');
+            desktopSpan.className = 'hidden sm:inline';
+            desktopSpan.textContent = desktopLabel;
+            badge.append(mobileSpan, desktopSpan);
+        };
+
         if (isCaught) {
             badge.className = state.isShinydexMode
-                ? 'px-2.5 py-1 rounded-md text-xs font-black uppercase tracking-wider border-2 border-slate-950 bg-amber-400 text-slate-950 shadow-[1.5px_1.5px_0px_0px_#0f172a]'
-                : 'px-2.5 py-1 rounded-md text-xs font-black uppercase tracking-wider border-2 border-slate-950 bg-emerald-400 text-slate-950 shadow-[1.5px_1.5px_0px_0px_#0f172a]';
-            badge.textContent = state.isShinydexMode ? '★ Variocolor atrapado' : '✓ Atrapado en tu partida';
-            btn.className = 'py-1.5 px-4 rounded-lg text-xs font-black uppercase tracking-wider border-2 border-slate-950 shadow-[2px_2px_0px_0px_#0f172a] bg-rose-500 hover:bg-rose-600 text-white transition-all flex items-center gap-1.5';
+                ? `${baseBadgeCls} bg-amber-400 text-slate-950 shadow-[1.5px_1.5px_0px_0px_#0f172a]`
+                : `${baseBadgeCls} bg-emerald-400 text-slate-950 shadow-[1.5px_1.5px_0px_0px_#0f172a]`;
+            setResponsiveBadgeLabel(
+                state.isShinydexMode ? '★ Shiny atrapado' : '✓ Atrapado',
+                state.isShinydexMode ? '★ Variocolor atrapado' : '✓ Atrapado en tu partida'
+            );
+            btn.className = `${baseBtnCls} bg-rose-500 hover:bg-rose-600 text-white`;
             text.textContent = 'Liberar';
         } else {
-            badge.className = 'px-2.5 py-1 rounded-md text-xs font-black uppercase tracking-wider border-2 border-slate-950 bg-slate-200 text-slate-700 shadow-[1.5px_1.5px_0px_0px_#0f172a]';
-            badge.textContent = state.isShinydexMode ? 'Variocolor pendiente' : 'Pendiente de capturar';
-            btn.className = 'py-1.5 px-4 rounded-lg text-xs font-black uppercase tracking-wider border-2 border-slate-950 shadow-[2px_2px_0px_0px_#0f172a] bg-emerald-500 hover:bg-emerald-600 text-white transition-all flex items-center gap-1.5';
+            badge.className = `${baseBadgeCls} bg-slate-200 text-slate-700 shadow-[1.5px_1.5px_0px_0px_#0f172a]`;
+            setResponsiveBadgeLabel(
+                state.isShinydexMode ? 'Shiny pendiente' : 'Pendiente',
+                state.isShinydexMode ? 'Variocolor pendiente' : 'Pendiente de capturar'
+            );
+            btn.className = `${baseBtnCls} bg-emerald-500 hover:bg-emerald-600 text-white`;
             text.textContent = 'Capturar';
         }
     }
