@@ -318,6 +318,44 @@ export function toggleFilterPanel() {
     saveFilterState();
 }
 
+export function toggleFilterSection(sectionKey, btnEl) {
+    const body = document.getElementById(`filter-section-body-${sectionKey}`);
+    if (!body) return;
+
+    const isCollapsed = body.classList.contains('hidden');
+    body.classList.toggle('hidden', !isCollapsed);
+    if (btnEl) {
+        btnEl.setAttribute('aria-expanded', isCollapsed ? 'true' : 'false');
+        const chevron = btnEl.querySelector('.filter-section-chevron');
+        if (chevron) chevron.classList.toggle('rotate-180', isCollapsed);
+    }
+}
+
+function updateFilterSectionCounts() {
+    document.querySelectorAll('.filter-section-box').forEach(box => {
+        const key = box.dataset.filterSection;
+        const countEl = box.querySelector('.filter-section-count');
+        if (!countEl) return;
+
+        let count = 0;
+        if (key === 'types') {
+            count = state.selectedFilterTypes.size;
+        } else {
+            box.querySelectorAll('.filter-tag-pill').forEach(pill => {
+                if (state.selectedFilterTags.has(pill.dataset.tag)) count++;
+            });
+        }
+
+        if (count > 0) {
+            countEl.textContent = count;
+            countEl.classList.remove('hidden');
+        } else {
+            countEl.textContent = '0';
+            countEl.classList.add('hidden');
+        }
+    });
+}
+
 export function updateFilterUI() {
     const totalActive = state.selectedFilterTags.size + state.selectedFilterTypes.size;
     const badge = document.getElementById('active-filters-badge');
@@ -363,6 +401,8 @@ export function updateFilterUI() {
             pill.classList.remove('opacity-40', 'ring-2', 'ring-slate-950', 'brightness-110');
         }
     });
+
+    updateFilterSectionCounts();
 }
 
 export function toggleSafariTag(tag, el) {

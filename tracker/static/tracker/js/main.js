@@ -30,6 +30,7 @@ import {
     normalizeSearchText, 
     matchesLocationQuery, 
     toggleFilterPanel, 
+    toggleFilterSection,
     updateFilterUI, 
     toggleFilterTag, 
     toggleSafariTag,
@@ -162,6 +163,7 @@ window.setStatusFilter = setStatusFilter;
 window.normalizeSearchText = normalizeSearchText;
 window.matchesLocationQuery = matchesLocationQuery;
 window.toggleFilterPanel = toggleFilterPanel;
+window.toggleFilterSection = toggleFilterSection;
 window.updateFilterUI = updateFilterUI;
 window.toggleFilterTag = toggleFilterTag;
 window.toggleSafariTag = toggleSafariTag;

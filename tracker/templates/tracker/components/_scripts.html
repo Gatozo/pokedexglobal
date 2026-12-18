@@ -769,6 +769,17 @@
         if (p) p.classList.toggle('hidden');
         queueOrRun('toggleFilterPanel', []);
     };
+    window.toggleFilterSection = function(sectionKey, btnEl) {
+        const body = document.getElementById('filter-section-body-' + sectionKey);
+        if (!body) return;
+        const isCollapsed = body.classList.contains('hidden');
+        body.classList.toggle('hidden', !isCollapsed);
+        if (btnEl) {
+            btnEl.setAttribute('aria-expanded', isCollapsed ? 'true' : 'false');
+            const chevron = btnEl.querySelector('.filter-section-chevron');
+            if (chevron) chevron.classList.toggle('rotate-180', isCollapsed);
+        }
+    };
     window.setStatusFilter = function(status) { queueOrRun('setStatusFilter', [status]); };
     window.setSpriteStyle = function(style) { queueOrRun('setSpriteStyle', [style]); };
     window.toggleShinydexMode = function() { queueOrRun('toggleShinydexMode', []); };

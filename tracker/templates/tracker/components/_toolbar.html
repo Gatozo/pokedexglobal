@@ -129,28 +129,31 @@
 <div id="filter-panel" class="hidden border-t-2 border-slate-950 bg-[#fffdf5] p-3 sm:p-4 transition-all">
     <div class="flex flex-col gap-3">
         <!-- Header del panel con título, contador y limpiar -->
-        <div class="flex items-center justify-between gap-2 border-b border-slate-200 pb-2">
-            <div class="flex items-center gap-2">
-                <span class="text-xs font-black uppercase tracking-wider text-slate-900 flex items-center gap-1.5">
-                    <svg class="w-3.5 h-3.5 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2">
+            <div class="flex items-center gap-2 min-w-0 flex-wrap">
+                <span class="text-xs font-black uppercase tracking-wider text-slate-900 flex items-center gap-1.5 whitespace-nowrap">
+                    <svg class="w-3.5 h-3.5 text-amber-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"></path>
                     </svg>
-                    Filtros Avanzados
+                    <span class="sm:hidden">Filtros</span>
+                    <span class="hidden sm:inline">Filtros Avanzados</span>
                 </span>
                 <span id="filter-matches-count" class="text-[11px] font-mono font-bold text-slate-500"></span>
             </div>
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2 shrink-0">
                 <button 
                     type="button" 
                     onclick="clearAllFilters()" 
                     id="btn-clear-filters"
-                    class="text-[11px] font-black uppercase text-rose-600 hover:text-rose-800 hover:underline cursor-pointer disabled:opacity-40 disabled:hover:no-underline"
+                    class="text-[11px] font-black uppercase text-rose-600 hover:text-rose-800 hover:underline cursor-pointer disabled:opacity-40 disabled:hover:no-underline whitespace-nowrap"
                 >
-                    Limpiar Filtros
+                    <span class="sm:hidden">Limpiar</span>
+                    <span class="hidden sm:inline">Limpiar Filtros</span>
                 </button>
                 <button 
                     type="button" 
                     onclick="toggleFilterPanel()" 
+                    aria-label="Cerrar panel de filtros"
                     class="text-slate-400 hover:text-slate-800 p-1 rounded-md cursor-pointer"
                     title="Cerrar panel de filtros"
                 >
@@ -160,203 +163,270 @@
         </div>
 
         <!-- Fila de Categorías -->
-        <div class="grid grid-cols-1 {% if game.has_seasons or game.has_special_spots %}lg:grid-cols-[minmax(0,0.88fr)_minmax(0,0.92fr)_minmax(0,1.3fr)]{% else %}lg:grid-cols-3{% endif %} gap-3 items-start">
+        <div class="grid grid-cols-1 {% if game.has_seasons or game.has_special_spots %}lg:grid-cols-[minmax(0,0.88fr)_minmax(0,0.92fr)_minmax(0,1.3fr)]{% else %}lg:grid-cols-3{% endif %} gap-2 sm:gap-3 items-start">
             <!-- Sección 1: Tipos Elementales -->
-            <div class="bg-white/80 p-2.5 rounded-xl border border-slate-200">
-                <span class="text-[10px] font-black uppercase tracking-wider text-slate-500 block mb-2">Tipos Elementales</span>
+            <div class="filter-section-box bg-white/80 p-2.5 rounded-xl border border-slate-200" data-filter-section="types">
+                <button
+                    type="button"
+                    onclick="toggleFilterSection('types', this)"
+                    aria-expanded="false"
+                    aria-controls="filter-section-body-types"
+                    class="sm:hidden w-full flex items-center justify-between gap-2 py-0.5 text-left cursor-pointer select-none"
+                >
+                    <span class="flex items-center gap-1.5 min-w-0">
+                        <span class="text-[11px] font-black uppercase tracking-wider text-slate-700 truncate">Tipos Elementales</span>
+                        <span class="filter-section-count hidden px-1.5 py-0.2 rounded-full text-[10px] font-black bg-amber-300 text-slate-950 border border-slate-950 leading-tight shrink-0">0</span>
+                    </span>
+                    <svg class="filter-section-chevron w-4 h-4 text-slate-500 shrink-0 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                        <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
+                    </svg>
+                </button>
+                <span class="hidden sm:block text-[10px] font-black uppercase tracking-wider text-slate-500 mb-2">Tipos Elementales</span>
+                <div id="filter-section-body-types" class="hidden sm:block mt-2 sm:mt-0">
                 <div class="grid grid-cols-3 gap-1.5">
-                    <button type="button" onclick="toggleFilterType('normal', this)" class="filter-type-pill type-normal h-7 px-1 rounded-lg text-[10px] sm:text-xs font-black uppercase text-white border-2 border-slate-950 shadow-[1px_1px_0px_#0f172a] hover:brightness-110 cursor-pointer transition select-none flex items-center justify-center truncate" data-type="normal">Normal</button>
-                    <button type="button" onclick="toggleFilterType('fire', this)" class="filter-type-pill type-fire h-7 px-1 rounded-lg text-[10px] sm:text-xs font-black uppercase text-white border-2 border-slate-950 shadow-[1px_1px_0px_#0f172a] hover:brightness-110 cursor-pointer transition select-none flex items-center justify-center truncate" data-type="fire">Fuego</button>
-                    <button type="button" onclick="toggleFilterType('water', this)" class="filter-type-pill type-water h-7 px-1 rounded-lg text-[10px] sm:text-xs font-black uppercase text-white border-2 border-slate-950 shadow-[1px_1px_0px_#0f172a] hover:brightness-110 cursor-pointer transition select-none flex items-center justify-center truncate" data-type="water">Agua</button>
+                    <button type="button" onclick="toggleFilterType('normal', this)" class="filter-type-pill type-normal h-8 sm:h-7 px-1 rounded-lg text-[10px] sm:text-xs font-black uppercase text-white border-2 border-slate-950 shadow-[1px_1px_0px_#0f172a] hover:brightness-110 cursor-pointer transition select-none flex items-center justify-center truncate" data-type="normal">Normal</button>
+                    <button type="button" onclick="toggleFilterType('fire', this)" class="filter-type-pill type-fire h-8 sm:h-7 px-1 rounded-lg text-[10px] sm:text-xs font-black uppercase text-white border-2 border-slate-950 shadow-[1px_1px_0px_#0f172a] hover:brightness-110 cursor-pointer transition select-none flex items-center justify-center truncate" data-type="fire">Fuego</button>
+                    <button type="button" onclick="toggleFilterType('water', this)" class="filter-type-pill type-water h-8 sm:h-7 px-1 rounded-lg text-[10px] sm:text-xs font-black uppercase text-white border-2 border-slate-950 shadow-[1px_1px_0px_#0f172a] hover:brightness-110 cursor-pointer transition select-none flex items-center justify-center truncate" data-type="water">Agua</button>
 
-                    <button type="button" onclick="toggleFilterType('grass', this)" class="filter-type-pill type-grass h-7 px-1 rounded-lg text-[10px] sm:text-xs font-black uppercase text-white border-2 border-slate-950 shadow-[1px_1px_0px_#0f172a] hover:brightness-110 cursor-pointer transition select-none flex items-center justify-center truncate" data-type="grass">Planta</button>
-                    <button type="button" onclick="toggleFilterType('electric', this)" class="filter-type-pill type-electric h-7 px-1 rounded-lg text-[10px] sm:text-xs font-black uppercase text-white border-2 border-slate-950 shadow-[1px_1px_0px_#0f172a] hover:brightness-110 cursor-pointer transition select-none flex items-center justify-center truncate" data-type="electric">Eléctrico</button>
-                    <button type="button" onclick="toggleFilterType('ice', this)" class="filter-type-pill type-ice h-7 px-1 rounded-lg text-[10px] sm:text-xs font-black uppercase text-white border-2 border-slate-950 shadow-[1px_1px_0px_#0f172a] hover:brightness-110 cursor-pointer transition select-none flex items-center justify-center truncate" data-type="ice">Hielo</button>
+                    <button type="button" onclick="toggleFilterType('grass', this)" class="filter-type-pill type-grass h-8 sm:h-7 px-1 rounded-lg text-[10px] sm:text-xs font-black uppercase text-white border-2 border-slate-950 shadow-[1px_1px_0px_#0f172a] hover:brightness-110 cursor-pointer transition select-none flex items-center justify-center truncate" data-type="grass">Planta</button>
+                    <button type="button" onclick="toggleFilterType('electric', this)" class="filter-type-pill type-electric h-8 sm:h-7 px-1 rounded-lg text-[10px] sm:text-xs font-black uppercase text-white border-2 border-slate-950 shadow-[1px_1px_0px_#0f172a] hover:brightness-110 cursor-pointer transition select-none flex items-center justify-center truncate" data-type="electric">Eléctrico</button>
+                    <button type="button" onclick="toggleFilterType('ice', this)" class="filter-type-pill type-ice h-8 sm:h-7 px-1 rounded-lg text-[10px] sm:text-xs font-black uppercase text-white border-2 border-slate-950 shadow-[1px_1px_0px_#0f172a] hover:brightness-110 cursor-pointer transition select-none flex items-center justify-center truncate" data-type="ice">Hielo</button>
 
-                    <button type="button" onclick="toggleFilterType('fighting', this)" class="filter-type-pill type-fighting h-7 px-1 rounded-lg text-[10px] sm:text-xs font-black uppercase text-white border-2 border-slate-950 shadow-[1px_1px_0px_#0f172a] hover:brightness-110 cursor-pointer transition select-none flex items-center justify-center truncate" data-type="fighting">Lucha</button>
-                    <button type="button" onclick="toggleFilterType('poison', this)" class="filter-type-pill type-poison h-7 px-1 rounded-lg text-[10px] sm:text-xs font-black uppercase text-white border-2 border-slate-950 shadow-[1px_1px_0px_#0f172a] hover:brightness-110 cursor-pointer transition select-none flex items-center justify-center truncate" data-type="poison">Veneno</button>
-                    <button type="button" onclick="toggleFilterType('ground', this)" class="filter-type-pill type-ground h-7 px-1 rounded-lg text-[10px] sm:text-xs font-black uppercase text-white border-2 border-slate-950 shadow-[1px_1px_0px_#0f172a] hover:brightness-110 cursor-pointer transition select-none flex items-center justify-center truncate" data-type="ground">Tierra</button>
+                    <button type="button" onclick="toggleFilterType('fighting', this)" class="filter-type-pill type-fighting h-8 sm:h-7 px-1 rounded-lg text-[10px] sm:text-xs font-black uppercase text-white border-2 border-slate-950 shadow-[1px_1px_0px_#0f172a] hover:brightness-110 cursor-pointer transition select-none flex items-center justify-center truncate" data-type="fighting">Lucha</button>
+                    <button type="button" onclick="toggleFilterType('poison', this)" class="filter-type-pill type-poison h-8 sm:h-7 px-1 rounded-lg text-[10px] sm:text-xs font-black uppercase text-white border-2 border-slate-950 shadow-[1px_1px_0px_#0f172a] hover:brightness-110 cursor-pointer transition select-none flex items-center justify-center truncate" data-type="poison">Veneno</button>
+                    <button type="button" onclick="toggleFilterType('ground', this)" class="filter-type-pill type-ground h-8 sm:h-7 px-1 rounded-lg text-[10px] sm:text-xs font-black uppercase text-white border-2 border-slate-950 shadow-[1px_1px_0px_#0f172a] hover:brightness-110 cursor-pointer transition select-none flex items-center justify-center truncate" data-type="ground">Tierra</button>
 
-                    <button type="button" onclick="toggleFilterType('flying', this)" class="filter-type-pill type-flying h-7 px-1 rounded-lg text-[10px] sm:text-xs font-black uppercase text-white border-2 border-slate-950 shadow-[1px_1px_0px_#0f172a] hover:brightness-110 cursor-pointer transition select-none flex items-center justify-center truncate" data-type="flying">Volador</button>
-                    <button type="button" onclick="toggleFilterType('psychic', this)" class="filter-type-pill type-psychic h-7 px-1 rounded-lg text-[10px] sm:text-xs font-black uppercase text-white border-2 border-slate-950 shadow-[1px_1px_0px_#0f172a] hover:brightness-110 cursor-pointer transition select-none flex items-center justify-center truncate" data-type="psychic">Psíquico</button>
-                    <button type="button" onclick="toggleFilterType('bug', this)" class="filter-type-pill type-bug h-7 px-1 rounded-lg text-[10px] sm:text-xs font-black uppercase text-white border-2 border-slate-950 shadow-[1px_1px_0px_#0f172a] hover:brightness-110 cursor-pointer transition select-none flex items-center justify-center truncate" data-type="bug">Bicho</button>
+                    <button type="button" onclick="toggleFilterType('flying', this)" class="filter-type-pill type-flying h-8 sm:h-7 px-1 rounded-lg text-[10px] sm:text-xs font-black uppercase text-white border-2 border-slate-950 shadow-[1px_1px_0px_#0f172a] hover:brightness-110 cursor-pointer transition select-none flex items-center justify-center truncate" data-type="flying">Volador</button>
+                    <button type="button" onclick="toggleFilterType('psychic', this)" class="filter-type-pill type-psychic h-8 sm:h-7 px-1 rounded-lg text-[10px] sm:text-xs font-black uppercase text-white border-2 border-slate-950 shadow-[1px_1px_0px_#0f172a] hover:brightness-110 cursor-pointer transition select-none flex items-center justify-center truncate" data-type="psychic">Psíquico</button>
+                    <button type="button" onclick="toggleFilterType('bug', this)" class="filter-type-pill type-bug h-8 sm:h-7 px-1 rounded-lg text-[10px] sm:text-xs font-black uppercase text-white border-2 border-slate-950 shadow-[1px_1px_0px_#0f172a] hover:brightness-110 cursor-pointer transition select-none flex items-center justify-center truncate" data-type="bug">Bicho</button>
 
-                    <button type="button" onclick="toggleFilterType('rock', this)" class="filter-type-pill type-rock h-7 px-1 rounded-lg text-[10px] sm:text-xs font-black uppercase text-white border-2 border-slate-950 shadow-[1px_1px_0px_#0f172a] hover:brightness-110 cursor-pointer transition select-none flex items-center justify-center truncate" data-type="rock">Roca</button>
-                    <button type="button" onclick="toggleFilterType('ghost', this)" class="filter-type-pill type-ghost h-7 px-1 rounded-lg text-[10px] sm:text-xs font-black uppercase text-white border-2 border-slate-950 shadow-[1px_1px_0px_#0f172a] hover:brightness-110 cursor-pointer transition select-none flex items-center justify-center truncate" data-type="ghost">Fantasma</button>
-                    <button type="button" onclick="toggleFilterType('dragon', this)" class="filter-type-pill type-dragon h-7 px-1 rounded-lg text-[10px] sm:text-xs font-black uppercase text-white border-2 border-slate-950 shadow-[1px_1px_0px_#0f172a] hover:brightness-110 cursor-pointer transition select-none flex items-center justify-center truncate" data-type="dragon">Dragón</button>
+                    <button type="button" onclick="toggleFilterType('rock', this)" class="filter-type-pill type-rock h-8 sm:h-7 px-1 rounded-lg text-[10px] sm:text-xs font-black uppercase text-white border-2 border-slate-950 shadow-[1px_1px_0px_#0f172a] hover:brightness-110 cursor-pointer transition select-none flex items-center justify-center truncate" data-type="rock">Roca</button>
+                    <button type="button" onclick="toggleFilterType('ghost', this)" class="filter-type-pill type-ghost h-8 sm:h-7 px-1 rounded-lg text-[10px] sm:text-xs font-black uppercase text-white border-2 border-slate-950 shadow-[1px_1px_0px_#0f172a] hover:brightness-110 cursor-pointer transition select-none flex items-center justify-center truncate" data-type="ghost">Fantasma</button>
+                    <button type="button" onclick="toggleFilterType('dragon', this)" class="filter-type-pill type-dragon h-8 sm:h-7 px-1 rounded-lg text-[10px] sm:text-xs font-black uppercase text-white border-2 border-slate-950 shadow-[1px_1px_0px_#0f172a] hover:brightness-110 cursor-pointer transition select-none flex items-center justify-center truncate" data-type="dragon">Dragón</button>
 
                     {% if game.generation >= 2 %}
-                    <button type="button" onclick="toggleFilterType('steel', this)" class="filter-type-pill type-steel h-7 px-1 rounded-lg text-[10px] sm:text-xs font-black uppercase text-white border-2 border-slate-950 shadow-[1px_1px_0px_#0f172a] hover:brightness-110 cursor-pointer transition select-none flex items-center justify-center truncate" data-type="steel">Acero</button>
-                    <button type="button" onclick="toggleFilterType('dark', this)" class="filter-type-pill type-dark h-7 px-1 rounded-lg text-[10px] sm:text-xs font-black uppercase text-white border-2 border-slate-950 shadow-[1px_1px_0px_#0f172a] hover:brightness-110 cursor-pointer transition select-none flex items-center justify-center truncate" data-type="dark">Siniestro</button>
+                    <button type="button" onclick="toggleFilterType('steel', this)" class="filter-type-pill type-steel h-8 sm:h-7 px-1 rounded-lg text-[10px] sm:text-xs font-black uppercase text-white border-2 border-slate-950 shadow-[1px_1px_0px_#0f172a] hover:brightness-110 cursor-pointer transition select-none flex items-center justify-center truncate" data-type="steel">Acero</button>
+                    <button type="button" onclick="toggleFilterType('dark', this)" class="filter-type-pill type-dark h-8 sm:h-7 px-1 rounded-lg text-[10px] sm:text-xs font-black uppercase text-white border-2 border-slate-950 shadow-[1px_1px_0px_#0f172a] hover:brightness-110 cursor-pointer transition select-none flex items-center justify-center truncate" data-type="dark">Siniestro</button>
                     {% endif %}
                     {% if game.generation >= 6 %}
-                    <button type="button" onclick="toggleFilterType('fairy', this)" class="filter-type-pill type-fairy h-7 px-1 rounded-lg text-[10px] sm:text-xs font-black uppercase text-white border-2 border-slate-950 shadow-[1px_1px_0px_#0f172a] hover:brightness-110 cursor-pointer transition select-none flex items-center justify-center truncate" data-type="fairy">Hada</button>
+                    <button type="button" onclick="toggleFilterType('fairy', this)" class="filter-type-pill type-fairy h-8 sm:h-7 px-1 rounded-lg text-[10px] sm:text-xs font-black uppercase text-white border-2 border-slate-950 shadow-[1px_1px_0px_#0f172a] hover:brightness-110 cursor-pointer transition select-none flex items-center justify-center truncate" data-type="fairy">Hada</button>
                     {% endif %}
+                </div>
                 </div>
             </div>
 
             <!-- Sección 2: Clasificación & Métodos -->
-            <div class="bg-white/80 p-2.5 rounded-xl border border-slate-200">
-                <span class="text-[10px] font-black uppercase tracking-wider text-slate-500 block mb-2">Clasificación & Métodos</span>
+            <div class="filter-section-box bg-white/80 p-2.5 rounded-xl border border-slate-200" data-filter-section="methods">
+                <button
+                    type="button"
+                    onclick="toggleFilterSection('methods', this)"
+                    aria-expanded="false"
+                    aria-controls="filter-section-body-methods"
+                    class="sm:hidden w-full flex items-center justify-between gap-2 py-0.5 text-left cursor-pointer select-none"
+                >
+                    <span class="flex items-center gap-1.5 min-w-0">
+                        <span class="text-[11px] font-black uppercase tracking-wider text-slate-700 truncate">Clasificación & Métodos</span>
+                        <span class="filter-section-count hidden px-1.5 py-0.2 rounded-full text-[10px] font-black bg-amber-300 text-slate-950 border border-slate-950 leading-tight shrink-0">0</span>
+                    </span>
+                    <svg class="filter-section-chevron w-4 h-4 text-slate-500 shrink-0 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                        <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
+                    </svg>
+                </button>
+                <span class="hidden sm:block text-[10px] font-black uppercase tracking-wider text-slate-500 mb-2">Clasificación & Métodos</span>
+                <div id="filter-section-body-methods" class="hidden sm:block mt-2 sm:mt-0">
                 <div class="flex flex-wrap gap-1.5">
-                    <button type="button" onclick="toggleFilterTag('starter', this)" class="filter-tag-pill h-8 px-3 rounded-lg text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex items-center justify-center gap-1.5" data-tag="starter">
-                        <img src="/media/items/poke-ball.png" alt="" class="w-6 h-6 object-contain inline-block pixel-art shrink-0">
+                    <button type="button" onclick="toggleFilterTag('starter', this)" class="filter-tag-pill h-8 px-2 sm:px-3 rounded-lg text-[10px] sm:text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex flex-auto sm:flex-none items-center justify-center gap-1.5 whitespace-nowrap" data-tag="starter">
+                        <img src="/media/items/poke-ball.png" alt="" class="w-4 h-4 sm:w-6 sm:h-6 object-contain inline-block pixel-art shrink-0">
                         <span>Iniciales</span>
                     </button>
-                    <button type="button" onclick="toggleFilterTag('legendary', this)" class="filter-tag-pill h-8 px-3 rounded-lg text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex items-center justify-center gap-1.5" data-tag="legendary">
-                        <img src="/media/items/master-ball.png" alt="" class="w-6 h-6 object-contain inline-block pixel-art shrink-0">
+                    <button type="button" onclick="toggleFilterTag('legendary', this)" class="filter-tag-pill h-8 px-2 sm:px-3 rounded-lg text-[10px] sm:text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex flex-auto sm:flex-none items-center justify-center gap-1.5 whitespace-nowrap" data-tag="legendary">
+                        <img src="/media/items/master-ball.png" alt="" class="w-4 h-4 sm:w-6 sm:h-6 object-contain inline-block pixel-art shrink-0">
                         <span>Legendarios</span>
                     </button>
-                    <button type="button" onclick="toggleFilterTag('fossil', this)" class="filter-tag-pill h-8 px-3 rounded-lg text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex items-center justify-center gap-1.5" data-tag="fossil">
-                        <img src="/media/items/helix-fossil.png" alt="" class="w-6 h-6 object-contain inline-block pixel-art shrink-0">
+                    <button type="button" onclick="toggleFilterTag('fossil', this)" class="filter-tag-pill h-8 px-2 sm:px-3 rounded-lg text-[10px] sm:text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex flex-auto sm:flex-none items-center justify-center gap-1.5 whitespace-nowrap" data-tag="fossil">
+                        <img src="/media/items/helix-fossil.png" alt="" class="w-4 h-4 sm:w-6 sm:h-6 object-contain inline-block pixel-art shrink-0">
                         <span>Fósiles</span>
                     </button>
                     {% if game.generation >= 2 and game.has_regional_babies or game.generation >= 2 and pokedex.is_national %}
-                    <button type="button" onclick="toggleFilterTag('baby', this)" class="filter-tag-pill h-8 px-3 rounded-lg text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex items-center justify-center gap-1.5" data-tag="baby">
-                        <img src="/media/items/mystery-egg.png" alt="" class="w-6 h-6 object-contain inline-block pixel-art shrink-0">
+                    <button type="button" onclick="toggleFilterTag('baby', this)" class="filter-tag-pill h-8 px-2 sm:px-3 rounded-lg text-[10px] sm:text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex flex-auto sm:flex-none items-center justify-center gap-1.5 whitespace-nowrap" data-tag="baby">
+                        <img src="/media/items/mystery-egg.png" alt="" class="w-4 h-4 sm:w-6 sm:h-6 object-contain inline-block pixel-art shrink-0">
                         <span>Bebés</span>
                     </button>
                     {% endif %}
-                    <button type="button" onclick="toggleFilterTag('gift', this)" class="filter-tag-pill h-8 px-3 rounded-lg text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex items-center justify-center gap-1.5" data-tag="gift">
-                        <img src="/media/items/parcel.png" alt="" class="w-6 h-6 object-contain inline-block pixel-art shrink-0">
+                    <button type="button" onclick="toggleFilterTag('gift', this)" class="filter-tag-pill h-8 px-2 sm:px-3 rounded-lg text-[10px] sm:text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex flex-auto sm:flex-none items-center justify-center gap-1.5 whitespace-nowrap" data-tag="gift">
+                        <img src="/media/items/parcel.png" alt="" class="w-4 h-4 sm:w-6 sm:h-6 object-contain inline-block pixel-art shrink-0">
                         <span>Regalo / NPC</span>
                     </button>
                     {% if game.has_safari_zone and not game.has_johto_safari %}
-                    <button type="button" onclick="toggleFilterTag('safari', this)" class="filter-tag-pill h-8 px-3 rounded-lg text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex items-center justify-center gap-1.5" data-tag="safari">
-                        <img src="/media/items/safari-ball.png" alt="" class="w-6 h-6 object-contain inline-block pixel-art shrink-0">
+                    <button type="button" onclick="toggleFilterTag('safari', this)" class="filter-tag-pill h-8 px-2 sm:px-3 rounded-lg text-[10px] sm:text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex flex-auto sm:flex-none items-center justify-center gap-1.5 whitespace-nowrap" data-tag="safari">
+                        <img src="/media/items/safari-ball.png" alt="" class="w-4 h-4 sm:w-6 sm:h-6 object-contain inline-block pixel-art shrink-0">
                         <span>Zona Safari</span>
                     </button>
                     {% endif %}
                     {% if game.has_great_marsh %}
-                    <button type="button" onclick="toggleFilterTag('great_marsh', this)" class="filter-tag-pill h-8 px-3 rounded-lg text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex items-center justify-center gap-1.5" data-tag="great_marsh">
-                        <img src="/media/items/safari-ball.png" alt="" class="w-6 h-6 object-contain inline-block pixel-art shrink-0">
+                    <button type="button" onclick="toggleFilterTag('great_marsh', this)" class="filter-tag-pill h-8 px-2 sm:px-3 rounded-lg text-[10px] sm:text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex flex-auto sm:flex-none items-center justify-center gap-1.5 whitespace-nowrap" data-tag="great_marsh">
+                        <img src="/media/items/safari-ball.png" alt="" class="w-4 h-4 sm:w-6 sm:h-6 object-contain inline-block pixel-art shrink-0">
                         <span>Gran Pantano</span>
                     </button>
                     {% endif %}
                     {% if game.has_honey_trees %}
-                    <button type="button" onclick="toggleFilterTag('honey_tree', this)" class="filter-tag-pill h-8 px-3 rounded-lg text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex items-center justify-center gap-1.5" data-tag="honey_tree">
-                        <img src="/media/items/honey.png" alt="" class="w-6 h-6 object-contain inline-block pixel-art shrink-0">
+                    <button type="button" onclick="toggleFilterTag('honey_tree', this)" class="filter-tag-pill h-8 px-2 sm:px-3 rounded-lg text-[10px] sm:text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex flex-auto sm:flex-none items-center justify-center gap-1.5 whitespace-nowrap" data-tag="honey_tree">
+                        <img src="/media/items/honey.png" alt="" class="w-4 h-4 sm:w-6 sm:h-6 object-contain inline-block pixel-art shrink-0">
                         <span>Árbol de Miel</span>
                     </button>
                     {% endif %}
                     {% if game.has_poke_radar and pokedex.is_national %}
-                    <button type="button" onclick="toggleFilterTag('radar', this)" class="filter-tag-pill h-8 px-3 rounded-lg text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex items-center justify-center gap-1.5" data-tag="radar">
-                        <img src="/media/items/poke-radar.png" alt="" class="w-6 h-6 object-contain inline-block pixel-art shrink-0">
+                    <button type="button" onclick="toggleFilterTag('radar', this)" class="filter-tag-pill h-8 px-2 sm:px-3 rounded-lg text-[10px] sm:text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex flex-auto sm:flex-none items-center justify-center gap-1.5 whitespace-nowrap" data-tag="radar">
+                        <img src="/media/items/poke-radar.png" alt="" class="w-4 h-4 sm:w-6 sm:h-6 object-contain inline-block pixel-art shrink-0">
                         <span>Poké Radar</span>
                     </button>
                     {% endif %}
                     {% if game.has_dream_radar %}
-                    <button type="button" onclick="toggleFilterTag('dream_radar', this)" class="filter-tag-pill h-8 px-3 rounded-lg text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex items-center justify-center gap-1.5" data-tag="dream_radar">
-                        <img src="/media/items/reveal-glass.png" alt="" class="w-6 h-6 object-contain inline-block pixel-art shrink-0">
+                    <button type="button" onclick="toggleFilterTag('dream_radar', this)" class="filter-tag-pill h-8 px-2 sm:px-3 rounded-lg text-[10px] sm:text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex flex-auto sm:flex-none items-center justify-center gap-1.5 whitespace-nowrap" data-tag="dream_radar">
+                        <img src="/media/items/reveal-glass.png" alt="" class="w-4 h-4 sm:w-6 sm:h-6 object-contain inline-block pixel-art shrink-0">
                         <span>RAdar Pokémon</span>
                     </button>
                     {% endif %}
                     {% if game.has_dual_slot %}
-                    <button type="button" onclick="toggleFilterTag('dual_slot', this)" class="filter-tag-pill h-8 px-3 rounded-lg text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex items-center justify-center gap-1.5" data-tag="dual_slot">
-                        <img src="/media/items/up-grade.png" alt="" class="w-6 h-6 object-contain inline-block pixel-art shrink-0">
+                    <button type="button" onclick="toggleFilterTag('dual_slot', this)" class="filter-tag-pill h-8 px-2 sm:px-3 rounded-lg text-[10px] sm:text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex flex-auto sm:flex-none items-center justify-center gap-1.5 whitespace-nowrap" data-tag="dual_slot">
+                        <img src="/media/items/up-grade.png" alt="" class="w-4 h-4 sm:w-6 sm:h-6 object-contain inline-block pixel-art shrink-0">
                         <span>Inserción Dual</span>
                     </button>
                     {% endif %}
                     {% if game.has_swarms and pokedex.is_national or game.has_swarms and game.has_regional_swarms %}
-                    <button type="button" onclick="toggleFilterTag('swarm', this)" class="filter-tag-pill h-8 px-3 rounded-lg text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex items-center justify-center gap-1.5" data-tag="swarm">
-                        <img src="/media/items/town-map.png" alt="" class="w-6 h-6 object-contain inline-block pixel-art shrink-0">
+                    <button type="button" onclick="toggleFilterTag('swarm', this)" class="filter-tag-pill h-8 px-2 sm:px-3 rounded-lg text-[10px] sm:text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex flex-auto sm:flex-none items-center justify-center gap-1.5 whitespace-nowrap" data-tag="swarm">
+                        <img src="/media/items/town-map.png" alt="" class="w-4 h-4 sm:w-6 sm:h-6 object-contain inline-block pixel-art shrink-0">
                         <span>Manada</span>
                     </button>
                     {% endif %}
                     {% if game.has_bug_contest %}
-                    <button type="button" onclick="toggleFilterTag('bug_contest', this)" class="filter-tag-pill h-8 px-3 rounded-lg text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex items-center justify-center gap-1.5" data-tag="bug_contest">
-                        <img src="/media/items/park-ball.png" alt="" class="w-6 h-6 object-contain inline-block pixel-art shrink-0">
+                    <button type="button" onclick="toggleFilterTag('bug_contest', this)" class="filter-tag-pill h-8 px-2 sm:px-3 rounded-lg text-[10px] sm:text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex flex-auto sm:flex-none items-center justify-center gap-1.5 whitespace-nowrap" data-tag="bug_contest">
+                        <img src="/media/items/park-ball.png" alt="" class="w-4 h-4 sm:w-6 sm:h-6 object-contain inline-block pixel-art shrink-0">
                         <span>Concurso</span>
                     </button>
                     {% endif %}
                     {% if game.has_headbutt %}
-                    <button type="button" onclick="toggleFilterTag('headbutt', this)" class="filter-tag-pill h-8 px-3 rounded-lg text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex items-center justify-center gap-1.5" data-tag="headbutt">
-                        <img src="/media/items/tm-normal.png" alt="" class="w-6 h-6 object-contain inline-block pixel-art shrink-0">
+                    <button type="button" onclick="toggleFilterTag('headbutt', this)" class="filter-tag-pill h-8 px-2 sm:px-3 rounded-lg text-[10px] sm:text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex flex-auto sm:flex-none items-center justify-center gap-1.5 whitespace-nowrap" data-tag="headbutt">
+                        <img src="/media/items/tm-normal.png" alt="" class="w-4 h-4 sm:w-6 sm:h-6 object-contain inline-block pixel-art shrink-0">
                         <span>Golpe Cabeza</span>
                     </button>
                     {% endif %}
                     {% if game.has_rock_smash %}
-                    <button type="button" onclick="toggleFilterTag('rock_smash', this)" class="filter-tag-pill h-8 px-3 rounded-lg text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex items-center justify-center gap-1.5" data-tag="rock_smash">
-                        <img src="/media/items/hm-fighting.png" alt="" class="w-6 h-6 object-contain inline-block pixel-art shrink-0">
+                    <button type="button" onclick="toggleFilterTag('rock_smash', this)" class="filter-tag-pill h-8 px-2 sm:px-3 rounded-lg text-[10px] sm:text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex flex-auto sm:flex-none items-center justify-center gap-1.5 whitespace-nowrap" data-tag="rock_smash">
+                        <img src="/media/items/hm-fighting.png" alt="" class="w-4 h-4 sm:w-6 sm:h-6 object-contain inline-block pixel-art shrink-0">
                         <span>Golpe Roca</span>
                     </button>
                     {% endif %}
                     {% if game.has_pokewalker %}
-                    <button type="button" onclick="toggleFilterTag('pokewalker', this)" class="filter-tag-pill h-8 px-3 rounded-lg text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex items-center justify-center gap-1.5" data-tag="pokewalker">
+                    <button type="button" onclick="toggleFilterTag('pokewalker', this)" class="filter-tag-pill h-8 px-2 sm:px-3 rounded-lg text-[10px] sm:text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex flex-auto sm:flex-none items-center justify-center gap-1.5 whitespace-nowrap" data-tag="pokewalker">
                         <span>Pokéwalker</span>
                     </button>
                     {% endif %}
                     {% if game.has_regional_sounds and pokedex.is_national %}
-                    <button type="button" onclick="toggleFilterTag('hoenn_sound', this)" class="filter-tag-pill h-8 px-3 rounded-lg text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex items-center justify-center gap-1.5" data-tag="hoenn_sound">
-                        <img src="/media/items/gb-sounds.png" alt="" class="w-6 h-6 object-contain inline-block pixel-art shrink-0">
+                    <button type="button" onclick="toggleFilterTag('hoenn_sound', this)" class="filter-tag-pill h-8 px-2 sm:px-3 rounded-lg text-[10px] sm:text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex flex-auto sm:flex-none items-center justify-center gap-1.5 whitespace-nowrap" data-tag="hoenn_sound">
+                        <img src="/media/items/gb-sounds.png" alt="" class="w-4 h-4 sm:w-6 sm:h-6 object-contain inline-block pixel-art shrink-0">
                         <span>Sonido Hoenn</span>
                     </button>
-                    <button type="button" onclick="toggleFilterTag('sinnoh_sound', this)" class="filter-tag-pill h-8 px-3 rounded-lg text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex items-center justify-center gap-1.5" data-tag="sinnoh_sound">
-                        <img src="/media/items/gb-sounds.png" alt="" class="w-6 h-6 object-contain inline-block pixel-art shrink-0">
+                    <button type="button" onclick="toggleFilterTag('sinnoh_sound', this)" class="filter-tag-pill h-8 px-2 sm:px-3 rounded-lg text-[10px] sm:text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex flex-auto sm:flex-none items-center justify-center gap-1.5 whitespace-nowrap" data-tag="sinnoh_sound">
+                        <img src="/media/items/gb-sounds.png" alt="" class="w-4 h-4 sm:w-6 sm:h-6 object-contain inline-block pixel-art shrink-0">
                         <span>Sonido Sinnoh</span>
                     </button>
                     {% endif %}
-                    <button type="button" onclick="toggleFilterTag('surf', this)" class="filter-tag-pill h-8 px-3 rounded-lg text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex items-center justify-center gap-1.5" data-tag="surf">
-                        <img src="/media/items/hm03.png" alt="" class="w-6 h-6 object-contain inline-block pixel-art shrink-0">
+                    <button type="button" onclick="toggleFilterTag('surf', this)" class="filter-tag-pill h-8 px-2 sm:px-3 rounded-lg text-[10px] sm:text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex flex-auto sm:flex-none items-center justify-center gap-1.5 whitespace-nowrap" data-tag="surf">
+                        <img src="/media/items/hm03.png" alt="" class="w-4 h-4 sm:w-6 sm:h-6 object-contain inline-block pixel-art shrink-0">
                         <span>Surf</span>
                     </button>
                     {% if game.generation >= 5 and pokedex.is_national %}
-                    <button type="button" onclick="toggleFilterTag('rod_super', this)" class="filter-tag-pill h-8 px-3 rounded-lg text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex items-center justify-center gap-1.5" data-tag="rod_super">
-                        <img src="/media/items/super-rod.png" alt="" class="w-6 h-6 object-contain inline-block pixel-art shrink-0">
+                    <button type="button" onclick="toggleFilterTag('rod_super', this)" class="filter-tag-pill h-8 px-2 sm:px-3 rounded-lg text-[10px] sm:text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex flex-auto sm:flex-none items-center justify-center gap-1.5 whitespace-nowrap" data-tag="rod_super">
+                        <img src="/media/items/super-rod.png" alt="" class="w-4 h-4 sm:w-6 sm:h-6 object-contain inline-block pixel-art shrink-0">
                         <span>Supercaña</span>
                     </button>
                     {% endif %}
                     {% if game.slug == 'white' and pokedex.is_national %}
-                    <button type="button" onclick="toggleFilterTag('white_forest', this)" class="filter-tag-pill h-8 px-3 rounded-lg text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex items-center justify-center gap-1.5" data-tag="white_forest">
-                        <img src="/media/items/nest-ball.png" alt="" class="w-6 h-6 object-contain inline-block pixel-art shrink-0">
+                    <button type="button" onclick="toggleFilterTag('white_forest', this)" class="filter-tag-pill h-8 px-2 sm:px-3 rounded-lg text-[10px] sm:text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex flex-auto sm:flex-none items-center justify-center gap-1.5 whitespace-nowrap" data-tag="white_forest">
+                        <img src="/media/items/nest-ball.png" alt="" class="w-4 h-4 sm:w-6 sm:h-6 object-contain inline-block pixel-art shrink-0">
                         <span>Bosque Blanco</span>
                     </button>
                     {% endif %}
-                    <button type="button" onclick="toggleFilterTag('stone', this)" class="filter-tag-pill h-8 px-3 rounded-lg text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex items-center justify-center gap-1.5" data-tag="stone">
-                        <img src="/media/items/fire-stone.png" alt="" class="w-6 h-6 object-contain inline-block pixel-art shrink-0">
+                    <button type="button" onclick="toggleFilterTag('stone', this)" class="filter-tag-pill h-8 px-2 sm:px-3 rounded-lg text-[10px] sm:text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex flex-auto sm:flex-none items-center justify-center gap-1.5 whitespace-nowrap" data-tag="stone">
+                        <img src="/media/items/fire-stone.png" alt="" class="w-4 h-4 sm:w-6 sm:h-6 object-contain inline-block pixel-art shrink-0">
                         <span>Por Piedra</span>
                     </button>
-                    <button type="button" onclick="toggleFilterTag('trade', this)" class="filter-tag-pill h-8 px-3 rounded-lg text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex items-center justify-center gap-1.5" data-tag="trade">
-                        <img src="/media/items/linking-cord.png" alt="" class="w-6 h-6 object-contain inline-block pixel-art shrink-0">
+                    <button type="button" onclick="toggleFilterTag('trade', this)" class="filter-tag-pill h-8 px-2 sm:px-3 rounded-lg text-[10px] sm:text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex flex-auto sm:flex-none items-center justify-center gap-1.5 whitespace-nowrap" data-tag="trade">
+                        <img src="/media/items/linking-cord.png" alt="" class="w-4 h-4 sm:w-6 sm:h-6 object-contain inline-block pixel-art shrink-0">
                         <span>Por Intercambio</span>
                     </button>
                     {% if game.generation >= 2 %}
-                    <button type="button" onclick="toggleFilterTag('friendship', this)" class="filter-tag-pill h-8 px-3 rounded-lg text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex items-center justify-center gap-1.5" data-tag="friendship">
-                        <img src="/media/items/soothe-bell.png" alt="" class="w-6 h-6 object-contain inline-block pixel-art shrink-0">
+                    <button type="button" onclick="toggleFilterTag('friendship', this)" class="filter-tag-pill h-8 px-2 sm:px-3 rounded-lg text-[10px] sm:text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex flex-auto sm:flex-none items-center justify-center gap-1.5 whitespace-nowrap" data-tag="friendship">
+                        <img src="/media/items/soothe-bell.png" alt="" class="w-4 h-4 sm:w-6 sm:h-6 object-contain inline-block pixel-art shrink-0">
                         <span>Por Amistad</span>
                     </button>
                     {% endif %}
                 </div>
+                </div>
             </div>
 
             <!-- Sección 3: Pesca con Caña / Estaciones & Encuentros Especiales -->
-            <div class="flex flex-col gap-3">
+            <div class="flex flex-col gap-2 sm:gap-3">
                 {% if game.generation < 5 %}
-                <div class="bg-white/80 p-2.5 rounded-xl border border-slate-200">
-                    <span class="text-[10px] font-black uppercase tracking-wider text-slate-500 block mb-2">Pesca con Caña</span>
+                <div class="filter-section-box bg-white/80 p-2.5 rounded-xl border border-slate-200" data-filter-section="fishing">
+                    <button
+                        type="button"
+                        onclick="toggleFilterSection('fishing', this)"
+                        aria-expanded="false"
+                        aria-controls="filter-section-body-fishing"
+                        class="sm:hidden w-full flex items-center justify-between gap-2 py-0.5 text-left cursor-pointer select-none"
+                    >
+                        <span class="flex items-center gap-1.5 min-w-0">
+                            <span class="text-[11px] font-black uppercase tracking-wider text-slate-700 truncate">Pesca con Caña</span>
+                            <span class="filter-section-count hidden px-1.5 py-0.2 rounded-full text-[10px] font-black bg-amber-300 text-slate-950 border border-slate-950 leading-tight shrink-0">0</span>
+                        </span>
+                        <svg class="filter-section-chevron w-4 h-4 text-slate-500 shrink-0 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                            <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
+                        </svg>
+                    </button>
+                    <span class="hidden sm:block text-[10px] font-black uppercase tracking-wider text-slate-500 mb-2">Pesca con Caña</span>
+                    <div id="filter-section-body-fishing" class="hidden sm:block mt-2 sm:mt-0">
                     <div class="flex flex-wrap gap-1.5">
-                        <button type="button" onclick="toggleFilterTag('rod_any', this)" class="filter-tag-pill h-8 px-3 rounded-lg text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex items-center justify-center gap-1.5" data-tag="rod_any">
+                        <button type="button" onclick="toggleFilterTag('rod_any', this)" class="filter-tag-pill h-8 px-2 sm:px-3 rounded-lg text-[10px] sm:text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex flex-auto sm:flex-none items-center justify-center gap-1.5 whitespace-nowrap" data-tag="rod_any">
                             <span>Cualquier Caña</span>
                         </button>
-                        <button type="button" onclick="toggleFilterTag('rod_old', this)" class="filter-tag-pill h-8 px-3 rounded-lg text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex items-center justify-center gap-1.5" data-tag="rod_old">
-                            <img src="/media/items/old-rod.png" alt="" class="w-6 h-6 object-contain inline-block pixel-art shrink-0">
+                        <button type="button" onclick="toggleFilterTag('rod_old', this)" class="filter-tag-pill h-8 px-2 sm:px-3 rounded-lg text-[10px] sm:text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex flex-auto sm:flex-none items-center justify-center gap-1.5 whitespace-nowrap" data-tag="rod_old">
+                            <img src="/media/items/old-rod.png" alt="" class="w-4 h-4 sm:w-6 sm:h-6 object-contain inline-block pixel-art shrink-0">
                             <span>Caña Vieja</span>
                         </button>
-                        <button type="button" onclick="toggleFilterTag('rod_good', this)" class="filter-tag-pill h-8 px-3 rounded-lg text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex items-center justify-center gap-1.5" data-tag="rod_good">
-                            <img src="/media/items/good-rod.png" alt="" class="w-6 h-6 object-contain inline-block pixel-art shrink-0">
+                        <button type="button" onclick="toggleFilterTag('rod_good', this)" class="filter-tag-pill h-8 px-2 sm:px-3 rounded-lg text-[10px] sm:text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex flex-auto sm:flex-none items-center justify-center gap-1.5 whitespace-nowrap" data-tag="rod_good">
+                            <img src="/media/items/good-rod.png" alt="" class="w-4 h-4 sm:w-6 sm:h-6 object-contain inline-block pixel-art shrink-0">
                             <span>Caña Buena</span>
                         </button>
-                        <button type="button" onclick="toggleFilterTag('rod_super', this)" class="filter-tag-pill h-8 px-3 rounded-lg text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex items-center justify-center gap-1.5" data-tag="rod_super">
-                            <img src="/media/items/super-rod.png" alt="" class="w-6 h-6 object-contain inline-block pixel-art shrink-0">
+                        <button type="button" onclick="toggleFilterTag('rod_super', this)" class="filter-tag-pill h-8 px-2 sm:px-3 rounded-lg text-[10px] sm:text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex flex-auto sm:flex-none items-center justify-center gap-1.5 whitespace-nowrap" data-tag="rod_super">
+                            <img src="/media/items/super-rod.png" alt="" class="w-4 h-4 sm:w-6 sm:h-6 object-contain inline-block pixel-art shrink-0">
                             <span>Supercaña</span>
                         </button>
+                    </div>
                     </div>
                 </div>
                 {% endif %}
 
                 {% if game.has_seasons %}
-                <div class="bg-white/80 p-2.5 rounded-xl border border-slate-200">
-                    <span class="text-[10px] font-black uppercase tracking-wider text-slate-500 block mb-2">Estaciones</span>
+                <div class="filter-section-box bg-white/80 p-2.5 rounded-xl border border-slate-200" data-filter-section="seasons">
+                    <button
+                        type="button"
+                        onclick="toggleFilterSection('seasons', this)"
+                        aria-expanded="false"
+                        aria-controls="filter-section-body-seasons"
+                        class="sm:hidden w-full flex items-center justify-between gap-2 py-0.5 text-left cursor-pointer select-none"
+                    >
+                        <span class="flex items-center gap-1.5 min-w-0">
+                            <span class="text-[11px] font-black uppercase tracking-wider text-slate-700 truncate">Estaciones</span>
+                            <span class="filter-section-count hidden px-1.5 py-0.2 rounded-full text-[10px] font-black bg-amber-300 text-slate-950 border border-slate-950 leading-tight shrink-0">0</span>
+                        </span>
+                        <svg class="filter-section-chevron w-4 h-4 text-slate-500 shrink-0 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                            <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
+                        </svg>
+                    </button>
+                    <span class="hidden sm:block text-[10px] font-black uppercase tracking-wider text-slate-500 mb-2">Estaciones</span>
+                    <div id="filter-section-body-seasons" class="hidden sm:block mt-2 sm:mt-0">
                     <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 min-[1120px]:grid-cols-4 gap-1.5">
                         <button type="button" onclick="toggleFilterTag('season_spring', this)" class="filter-tag-pill h-8 px-2 rounded-lg text-[11px] xl:text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex items-center justify-center gap-1 whitespace-nowrap" data-tag="season_spring">
                             <img src="/media/items/gracidea.png" alt="" class="w-5 h-5 object-contain inline-block pixel-art shrink-0">
@@ -375,12 +445,29 @@
                             <span>Invierno</span>
                         </button>
                     </div>
+                    </div>
                 </div>
                 {% endif %}
 
                 {% if game.has_special_spots %}
-                <div class="bg-white/80 p-2.5 rounded-xl border border-slate-200">
-                    <span class="text-[10px] font-black uppercase tracking-wider text-slate-500 block mb-2">Encuentros Especiales</span>
+                <div class="filter-section-box bg-white/80 p-2.5 rounded-xl border border-slate-200" data-filter-section="spots">
+                    <button
+                        type="button"
+                        onclick="toggleFilterSection('spots', this)"
+                        aria-expanded="false"
+                        aria-controls="filter-section-body-spots"
+                        class="sm:hidden w-full flex items-center justify-between gap-2 py-0.5 text-left cursor-pointer select-none"
+                    >
+                        <span class="flex items-center gap-1.5 min-w-0">
+                            <span class="text-[11px] font-black uppercase tracking-wider text-slate-700 truncate">Encuentros Especiales</span>
+                            <span class="filter-section-count hidden px-1.5 py-0.2 rounded-full text-[10px] font-black bg-amber-300 text-slate-950 border border-slate-950 leading-tight shrink-0">0</span>
+                        </span>
+                        <svg class="filter-section-chevron w-4 h-4 text-slate-500 shrink-0 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                            <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
+                        </svg>
+                    </button>
+                    <span class="hidden sm:block text-[10px] font-black uppercase tracking-wider text-slate-500 mb-2">Encuentros Especiales</span>
+                    <div id="filter-section-body-spots" class="hidden sm:block mt-2 sm:mt-0">
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 min-[1120px]:grid-cols-2 gap-1.5">
                         <button type="button" onclick="toggleFilterTag('spot_grass', this)" class="filter-tag-pill h-8 px-2.5 rounded-lg text-[11px] xl:text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex items-center justify-center gap-1.5 whitespace-nowrap" data-tag="spot_grass">
                             <img src="/media/items/grassy-seed.png" alt="" class="w-5 h-5 object-contain inline-block pixel-art shrink-0">
@@ -415,75 +502,111 @@
                         </button>
                         {% endif %}
                     </div>
+                    </div>
                 </div>
                 {% endif %}
 
                 {% if game.has_time_of_day %}
-                <div class="bg-white/80 p-2.5 rounded-xl border border-slate-200">
-                    <span class="text-[10px] font-black uppercase tracking-wider text-slate-500 block mb-2">Hora del Día</span>
+                <div class="filter-section-box bg-white/80 p-2.5 rounded-xl border border-slate-200" data-filter-section="time">
+                    <button
+                        type="button"
+                        onclick="toggleFilterSection('time', this)"
+                        aria-expanded="false"
+                        aria-controls="filter-section-body-time"
+                        class="sm:hidden w-full flex items-center justify-between gap-2 py-0.5 text-left cursor-pointer select-none"
+                    >
+                        <span class="flex items-center gap-1.5 min-w-0">
+                            <span class="text-[11px] font-black uppercase tracking-wider text-slate-700 truncate">Hora del Día</span>
+                            <span class="filter-section-count hidden px-1.5 py-0.2 rounded-full text-[10px] font-black bg-amber-300 text-slate-950 border border-slate-950 leading-tight shrink-0">0</span>
+                        </span>
+                        <svg class="filter-section-chevron w-4 h-4 text-slate-500 shrink-0 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                            <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
+                        </svg>
+                    </button>
+                    <span class="hidden sm:block text-[10px] font-black uppercase tracking-wider text-slate-500 mb-2">Hora del Día</span>
+                    <div id="filter-section-body-time" class="hidden sm:block mt-2 sm:mt-0">
                     <div class="flex flex-wrap gap-1.5">
-                        <button type="button" onclick="toggleFilterTag('time_morning', this)" class="filter-tag-pill h-8 px-3 rounded-lg text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex items-center justify-center gap-1.5" data-tag="time_morning">
-                            <img src="/media/items/dawn-stone.png" alt="" class="w-6 h-6 object-contain inline-block pixel-art shrink-0">
+                        <button type="button" onclick="toggleFilterTag('time_morning', this)" class="filter-tag-pill h-8 px-2 sm:px-3 rounded-lg text-[10px] sm:text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex flex-auto sm:flex-none items-center justify-center gap-1 sm:gap-1.5 whitespace-nowrap" data-tag="time_morning">
+                            <img src="/media/items/dawn-stone.png" alt="" class="w-4 h-4 sm:w-6 sm:h-6 object-contain inline-block pixel-art shrink-0">
                             <span>Mañana</span>
                         </button>
-                        <button type="button" onclick="toggleFilterTag('time_day', this)" class="filter-tag-pill h-8 px-3 rounded-lg text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex items-center justify-center gap-1.5" data-tag="time_day">
-                            <img src="/media/items/sun-stone.png" alt="" class="w-6 h-6 object-contain inline-block pixel-art shrink-0">
+                        <button type="button" onclick="toggleFilterTag('time_day', this)" class="filter-tag-pill h-8 px-2 sm:px-3 rounded-lg text-[10px] sm:text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex flex-auto sm:flex-none items-center justify-center gap-1 sm:gap-1.5 whitespace-nowrap" data-tag="time_day">
+                            <img src="/media/items/sun-stone.png" alt="" class="w-4 h-4 sm:w-6 sm:h-6 object-contain inline-block pixel-art shrink-0">
                             <span>Día</span>
                         </button>
-                        <button type="button" onclick="toggleFilterTag('time_night', this)" class="filter-tag-pill h-8 px-3 rounded-lg text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex items-center justify-center gap-1.5" data-tag="time_night">
-                            <img src="/media/items/moon-ball.png" alt="" class="w-6 h-6 object-contain inline-block pixel-art shrink-0">
+                        <button type="button" onclick="toggleFilterTag('time_night', this)" class="filter-tag-pill h-8 px-2 sm:px-3 rounded-lg text-[10px] sm:text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex flex-auto sm:flex-none items-center justify-center gap-1 sm:gap-1.5 whitespace-nowrap" data-tag="time_night">
+                            <img src="/media/items/moon-ball.png" alt="" class="w-4 h-4 sm:w-6 sm:h-6 object-contain inline-block pixel-art shrink-0">
                             <span>Noche</span>
                         </button>
+                    </div>
                     </div>
                 </div>
                 {% endif %}
 
                 {% if game.has_johto_safari %}
-                <div class="bg-white/80 p-2.5 rounded-xl border border-slate-200">
-                    <span class="text-[10px] font-black uppercase tracking-wider text-slate-500 block mb-2 flex items-center gap-1.5">
+                <div class="filter-section-box bg-white/80 p-2.5 rounded-xl border border-slate-200" data-filter-section="safari">
+                    <button
+                        type="button"
+                        onclick="toggleFilterSection('safari', this)"
+                        aria-expanded="false"
+                        aria-controls="filter-section-body-safari"
+                        class="sm:hidden w-full flex items-center justify-between gap-2 py-0.5 text-left cursor-pointer select-none"
+                    >
+                        <span class="flex items-center gap-1.5 min-w-0">
+                            <img src="/media/items/safari-ball.png" alt="" class="w-4 h-4 object-contain inline-block pixel-art shrink-0">
+                            <span class="text-[11px] font-black uppercase tracking-wider text-slate-700 truncate">Safari</span>
+                            <span class="filter-section-count hidden px-1.5 py-0.2 rounded-full text-[10px] font-black bg-amber-300 text-slate-950 border border-slate-950 leading-tight shrink-0">0</span>
+                        </span>
+                        <svg class="filter-section-chevron w-4 h-4 text-slate-500 shrink-0 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                            <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
+                        </svg>
+                    </button>
+                    <span class="hidden sm:flex text-[10px] font-black uppercase tracking-wider text-slate-500 mb-2 items-center gap-1.5">
                         <img src="/media/items/safari-ball.png" alt="" class="w-4 h-4 object-contain inline-block pixel-art shrink-0">
                         <span>Safari</span>
                     </span>
-                    <div class="flex flex-wrap gap-1.5">
-                        <button type="button" onclick="toggleSafariTag('safari', this)" class="filter-tag-pill filter-safari-pill h-8 px-3 rounded-lg text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex items-center justify-center gap-1.5" data-tag="safari">
-                            <span>Todos</span>
+                    <div id="filter-section-body-safari" class="hidden sm:block mt-2 sm:mt-0">
+                    <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-1.5">
+                        <button type="button" onclick="toggleSafariTag('safari', this)" class="filter-tag-pill filter-safari-pill h-8 px-2 sm:px-3 rounded-lg text-[11px] sm:text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex items-center justify-center gap-1.5 min-w-0" data-tag="safari">
+                            <span class="truncate">Todos</span>
                         </button>
-                        <button type="button" onclick="toggleSafariTag('safari_albufera', this)" class="filter-tag-pill filter-safari-pill h-8 px-3 rounded-lg text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex items-center justify-center gap-1.5" data-tag="safari_albufera">
-                            <span>Albufera</span>
+                        <button type="button" onclick="toggleSafariTag('safari_albufera', this)" class="filter-tag-pill filter-safari-pill h-8 px-2 sm:px-3 rounded-lg text-[11px] sm:text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex items-center justify-center gap-1.5 min-w-0" data-tag="safari_albufera">
+                            <span class="truncate">Albufera</span>
                         </button>
-                        <button type="button" onclick="toggleSafariTag('safari_arboleda', this)" class="filter-tag-pill filter-safari-pill h-8 px-3 rounded-lg text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex items-center justify-center gap-1.5" data-tag="safari_arboleda">
-                            <span>Arboleda</span>
+                        <button type="button" onclick="toggleSafariTag('safari_arboleda', this)" class="filter-tag-pill filter-safari-pill h-8 px-2 sm:px-3 rounded-lg text-[11px] sm:text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex items-center justify-center gap-1.5 min-w-0" data-tag="safari_arboleda">
+                            <span class="truncate">Arboleda</span>
                         </button>
-                        <button type="button" onclick="toggleSafariTag('safari_desierto', this)" class="filter-tag-pill filter-safari-pill h-8 px-3 rounded-lg text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex items-center justify-center gap-1.5" data-tag="safari_desierto">
-                            <span>Desierto</span>
+                        <button type="button" onclick="toggleSafariTag('safari_desierto', this)" class="filter-tag-pill filter-safari-pill h-8 px-2 sm:px-3 rounded-lg text-[11px] sm:text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex items-center justify-center gap-1.5 min-w-0" data-tag="safari_desierto">
+                            <span class="truncate">Desierto</span>
                         </button>
-                        <button type="button" onclick="toggleSafariTag('safari_lagos', this)" class="filter-tag-pill filter-safari-pill h-8 px-3 rounded-lg text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex items-center justify-center gap-1.5" data-tag="safari_lagos">
-                            <span>Lagos</span>
+                        <button type="button" onclick="toggleSafariTag('safari_lagos', this)" class="filter-tag-pill filter-safari-pill h-8 px-2 sm:px-3 rounded-lg text-[11px] sm:text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex items-center justify-center gap-1.5 min-w-0" data-tag="safari_lagos">
+                            <span class="truncate">Lagos</span>
                         </button>
-                        <button type="button" onclick="toggleSafariTag('safari_laguna', this)" class="filter-tag-pill filter-safari-pill h-8 px-3 rounded-lg text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex items-center justify-center gap-1.5" data-tag="safari_laguna">
-                            <span>Laguna</span>
+                        <button type="button" onclick="toggleSafariTag('safari_laguna', this)" class="filter-tag-pill filter-safari-pill h-8 px-2 sm:px-3 rounded-lg text-[11px] sm:text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex items-center justify-center gap-1.5 min-w-0" data-tag="safari_laguna">
+                            <span class="truncate">Laguna</span>
                         </button>
-                        <button type="button" onclick="toggleSafariTag('safari_montana', this)" class="filter-tag-pill filter-safari-pill h-8 px-3 rounded-lg text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex items-center justify-center gap-1.5" data-tag="safari_montana">
-                            <span>Montaña</span>
+                        <button type="button" onclick="toggleSafariTag('safari_montana', this)" class="filter-tag-pill filter-safari-pill h-8 px-2 sm:px-3 rounded-lg text-[11px] sm:text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex items-center justify-center gap-1.5 min-w-0" data-tag="safari_montana">
+                            <span class="truncate">Montaña</span>
                         </button>
-                        <button type="button" onclick="toggleSafariTag('safari_pantano', this)" class="filter-tag-pill filter-safari-pill h-8 px-3 rounded-lg text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex items-center justify-center gap-1.5" data-tag="safari_pantano">
-                            <span>Pantano</span>
+                        <button type="button" onclick="toggleSafariTag('safari_pantano', this)" class="filter-tag-pill filter-safari-pill h-8 px-2 sm:px-3 rounded-lg text-[11px] sm:text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex items-center justify-center gap-1.5 min-w-0" data-tag="safari_pantano">
+                            <span class="truncate">Pantano</span>
                         </button>
-                        <button type="button" onclick="toggleSafariTag('safari_parterre', this)" class="filter-tag-pill filter-safari-pill h-8 px-3 rounded-lg text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex items-center justify-center gap-1.5" data-tag="safari_parterre">
-                            <span>Parterre</span>
+                        <button type="button" onclick="toggleSafariTag('safari_parterre', this)" class="filter-tag-pill filter-safari-pill h-8 px-2 sm:px-3 rounded-lg text-[11px] sm:text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex items-center justify-center gap-1.5 min-w-0" data-tag="safari_parterre">
+                            <span class="truncate">Parterre</span>
                         </button>
-                        <button type="button" onclick="toggleSafariTag('safari_pena', this)" class="filter-tag-pill filter-safari-pill h-8 px-3 rounded-lg text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex items-center justify-center gap-1.5" data-tag="safari_pena">
-                            <span>Peña</span>
+                        <button type="button" onclick="toggleSafariTag('safari_pena', this)" class="filter-tag-pill filter-safari-pill h-8 px-2 sm:px-3 rounded-lg text-[11px] sm:text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex items-center justify-center gap-1.5 min-w-0" data-tag="safari_pena">
+                            <span class="truncate">Peña</span>
                         </button>
-                        <button type="button" onclick="toggleSafariTag('safari_prado', this)" class="filter-tag-pill filter-safari-pill h-8 px-3 rounded-lg text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex items-center justify-center gap-1.5" data-tag="safari_prado">
-                            <span>Prado</span>
+                        <button type="button" onclick="toggleSafariTag('safari_prado', this)" class="filter-tag-pill filter-safari-pill h-8 px-2 sm:px-3 rounded-lg text-[11px] sm:text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex items-center justify-center gap-1.5 min-w-0" data-tag="safari_prado">
+                            <span class="truncate">Prado</span>
                         </button>
-                        <button type="button" onclick="toggleSafariTag('safari_paramo', this)" class="filter-tag-pill filter-safari-pill h-8 px-3 rounded-lg text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex items-center justify-center gap-1.5" data-tag="safari_paramo">
-                            <span>Páramo</span>
+                        <button type="button" onclick="toggleSafariTag('safari_paramo', this)" class="filter-tag-pill filter-safari-pill h-8 px-2 sm:px-3 rounded-lg text-[11px] sm:text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex items-center justify-center gap-1.5 min-w-0" data-tag="safari_paramo">
+                            <span class="truncate">Páramo</span>
                         </button>
-                        <button type="button" onclick="toggleSafariTag('safari_sabana', this)" class="filter-tag-pill filter-safari-pill h-8 px-3 rounded-lg text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex items-center justify-center gap-1.5" data-tag="safari_sabana">
-                            <span>Sabana</span>
+                        <button type="button" onclick="toggleSafariTag('safari_sabana', this)" class="filter-tag-pill filter-safari-pill h-8 px-2 sm:px-3 rounded-lg text-[11px] sm:text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex items-center justify-center gap-1.5 min-w-0" data-tag="safari_sabana">
+                            <span class="truncate">Sabana</span>
                         </button>
+                    </div>
                     </div>
                 </div>
                 {% endif %}
@@ -539,6 +662,23 @@
             badge.textContent = totalActive;
             badge.classList.remove('hidden');
         }
+        document.querySelectorAll('.filter-section-box').forEach(function(box) {
+            var key = box.dataset.filterSection;
+            var countEl = box.querySelector('.filter-section-count');
+            if (!countEl) return;
+            var count = 0;
+            if (key === 'types') {
+                count = Object.keys(matchedTypes).length;
+            } else {
+                box.querySelectorAll('.filter-tag-pill').forEach(function(pill) {
+                    if (activeTags.indexOf(pill.dataset.tag) !== -1) count++;
+                });
+            }
+            if (count > 0) {
+                countEl.textContent = count;
+                countEl.classList.remove('hidden');
+            }
+        });
         var btnClear = document.getElementById('btn-clear-filters');
         var hasSearchQuery = Boolean(inp && inp.value.trim());
         var hasStatusFilter = Boolean(s.status && s.status !== 'all');
