@@ -1110,6 +1110,8 @@ export function openFeebasMapModal() {
     }
 
     if (jumpNav) {
+        const mobileCols = (spots.length > 0 && spots.length % 4 === 0) ? 'grid-cols-4' : 'grid-cols-3';
+        jumpNav.className = `w-full sm:w-auto grid ${mobileCols} sm:flex sm:items-center gap-1.5 sm:gap-1 sm:flex-wrap`;
         jumpNav.innerHTML = spots.map((spot, idx) => {
             let btnBg = 'bg-rose-500 hover:bg-rose-400';
             let label = `#${idx + 1} (${spot.tileId})`;
@@ -1131,7 +1133,7 @@ export function openFeebasMapModal() {
                 <button 
                     type="button" 
                     onclick="highlightFeebasSpot(${idx})"
-                    class="px-2 py-0.5 text-[10px] font-black uppercase rounded border border-slate-950 ${btnBg} text-white shadow-[1px_1px_0px_0px_#0f172a] cursor-pointer"
+                    class="w-full sm:w-auto px-2 py-1.5 sm:py-0.5 text-[10px] font-black uppercase rounded-md sm:rounded border border-slate-950 ${btnBg} text-white shadow-[1px_1px_0px_0px_#0f172a] cursor-pointer flex items-center justify-center whitespace-nowrap"
                     title="Ir a Casilla #${spot.tileId}"
                 >
                     ${label}
