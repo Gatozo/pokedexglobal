@@ -127,9 +127,9 @@
         </div>
 
         <!-- Contenedor del Mapa con Scroll -->
-        <div id="feebas-map-viewport" class="flex-1 min-h-0 overflow-auto bg-slate-900 p-2 sm:p-4 flex justify-center relative">
+        <div id="feebas-map-viewport" class="flex-1 min-h-0 overflow-auto bg-slate-900 p-2 sm:p-4 flex items-start relative">
             {% if game.slug in 'diamond,pearl,platinum' %}
-            <div id="feebas-map-stage" class="relative inline-block border-2 border-slate-950 rounded shadow-2xl bg-black shrink-0" style="width: 576px; height: 1088px;">
+            <div id="feebas-map-stage" class="relative mx-auto border-2 border-slate-950 rounded shadow-2xl bg-black shrink-0" style="width: 576px; height: 1088px;">
                 <img 
                     id="feebas-map-img" 
                     src="/media/maps/{{ game.slug }}/mt-coronet-b1f.png" 
@@ -146,7 +146,7 @@
                 </div>
             </div>
             {% else %}
-            <div id="feebas-map-stage" class="relative inline-block border-2 border-slate-950 rounded shadow-2xl bg-black shrink-0" style="width: 640px; height: 2240px;">
+            <div id="feebas-map-stage" class="relative mx-auto border-2 border-slate-950 rounded shadow-2xl bg-black shrink-0" style="width: 640px; height: 2240px;">
                 <img 
                     id="feebas-map-img" 
                     src="/media/maps/{% if game.slug == 'emerald' %}emerald{% else %}ruby-sapphire{% endif %}/route-119.png" 
