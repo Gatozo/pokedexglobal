@@ -70,23 +70,19 @@ export function updateTransfersCardStatus(entryId, isCaught) {
         const btnText = document.getElementById(`transfer-btn-text-${nationalNum}`);
 
         if (badge) {
-            if (isCaught) {
-                badge.className = 'px-1.5 py-0.5 rounded text-[9px] font-black uppercase tracking-tight border border-slate-950 shrink-0 text-center bg-emerald-400 text-slate-950';
-                badge.textContent = '✓ Atrapado';
-            } else {
-                badge.className = 'px-1.5 py-0.5 rounded text-[9px] font-black uppercase tracking-tight border border-slate-950 shrink-0 text-center bg-slate-200 text-slate-600';
-                badge.textContent = 'Pendiente';
-            }
+            const baseBadgeCls = 'order-2 sm:order-3 px-1.5 py-0.5 rounded text-[8.5px] sm:text-[9px] font-black uppercase tracking-tight border border-slate-950 shrink-0 text-center';
+            badge.className = isCaught
+                ? `${baseBadgeCls} bg-emerald-400 text-slate-950`
+                : `${baseBadgeCls} bg-slate-200 text-slate-600`;
+            badge.textContent = isCaught ? '✓ Atrapado' : 'Pendiente';
         }
 
         if (btn) {
-            if (isCaught) {
-                btn.className = 'mt-2.5 w-full py-1.5 px-2 rounded-lg text-xs font-black uppercase tracking-wider border-2 border-slate-950 shadow-[1.5px_1.5px_0px_0px_#0f172a] transition-all flex items-center justify-center gap-1 bg-rose-500 hover:bg-rose-600 text-white';
-                if (btnText) btnText.textContent = 'Liberar';
-            } else {
-                btn.className = 'mt-2.5 w-full py-1.5 px-2 rounded-lg text-xs font-black uppercase tracking-wider border-2 border-slate-950 shadow-[1.5px_1.5px_0px_0px_#0f172a] transition-all flex items-center justify-center gap-1 bg-emerald-500 hover:bg-emerald-600 text-white';
-                if (btnText) btnText.textContent = 'Capturar';
-            }
+            const baseBtnCls = 'mt-2 sm:mt-2.5 w-full py-1.5 px-2 rounded-lg text-[11px] sm:text-xs font-black uppercase tracking-wider border-2 border-slate-950 shadow-[1.5px_1.5px_0px_0px_#0f172a] transition-all flex items-center justify-center gap-1';
+            btn.className = isCaught
+                ? `${baseBtnCls} bg-rose-500 hover:bg-rose-600 text-white`
+                : `${baseBtnCls} bg-emerald-500 hover:bg-emerald-600 text-white`;
+            if (btnText) btnText.textContent = isCaught ? 'Liberar' : 'Capturar';
         }
     }
 
