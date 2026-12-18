@@ -540,6 +540,22 @@ export function getObtainingCtaHtml(isOpen) {
     return `<span id="modal-obtaining-cta" class="inline-flex items-center gap-1.5 whitespace-nowrap text-[10px] sm:text-xs font-black text-slate-950 bg-emerald-400 hover:bg-emerald-300 border-2 border-slate-950 rounded px-2.5 py-0.5 shadow-[1.5px_1.5px_0px_0px_#0f172a] select-none transition-all cursor-pointer"><span class="cta-label">${label}</span><svg class="cta-icon w-3.5 h-3.5 text-slate-950 transform transition-transform duration-200 ${chevronClass}" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" /></svg></span>`;
 }
 
+export function getMobileObtainingBadgeLabel(fullLabel) {
+    const raw = String(fullLabel || 'Desconocido').trim();
+    const primary = raw.split('/')[0].trim();
+    const lower = primary.toLowerCase();
+
+    if (lower.startsWith('exclusivo')) return 'Exclusivo';
+    if (lower.includes('legendario')) return 'Legendario';
+    if (lower.includes('errante')) return 'Errante';
+    if (lower.includes('mítico') || lower.includes('mitico')) return 'Mítico';
+    if (lower.startsWith('intercambio')) return 'Intercambio';
+    if (lower === 'premio casino') return 'Casino';
+    if (lower === 'premio dojo') return 'Dojo';
+    if (lower === 'transferencia') return 'Transfer.';
+    return primary;
+}
+
 export function renderModalObtaining(data, activeForm = null) {
     const isUnownWithForm = (data.name && data.name.toLowerCase() === 'unown') && activeForm && activeForm.locations;
     const hasFormObtaining = Boolean(activeForm && (activeForm.locations || activeForm.summary));
@@ -570,15 +586,24 @@ export function renderModalObtaining(data, activeForm = null) {
     const uniqueBadgeElem = document.getElementById('modal-unique-badge');
     if (uniqueBadgeElem) {
         if (obt.is_unique) {
-            uniqueBadgeElem.classList.remove('hidden');
+            uniqueBadgeElem.classList.add('hidden', 'sm:inline-block');
         } else {
             uniqueBadgeElem.classList.add('hidden');
+            uniqueBadgeElem.classList.remove('sm:inline-block');
         }
     }
 
     const badgeElem = document.getElementById('modal-obtaining-badge');
     if (badgeElem) {
-        badgeElem.textContent = obt.badge_label || 'Desconocido';
+        const fullLabel = obt.badge_label || 'Desconocido';
+        const mobileLabel = getMobileObtainingBadgeLabel(fullLabel);
+        const mobileSpan = document.createElement('span');
+        mobileSpan.className = 'sm:hidden';
+        mobileSpan.textContent = mobileLabel;
+        const desktopSpan = document.createElement('span');
+        desktopSpan.className = 'hidden sm:inline';
+        desktopSpan.textContent = fullLabel;
+        badgeElem.replaceChildren(mobileSpan, desktopSpan);
 
         const badgeColorMap = {
             'emerald': 'bg-emerald-400 text-slate-950',
@@ -591,7 +616,7 @@ export function renderModalObtaining(data, activeForm = null) {
             'slate': 'bg-slate-300 text-slate-900',
         };
         const badgeColorClass = badgeColorMap[obt.badge_color] || 'bg-amber-300 text-slate-950';
-        badgeElem.className = `border-2 border-slate-950 font-black text-[10px] sm:text-xs uppercase px-2 sm:px-2.5 py-0.5 rounded shadow-[1.5px_1.5px_0px_0px_#0f172a] whitespace-nowrap ${badgeColorClass}`;
+        badgeElem.className = `border-2 border-slate-950 font-black text-[9.5px] sm:text-xs uppercase px-1.5 sm:px-2.5 py-0.5 rounded shadow-[1.5px_1.5px_0px_0px_#0f172a] whitespace-nowrap ${badgeColorClass}`;
     }
 
     const summaryEl = document.getElementById('modal-obtaining-summary');
@@ -2169,24 +2194,33 @@ export function updateModalNavButtons() {
     const hasPrev = currentIndex > 0;
     const hasNext = currentIndex >= 0 && currentIndex < cards.length - 1;
 
-    const prevButtons = [
-        document.getElementById('modal-prev-pokemon-btn'),
-        document.getElementById('modal-prev-pokemon-btn-mobile')
-    ];
-    const nextButtons = [
-        document.getElementById('modal-next-pokemon-btn'),
-        document.getElementById('modal-next-pokemon-btn-mobile')
-    ];
+    const prevBtn = document.getElementById('modal-prev-pokemon-btn');
+    const nextBtn = document.getElementById('modal-next-pokemon-btn');
+    const prevMobileBtn = document.getElementById('modal-prev-pokemon-btn-mobile');
+    const nextMobileBtn = document.getElementById('modal-next-pokemon-btn-mobile');
 
-    const applyNavState = (btn, enabled) => {
+    const applyDesktopNavState = (btn, enabled) => {
         if (!btn) return;
         btn.disabled = !enabled;
         btn.style.opacity = enabled ? '1' : '0.25';
         btn.style.pointerEvents = enabled ? 'auto' : 'none';
     };
 
-    prevButtons.forEach(btn => applyNavState(btn, hasPrev));
-    nextButtons.forEach(btn => applyNavState(btn, hasNext));
+    const applyMobileNavState = (btn, enabled) => {
+        if (!btn) return;
+        btn.disabled = !enabled;
+        btn.style.opacity = '1';
+        btn.style.pointerEvents = enabled ? 'auto' : 'none';
+        const enabledClasses = ['bg-amber-400', 'hover:bg-amber-300', 'active:translate-y-0.5', 'text-slate-950', 'shadow-[3px_3px_0px_#0f172a]'];
+        const disabledClasses = ['bg-slate-800', 'text-slate-400', 'shadow-[2px_2px_0px_#020617]'];
+        enabledClasses.forEach(cls => btn.classList.toggle(cls, enabled));
+        disabledClasses.forEach(cls => btn.classList.toggle(cls, !enabled));
+    };
+
+    applyDesktopNavState(prevBtn, hasPrev);
+    applyDesktopNavState(nextBtn, hasNext);
+    applyMobileNavState(prevMobileBtn, hasPrev);
+    applyMobileNavState(nextMobileBtn, hasNext);
 }
 
 export function navigatePokemonModal(direction) {

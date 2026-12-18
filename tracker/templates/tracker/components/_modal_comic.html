@@ -19,7 +19,7 @@
         </button>
 
         <!-- Modal Panel Window -->
-        <div id="comic-modal-card" class="relative w-full bg-[#fffef5] text-slate-900 rounded-2xl comic-panel overflow-hidden transform scale-95 transition-all duration-200 shadow-2xl flex flex-col max-h-[calc(100dvh-5.5rem)] sm:max-h-[85vh]">
+        <div id="comic-modal-card" class="relative w-full bg-[#fffef5] text-slate-900 rounded-2xl comic-panel overflow-hidden transform scale-95 transition-all duration-200 shadow-2xl flex flex-col h-[min(41rem,calc(100dvh-5.5rem))] sm:h-auto sm:max-h-[85vh]">
         
             <!-- Comic Header Stripe / Title Bar -->
             <div class="{% if game.slug == 'blue' %}bg-blue-600{% elif game.slug == 'yellow' %}bg-amber-500{% elif game.slug == 'gold' %}bg-[#c59b27]{% elif game.slug == 'silver' %}bg-slate-600{% elif game.slug == 'crystal' %}bg-sky-600{% elif game.slug == 'ruby' %}bg-rose-900{% elif game.slug == 'sapphire' %}bg-[#0f3870]{% elif game.slug == 'emerald' %}bg-[#059669]{% elif game.slug == 'diamond' %}bg-[#1e3a8a]{% elif game.slug == 'pearl' %}bg-[#be185d]{% elif game.slug == 'platinum' %}bg-[#475569]{% elif game.slug == 'heartgold' %}bg-[#b45309]{% elif game.slug == 'black' %}bg-slate-900{% elif game.slug == 'white' %}bg-slate-200{% elif game.slug == 'black-2' %}bg-[#0f172a]{% elif game.slug == 'white-2' %}bg-gradient-to-r from-[#f8fafc] via-[#fee2e2] to-[#b91c1c]{% else %}bg-red-600{% endif %} border-b-4 border-slate-950 px-3 sm:px-5 py-2.5 sm:py-3 flex items-center justify-between gap-2 comic-header-pattern relative overflow-hidden shrink-0">
@@ -207,20 +207,21 @@
                     type="button" 
                     id="modal-obtaining-accordion-btn"
                     onclick="toggleModalObtainingAccordion()"
-                    class="w-full flex flex-wrap items-center justify-between gap-1.5 sm:gap-2 text-left group cursor-pointer focus:outline-none select-none mb-2"
+                    class="w-full flex flex-nowrap sm:flex-wrap items-center justify-between gap-1.5 sm:gap-2 text-left group cursor-pointer focus:outline-none select-none mb-2"
                     aria-expanded="false"
                 >
-                    <span class="bg-emerald-300 text-slate-950 border-2 border-slate-950 font-black text-[10px] sm:text-xs uppercase px-2 py-0.5 rounded shadow-[1.5px_1.5px_0px_0px_#0f172a] inline-flex items-center gap-1 max-w-full leading-tight">
+                    <span class="bg-emerald-300 text-slate-950 border-2 border-slate-950 font-black text-[9.5px] sm:text-xs uppercase px-1.5 sm:px-2 py-0.5 rounded shadow-[1.5px_1.5px_0px_0px_#0f172a] inline-flex items-center gap-1 min-w-0 max-w-full leading-tight">
                         <img src="/media/items/town-map.png" alt="Mapa" class="w-3.5 h-3.5 object-contain pixel-art inline-block shrink-0">
-                        <span class="sm:hidden">Cómo conseguirlo</span>
+                        <span class="sm:hidden truncate">Cómo conseguirlo</span>
                         <span class="hidden sm:inline">Cómo conseguirlo en {{ game.display_name }}</span>
                     </span>
                     <div class="flex items-center flex-wrap gap-1.5 shrink-0">
                         <span id="modal-unique-badge" class="hidden border-2 border-slate-950 font-black text-[10px] sm:text-xs uppercase px-2 sm:px-2.5 py-0.5 rounded shadow-[1.5px_1.5px_0px_0px_#0f172a] bg-rose-500 text-white whitespace-nowrap">
                             Único
                         </span>
-                        <span id="modal-obtaining-badge" class="border-2 border-slate-950 font-black text-[10px] sm:text-xs uppercase px-2 sm:px-2.5 py-0.5 rounded shadow-[1.5px_1.5px_0px_0px_#0f172a] bg-emerald-400 text-slate-950 whitespace-nowrap">
-                            Regalo / Inicial
+                        <span id="modal-obtaining-badge" class="border-2 border-slate-950 font-black text-[9.5px] sm:text-xs uppercase px-1.5 sm:px-2.5 py-0.5 rounded shadow-[1.5px_1.5px_0px_0px_#0f172a] bg-emerald-400 text-slate-950 whitespace-nowrap">
+                            <span class="sm:hidden">Regalo</span>
+                            <span class="hidden sm:inline">Regalo / Inicial</span>
                         </span>
                     </div>
                 </button>
@@ -317,7 +318,7 @@
             type="button"
             id="modal-prev-pokemon-btn-mobile"
             onclick="event.stopPropagation(); navigatePokemonModal(-1)"
-            class="modal-nav-btn flex-1 min-h-[44px] px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 active:translate-y-0.5 text-slate-950 font-black text-xs uppercase tracking-wider border-2 border-slate-950 shadow-[3px_3px_0px_#0f172a] flex items-center justify-center gap-1.5 transition-all cursor-pointer disabled:opacity-35 disabled:pointer-events-none select-none"
+            class="modal-nav-btn flex-1 min-h-[44px] px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 active:translate-y-0.5 text-slate-950 font-black text-xs uppercase tracking-wider border-2 border-slate-950 shadow-[3px_3px_0px_#0f172a] flex items-center justify-center gap-1.5 transition-all cursor-pointer disabled:pointer-events-none select-none"
             title="Pokémon anterior"
             aria-label="Pokémon anterior"
         >
@@ -330,7 +331,7 @@
             type="button"
             id="modal-next-pokemon-btn-mobile"
             onclick="event.stopPropagation(); navigatePokemonModal(1)"
-            class="modal-nav-btn flex-1 min-h-[44px] px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 active:translate-y-0.5 text-slate-950 font-black text-xs uppercase tracking-wider border-2 border-slate-950 shadow-[3px_3px_0px_#0f172a] flex items-center justify-center gap-1.5 transition-all cursor-pointer disabled:opacity-35 disabled:pointer-events-none select-none"
+            class="modal-nav-btn flex-1 min-h-[44px] px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 active:translate-y-0.5 text-slate-950 font-black text-xs uppercase tracking-wider border-2 border-slate-950 shadow-[3px_3px_0px_#0f172a] flex items-center justify-center gap-1.5 transition-all cursor-pointer disabled:pointer-events-none select-none"
             title="Pokémon siguiente"
             aria-label="Pokémon siguiente"
         >
