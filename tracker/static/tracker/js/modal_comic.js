@@ -549,10 +549,25 @@ export function getMobileObtainingBadgeLabel(fullLabel) {
     if (lower.includes('legendario')) return 'Legendario';
     if (lower.includes('errante')) return 'Errante';
     if (lower.includes('mítico') || lower.includes('mitico')) return 'Mítico';
+    if (lower.includes('evento')) return 'Evento';
     if (lower.startsWith('intercambio')) return 'Intercambio';
-    if (lower === 'premio casino') return 'Casino';
-    if (lower === 'premio dojo') return 'Dojo';
-    if (lower === 'transferencia') return 'Transfer.';
+    if (lower.includes('transfer') || lower.includes('trasladador')) return 'Transfer.';
+    if (lower.startsWith('fósil') || lower.startsWith('fosil')) return 'Fósil';
+    if (lower.startsWith('regalo')) return 'Regalo';
+    if (lower.includes('casino')) return 'Casino';
+    if (lower.startsWith('premio')) return lower.includes('dojo') ? 'Dojo' : 'Premio';
+    if (lower.startsWith('crianza') || lower.startsWith('cría') || lower.startsWith('cria')) return 'Crianza';
+    if (lower.startsWith('evolución') || lower.startsWith('evolucion')) return 'Evolución';
+    if (lower.startsWith('salvaje')) return 'Salvaje';
+    if (lower.startsWith('safari')) return 'Safari';
+    if (lower.startsWith('huevo')) return 'Huevo';
+    if (lower.startsWith('estático') || lower.startsWith('estatico') || lower.startsWith('encuentro fijo')) return 'Estático';
+    if (lower.includes('variocolor')) return 'Variocolor';
+    if (lower.startsWith('edición') || lower.startsWith('edicion')) return 'Edición';
+    if (lower.startsWith('ruinas')) return 'Ruinas';
+    if (lower.includes('ranger')) return 'Ranger';
+    if (lower.startsWith('mascota')) return 'Mascota';
+    if (lower.startsWith('parque nacional')) return 'Parque';
     return primary;
 }
 
@@ -616,7 +631,7 @@ export function renderModalObtaining(data, activeForm = null) {
             'slate': 'bg-slate-300 text-slate-900',
         };
         const badgeColorClass = badgeColorMap[obt.badge_color] || 'bg-amber-300 text-slate-950';
-        badgeElem.className = `border-2 border-slate-950 font-black text-[9.5px] sm:text-xs uppercase px-1.5 sm:px-2.5 py-0.5 rounded shadow-[1.5px_1.5px_0px_0px_#0f172a] whitespace-nowrap ${badgeColorClass}`;
+        badgeElem.className = `border-2 border-slate-950 font-black text-[9.5px] sm:text-xs uppercase px-1.5 sm:px-2.5 py-0.5 rounded shadow-[1.5px_1.5px_0px_0px_#0f172a] whitespace-nowrap max-w-[140px] sm:max-w-none truncate ${badgeColorClass}`;
     }
 
     const summaryEl = document.getElementById('modal-obtaining-summary');
