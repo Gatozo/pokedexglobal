@@ -1,7 +1,7 @@
 <div 
     id="unown-modal" 
     data-unown-entry-id="{{ unown_entry.id|default:'' }}"
-    class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 pt-20 sm:pt-24 pb-6 bg-slate-950/70 opacity-0 pointer-events-none transition-opacity duration-200 hidden"
+    class="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 sm:pt-24 sm:pb-6 bg-slate-950/70 opacity-0 pointer-events-none transition-opacity duration-200 hidden"
     role="dialog"
     aria-modal="true"
     aria-labelledby="unown-modal-title"
@@ -9,12 +9,12 @@
     <!-- Modal Card Container -->
     <div 
         id="unown-modal-card" 
-        class="bg-white border-4 border-slate-950 rounded-3xl w-full max-w-4xl h-[80vh] max-h-[80vh] flex flex-col shadow-[8px_8px_0px_#0f172a] transform scale-95 transition-transform duration-200 overflow-hidden"
+        class="bg-white border-4 border-slate-950 rounded-2xl sm:rounded-3xl w-full max-w-4xl h-[92dvh] max-h-[92dvh] sm:h-[80vh] sm:max-h-[80vh] flex flex-col shadow-[8px_8px_0px_#0f172a] transform scale-95 transition-transform duration-200 overflow-hidden"
     >
         <!-- Modal Header -->
-        <div class="px-5 py-3.5 sm:px-6 sm:py-4 {% if game.slug == 'blue' %}bg-blue-600 text-white{% elif game.slug == 'yellow' %}bg-amber-400 text-slate-950{% elif game.slug == 'gold' %}bg-[#c59b27] text-slate-950{% elif game.slug == 'silver' %}bg-slate-600 text-white{% elif game.slug == 'crystal' %}bg-sky-600 text-white{% elif game.slug == 'ruby' %}bg-rose-900 text-rose-100{% elif game.slug == 'sapphire' %}bg-[#0f3870] text-sky-100{% elif game.slug == 'emerald' %}bg-[#059669] text-emerald-100{% elif game.slug == 'firered' %}bg-[#ea580c] text-white{% elif game.slug == 'leafgreen' %}bg-[#16a34a] text-white{% elif game.slug == 'diamond' %}bg-[#1e40af] text-blue-100{% elif game.slug == 'pearl' %}bg-[#be185d] text-pink-100{% elif game.slug == 'platinum' %}bg-[#475569] text-slate-100{% elif game.slug == 'heartgold' %}bg-[#b45309] text-white{% elif game.slug == 'soulsilver' %}bg-[#475569] text-slate-100{% elif game.slug == 'black' %}bg-slate-900 text-white{% elif game.slug == 'white' %}bg-slate-200 text-slate-950{% elif game.slug == 'black-2' %}bg-[#0f172a] text-sky-200{% elif game.slug == 'white-2' %}bg-gradient-to-r from-[#f8fafc] via-[#fee2e2] to-[#b91c1c] text-red-950{% else %}bg-[#c59b27] text-slate-950{% endif %} border-b-4 border-slate-950 flex items-center justify-between gap-3 shrink-0 comic-header-pattern relative">
-            <div class="flex items-center gap-3 z-10">
-                <div class="w-10 h-10 rounded-2xl bg-amber-300 border-2 border-slate-950 flex items-center justify-center shadow-[2px_2px_0px_#0f172a] shrink-0">
+        <div class="px-3.5 py-2.5 sm:px-6 sm:py-4 {% if game.slug == 'blue' %}bg-blue-600 text-white{% elif game.slug == 'yellow' %}bg-amber-400 text-slate-950{% elif game.slug == 'gold' %}bg-[#c59b27] text-slate-950{% elif game.slug == 'silver' %}bg-slate-600 text-white{% elif game.slug == 'crystal' %}bg-sky-600 text-white{% elif game.slug == 'ruby' %}bg-rose-900 text-rose-100{% elif game.slug == 'sapphire' %}bg-[#0f3870] text-sky-100{% elif game.slug == 'emerald' %}bg-[#059669] text-emerald-100{% elif game.slug == 'firered' %}bg-[#ea580c] text-white{% elif game.slug == 'leafgreen' %}bg-[#16a34a] text-white{% elif game.slug == 'diamond' %}bg-[#1e40af] text-blue-100{% elif game.slug == 'pearl' %}bg-[#be185d] text-pink-100{% elif game.slug == 'platinum' %}bg-[#475569] text-slate-100{% elif game.slug == 'heartgold' %}bg-[#b45309] text-white{% elif game.slug == 'soulsilver' %}bg-[#475569] text-slate-100{% elif game.slug == 'black' %}bg-slate-900 text-white{% elif game.slug == 'white' %}bg-slate-200 text-slate-950{% elif game.slug == 'black-2' %}bg-[#0f172a] text-sky-200{% elif game.slug == 'white-2' %}bg-gradient-to-r from-[#f8fafc] via-[#fee2e2] to-[#b91c1c] text-red-950{% else %}bg-[#c59b27] text-slate-950{% endif %} border-b-4 border-slate-950 flex items-center justify-between gap-2.5 sm:gap-3 shrink-0 comic-header-pattern relative">
+            <div class="flex items-center gap-2.5 sm:gap-3 z-10 min-w-0 flex-1">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-amber-300 border-2 border-slate-950 flex items-center justify-center shadow-[2px_2px_0px_#0f172a] shrink-0">
                     <img 
                         id="unown-modal-header-icon"
                         src="/media/pokemon/icons/{% if is_unova %}gen5{% elif is_sinnoh or is_hgss %}gen4{% elif is_johto %}gen2{% else %}gen3{% endif %}/201-f.png" 
@@ -22,11 +22,11 @@
                         width="28"
                         height="28"
                         decoding="async"
-                        class="w-7 h-7 object-contain pixel-art"
+                        class="w-6 h-6 sm:w-7 sm:h-7 object-contain pixel-art"
                     >
                 </div>
-                <div>
-                    <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider bg-slate-950 text-amber-300 border border-amber-300/30 shadow-sm mb-0.5">
+                <div class="min-w-0 flex-1">
+                    <div class="inline-flex items-center gap-1 sm:gap-1.5 px-1.5 sm:px-2 py-0.5 rounded-md text-[9.5px] sm:text-[10px] font-black uppercase tracking-wider bg-slate-950 text-amber-300 border border-amber-300/30 shadow-sm mb-0.5 max-w-full truncate">
                         {% if is_unova %}
                             <span>Teselia (Pokétransfer)</span> • <span>{{ unown_total_forms }} Formas</span>
                         {% elif is_johto %}
@@ -39,8 +39,9 @@
                             <span>Hoenn (Transferencia)</span> • <span>{{ unown_total_forms }} Formas</span>
                         {% endif %}
                     </div>
-                    <h2 id="unown-modal-title" class="text-xl sm:text-2xl font-black uppercase tracking-wide {% if game.slug == 'yellow' or game.slug == 'gold' or game.slug == 'white' %}text-slate-950{% elif game.slug == 'white-2' %}text-red-950{% elif game.slug == 'black-2' %}text-sky-200 [text-shadow:2px_2px_0px_#020617] drop-shadow-[0_2px_4px_rgba(0,0,0,0.6)]{% else %}text-white [text-shadow:2px_2px_0px_#0f172a] drop-shadow-[0_2px_4px_rgba(0,0,0,0.6)]{% endif %}">
-                        Bloc Unown • Unowndex
+                    <h2 id="unown-modal-title" class="text-base sm:text-2xl font-black uppercase tracking-wide leading-tight truncate {% if game.slug == 'yellow' or game.slug == 'gold' or game.slug == 'white' %}text-slate-950{% elif game.slug == 'white-2' %}text-red-950{% elif game.slug == 'black-2' %}text-sky-200 [text-shadow:2px_2px_0px_#020617] drop-shadow-[0_2px_4px_rgba(0,0,0,0.6)]{% else %}text-white [text-shadow:2px_2px_0px_#0f172a] drop-shadow-[0_2px_4px_rgba(0,0,0,0.6)]{% endif %}">
+                        <span class="sm:hidden">Bloc Unown</span>
+                        <span class="hidden sm:inline">Bloc Unown • Unowndex</span>
                     </h2>
                 </div>
             </div>
@@ -50,33 +51,37 @@
                 type="button" 
                 onclick="closeUnownModal()"
                 title="Cerrar Unowndex (Esc)"
-                class="z-10 w-9 h-9 rounded-xl bg-white hover:bg-rose-100 text-slate-950 border-2 border-slate-950 shadow-[2px_2px_0px_#0f172a] flex items-center justify-center font-black text-lg transition-all cursor-pointer shrink-0"
+                aria-label="Cerrar Unowndex"
+                class="z-10 w-10 h-10 sm:w-9 sm:h-9 rounded-xl bg-white hover:bg-rose-100 text-slate-950 border-2 border-slate-950 shadow-[2px_2px_0px_#0f172a] flex items-center justify-center font-black text-lg transition-all cursor-pointer shrink-0"
             >
                 ✕
             </button>
         </div>
 
+        <!-- Mobile unified scroll container (progress, sticky tabs, hint & grid); transparent on sm+ via sm:contents -->
+        <div id="unown-modal-scroll-body" class="flex-1 min-h-0 overflow-y-auto bg-[#fffef9] sm:contents">
+
         <!-- Progress & Historical Note Section -->
-        <div class="px-5 py-3 bg-amber-50/60 border-b-2 border-slate-950 shrink-0 flex flex-col gap-2.5">
+        <div class="px-3.5 py-2.5 sm:px-5 sm:py-3 bg-amber-50/60 border-b-2 border-slate-950 shrink-0 flex flex-col gap-2 sm:gap-2.5">
             <!-- Progress Bar Info -->
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <div class="flex items-center gap-2">
-                    <span id="unown-modal-progress-title" class="text-xs font-black uppercase tracking-wider text-slate-800">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-2">
+                <div class="flex items-center justify-between sm:justify-start gap-2">
+                    <span id="unown-modal-progress-title" class="text-[11px] sm:text-xs font-black uppercase tracking-wider text-slate-800">
                         {% if is_shinydex_active %}Progreso Unowndex Shiny{% else %}Progreso Unowndex{% endif %}:
                     </span>
-                    <span class="text-sm font-black font-mono text-slate-950">
+                    <span class="text-xs sm:text-sm font-black font-mono text-slate-950">
                         <span id="unown-stat-caught">{% if is_shinydex_active %}{{ unown_shiny_count }}{% else %}{{ unown_normal_count }}{% endif %}</span> / <span id="unown-stat-total">{{ unown_total_forms }}</span>
                         (<span id="unown-stat-percent">{% if is_shinydex_active %}{{ unown_shiny_percent }}{% else %}{{ unown_normal_percent }}{% endif %}</span>%)
                     </span>
                 </div>
-                <div class="text-[11px] font-bold text-slate-600 flex items-center gap-2">
-                    <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500 border border-slate-950"></span>
+                <div class="text-[10.5px] sm:text-[11px] font-bold text-slate-600 flex items-center gap-1.5 sm:gap-2 leading-tight">
+                    <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500 border border-slate-950 shrink-0"></span>
                     <span>Capturar 1 forma marca a Unown en tu Pokédex general</span>
                 </div>
             </div>
 
             <!-- Progress Bar Track -->
-            <div class="w-full bg-white border-2 border-slate-950 rounded-full h-3.5 overflow-hidden p-0.5 shadow-inner">
+            <div class="w-full bg-white border-2 border-slate-950 rounded-full h-3 sm:h-3.5 overflow-hidden p-0.5 shadow-inner">
                 <div 
                     id="unown-progress-bar" 
                     class="{% if is_shinydex_active %}bg-gradient-to-r from-amber-400 to-yellow-300 shadow-[0_0_8px_rgba(251,191,36,0.6)]{% else %}bg-[#c59b27]{% endif %} h-full rounded-full transition-all duration-300"
@@ -200,235 +205,279 @@
 
         {% if is_johto %}
         <!-- Chamber Filter Tabs (Solo Ruinas Alfa de Johto) -->
-        <div class="px-4 py-2 bg-slate-100 border-b-2 border-slate-950 flex items-center gap-1.5 overflow-x-auto shrink-0">
+        <div class="unown-tabs-bar sticky top-0 z-20 sm:static px-3 sm:px-4 py-2 bg-slate-100 border-b-2 border-slate-950 flex items-center gap-1.5 overflow-x-auto snap-x snap-proximity shrink-0" role="tablist" aria-label="Cámaras de Ruinas Alfa">
             <button 
                 type="button" 
+                role="tab"
+                aria-selected="true"
                 onclick="filterUnownChamber('all')"
                 id="unown-tab-all"
-                class="unown-tab px-3 py-1 rounded-xl text-xs font-black uppercase border-2 border-slate-950 shadow-[1.5px_1.5px_0px_#0f172a] bg-amber-400 text-slate-950 cursor-pointer shrink-0"
+                class="unown-tab px-2.5 sm:px-3 py-1.5 sm:py-1 rounded-xl text-[11px] sm:text-xs font-black uppercase border-2 border-slate-950 shadow-[1.5px_1.5px_0px_#0f172a] bg-amber-400 text-slate-950 cursor-pointer shrink-0 snap-start"
             >
                 Todas ({{ unown_total_forms }})
             </button>
             {% if is_hgss %}
             <button 
                 type="button" 
+                role="tab"
+                aria-selected="false"
                 onclick="filterUnownChamber('kabuto')"
                 id="unown-tab-kabuto"
-                class="unown-tab px-3 py-1 rounded-xl text-xs font-black uppercase border-2 border-transparent text-slate-600 hover:text-slate-950 hover:bg-slate-200/60 cursor-pointer shrink-0"
+                class="unown-tab px-2.5 sm:px-3 py-1.5 sm:py-1 rounded-xl text-[11px] sm:text-xs font-black uppercase border-2 border-transparent text-slate-600 hover:text-slate-950 hover:bg-slate-200/60 cursor-pointer shrink-0 snap-start"
             >
                 Cámara Kabuto (A-J)
             </button>
             <button 
                 type="button" 
+                role="tab"
+                aria-selected="false"
                 onclick="filterUnownChamber('aerodactyl')"
                 id="unown-tab-aerodactyl"
-                class="unown-tab px-3 py-1 rounded-xl text-xs font-black uppercase border-2 border-transparent text-slate-600 hover:text-slate-950 hover:bg-slate-200/60 cursor-pointer shrink-0"
+                class="unown-tab px-2.5 sm:px-3 py-1.5 sm:py-1 rounded-xl text-[11px] sm:text-xs font-black uppercase border-2 border-transparent text-slate-600 hover:text-slate-950 hover:bg-slate-200/60 cursor-pointer shrink-0 snap-start"
             >
                 Cámara Aerodactyl (R-V)
             </button>
             <button 
                 type="button" 
+                role="tab"
+                aria-selected="false"
                 onclick="filterUnownChamber('omanyte')"
                 id="unown-tab-omanyte"
-                class="unown-tab px-3 py-1 rounded-xl text-xs font-black uppercase border-2 border-transparent text-slate-600 hover:text-slate-950 hover:bg-slate-200/60 cursor-pointer shrink-0"
+                class="unown-tab px-2.5 sm:px-3 py-1.5 sm:py-1 rounded-xl text-[11px] sm:text-xs font-black uppercase border-2 border-transparent text-slate-600 hover:text-slate-950 hover:bg-slate-200/60 cursor-pointer shrink-0 snap-start"
             >
                 Cámara Omanyte (K-Q)
             </button>
             <button 
                 type="button" 
+                role="tab"
+                aria-selected="false"
                 onclick="filterUnownChamber('ho_oh')"
                 id="unown-tab-ho_oh"
-                class="unown-tab px-3 py-1 rounded-xl text-xs font-black uppercase border-2 border-transparent text-slate-600 hover:text-slate-950 hover:bg-slate-200/60 cursor-pointer shrink-0"
+                class="unown-tab px-2.5 sm:px-3 py-1.5 sm:py-1 rounded-xl text-[11px] sm:text-xs font-black uppercase border-2 border-transparent text-slate-600 hover:text-slate-950 hover:bg-slate-200/60 cursor-pointer shrink-0 snap-start"
             >
                 Cámara Ho-Oh (W-Z)
             </button>
             <button 
                 type="button" 
+                role="tab"
+                aria-selected="false"
                 onclick="filterUnownChamber('secret_entrance')"
                 id="unown-tab-secret_entrance"
-                class="unown-tab px-3 py-1 rounded-xl text-xs font-black uppercase border-2 border-transparent text-slate-600 hover:text-slate-950 hover:bg-slate-200/60 cursor-pointer shrink-0"
+                class="unown-tab px-2.5 sm:px-3 py-1.5 sm:py-1 rounded-xl text-[11px] sm:text-xs font-black uppercase border-2 border-transparent text-slate-600 hover:text-slate-950 hover:bg-slate-200/60 cursor-pointer shrink-0 snap-start"
             >
                 Sala Secreta (!, ?)
             </button>
             {% else %}
             <button 
                 type="button" 
+                role="tab"
+                aria-selected="false"
                 onclick="filterUnownChamber('kabuto')"
                 id="unown-tab-kabuto"
-                class="unown-tab px-3 py-1 rounded-xl text-xs font-black uppercase border-2 border-transparent text-slate-600 hover:text-slate-950 hover:bg-slate-200/60 cursor-pointer shrink-0"
+                class="unown-tab px-2.5 sm:px-3 py-1.5 sm:py-1 rounded-xl text-[11px] sm:text-xs font-black uppercase border-2 border-transparent text-slate-600 hover:text-slate-950 hover:bg-slate-200/60 cursor-pointer shrink-0 snap-start"
             >
                 Cámara Kabuto (A-K)
             </button>
             <button 
                 type="button" 
+                role="tab"
+                aria-selected="false"
                 onclick="filterUnownChamber('omanyte')"
                 id="unown-tab-omanyte"
-                class="unown-tab px-3 py-1 rounded-xl text-xs font-black uppercase border-2 border-transparent text-slate-600 hover:text-slate-950 hover:bg-slate-200/60 cursor-pointer shrink-0"
+                class="unown-tab px-2.5 sm:px-3 py-1.5 sm:py-1 rounded-xl text-[11px] sm:text-xs font-black uppercase border-2 border-transparent text-slate-600 hover:text-slate-950 hover:bg-slate-200/60 cursor-pointer shrink-0 snap-start"
             >
                 Cámara Omanyte (L-R)
             </button>
             <button 
                 type="button" 
+                role="tab"
+                aria-selected="false"
                 onclick="filterUnownChamber('aerodactyl')"
                 id="unown-tab-aerodactyl"
-                class="unown-tab px-3 py-1 rounded-xl text-xs font-black uppercase border-2 border-transparent text-slate-600 hover:text-slate-950 hover:bg-slate-200/60 cursor-pointer shrink-0"
+                class="unown-tab px-2.5 sm:px-3 py-1.5 sm:py-1 rounded-xl text-[11px] sm:text-xs font-black uppercase border-2 border-transparent text-slate-600 hover:text-slate-950 hover:bg-slate-200/60 cursor-pointer shrink-0 snap-start"
             >
                 Cámara Aerodactyl (S-W)
             </button>
             <button 
                 type="button" 
+                role="tab"
+                aria-selected="false"
                 onclick="filterUnownChamber('ho_oh')"
                 id="unown-tab-ho_oh"
-                class="unown-tab px-3 py-1 rounded-xl text-xs font-black uppercase border-2 border-transparent text-slate-600 hover:text-slate-950 hover:bg-slate-200/60 cursor-pointer shrink-0"
+                class="unown-tab px-2.5 sm:px-3 py-1.5 sm:py-1 rounded-xl text-[11px] sm:text-xs font-black uppercase border-2 border-transparent text-slate-600 hover:text-slate-950 hover:bg-slate-200/60 cursor-pointer shrink-0 snap-start"
             >
                 Cámara Ho-Oh (X-Z)
             </button>
             {% endif %}
         </div>
 
-        <!-- Chamber Secret Hint Box (dinámico según pestaña, altura fija y estable) -->
-        <div id="unown-chamber-hint" class="px-5 py-2 bg-amber-50/40 border-b border-slate-200 text-xs text-slate-700 shrink-0 min-h-[36px] flex items-center">
-            <p class="truncate m-0">
+        <!-- Chamber Secret Hint Box (dinámico según pestaña; en móvil envuelve legible y en PC trunca a 1 línea) -->
+        <div id="unown-chamber-hint" class="px-3.5 sm:px-5 py-2 bg-amber-50/40 border-b border-slate-200 text-[11px] sm:text-xs text-slate-700 shrink-0 min-h-[36px] flex items-center">
+            <p class="whitespace-normal sm:truncate leading-snug m-0">
                 <span class="font-black text-slate-900" id="unown-chamber-hint-title">Ruinas Alfa</span>: 
                 <span id="unown-chamber-hint-text">Selecciona una cámara para filtrar las letras y consultar el acertijo de su sala secreta.</span>
             </p>
         </div>
         {% elif is_tanoby %}
         <!-- Chamber Filter Tabs (Ruinas Sete / Archi7 - Rojo Fuego / Verde Hoja) -->
-        <div class="px-4 py-2 bg-slate-100 border-b-2 border-slate-950 flex items-center gap-1.5 overflow-x-auto shrink-0">
+        <div class="unown-tabs-bar sticky top-0 z-20 sm:static px-3 sm:px-4 py-2 bg-slate-100 border-b-2 border-slate-950 flex items-center gap-1.5 overflow-x-auto snap-x snap-proximity shrink-0" role="tablist" aria-label="Cámaras de Ruinas Sete">
             <button 
                 type="button" 
+                role="tab"
+                aria-selected="true"
                 onclick="filterUnownChamber('all')"
                 id="unown-tab-all"
-                class="unown-tab px-3 py-1 rounded-xl text-xs font-black uppercase border-2 border-slate-950 shadow-[1.5px_1.5px_0px_#0f172a] bg-amber-400 text-slate-950 cursor-pointer shrink-0"
+                class="unown-tab px-2.5 sm:px-3 py-1.5 sm:py-1 rounded-xl text-[11px] sm:text-xs font-black uppercase border-2 border-slate-950 shadow-[1.5px_1.5px_0px_#0f172a] bg-amber-400 text-slate-950 cursor-pointer shrink-0 snap-start"
             >
                 Todas ({{ unown_total_forms }})
             </button>
             <button 
                 type="button" 
+                role="tab"
+                aria-selected="false"
                 onclick="filterUnownChamber('anemuna')"
                 id="unown-tab-anemuna"
-                class="unown-tab px-3 py-1 rounded-xl text-xs font-black uppercase border-2 border-transparent text-slate-600 hover:text-slate-950 hover:bg-slate-200/60 cursor-pointer shrink-0"
+                class="unown-tab px-2.5 sm:px-3 py-1.5 sm:py-1 rounded-xl text-[11px] sm:text-xs font-black uppercase border-2 border-transparent text-slate-600 hover:text-slate-950 hover:bg-slate-200/60 cursor-pointer shrink-0 snap-start"
             >
                 Anémuna (A, ?)
             </button>
             <button 
                 type="button" 
+                role="tab"
+                aria-selected="false"
                 onclick="filterUnownChamber('tulipdos')"
                 id="unown-tab-tulipdos"
-                class="unown-tab px-3 py-1 rounded-xl text-xs font-black uppercase border-2 border-transparent text-slate-600 hover:text-slate-950 hover:bg-slate-200/60 cursor-pointer shrink-0"
+                class="unown-tab px-2.5 sm:px-3 py-1.5 sm:py-1 rounded-xl text-[11px] sm:text-xs font-black uppercase border-2 border-transparent text-slate-600 hover:text-slate-950 hover:bg-slate-200/60 cursor-pointer shrink-0 snap-start"
             >
                 Tulipdos (C,D,H,U,O)
             </button>
             <button 
                 type="button" 
+                role="tab"
+                aria-selected="false"
                 onclick="filterUnownChamber('trisante')"
                 id="unown-tab-trisante"
-                class="unown-tab px-3 py-1 rounded-xl text-xs font-black uppercase border-2 border-transparent text-slate-600 hover:text-slate-950 hover:bg-slate-200/60 cursor-pointer shrink-0"
+                class="unown-tab px-2.5 sm:px-3 py-1.5 sm:py-1 rounded-xl text-[11px] sm:text-xs font-black uppercase border-2 border-transparent text-slate-600 hover:text-slate-950 hover:bg-slate-200/60 cursor-pointer shrink-0 snap-start"
             >
                 Trisante (N,S,I,E)
             </button>
             <button 
                 type="button" 
+                role="tab"
+                aria-selected="false"
                 onclick="filterUnownChamber('quarciso')"
                 id="unown-tab-quarciso"
-                class="unown-tab px-3 py-1 rounded-xl text-xs font-black uppercase border-2 border-transparent text-slate-600 hover:text-slate-950 hover:bg-slate-200/60 cursor-pointer shrink-0"
+                class="unown-tab px-2.5 sm:px-3 py-1.5 sm:py-1 rounded-xl text-[11px] sm:text-xs font-black uppercase border-2 border-transparent text-slate-600 hover:text-slate-950 hover:bg-slate-200/60 cursor-pointer shrink-0 snap-start"
             >
                 Quarciso (P,J,L,R,Q)
             </button>
             <button 
                 type="button" 
+                role="tab"
+                aria-selected="false"
                 onclick="filterUnownChamber('hibinca')"
                 id="unown-tab-hibinca"
-                class="unown-tab px-3 py-1 rounded-xl text-xs font-black uppercase border-2 border-transparent text-slate-600 hover:text-slate-950 hover:bg-slate-200/60 cursor-pointer shrink-0"
+                class="unown-tab px-2.5 sm:px-3 py-1.5 sm:py-1 rounded-xl text-[11px] sm:text-xs font-black uppercase border-2 border-transparent text-slate-600 hover:text-slate-950 hover:bg-slate-200/60 cursor-pointer shrink-0 snap-start"
             >
                 Hibinca (Y,G,T,F,K)
             </button>
             <button 
                 type="button" 
+                role="tab"
+                aria-selected="false"
                 onclick="filterUnownChamber('seiris')"
                 id="unown-tab-seiris"
-                class="unown-tab px-3 py-1 rounded-xl text-xs font-black uppercase border-2 border-transparent text-slate-600 hover:text-slate-950 hover:bg-slate-200/60 cursor-pointer shrink-0"
+                class="unown-tab px-2.5 sm:px-3 py-1.5 sm:py-1 rounded-xl text-[11px] sm:text-xs font-black uppercase border-2 border-transparent text-slate-600 hover:text-slate-950 hover:bg-slate-200/60 cursor-pointer shrink-0 snap-start"
             >
                 Seiris (V,W,X,M,B)
             </button>
             <button 
                 type="button" 
+                role="tab"
+                aria-selected="false"
                 onclick="filterUnownChamber('pasiete')"
                 id="unown-tab-pasiete"
-                class="unown-tab px-3 py-1 rounded-xl text-xs font-black uppercase border-2 border-transparent text-slate-600 hover:text-slate-950 hover:bg-slate-200/60 cursor-pointer shrink-0"
+                class="unown-tab px-2.5 sm:px-3 py-1.5 sm:py-1 rounded-xl text-[11px] sm:text-xs font-black uppercase border-2 border-transparent text-slate-600 hover:text-slate-950 hover:bg-slate-200/60 cursor-pointer shrink-0 snap-start"
             >
                 Pasiete (Z, !)
             </button>
         </div>
 
-        <!-- Chamber Secret Hint Box (dinámico según pestaña, altura fija y estable) -->
-        <div id="unown-chamber-hint" class="px-5 py-2 bg-amber-50/40 border-b border-slate-200 text-xs text-slate-700 shrink-0 min-h-[36px] flex items-center">
-            <p class="truncate m-0">
+        <!-- Chamber Secret Hint Box (dinámico según pestaña; en móvil envuelve legible y en PC trunca a 1 línea) -->
+        <div id="unown-chamber-hint" class="px-3.5 sm:px-5 py-2 bg-amber-50/40 border-b border-slate-200 text-[11px] sm:text-xs text-slate-700 shrink-0 min-h-[36px] flex items-center">
+            <p class="whitespace-normal sm:truncate leading-snug m-0">
                 <span class="font-black text-slate-900" id="unown-chamber-hint-title">Ruinas Sete (Isla Sétima)</span>: 
                 <span id="unown-chamber-hint-text">Selecciona una cámara para filtrar sus formas y consultar los porcentajes de aparición y acceso.</span>
             </p>
         </div>
         {% elif is_sinnoh %}
         <!-- Chamber Filter Tabs (Ruinas Sosiego - Sinnoh) -->
-        <div class="px-4 py-2 bg-slate-100 border-b-2 border-slate-950 flex items-center gap-1.5 overflow-x-auto shrink-0">
+        <div class="unown-tabs-bar sticky top-0 z-20 sm:static px-3 sm:px-4 py-2 bg-slate-100 border-b-2 border-slate-950 flex items-center gap-1.5 overflow-x-auto snap-x snap-proximity shrink-0" role="tablist" aria-label="Salas de Ruinas Sosiego">
             <button 
                 type="button" 
+                role="tab"
+                aria-selected="true"
                 onclick="filterUnownChamber('all')"
                 id="unown-tab-all"
-                class="unown-tab px-3 py-1 rounded-xl text-xs font-black uppercase border-2 border-slate-950 shadow-[1.5px_1.5px_0px_#0f172a] bg-amber-400 text-slate-950 cursor-pointer shrink-0"
+                class="unown-tab px-2.5 sm:px-3 py-1.5 sm:py-1 rounded-xl text-[11px] sm:text-xs font-black uppercase border-2 border-slate-950 shadow-[1.5px_1.5px_0px_#0f172a] bg-amber-400 text-slate-950 cursor-pointer shrink-0 snap-start"
             >
                 Todas ({{ unown_total_forms }})
             </button>
             <button 
                 type="button" 
+                role="tab"
+                aria-selected="false"
                 onclick="filterUnownChamber('friend')"
                 id="unown-tab-friend"
-                class="unown-tab px-3 py-1 rounded-xl text-xs font-black uppercase border-2 border-transparent text-slate-600 hover:text-slate-950 hover:bg-slate-200/60 cursor-pointer shrink-0"
+                class="unown-tab px-2.5 sm:px-3 py-1.5 sm:py-1 rounded-xl text-[11px] sm:text-xs font-black uppercase border-2 border-transparent text-slate-600 hover:text-slate-950 hover:bg-slate-200/60 cursor-pointer shrink-0 snap-start"
             >
                 Ruta FRIEND (F,R,I,E,N,D)
             </button>
             <button 
                 type="button" 
+                role="tab"
+                aria-selected="false"
                 onclick="filterUnownChamber('dead_ends')"
                 id="unown-tab-dead_ends"
-                class="unown-tab px-3 py-1 rounded-xl text-xs font-black uppercase border-2 border-transparent text-slate-600 hover:text-slate-950 hover:bg-slate-200/60 cursor-pointer shrink-0"
+                class="unown-tab px-2.5 sm:px-3 py-1.5 sm:py-1 rounded-xl text-[11px] sm:text-xs font-black uppercase border-2 border-transparent text-slate-600 hover:text-slate-950 hover:bg-slate-200/60 cursor-pointer shrink-0 snap-start"
             >
                 Salas Secundarias (20 formas)
             </button>
             <button 
                 type="button" 
+                role="tab"
+                aria-selected="false"
                 onclick="filterUnownChamber('secret')"
                 id="unown-tab-secret"
-                class="unown-tab px-3 py-1 rounded-xl text-xs font-black uppercase border-2 border-transparent text-slate-600 hover:text-slate-950 hover:bg-slate-200/60 cursor-pointer shrink-0"
+                class="unown-tab px-2.5 sm:px-3 py-1.5 sm:py-1 rounded-xl text-[11px] sm:text-xs font-black uppercase border-2 border-transparent text-slate-600 hover:text-slate-950 hover:bg-slate-200/60 cursor-pointer shrink-0 snap-start"
             >
                 Cámara Superior (!, ?)
             </button>
         </div>
         {% elif is_unova %}
         <!-- Chamber Hint Box for Teselia (Sin ruinas salvajes / Pokétransfer) -->
-        <div id="unown-unova-hint" class="px-5 py-2.5 bg-slate-100 border-b border-slate-200 text-xs text-slate-700 shrink-0 min-h-[36px] flex items-center gap-1.5 overflow-hidden">
+        <div id="unown-unova-hint" class="px-3.5 sm:px-5 py-2 sm:py-2.5 bg-slate-100 border-b border-slate-200 text-[11px] sm:text-xs text-slate-700 shrink-0 min-h-[36px] flex flex-col sm:flex-row sm:items-center gap-0.5 sm:gap-1.5 sm:overflow-hidden">
             <span class="font-black text-slate-900 shrink-0">Teselia:</span>
-            <span class="overflow-hidden whitespace-nowrap location-marquee-wrapper flex-1 min-w-0">
-                <span class="location-marquee-text inline-block whitespace-nowrap">Unown no aparece en estado salvaje en esta región. Sus 28 formas se obtienen mediante transferencia con el Pokétransfer (Laboratorio de Pokétransfer, Ruta 15) desde juegos de 4.ª generación.</span>
+            <span class="sm:overflow-hidden sm:whitespace-nowrap location-marquee-wrapper flex-1 min-w-0">
+                <span class="location-marquee-text inline sm:inline-block whitespace-normal sm:whitespace-nowrap leading-snug">Unown no aparece en estado salvaje en esta región. Sus 28 formas se obtienen mediante transferencia con el Pokétransfer (Laboratorio de Pokétransfer, Ruta 15) desde juegos de 4.ª generación.</span>
             </span>
         </div>
         {% else %}
         <!-- Chamber Secret Hint Box for Hoenn (Sin ruinas/cámaras salvajes) -->
-        <div id="unown-hoenn-hint" class="px-5 py-2.5 bg-slate-100 border-b border-slate-200 text-xs text-slate-700 shrink-0 min-h-[36px] flex items-center gap-1.5 overflow-hidden">
+        <div id="unown-hoenn-hint" class="px-3.5 sm:px-5 py-2 sm:py-2.5 bg-slate-100 border-b border-slate-200 text-[11px] sm:text-xs text-slate-700 shrink-0 min-h-[36px] flex flex-col sm:flex-row sm:items-center gap-0.5 sm:gap-1.5 sm:overflow-hidden">
             <span class="font-black text-slate-900 shrink-0">Hoenn:</span>
-            <span class="overflow-hidden whitespace-nowrap location-marquee-wrapper flex-1 min-w-0">
-                <span class="location-marquee-text inline-block whitespace-nowrap">Unown no aparece en estado salvaje en esta región. Sus 28 formas se obtienen mediante transferencia externa (GBA / Colosseum).</span>
+            <span class="sm:overflow-hidden sm:whitespace-nowrap location-marquee-wrapper flex-1 min-w-0">
+                <span class="location-marquee-text inline sm:inline-block whitespace-normal sm:whitespace-nowrap leading-snug">Unown no aparece en estado salvaje en esta región. Sus 28 formas se obtienen mediante transferencia externa (GBA / Colosseum).</span>
             </span>
         </div>
         {% endif %}
 
         <!-- Cards Grid Container -->
-        <div class="p-4 sm:p-5 overflow-y-auto flex-1 bg-[#fffef9] [scrollbar-gutter:stable]" style="scrollbar-gutter: stable;">
-            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3.5" id="unown-cards-grid">
+        <div class="p-3 sm:p-5 sm:overflow-y-auto sm:flex-1 sm:min-h-0 bg-[#fffef9] sm:[scrollbar-gutter:stable]">
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2.5 sm:gap-3.5" id="unown-cards-grid">
                 {% for form in unown_catalog %}
                 <div 
-                    class="unown-card relative rounded-2xl p-3 flex flex-col justify-between border-2 border-slate-950 shadow-[3px_3px_0px_#0f172a] transition-all duration-150 select-none cursor-pointer hover:scale-[1.02] {% if is_shinydex_active %}{% if form.is_shiny_caught %}bg-emerald-50/70 border-emerald-950{% else %}bg-white{% endif %}{% else %}{% if form.is_caught %}bg-emerald-50/70 border-emerald-950{% else %}bg-white{% endif %}{% endif %}"
+                    class="unown-card relative rounded-2xl p-2.5 sm:p-3 flex flex-col justify-between border-2 border-slate-950 shadow-[3px_3px_0px_#0f172a] transition-all duration-150 select-none cursor-pointer hover:scale-[1.02] {% if is_shinydex_active %}{% if form.is_shiny_caught %}bg-emerald-50/70 border-emerald-950{% else %}bg-white{% endif %}{% else %}{% if form.is_caught %}bg-emerald-50/70 border-emerald-950{% else %}bg-white{% endif %}{% endif %}"
                     data-letter="{{ form.letter }}"
                     data-chamber="{{ form.chamber_key }}"
                     data-caught="{% if form.is_caught %}true{% else %}false{% endif %}"
@@ -439,24 +488,24 @@
                 >
                     <!-- Header with Letter & Chamber Badge -->
                     <div class="flex items-center justify-between gap-1">
-                        <span class="text-sm font-black font-mono text-slate-950">
+                        <span class="text-sm font-black font-mono text-slate-950 shrink-0">
                             {% if form.letter == 'exclamation' %}[!]{% elif form.letter == 'question' %}[?]{% else %}[{{ form.letter|upper }}]{% endif %}
                         </span>
                         {% if is_johto or is_tanoby or is_sinnoh %}
-                        <span class="text-[9px] font-black uppercase px-2 py-0.5 rounded-md border border-slate-950 {{ form.chamber_badge_class }} max-w-[105px] inline-flex items-center justify-center shrink-0" title="{{ form.chamber_name }}">
+                        <span class="text-[8.5px] sm:text-[9px] font-black uppercase px-1.5 sm:px-2 py-0.5 rounded-md border border-slate-950 {{ form.chamber_badge_class }} max-w-[84px] sm:max-w-[105px] inline-flex items-center justify-center shrink-0" title="{{ form.chamber_name }}">
                             <span class="overflow-hidden whitespace-nowrap location-marquee-wrapper inline-block max-w-full">
                                 <span class="location-marquee-text inline-block whitespace-nowrap">{{ form.chamber_title|default:form.chamber_key|capfirst }}</span>
                             </span>
                         </span>
                         {% else %}
-                        <span class="text-[9px] font-black uppercase px-2 py-0.5 rounded-md border border-slate-950 bg-slate-200 text-slate-700 truncate max-w-[95px]" title="Transferencia externa">
+                        <span class="text-[8.5px] sm:text-[9px] font-black uppercase px-1.5 sm:px-2 py-0.5 rounded-md border border-slate-950 bg-slate-200 text-slate-700 truncate max-w-[84px] sm:max-w-[95px]" title="Transferencia externa">
                             Transfer
                         </span>
                         {% endif %}
                     </div>
 
                     <!-- Sprite Frame -->
-                    <div class="my-2 relative flex items-center justify-center h-20 shrink-0 overflow-hidden">
+                    <div class="my-1.5 sm:my-2 relative flex items-center justify-center h-20 shrink-0 overflow-hidden">
                         <div class="absolute inset-1 rounded-full bg-slate-100/80 border border-slate-200 pointer-events-none"></div>
                         <img 
                             id="unown-img-{{ form.letter }}"
@@ -468,7 +517,7 @@
                             decoding="async"
                             width="96"
                             height="96"
-                            class="{% if is_unova %}w-28 h-28{% elif is_sinnoh or is_hgss %}w-24 h-24{% elif is_tanoby or is_hoenn %}w-20 h-20{% else %}w-16 h-16{% endif %} shrink-0 object-contain pixel-art relative z-10 transition-transform duration-150 hover:scale-110"
+                            class="{% if is_unova %}w-28 h-28{% elif is_sinnoh or is_hgss %}w-24 h-24{% elif is_tanoby or is_hoenn %}w-20 h-20{% else %}w-16 h-16{% endif %} max-h-full max-w-full sm:max-h-none sm:max-w-none shrink-0 object-contain pixel-art relative z-10 transition-transform duration-150 hover:scale-110"
                         >
                     </div>
 
@@ -487,7 +536,7 @@
                         type="button" 
                         onclick="toggleUnownFormCatch('{{ form.letter }}')"
                         id="unown-btn-{{ form.letter }}"
-                        class="w-full h-8 px-2 rounded-xl text-[10px] font-black uppercase tracking-wider flex items-center justify-center gap-1 border-2 border-slate-950 shadow-[1.5px_1.5px_0px_#0f172a] transition-all cursor-pointer shrink-0 {% if is_shinydex_active %}{% if form.is_shiny_caught %}bg-rose-500 hover:bg-rose-600 text-white{% else %}bg-emerald-500 hover:bg-emerald-400 text-white{% endif %}{% else %}{% if form.is_caught %}bg-rose-500 hover:bg-rose-600 text-white{% else %}bg-emerald-500 hover:bg-emerald-400 text-white{% endif %}{% endif %}"
+                        class="w-full h-9 sm:h-8 px-2 rounded-xl text-[10px] font-black uppercase tracking-wider flex items-center justify-center gap-1 border-2 border-slate-950 shadow-[1.5px_1.5px_0px_#0f172a] transition-all cursor-pointer shrink-0 {% if is_shinydex_active %}{% if form.is_shiny_caught %}bg-rose-500 hover:bg-rose-600 text-white{% else %}bg-emerald-500 hover:bg-emerald-400 text-white{% endif %}{% else %}{% if form.is_caught %}bg-rose-500 hover:bg-rose-600 text-white{% else %}bg-emerald-500 hover:bg-emerald-400 text-white{% endif %}{% endif %}"
                     >
                         <span id="unown-btn-text-{{ form.letter }}">
                             {% if is_shinydex_active %}{% if form.is_shiny_caught %}Liberar{% else %}Capturar{% endif %}{% else %}{% if form.is_caught %}Liberar{% else %}Capturar{% endif %}{% endif %}
@@ -498,9 +547,12 @@
             </div>
         </div>
 
+        </div>
+        <!-- Mobile unified scroll container END -->
+
         <!-- Modal Footer with General Unown Entry Button -->
-        <div class="px-5 py-3 bg-slate-100 border-t-2 border-slate-950 flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0">
-            <span class="text-xs text-slate-600 font-bold">
+        <div class="px-3.5 py-2.5 sm:px-5 sm:py-3 bg-slate-100 border-t-2 border-slate-950 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 sm:gap-3 shrink-0">
+            <span class="text-[11px] sm:text-xs text-slate-600 font-bold text-center sm:text-left truncate sm:whitespace-normal">
                 {% if is_johto %}
                     Unown #061 en Johto (#201 Nacional) • Tipo Psíquico
                 {% elif is_tanoby %}
@@ -511,24 +563,26 @@
                     Unown #201 Nacional • Tipo Psíquico
                 {% endif %}
             </span>
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2 w-full sm:w-auto">
                 {% if unown_entry %}
                 <button 
                     type="button" 
                     onclick="openClassicUnownModal()"
-                    class="px-3 py-1.5 rounded-xl border-2 border-slate-950 bg-white hover:bg-amber-50 text-xs font-black uppercase text-slate-900 shadow-[2px_2px_0px_#0f172a] cursor-pointer flex items-center gap-1.5"
+                    class="flex-1 sm:flex-initial justify-center min-h-[40px] sm:min-h-0 px-2.5 sm:px-3 py-1.5 rounded-xl border-2 border-slate-950 bg-white hover:bg-amber-50 text-[11px] sm:text-xs font-black uppercase text-slate-900 shadow-[2px_2px_0px_#0f172a] cursor-pointer flex items-center gap-1.5 whitespace-nowrap"
                     title="Ver ficha técnica clásica con estadísticas y movimientos de Unown"
                 >
                     <img src="/media/items/journal.png" alt="" class="w-4 h-4 object-contain pixel-art inline-block shrink-0">
-                    <span>Ficha Técnica Clásica</span>
+                    <span class="sm:hidden">Ficha clásica</span>
+                    <span class="hidden sm:inline">Ficha Técnica Clásica</span>
                 </button>
                 {% endif %}
                 <button 
                     type="button" 
                     onclick="closeUnownModal()"
-                    class="px-4 py-1.5 rounded-xl border-2 border-slate-950 bg-slate-900 hover:bg-slate-800 text-xs font-black uppercase text-white shadow-[2px_2px_0px_#0f172a] cursor-pointer"
+                    class="flex-1 sm:flex-initial justify-center min-h-[40px] sm:min-h-0 px-3 sm:px-4 py-1.5 rounded-xl border-2 border-slate-950 bg-slate-900 hover:bg-slate-800 text-[11px] sm:text-xs font-black uppercase text-white shadow-[2px_2px_0px_#0f172a] cursor-pointer whitespace-nowrap"
                 >
-                    Volver a la Pokédex
+                    <span class="sm:hidden">Volver</span>
+                    <span class="hidden sm:inline">Volver a la Pokédex</span>
                 </button>
             </div>
         </div>

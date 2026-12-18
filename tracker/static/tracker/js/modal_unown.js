@@ -91,12 +91,18 @@ export async function switchToUnownModal() {
 }
 
 export function filterUnownChamber(chamberKey) {
+    const baseTabCls = 'unown-tab px-2.5 sm:px-3 py-1.5 sm:py-1 rounded-xl text-[11px] sm:text-xs font-black uppercase border-2 cursor-pointer shrink-0 snap-start';
     document.querySelectorAll('.unown-tab').forEach(tab => {
-        tab.className = 'unown-tab px-3 py-1 rounded-xl text-xs font-black uppercase border-2 border-transparent text-slate-600 hover:text-slate-950 hover:bg-slate-200/60 cursor-pointer shrink-0';
+        tab.className = `${baseTabCls} border-transparent text-slate-600 hover:text-slate-950 hover:bg-slate-200/60`;
+        tab.setAttribute('aria-selected', 'false');
     });
     const activeTab = document.getElementById(`unown-tab-${chamberKey}`);
     if (activeTab) {
-        activeTab.className = 'unown-tab px-3 py-1 rounded-xl text-xs font-black uppercase border-2 border-slate-950 shadow-[1.5px_1.5px_0px_#0f172a] bg-amber-400 text-slate-950 cursor-pointer shrink-0';
+        activeTab.className = `${baseTabCls} border-slate-950 shadow-[1.5px_1.5px_0px_#0f172a] bg-amber-400 text-slate-950`;
+        activeTab.setAttribute('aria-selected', 'true');
+        if (typeof activeTab.scrollIntoView === 'function') {
+            activeTab.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+        }
     }
 
     const hintTitle = document.getElementById('unown-chamber-hint-title');
@@ -202,19 +208,23 @@ export function updateUnownModalUI() {
         const btn = document.getElementById(`unown-btn-${letter}`);
         const btnText = document.getElementById(`unown-btn-text-${letter}`);
 
+        const baseCardCls = 'unown-card relative rounded-2xl p-2.5 sm:p-3 flex flex-col justify-between border-2 shadow-[3px_3px_0px_#0f172a] transition-all duration-150 select-none cursor-pointer hover:scale-[1.02]';
+        const baseBadgeCls = 'card-status-indicator h-5 flex items-center justify-center gap-1 px-1 rounded-md text-[9px] font-black uppercase tracking-wider border border-slate-950 shrink-0 mb-2';
+        const baseBtnCls = 'w-full h-9 sm:h-8 px-2 rounded-xl text-[10px] font-black uppercase tracking-wider flex items-center justify-center gap-1 border-2 border-slate-950 shadow-[1.5px_1.5px_0px_#0f172a] transition-all cursor-pointer shrink-0';
+
         if (isCaught) {
-            card.className = 'unown-card relative rounded-2xl p-3 flex flex-col justify-between border-2 border-emerald-950 bg-emerald-50/70 shadow-[3px_3px_0px_#0f172a] transition-all duration-200 select-none';
-            if (badge) badge.className = 'card-status-indicator h-5 flex items-center justify-center gap-1 px-1 rounded-md text-[9px] font-black uppercase tracking-wider border border-slate-950 shrink-0 mb-2 bg-emerald-500 text-white';
+            card.className = `${baseCardCls} border-emerald-950 bg-emerald-50/70`;
+            if (badge) badge.className = `${baseBadgeCls} bg-emerald-500 text-white`;
             if (check) check.textContent = '✓';
             if (text) text.textContent = 'Atrapado';
-            if (btn) btn.className = 'w-full h-8 px-2 rounded-xl text-[10px] font-black uppercase tracking-wider flex items-center justify-center gap-1 border-2 border-slate-950 shadow-[1.5px_1.5px_0px_#0f172a] transition-all cursor-pointer shrink-0 bg-rose-500 hover:bg-rose-600 text-white';
+            if (btn) btn.className = `${baseBtnCls} bg-rose-500 hover:bg-rose-600 text-white`;
             if (btnText) btnText.textContent = 'Liberar';
         } else {
-            card.className = 'unown-card relative rounded-2xl p-3 flex flex-col justify-between border-2 border-slate-950 bg-white shadow-[3px_3px_0px_#0f172a] transition-all duration-200 select-none';
-            if (badge) badge.className = 'card-status-indicator h-5 flex items-center justify-center gap-1 px-1 rounded-md text-[9px] font-black uppercase tracking-wider border border-slate-950 shrink-0 mb-2 bg-slate-100 text-slate-500';
+            card.className = `${baseCardCls} border-slate-950 bg-white`;
+            if (badge) badge.className = `${baseBadgeCls} bg-slate-100 text-slate-500`;
             if (check) check.textContent = '';
             if (text) text.textContent = 'Falta';
-            if (btn) btn.className = 'w-full h-8 px-2 rounded-xl text-[10px] font-black uppercase tracking-wider flex items-center justify-center gap-1 border-2 border-slate-950 shadow-[1.5px_1.5px_0px_#0f172a] transition-all cursor-pointer shrink-0 bg-emerald-500 hover:bg-emerald-400 text-white';
+            if (btn) btn.className = `${baseBtnCls} bg-emerald-500 hover:bg-emerald-400 text-white`;
             if (btnText) btnText.textContent = 'Capturar';
         }
     });

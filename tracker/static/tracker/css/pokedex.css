@@ -1963,3 +1963,55 @@ html.dark .mobile-more-sheet .bg-slate-300 {
     }
 }
 
+/* ==========================================================================
+   Barra horizontal de pestañas del modal Unown en móvil (< 640px)
+   ========================================================================== */
+
+@property --unown-fade-start {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
+}
+
+@property --unown-fade-end {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
+}
+
+@media (max-width: 639px) {
+    .unown-tabs-bar {
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        scroll-padding-inline: 1.5rem;
+    }
+    .unown-tabs-bar::-webkit-scrollbar {
+        display: none;
+    }
+
+    @supports (animation-timeline: scroll()) {
+        .unown-tabs-bar {
+            --unown-fade-size: 1.75rem;
+            mask:
+                linear-gradient(black, black) no-clip subtract,
+                linear-gradient(to right, black, transparent) 0 0 / var(--unown-fade-start) 100% no-repeat no-clip,
+                linear-gradient(to right, transparent, black) 100% 0 / var(--unown-fade-end) 100% no-repeat no-clip;
+            animation: unown-fade-start linear both, unown-fade-end linear both;
+            animation-timeline: scroll(self inline);
+            animation-range: 0 var(--unown-fade-size), calc(100% - var(--unown-fade-size)) 100%;
+        }
+
+        @keyframes unown-fade-start {
+            to {
+                --unown-fade-start: var(--unown-fade-size);
+            }
+        }
+
+        @keyframes unown-fade-end {
+            from {
+                --unown-fade-end: var(--unown-fade-size);
+            }
+        }
+    }
+}
+
