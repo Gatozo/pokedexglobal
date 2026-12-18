@@ -1,7 +1,7 @@
 <!-- Modal de Configuración de Juego / Calculadoras de Partida (Estilo Cómic) -->
 <div 
     id="game-config-modal" 
-    class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/80 backdrop-blur-sm opacity-0 pointer-events-none transition-all duration-200 select-none hidden"
+    class="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-slate-950/80 backdrop-blur-sm opacity-0 pointer-events-none transition-all duration-200 select-none hidden"
     onclick="handleGameConfigBackdropClick(event)"
     aria-hidden="true"
     role="dialog"
@@ -9,11 +9,11 @@
 >
     <div 
         id="game-config-modal-card" 
-        class="bg-[#fffef5] border-4 border-slate-950 rounded-2xl w-full max-w-lg shadow-[8px_8px_0px_0px_#0f172a] transform scale-95 transition-all duration-200 overflow-hidden flex flex-col max-h-[90vh]"
+        class="bg-[#fffef5] border-4 border-slate-950 rounded-2xl w-full max-w-lg shadow-[8px_8px_0px_0px_#0f172a] transform scale-95 transition-all duration-200 overflow-hidden flex flex-col max-h-[92dvh] sm:max-h-[90vh]"
         onclick="event.stopPropagation()"
     >
         <!-- Header del Modal -->
-        <div class="bg-amber-400 border-b-4 border-slate-950 px-4 py-3 sm:px-5 sm:py-3.5 flex items-center justify-between gap-3 comic-header-pattern relative shrink-0">
+        <div class="bg-amber-400 border-b-4 border-slate-950 px-3.5 py-2.5 sm:px-5 sm:py-3.5 flex items-center justify-between gap-2.5 sm:gap-3 comic-header-pattern relative shrink-0">
             <div class="flex items-center gap-2 min-w-0">
                 <div class="w-8 h-8 rounded-lg border-2 border-slate-950 bg-white flex items-center justify-center shadow-[1.5px_1.5px_0px_0px_#0f172a] shrink-0">
                     <svg class="w-5 h-5 text-slate-900 animate-spin-slow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -22,10 +22,11 @@
                     </svg>
                 </div>
                 <div class="min-w-0">
-                    <h3 class="text-base sm:text-lg font-black text-slate-950 uppercase tracking-tight truncate leading-tight">
-                        Configuración de Partida
+                    <h3 class="text-sm sm:text-lg font-black text-slate-950 uppercase tracking-tight truncate leading-tight">
+                        <span class="sm:hidden">Config. de Partida</span>
+                        <span class="hidden sm:inline">Configuración de Partida</span>
                     </h3>
-                    <p class="text-[11px] font-bold text-slate-800 leading-none mt-0.5">
+                    <p class="text-[11px] font-bold text-slate-800 leading-none mt-0.5 truncate">
                         {{ game.display_name }}
                     </p>
                 </div>
@@ -34,7 +35,7 @@
             <button 
                 type="button" 
                 onclick="closeGameConfigModal()"
-                class="w-8 h-8 rounded-xl border-2 border-slate-950 bg-white text-slate-900 hover:bg-rose-500 hover:text-white transition-colors flex items-center justify-center font-black text-sm shadow-[2px_2px_0px_0px_#0f172a] cursor-pointer shrink-0"
+                class="w-9 h-9 sm:w-8 sm:h-8 rounded-xl border-2 border-slate-950 bg-white text-slate-900 hover:bg-rose-500 hover:text-white transition-colors flex items-center justify-center font-black text-sm shadow-[2px_2px_0px_0px_#0f172a] cursor-pointer shrink-0"
                 aria-label="Cerrar ventana"
             >
                 ✕
@@ -42,13 +43,13 @@
         </div>
 
         <!-- Cuerpo del Modal -->
-        <div class="p-4 sm:p-5 overflow-y-auto [scrollbar-gutter:stable] space-y-4 text-slate-900">
+        <div class="p-3 sm:p-5 overflow-y-auto [scrollbar-gutter:stable] space-y-3 sm:space-y-4 text-slate-900">
             <!-- Sección: Calculadora de Árboles de Munchlax (Gen 4 Sinnoh) -->
             {% if game.slug in 'diamond,pearl,platinum' %}
-            <div class="border-2 border-slate-950 rounded-xl p-3.5 sm:p-4 bg-white shadow-[2px_2px_0px_0px_#0f172a]">
+            <div class="border-2 border-slate-950 rounded-xl p-3 sm:p-4 bg-white shadow-[2px_2px_0px_0px_#0f172a]">
                 <div class="flex items-center gap-2 mb-2">
-                    <img src="/media/items/honey.png" alt="" class="w-6 h-6 object-contain pixel-art drop-shadow-sm">
-                    <h4 class="font-black text-sm uppercase tracking-wide text-slate-950">
+                    <img src="/media/items/honey.png" alt="" class="w-6 h-6 object-contain pixel-art drop-shadow-sm shrink-0">
+                    <h4 class="font-black text-[13px] sm:text-sm uppercase tracking-wide text-slate-950 leading-snug">
                         Calculadora de Árboles de Munchlax
                     </h4>
                 </div>
@@ -71,7 +72,7 @@
                                 pattern="[0-9]*"
                                 maxlength="5"
                                 placeholder="Ej. 12345" 
-                                class="w-full bg-slate-50 border-2 border-slate-950 rounded-lg px-3 py-1.5 text-sm font-black text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-400 shadow-inner"
+                                class="w-full bg-slate-50 border-2 border-slate-950 rounded-lg pl-3 pr-20 py-2 sm:py-1.5 text-base sm:text-sm font-black text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-400 shadow-inner"
                             >
                             <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-black text-slate-500 uppercase select-none pointer-events-none">
                                 5 dígitos
@@ -95,7 +96,7 @@
                                 pattern="[0-9]*"
                                 maxlength="5"
                                 placeholder="Ej. 54321 (Opcional)" 
-                                class="w-full bg-slate-50 border-2 border-slate-950 rounded-lg px-3 py-1.5 text-sm font-black text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-400 shadow-inner"
+                                class="w-full bg-slate-50 border-2 border-slate-950 rounded-lg pl-3 pr-20 py-2 sm:py-1.5 text-base sm:text-sm font-black text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-400 shadow-inner"
                             >
                             <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-black text-slate-400 uppercase select-none pointer-events-none">
                                 Opcional
@@ -109,14 +110,14 @@
 
                 <!-- Preview de Árboles Calculados -->
                 <div id="cfg-calculated-preview" class="hidden mt-4 pt-3 border-t-2 border-dashed border-slate-200">
-                    <div class="flex items-center justify-between mb-1.5">
+                    <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-1.5 mb-1.5">
                         <span class="text-[11px] font-black uppercase tracking-wider text-amber-800 flex items-center gap-1">
-                            <svg class="w-3.5 h-3.5 text-amber-600" viewBox="0 0 24 24" fill="currentColor">
+                            <svg class="w-3.5 h-3.5 text-amber-600 shrink-0" viewBox="0 0 24 24" fill="currentColor">
                                 <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
                             </svg>
                             Árboles de tu Partida:
                         </span>
-                        <span id="cfg-trees-count-badge" class="text-[9px] font-black px-1.5 py-0.5 rounded border border-slate-950 bg-amber-200 text-slate-900">
+                        <span id="cfg-trees-count-badge" class="text-[9px] font-black px-1.5 py-0.5 rounded border border-slate-950 bg-amber-200 text-slate-900 whitespace-nowrap shrink-0">
                             2 Árboles
                         </span>
                     </div>
@@ -127,10 +128,10 @@
             </div>
 
             <!-- Sección: Calculadora de Feebas en Monte Corona (Gen 4: Diamante, Perla, Platino) -->
-            <div class="border-2 border-slate-950 rounded-xl p-3.5 sm:p-4 bg-white shadow-[2px_2px_0px_0px_#0f172a]">
+            <div class="border-2 border-slate-950 rounded-xl p-3 sm:p-4 bg-white shadow-[2px_2px_0px_0px_#0f172a]">
                 <div class="flex items-center gap-2 mb-2">
-                    <img src="/media/items/super-rod.png" alt="" class="w-6 h-6 object-contain pixel-art drop-shadow-sm">
-                    <h4 class="font-black text-sm uppercase tracking-wide text-slate-950">
+                    <img src="/media/items/super-rod.png" alt="" class="w-6 h-6 object-contain pixel-art drop-shadow-sm shrink-0">
+                    <h4 class="font-black text-[13px] sm:text-sm uppercase tracking-wide text-slate-950 leading-snug">
                         Calculadora de Casillas de Feebas (Monte Corona)
                     </h4>
                 </div>
@@ -153,7 +154,7 @@
                                     pattern="[0-9]*"
                                     maxlength="5"
                                     placeholder="Ej. 54321" 
-                                    class="w-full bg-slate-50 border-2 border-slate-950 rounded-lg pl-3 pr-20 py-1.5 text-sm font-black text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-400 shadow-inner"
+                                    class="w-full bg-slate-50 border-2 border-slate-950 rounded-lg pl-3 pr-20 py-2 sm:py-1.5 text-base sm:text-sm font-black text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-400 shadow-inner"
                                 >
                                 <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-black text-slate-500 uppercase select-none pointer-events-none">
                                     5 dígitos
@@ -173,7 +174,7 @@
                                     pattern="[0-9]*"
                                     maxlength="5"
                                     placeholder="Ej. 12345" 
-                                    class="w-full bg-slate-50 border-2 border-slate-950 rounded-lg pl-3 pr-20 py-1.5 text-sm font-black text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-400 shadow-inner"
+                                    class="w-full bg-slate-50 border-2 border-slate-950 rounded-lg pl-3 pr-20 py-2 sm:py-1.5 text-base sm:text-sm font-black text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-400 shadow-inner"
                                 >
                                 <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-black text-slate-500 uppercase select-none pointer-events-none">
                                     5 dígitos
@@ -206,7 +207,7 @@
                                 id="cfg-feebas-gen4-seed" 
                                 maxlength="10"
                                 placeholder="Ej. 4A2F8B1C o 0x4A2F8B1C" 
-                                class="w-full bg-slate-50 border-2 border-slate-950 rounded-lg pl-3 pr-24 py-1.5 text-sm font-black text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-400 shadow-inner uppercase font-mono"
+                                class="w-full bg-slate-50 border-2 border-slate-950 rounded-lg pl-3 pr-24 py-2 sm:py-1.5 text-base sm:text-sm font-black text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-400 shadow-inner uppercase font-mono"
                             >
                             <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-black text-slate-500 uppercase select-none pointer-events-none">
                                 32 bits Hex
@@ -238,13 +239,13 @@
                             type="button" 
                             id="feebas-gen4-accordion-btn"
                             onclick="toggleFeebasGen4LottoAccordion()"
-                            class="w-full px-3 py-2 bg-amber-100 hover:bg-amber-200 text-amber-950 flex items-center justify-between gap-2 text-left cursor-pointer select-none transition-colors"
+                            class="w-full px-3 py-2.5 sm:py-2 bg-amber-100 hover:bg-amber-200 text-amber-950 flex items-center justify-between gap-2 text-left cursor-pointer select-none transition-colors"
                             aria-expanded="false"
                             aria-controls="feebas-gen4-accordion-content"
                         >
                             <div class="flex items-center gap-2 min-w-0">
                                 <span class="text-base select-none shrink-0">⚠️</span>
-                                <span class="text-xs font-black uppercase tracking-tight text-amber-950">¿Cómo funciona la Lotería para encontrar a Feebas?</span>
+                                <span class="text-[11px] sm:text-xs font-black uppercase tracking-tight text-amber-950 leading-snug">¿Cómo funciona la Lotería para encontrar a Feebas?</span>
                             </div>
                             <div class="flex items-center gap-1 shrink-0">
                                 <span id="feebas-gen4-accordion-label" class="text-[10px] font-black uppercase text-amber-900/80 hidden sm:inline">Ver nota</span>
@@ -274,10 +275,10 @@
 
             <!-- Sección: Calculadora de Feebas (Gen 3: Rubí, Zafiro, Esmeralda) -->
             {% if game.slug in 'ruby,sapphire,emerald' %}
-            <div class="border-2 border-slate-950 rounded-xl p-3.5 sm:p-4 bg-white shadow-[2px_2px_0px_0px_#0f172a]">
+            <div class="border-2 border-slate-950 rounded-xl p-3 sm:p-4 bg-white shadow-[2px_2px_0px_0px_#0f172a]">
                 <div class="flex items-center gap-2 mb-2">
-                    <img src="/media/items/super-rod.png" alt="" class="w-6 h-6 object-contain pixel-art drop-shadow-sm">
-                    <h4 class="font-black text-sm uppercase tracking-wide text-slate-950">
+                    <img src="/media/items/super-rod.png" alt="" class="w-6 h-6 object-contain pixel-art drop-shadow-sm shrink-0">
+                    <h4 class="font-black text-[13px] sm:text-sm uppercase tracking-wide text-slate-950 leading-snug">
                         Calculadora de Casillas de Feebas (Ruta 119)
                     </h4>
                 </div>
@@ -300,7 +301,7 @@
                                 pattern="[0-9]*"
                                 maxlength="5"
                                 placeholder="Ej. 12345" 
-                                class="w-full bg-slate-50 border-2 border-slate-950 rounded-lg px-3 py-1.5 text-sm font-black text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-400 shadow-inner"
+                                class="w-full bg-slate-50 border-2 border-slate-950 rounded-lg pl-3 pr-20 py-2 sm:py-1.5 text-base sm:text-sm font-black text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-400 shadow-inner"
                             >
                             <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-black text-slate-500 uppercase select-none pointer-events-none">
                                 5 dígitos
@@ -323,7 +324,7 @@
                                 list="cfg-feebas-word1-list"
                                 autocomplete="off"
                                 placeholder="Ej. BONDADOSO" 
-                                class="w-full bg-slate-50 border-2 border-slate-950 rounded-lg px-3 py-1.5 text-sm font-black text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-400 shadow-inner uppercase"
+                                class="w-full bg-slate-50 border-2 border-slate-950 rounded-lg px-3 py-2 sm:py-1.5 text-base sm:text-sm font-black text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-400 shadow-inner uppercase"
                             >
                             <datalist id="cfg-feebas-word1-list"></datalist>
                         </div>
@@ -337,7 +338,7 @@
                                 list="cfg-feebas-word2-list"
                                 autocomplete="off"
                                 placeholder="Ej. PESCAR" 
-                                class="w-full bg-slate-50 border-2 border-slate-950 rounded-lg px-3 py-1.5 text-sm font-black text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-400 shadow-inner uppercase"
+                                class="w-full bg-slate-50 border-2 border-slate-950 rounded-lg px-3 py-2 sm:py-1.5 text-base sm:text-sm font-black text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-400 shadow-inner uppercase"
                             >
                             <datalist id="cfg-feebas-word2-list"></datalist>
                         </div>
@@ -348,14 +349,14 @@
 
                     <!-- Preview de Casillas Calculadas -->
                     <div id="cfg-feebas-preview" class="hidden mt-3 pt-3 border-t-2 border-dashed border-slate-200">
-                        <div class="flex items-center justify-between mb-1.5">
+                        <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-1.5 mb-1.5">
                             <span class="text-[11px] font-black uppercase tracking-wider text-sky-800 flex items-center gap-1">
-                                <svg class="w-3.5 h-3.5 text-sky-600" viewBox="0 0 24 24" fill="currentColor">
+                                <svg class="w-3.5 h-3.5 text-sky-600 shrink-0" viewBox="0 0 24 24" fill="currentColor">
                                     <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
                                 </svg>
                                 Casillas Calculadas (Ruta 119):
                             </span>
-                            <span id="cfg-feebas-count-badge" class="text-[9px] font-black px-1.5 py-0.5 rounded border border-slate-950 bg-sky-200 text-slate-900">
+                            <span id="cfg-feebas-count-badge" class="text-[9px] font-black px-1.5 py-0.5 rounded border border-slate-950 bg-sky-200 text-slate-900 whitespace-nowrap shrink-0">
                                 6 Casillas
                             </span>
                         </div>
@@ -370,13 +371,13 @@
                             type="button" 
                             id="feebas-phrase-accordion-btn"
                             onclick="toggleFeebasPhraseAccordion()"
-                            class="w-full px-3 py-2 bg-amber-100 hover:bg-amber-200 text-amber-950 flex items-center justify-between gap-2 text-left cursor-pointer select-none transition-colors"
+                            class="w-full px-3 py-2.5 sm:py-2 bg-amber-100 hover:bg-amber-200 text-amber-950 flex items-center justify-between gap-2 text-left cursor-pointer select-none transition-colors"
                             aria-expanded="false"
                             aria-controls="feebas-phrase-accordion-content"
                         >
                             <div class="flex items-center gap-2 min-w-0">
                                 <span class="text-base select-none shrink-0">⚠️</span>
-                                <span class="text-xs font-black uppercase tracking-tight text-amber-950">¿Cómo funciona la Frase de Moda de Feebas?</span>
+                                <span class="text-[11px] sm:text-xs font-black uppercase tracking-tight text-amber-950 leading-snug">¿Cómo funciona la Frase de Moda de Feebas?</span>
                             </div>
                             <div class="flex items-center gap-1 shrink-0">
                                 <span id="feebas-phrase-accordion-label" class="text-[10px] font-black uppercase text-amber-900/80 hidden sm:inline">Ver nota</span>
@@ -403,10 +404,10 @@
 
             <!-- Sección: Calculadora de Cástor (Gen 4: Oro HeartGold y Plata SoulSilver) -->
             {% if game.slug == 'heartgold' or game.slug == 'soulsilver' %}
-            <div class="border-2 border-slate-950 rounded-xl p-3.5 sm:p-4 bg-white shadow-[2px_2px_0px_0px_#0f172a]">
+            <div class="border-2 border-slate-950 rounded-xl p-3 sm:p-4 bg-white shadow-[2px_2px_0px_0px_#0f172a]">
                 <div class="flex items-center gap-2 mb-2">
-                    <img src="/media/items/mystery-egg.png" alt="" class="w-6 h-6 object-contain pixel-art drop-shadow-sm">
-                    <h4 class="font-black text-sm uppercase tracking-wide text-slate-950">
+                    <img src="/media/items/mystery-egg.png" alt="" class="w-6 h-6 object-contain pixel-art drop-shadow-sm shrink-0">
+                    <h4 class="font-black text-[13px] sm:text-sm uppercase tracking-wide text-slate-950 leading-snug">
                         Calculadora de Cástor (Huevos y Fondos del PC)
                     </h4>
                 </div>
@@ -430,7 +431,7 @@
                                     pattern="[0-9]*"
                                     maxlength="5"
                                     placeholder="Ej. 12345" 
-                                    class="w-full bg-slate-50 border-2 border-slate-950 rounded-lg px-3 py-1.5 text-sm font-black text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-400 shadow-inner"
+                                    class="w-full bg-slate-50 border-2 border-slate-950 rounded-lg pl-3 pr-20 py-2 sm:py-1.5 text-base sm:text-sm font-black text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-400 shadow-inner"
                                 >
                                 <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-black text-slate-500 uppercase select-none pointer-events-none">
                                     5 dígitos
@@ -444,7 +445,7 @@
                             </label>
                             <select 
                                 id="cfg-hgss-lang" 
-                                class="w-full bg-slate-50 border-2 border-slate-950 rounded-lg px-2.5 py-1.5 text-xs font-black text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-400 shadow-inner cursor-pointer"
+                                class="w-full bg-slate-50 border-2 border-slate-950 rounded-lg px-2.5 py-2 sm:py-1.5 text-base sm:text-xs font-black text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-400 shadow-inner cursor-pointer"
                             >
                                 <option value="es" selected>Español</option>
                                 <option value="en">Inglés</option>
@@ -459,12 +460,12 @@
                     <div id="cfg-primo-preview" class="hidden mt-4 pt-3 border-t-2 border-dashed border-slate-200 space-y-4">
                         <!-- Bloque 1: Huevos Pokémon -->
                         <div>
-                            <div class="flex items-center justify-between mb-2">
+                            <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-1.5 mb-2">
                                 <span class="text-[11px] font-black uppercase tracking-wider text-pink-700 flex items-center gap-1">
-                                    <img src="/media/items/mystery-egg.png" alt="" class="w-4 h-4 object-contain pixel-art">
+                                    <img src="/media/items/mystery-egg.png" alt="" class="w-4 h-4 object-contain pixel-art shrink-0">
                                     Huevos de Pokémon (3):
                                 </span>
-                                <span class="text-[9px] font-black px-1.5 py-0.5 rounded border border-slate-950 bg-pink-200 text-pink-950">
+                                <span class="text-[9px] font-black px-1.5 py-0.5 rounded border border-slate-950 bg-pink-200 text-pink-950 whitespace-nowrap shrink-0">
                                     3 Huevos
                                 </span>
                             </div>
@@ -475,16 +476,16 @@
 
                         <!-- Bloque 2: Fondos de PC (8) - Compacto y no saturado -->
                         <div>
-                            <div class="flex items-center justify-between mb-2">
+                            <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-1.5 mb-2">
                                 <span class="text-[11px] font-black uppercase tracking-wider text-amber-800 flex items-center gap-1">
-                                    <svg class="w-3.5 h-3.5 text-amber-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <svg class="w-3.5 h-3.5 text-amber-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                                         <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
                                         <line x1="8" y1="21" x2="16" y2="21"></line>
                                         <line x1="12" y1="17" x2="12" y2="21"></line>
                                     </svg>
                                     Fondos de Caja del PC (8):
                                 </span>
-                                <span class="text-[9px] font-black px-1.5 py-0.5 rounded border border-slate-950 bg-amber-200 text-slate-900">
+                                <span class="text-[9px] font-black px-1.5 py-0.5 rounded border border-slate-950 bg-amber-200 text-slate-900 whitespace-nowrap shrink-0">
                                     8 Fondos
                                 </span>
                             </div>
@@ -500,13 +501,13 @@
                             type="button" 
                             id="primo-accordion-btn"
                             onclick="togglePrimoAccordion()"
-                            class="w-full px-3 py-2 bg-amber-100 hover:bg-amber-200 text-amber-950 flex items-center justify-between gap-2 text-left cursor-pointer select-none transition-colors"
+                            class="w-full px-3 py-2.5 sm:py-2 bg-amber-100 hover:bg-amber-200 text-amber-950 flex items-center justify-between gap-2 text-left cursor-pointer select-none transition-colors"
                             aria-expanded="false"
                             aria-controls="primo-accordion-content"
                         >
                             <div class="flex items-center gap-2 min-w-0">
                                 <span class="text-base select-none shrink-0">ℹ️</span>
-                                <span class="text-xs font-black uppercase tracking-tight text-amber-950">¿Cómo introducir las contraseñas con Cástor?</span>
+                                <span class="text-[11px] sm:text-xs font-black uppercase tracking-tight text-amber-950 leading-snug">¿Cómo introducir las contraseñas con Cástor?</span>
                             </div>
                             <div class="flex items-center gap-1 shrink-0">
                                 <span id="primo-accordion-label" class="text-[10px] font-black uppercase text-amber-900/80 hidden sm:inline">Ver nota</span>
@@ -539,10 +540,10 @@
 
             <!-- Sección: Configuración de Entrenadores del Bosque Blanco (Gen 5: Pokémon Blanco) -->
             {% if game.slug == 'white' %}
-            <div class="border-2 border-slate-950 rounded-xl p-3.5 sm:p-4 bg-white shadow-[2px_2px_0px_0px_#0f172a]">
+            <div class="border-2 border-slate-950 rounded-xl p-3 sm:p-4 bg-white shadow-[2px_2px_0px_0px_#0f172a]">
                 <div class="flex items-center gap-2 mb-2">
-                    <img src="/media/items/nest-ball.png" alt="" class="w-6 h-6 object-contain pixel-art drop-shadow-sm">
-                    <h4 class="font-black text-sm uppercase tracking-wide text-slate-950">
+                    <img src="/media/items/nest-ball.png" alt="" class="w-6 h-6 object-contain pixel-art drop-shadow-sm shrink-0">
+                    <h4 class="font-black text-[13px] sm:text-sm uppercase tracking-wide text-slate-950 leading-snug">
                         Entrenadores del Bosque Blanco
                     </h4>
                 </div>
@@ -570,32 +571,32 @@
         </div>
 
         <!-- Footer con Acciones -->
-        <div class="bg-slate-100 border-t-2 border-slate-950 p-3 sm:p-4 flex items-center justify-between gap-2 shrink-0">
-            <button 
-                type="button" 
-                id="cfg-btn-reset"
-                onclick="resetGameConfig()"
-                class="px-3 py-1.5 rounded-xl text-xs font-black uppercase tracking-wider border-2 border-slate-950 bg-white hover:bg-rose-100 text-slate-800 hover:text-rose-700 shadow-[1.5px_1.5px_0px_0px_#0f172a] transition-all cursor-pointer"
-            >
-                Restablecer
-            </button>
-            <div class="flex items-center gap-2">
+        <div class="bg-slate-100 border-t-2 border-slate-950 p-3 sm:p-4 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-2 shrink-0">
+            <div class="grid grid-cols-2 sm:contents gap-2">
+                <button 
+                    type="button" 
+                    id="cfg-btn-reset"
+                    onclick="resetGameConfig()"
+                    class="sm:order-1 w-full sm:w-auto px-3 py-2 sm:py-1.5 rounded-xl text-xs font-black uppercase tracking-wider border-2 border-slate-950 bg-white hover:bg-rose-100 text-slate-800 hover:text-rose-700 shadow-[1.5px_1.5px_0px_0px_#0f172a] transition-all cursor-pointer flex items-center justify-center whitespace-nowrap"
+                >
+                    Restablecer
+                </button>
                 <button 
                     type="button" 
                     onclick="closeGameConfigModal()"
-                    class="px-3 py-1.5 rounded-xl text-xs font-black uppercase tracking-wider border-2 border-slate-950 bg-white hover:bg-slate-200 text-slate-800 shadow-[1.5px_1.5px_0px_0px_#0f172a] transition-all cursor-pointer"
+                    class="sm:order-2 sm:ml-auto w-full sm:w-auto px-3 py-2 sm:py-1.5 rounded-xl text-xs font-black uppercase tracking-wider border-2 border-slate-950 bg-white hover:bg-slate-200 text-slate-800 shadow-[1.5px_1.5px_0px_0px_#0f172a] transition-all cursor-pointer flex items-center justify-center whitespace-nowrap"
                 >
                     Cancelar
                 </button>
-                <button 
-                    type="button" 
-                    id="cfg-btn-save"
-                    onclick="saveGameConfig()"
-                    class="px-4 py-1.5 rounded-xl text-xs font-black uppercase tracking-wider border-2 border-slate-950 bg-amber-400 hover:bg-amber-300 text-slate-950 shadow-[2px_2px_0px_0px_#0f172a] transition-all cursor-pointer flex items-center gap-1.5"
-                >
-                    <span>Guardar y Aplicar</span>
-                </button>
             </div>
+            <button 
+                type="button" 
+                id="cfg-btn-save"
+                onclick="saveGameConfig()"
+                class="sm:order-3 w-full sm:w-auto px-4 py-2.5 sm:py-1.5 rounded-xl text-xs font-black uppercase tracking-wider border-2 border-slate-950 bg-amber-400 hover:bg-amber-300 text-slate-950 shadow-[2px_2px_0px_0px_#0f172a] transition-all cursor-pointer flex items-center justify-center gap-1.5 whitespace-nowrap"
+            >
+                <span>Guardar y Aplicar</span>
+            </button>
         </div>
     </div>
 </div>
