@@ -2,23 +2,24 @@
 {% if exclusives_info and exclusives_info.has_exclusives %}
 <div 
     id="exclusives-modal" 
-    class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 pt-20 sm:pt-24 pb-6 bg-slate-950/80 opacity-0 pointer-events-none transition-opacity duration-200 hidden" 
+    class="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 sm:pt-24 sm:pb-6 bg-slate-950/80 opacity-0 pointer-events-none transition-opacity duration-200 hidden" 
     onclick="handleExclusivesBackdropClick(event)"
     data-counterpart-theme="{{ exclusives_info.counterpart_theme }}"
     data-own-theme="{{ exclusives_info.own_theme }}"
     data-counterpart-short-name="{{ exclusives_info.counterpart_short_name }}"
 >
     <!-- Panel de la Tarjeta -->
-    <div id="exclusives-modal-card" class="relative w-full max-w-3xl bg-[#fffef5] text-slate-900 rounded-2xl comic-panel overflow-hidden transform scale-95 transition-all duration-200 shadow-2xl flex flex-col h-[80vh] max-h-[80vh]">
+    <div id="exclusives-modal-card" class="relative w-full max-w-3xl bg-[#fffef5] text-slate-900 rounded-2xl comic-panel overflow-hidden transform scale-95 transition-all duration-200 shadow-2xl flex flex-col h-[92dvh] max-h-[92dvh] sm:h-[80vh] sm:max-h-[80vh]">
         
         <!-- Cabecera estilo cómic -->
-        <div class="{% if exclusives_info.counterpart_theme == 'gold_silver' %}bg-gradient-to-r from-[#c59b27] via-[#d4af37] to-[#64748b] text-slate-950{% elif exclusives_info.counterpart_theme == 'ruby_sapphire' %}bg-gradient-to-r from-[#991b1b] via-[#b91c1c] to-[#0f3870] text-white{% elif exclusives_info.counterpart_theme == 'diamond_pearl' %}bg-gradient-to-r from-[#1e40af] via-[#3b82f6] to-[#be185d] text-white{% elif exclusives_info.counterpart_theme == 'ruby' %}bg-rose-900 text-white{% elif exclusives_info.counterpart_theme == 'sapphire' %}bg-[#0f3870] text-white{% elif exclusives_info.counterpart_theme == 'diamond' %}bg-[#1e40af] text-white{% elif exclusives_info.counterpart_theme == 'pearl' %}bg-pink-600 text-white{% elif exclusives_info.counterpart_theme == 'blue' %}bg-blue-600{% elif exclusives_info.counterpart_theme == 'amber' %}bg-amber-500 text-slate-950{% elif exclusives_info.counterpart_theme == 'silver' %}bg-slate-500 text-white{% elif exclusives_info.counterpart_theme == 'gold' %}bg-[#c59b27] text-slate-950{% elif exclusives_info.counterpart_theme == 'crystal' %}bg-sky-600 text-white{% elif exclusives_info.counterpart_theme == 'white' %}bg-gradient-to-r from-slate-200 via-white to-slate-200 text-slate-900{% elif exclusives_info.counterpart_theme == 'black' %}bg-slate-900 text-white{% elif exclusives_info.counterpart_theme == 'white2' %}bg-gradient-to-r from-[#f8fafc] via-[#fee2e2] to-[#b91c1c] text-red-950{% elif exclusives_info.counterpart_theme == 'black2' %}bg-[#0f172a] text-sky-200{% else %}bg-red-600{% endif %} border-b-4 border-slate-950 px-4 py-3 flex items-center justify-between comic-header-pattern relative overflow-hidden">
-            <div class="flex items-center gap-2.5 z-10">
-                <span class="border-2 border-slate-950 bg-amber-300 text-slate-950 font-black text-[10px] sm:text-xs uppercase px-2 py-0.5 rounded shadow-[2px_2px_0px_0px_#0f172a] transform -rotate-2">
+        <div class="{% if exclusives_info.counterpart_theme == 'gold_silver' %}bg-gradient-to-r from-[#c59b27] via-[#d4af37] to-[#64748b] text-slate-950{% elif exclusives_info.counterpart_theme == 'ruby_sapphire' %}bg-gradient-to-r from-[#991b1b] via-[#b91c1c] to-[#0f3870] text-white{% elif exclusives_info.counterpart_theme == 'diamond_pearl' %}bg-gradient-to-r from-[#1e40af] via-[#3b82f6] to-[#be185d] text-white{% elif exclusives_info.counterpart_theme == 'ruby' %}bg-rose-900 text-white{% elif exclusives_info.counterpart_theme == 'sapphire' %}bg-[#0f3870] text-white{% elif exclusives_info.counterpart_theme == 'diamond' %}bg-[#1e40af] text-white{% elif exclusives_info.counterpart_theme == 'pearl' %}bg-pink-600 text-white{% elif exclusives_info.counterpart_theme == 'blue' %}bg-blue-600{% elif exclusives_info.counterpart_theme == 'amber' %}bg-amber-500 text-slate-950{% elif exclusives_info.counterpart_theme == 'silver' %}bg-slate-500 text-white{% elif exclusives_info.counterpart_theme == 'gold' %}bg-[#c59b27] text-slate-950{% elif exclusives_info.counterpart_theme == 'crystal' %}bg-sky-600 text-white{% elif exclusives_info.counterpart_theme == 'white' %}bg-gradient-to-r from-slate-200 via-white to-slate-200 text-slate-900{% elif exclusives_info.counterpart_theme == 'black' %}bg-slate-900 text-white{% elif exclusives_info.counterpart_theme == 'white2' %}bg-gradient-to-r from-[#f8fafc] via-[#fee2e2] to-[#b91c1c] text-red-950{% elif exclusives_info.counterpart_theme == 'black2' %}bg-[#0f172a] text-sky-200{% else %}bg-red-600{% endif %} border-b-4 border-slate-950 px-3.5 py-2.5 sm:px-4 sm:py-3 flex items-center justify-between gap-2 comic-header-pattern relative overflow-hidden shrink-0">
+            <div class="flex flex-col items-start sm:flex-row sm:items-center gap-1 sm:gap-2.5 z-10 min-w-0 flex-1">
+                <span class="border-2 border-slate-950 bg-amber-300 text-slate-950 font-black text-[9.5px] sm:text-xs uppercase px-1.5 sm:px-2 py-0.5 rounded shadow-[2px_2px_0px_0px_#0f172a] transform -rotate-2 whitespace-nowrap max-w-full truncate shrink-0">
                     Intercambio Link • Gen {{ game.generation }}
                 </span>
-                <h3 class="{% if exclusives_info.counterpart_theme == 'amber' or exclusives_info.counterpart_theme == 'gold' or exclusives_info.counterpart_theme == 'gold_silver' or exclusives_info.counterpart_theme == 'white' %}text-slate-950{% elif exclusives_info.counterpart_theme == 'white2' %}text-red-950{% elif exclusives_info.counterpart_theme == 'black2' %}text-sky-200 [text-shadow:2px_2px_0px_#020617]{% elif exclusives_info.counterpart_theme == 'crystal' %}text-sky-100 [text-shadow:2px_2px_0px_#0f172a]{% else %}text-white [text-shadow:2px_2px_0px_#0f172a]{% endif %} font-black text-base sm:text-xl tracking-wide uppercase antialiased">
-                    Pokémon Exclusivos de Versión
+                <h3 class="{% if exclusives_info.counterpart_theme == 'amber' or exclusives_info.counterpart_theme == 'gold' or exclusives_info.counterpart_theme == 'gold_silver' or exclusives_info.counterpart_theme == 'white' %}text-slate-950{% elif exclusives_info.counterpart_theme == 'white2' %}text-red-950{% elif exclusives_info.counterpart_theme == 'black2' %}text-sky-200 [text-shadow:2px_2px_0px_#020617]{% elif exclusives_info.counterpart_theme == 'crystal' %}text-sky-100 [text-shadow:2px_2px_0px_#0f172a]{% else %}text-white [text-shadow:2px_2px_0px_#0f172a]{% endif %} font-black text-base sm:text-xl tracking-wide uppercase antialiased leading-tight truncate max-w-full">
+                    <span class="sm:hidden">Exclusivos de Versión</span>
+                    <span class="hidden sm:inline">Pokémon Exclusivos de Versión</span>
                 </h3>
             </div>
 
@@ -26,65 +27,80 @@
             <button 
                 type="button" 
                 onclick="closeExclusivesModal()" 
-                class="z-10 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-base sm:text-lg border-2 border-slate-950 shadow-[2px_2px_0px_0px_#0f172a] flex items-center justify-center transition-transform"
+                aria-label="Cerrar exclusivos"
+                class="z-10 w-9 h-9 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-base sm:text-lg border-2 border-slate-950 shadow-[2px_2px_0px_0px_#0f172a] flex items-center justify-center transition-transform shrink-0"
                 title="Cerrar tarjeta"
             >
                 ✕
             </button>
         </div>
 
-        <!-- Subcabecera con Progreso y Pestañas -->
-        <div class="bg-slate-100 border-b-2 border-slate-950 p-3 sm:p-4 space-y-3">
+        <!-- Contenedor scrolleable unificado en móvil (< 640px); transparente en sm+ via sm:contents -->
+        <div id="exclusives-scroll-body" class="flex-1 min-h-0 overflow-y-auto bg-[#fffef5] sm:contents">
+
+        <!-- Bloque de Progreso (scroll en móvil, parte de subcabecera fija en PC) -->
+        <div class="bg-slate-100 px-3 pt-3 pb-2.5 sm:px-4 sm:pt-4 sm:pb-3 shrink-0">
             <!-- Progreso de Captura de Exclusivos de la Contraparte -->
-            <div class="bg-white border-2 border-slate-950 rounded-xl p-3 shadow-[2px_2px_0px_0px_#0f172a] flex flex-col sm:flex-row items-center justify-between gap-3">
-                <div class="flex items-center gap-2.5">
-                    <span id="excl-progress-dot" class="w-3.5 h-3.5 rounded-full border border-slate-950 shrink-0 {% if is_shinydex_active %}bg-amber-400{% elif exclusives_info.counterpart_theme == 'gold_silver' %}bg-gradient-to-r from-[#d4af37] to-[#94a3b8]{% elif exclusives_info.counterpart_theme == 'ruby_sapphire' %}bg-gradient-to-r from-rose-900 to-[#0f3870]{% elif exclusives_info.counterpart_theme == 'diamond_pearl' %}bg-[linear-gradient(90deg,#1e40af_50%,#be185d_50%)]{% elif exclusives_info.counterpart_theme == 'ruby' %}bg-rose-900{% elif exclusives_info.counterpart_theme == 'sapphire' %}bg-[#0f3870]{% elif exclusives_info.counterpart_theme == 'emerald' or exclusives_info.counterpart_theme == 'leafgreen' %}bg-emerald-600{% elif exclusives_info.counterpart_theme == 'firered' %}bg-[#ea580c]{% elif exclusives_info.counterpart_theme == 'diamond' or exclusives_info.counterpart_theme == 'blue' %}bg-blue-500{% elif exclusives_info.counterpart_theme == 'pearl' %}bg-pink-500{% elif exclusives_info.counterpart_theme == 'amber' %}bg-amber-500{% elif exclusives_info.counterpart_theme == 'silver' %}bg-slate-400{% elif exclusives_info.counterpart_theme == 'gold' %}bg-[#c59b27]{% elif exclusives_info.counterpart_theme == 'crystal' %}bg-sky-500{% elif exclusives_info.counterpart_theme == 'white' %}bg-white{% elif exclusives_info.counterpart_theme == 'black' %}bg-slate-900{% elif exclusives_info.counterpart_theme == 'white2' %}bg-red-600{% elif exclusives_info.counterpart_theme == 'black2' %}bg-sky-500{% else %}bg-red-500{% endif %}"></span>
-                    <div>
-                        <span id="excl-progress-title" class="text-xs font-black uppercase text-slate-700 block">
+            <div class="bg-white border-2 border-slate-950 rounded-xl p-2.5 sm:p-3 shadow-[2px_2px_0px_0px_#0f172a] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 sm:gap-3">
+                <div class="flex items-start sm:items-center gap-2 sm:gap-2.5 min-w-0">
+                    <span id="excl-progress-dot" class="w-3.5 h-3.5 rounded-full border border-slate-950 shrink-0 mt-0.5 sm:mt-0 {% if is_shinydex_active %}bg-amber-400{% elif exclusives_info.counterpart_theme == 'gold_silver' %}bg-gradient-to-r from-[#d4af37] to-[#94a3b8]{% elif exclusives_info.counterpart_theme == 'ruby_sapphire' %}bg-gradient-to-r from-rose-900 to-[#0f3870]{% elif exclusives_info.counterpart_theme == 'diamond_pearl' %}bg-[linear-gradient(90deg,#1e40af_50%,#be185d_50%)]{% elif exclusives_info.counterpart_theme == 'ruby' %}bg-rose-900{% elif exclusives_info.counterpart_theme == 'sapphire' %}bg-[#0f3870]{% elif exclusives_info.counterpart_theme == 'emerald' or exclusives_info.counterpart_theme == 'leafgreen' %}bg-emerald-600{% elif exclusives_info.counterpart_theme == 'firered' %}bg-[#ea580c]{% elif exclusives_info.counterpart_theme == 'diamond' or exclusives_info.counterpart_theme == 'blue' %}bg-blue-500{% elif exclusives_info.counterpart_theme == 'pearl' %}bg-pink-500{% elif exclusives_info.counterpart_theme == 'amber' %}bg-amber-500{% elif exclusives_info.counterpart_theme == 'silver' %}bg-slate-400{% elif exclusives_info.counterpart_theme == 'gold' %}bg-[#c59b27]{% elif exclusives_info.counterpart_theme == 'crystal' %}bg-sky-500{% elif exclusives_info.counterpart_theme == 'white' %}bg-white{% elif exclusives_info.counterpart_theme == 'black' %}bg-slate-900{% elif exclusives_info.counterpart_theme == 'white2' %}bg-red-600{% elif exclusives_info.counterpart_theme == 'black2' %}bg-sky-500{% else %}bg-red-500{% endif %}"></span>
+                    <div class="min-w-0">
+                        <span id="excl-progress-title" class="text-[11px] sm:text-xs font-black uppercase text-slate-700 block leading-snug">
                             {% if is_shinydex_active %}Exclusivos shiny de {{ exclusives_info.counterpart_short_name }} obtenidos:{% else %}Exclusivos de {{ exclusives_info.counterpart_short_name }} obtenidos en tu partida:{% endif %}
                         </span>
-                        <span class="text-[11px] text-slate-500">Registrados en tu partida de {{ game.display_name }}</span>
+                        <span class="text-[10.5px] sm:text-[11px] text-slate-500 block">Registrados en tu partida de {{ game.display_name }}</span>
                     </div>
                 </div>
                 <div class="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-end">
-                    <div class="font-mono font-black text-sm text-slate-900">
+                    <div class="font-mono font-black text-xs sm:text-sm text-slate-900 shrink-0">
                         <span id="excl-progress-caught" class="{% if is_shinydex_active %}text-amber-600{% elif exclusives_info.counterpart_theme == 'gold_silver' %}text-amber-700{% elif exclusives_info.counterpart_theme == 'ruby_sapphire' %}text-rose-900{% elif exclusives_info.counterpart_theme == 'diamond_pearl' %}text-blue-700{% elif exclusives_info.counterpart_theme == 'ruby' %}text-rose-900{% elif exclusives_info.counterpart_theme == 'sapphire' %}text-[#0f3870]{% elif exclusives_info.counterpart_theme == 'emerald' or exclusives_info.counterpart_theme == 'leafgreen' %}text-emerald-700{% elif exclusives_info.counterpart_theme == 'firered' %}text-orange-600{% elif exclusives_info.counterpart_theme == 'diamond' or exclusives_info.counterpart_theme == 'blue' %}text-blue-600{% elif exclusives_info.counterpart_theme == 'pearl' %}text-pink-600{% elif exclusives_info.counterpart_theme == 'amber' %}text-amber-600{% elif exclusives_info.counterpart_theme == 'silver' %}text-slate-600{% elif exclusives_info.counterpart_theme == 'gold' %}text-[#9e7514]{% elif exclusives_info.counterpart_theme == 'crystal' %}text-sky-600{% elif exclusives_info.counterpart_theme == 'white' %}text-slate-800{% elif exclusives_info.counterpart_theme == 'black' %}text-slate-900{% elif exclusives_info.counterpart_theme == 'white2' %}text-red-700{% elif exclusives_info.counterpart_theme == 'black2' %}text-sky-700{% else %}text-red-600{% endif %} font-black">{% if is_shinydex_active %}{{ exclusives_info.counterpart_shiny_caught }}{% else %}{{ exclusives_info.counterpart_caught }}{% endif %}</span> / <span id="excl-progress-total">{{ exclusives_info.counterpart_total }}</span>
-                        <span class="text-xs text-slate-500 font-semibold">(<span id="excl-progress-percent">{% if is_shinydex_active %}{{ exclusives_info.counterpart_shiny_percent }}{% else %}{{ exclusives_info.counterpart_percent }}{% endif %}</span>%)</span>
+                        <span class="text-[11px] sm:text-xs text-slate-500 font-semibold">(<span id="excl-progress-percent">{% if is_shinydex_active %}{{ exclusives_info.counterpart_shiny_percent }}{% else %}{{ exclusives_info.counterpart_percent }}{% endif %}</span>%)</span>
                     </div>
-                    <div class="w-28 sm:w-36 bg-slate-100 border-2 border-slate-950 rounded-full h-3 overflow-hidden p-0.5">
+                    <div class="flex-1 sm:flex-none sm:w-36 bg-slate-100 border-2 border-slate-950 rounded-full h-3 overflow-hidden p-0.5">
                         <div id="excl-progress-bar" class="{% if is_shinydex_active %}bg-gradient-to-r from-amber-400 to-yellow-300 shadow-[0_0_8px_rgba(251,191,36,0.6)]{% elif exclusives_info.counterpart_theme == 'gold_silver' %}bg-gradient-to-r from-[#c59b27] to-[#94a3b8]{% elif exclusives_info.counterpart_theme == 'ruby_sapphire' %}bg-gradient-to-r from-rose-900 to-[#0f3870]{% elif exclusives_info.counterpart_theme == 'diamond_pearl' %}bg-gradient-to-r from-blue-700 to-pink-700{% elif exclusives_info.counterpart_theme == 'ruby' %}bg-rose-900{% elif exclusives_info.counterpart_theme == 'sapphire' %}bg-[#0f3870]{% elif exclusives_info.counterpart_theme == 'emerald' or exclusives_info.counterpart_theme == 'leafgreen' %}bg-emerald-600{% elif exclusives_info.counterpart_theme == 'firered' %}bg-[#ea580c]{% elif exclusives_info.counterpart_theme == 'diamond' or exclusives_info.counterpart_theme == 'blue' %}bg-blue-600{% elif exclusives_info.counterpart_theme == 'pearl' %}bg-pink-500{% elif exclusives_info.counterpart_theme == 'amber' %}bg-amber-500{% elif exclusives_info.counterpart_theme == 'silver' %}bg-slate-500{% elif exclusives_info.counterpart_theme == 'gold' %}bg-[#c59b27]{% elif exclusives_info.counterpart_theme == 'crystal' %}bg-sky-500{% elif exclusives_info.counterpart_theme == 'white' %}bg-gradient-to-r from-slate-400 to-slate-200{% elif exclusives_info.counterpart_theme == 'black' %}bg-slate-900{% elif exclusives_info.counterpart_theme == 'white2' %}bg-red-600{% elif exclusives_info.counterpart_theme == 'black2' %}bg-sky-600{% else %}bg-red-600{% endif %} h-full rounded-full transition-all duration-300" style="width: {% if is_shinydex_active %}{{ exclusives_info.counterpart_shiny_percent }}{% else %}{{ exclusives_info.counterpart_percent }}{% endif %}%"></div>
                     </div>
                 </div>
             </div>
+        </div>
 
-            <!-- Selector de Pestañas -->
-            <div class="flex items-center gap-2">
+        <!-- Selector de Pestañas (sticky en móvil, estático en PC) -->
+        <div class="sticky top-0 z-20 sm:static bg-slate-100 px-3 py-2 sm:px-4 sm:pt-0 sm:pb-3 {% if exclusives_info.is_regional_filtered %}border-b-2 sm:border-b-0 border-slate-950{% else %}border-b-2 border-slate-950{% endif %} shrink-0">
+            <div class="grid grid-cols-2 items-stretch gap-2" role="tablist" aria-label="Listados de exclusivos">
                 <button 
                     type="button" 
+                    role="tab"
+                    aria-selected="true"
                     id="tab-btn-counterpart"
                     onclick="switchExclusivesTab('counterpart')"
-                    class="flex-1 py-2 px-3 rounded-lg text-xs font-black uppercase tracking-wider border-2 border-slate-950 shadow-[2px_2px_0px_0px_#0f172a] transition-all {% if exclusives_info.counterpart_theme == 'gold_silver' %}bg-gradient-to-r from-amber-400 to-slate-200 text-slate-950 keep-dark-text{% elif exclusives_info.counterpart_theme == 'ruby_sapphire' %}bg-gradient-to-r from-rose-300 to-sky-300 text-slate-950 keep-dark-text{% elif exclusives_info.counterpart_theme == 'diamond_pearl' %}bg-gradient-to-r from-blue-200 to-pink-200 text-slate-950 keep-dark-text{% elif exclusives_info.counterpart_theme == 'white' %}bg-slate-200 text-slate-950{% elif exclusives_info.counterpart_theme == 'white2' %}bg-gradient-to-r from-[#f8fafc] to-[#fee2e2] text-red-950 keep-dark-text{% elif exclusives_info.counterpart_theme == 'black2' %}bg-sky-200 text-slate-950 keep-dark-text{% elif exclusives_info.counterpart_theme == 'black' %}bg-slate-900 text-white{% elif exclusives_info.counterpart_theme == 'blue' %}bg-blue-600 text-white{% elif exclusives_info.counterpart_theme == 'diamond' %}bg-[#1e40af] text-blue-100{% elif exclusives_info.counterpart_theme == 'pearl' %}bg-[#be185d] text-pink-100{% elif exclusives_info.counterpart_theme == 'platinum' %}bg-[#475569] text-slate-100{% elif exclusives_info.counterpart_theme == 'ruby' %}bg-rose-900 text-rose-100{% elif exclusives_info.counterpart_theme == 'sapphire' %}bg-[#0f3870] text-sky-100{% elif exclusives_info.counterpart_theme == 'emerald' %}bg-[#059669] text-emerald-100{% elif exclusives_info.counterpart_theme == 'firered' %}bg-[#ea580c] text-white{% elif exclusives_info.counterpart_theme == 'leafgreen' %}bg-[#16a34a] text-emerald-100{% elif exclusives_info.counterpart_theme == 'crystal' %}bg-sky-500 text-slate-950 keep-dark-text{% elif exclusives_info.counterpart_theme == 'silver' %}bg-slate-500 text-white{% elif exclusives_info.counterpart_theme == 'gold' %}bg-[#c59b27] text-slate-950 keep-dark-text{% elif exclusives_info.counterpart_theme == 'amber' %}bg-amber-400 text-slate-950 keep-dark-text{% else %}bg-red-600 text-white{% endif %} flex items-center justify-center gap-2"
+                    class="w-full min-h-[44px] sm:min-h-0 py-2 px-2 sm:px-3 rounded-lg text-[11px] sm:text-xs font-black uppercase tracking-normal sm:tracking-wider border-2 border-slate-950 shadow-[2px_2px_0px_0px_#0f172a] transition-all {% if exclusives_info.counterpart_theme == 'gold_silver' %}bg-gradient-to-r from-amber-400 to-slate-200 text-slate-950 keep-dark-text{% elif exclusives_info.counterpart_theme == 'ruby_sapphire' %}bg-gradient-to-r from-rose-300 to-sky-300 text-slate-950 keep-dark-text{% elif exclusives_info.counterpart_theme == 'diamond_pearl' %}bg-gradient-to-r from-blue-200 to-pink-200 text-slate-950 keep-dark-text{% elif exclusives_info.counterpart_theme == 'white' %}bg-slate-200 text-slate-950{% elif exclusives_info.counterpart_theme == 'white2' %}bg-gradient-to-r from-[#f8fafc] to-[#fee2e2] text-red-950 keep-dark-text{% elif exclusives_info.counterpart_theme == 'black2' %}bg-sky-200 text-slate-950 keep-dark-text{% elif exclusives_info.counterpart_theme == 'black' %}bg-slate-900 text-white{% elif exclusives_info.counterpart_theme == 'blue' %}bg-blue-600 text-white{% elif exclusives_info.counterpart_theme == 'diamond' %}bg-[#1e40af] text-blue-100{% elif exclusives_info.counterpart_theme == 'pearl' %}bg-[#be185d] text-pink-100{% elif exclusives_info.counterpart_theme == 'platinum' %}bg-[#475569] text-slate-100{% elif exclusives_info.counterpart_theme == 'ruby' %}bg-rose-900 text-rose-100{% elif exclusives_info.counterpart_theme == 'sapphire' %}bg-[#0f3870] text-sky-100{% elif exclusives_info.counterpart_theme == 'emerald' %}bg-[#059669] text-emerald-100{% elif exclusives_info.counterpart_theme == 'firered' %}bg-[#ea580c] text-white{% elif exclusives_info.counterpart_theme == 'leafgreen' %}bg-[#16a34a] text-emerald-100{% elif exclusives_info.counterpart_theme == 'crystal' %}bg-sky-500 text-slate-950 keep-dark-text{% elif exclusives_info.counterpart_theme == 'silver' %}bg-slate-500 text-white{% elif exclusives_info.counterpart_theme == 'gold' %}bg-[#c59b27] text-slate-950 keep-dark-text{% elif exclusives_info.counterpart_theme == 'amber' %}bg-amber-400 text-slate-950 keep-dark-text{% else %}bg-red-600 text-white{% endif %} flex items-center justify-center gap-1.5 sm:gap-2 leading-tight text-center cursor-pointer"
                 >
-                    <span class="w-3 h-3 rounded-full shrink-0 border ring-2 ring-white/90 {% if exclusives_info.counterpart_theme == 'black' %}border-slate-700{% elif exclusives_info.counterpart_theme == 'white2' %}border-red-600{% elif exclusives_info.counterpart_theme == 'black2' %}border-sky-400{% else %}border-slate-950{% endif %} {% if exclusives_info.counterpart_theme == 'gold_silver' %}bg-[linear-gradient(90deg,#c59b27_50%,#94a3b8_50%)]{% elif exclusives_info.counterpart_theme == 'ruby_sapphire' %}bg-[linear-gradient(90deg,#991b1b_50%,#0f3870_50%)]{% elif exclusives_info.counterpart_theme == 'diamond_pearl' %}bg-[linear-gradient(90deg,#1e40af_50%,#be185d_50%)]{% elif exclusives_info.counterpart_theme == 'ruby' %}bg-rose-900{% elif exclusives_info.counterpart_theme == 'sapphire' %}bg-[#0f3870]{% elif exclusives_info.counterpart_theme == 'emerald' or exclusives_info.counterpart_theme == 'leafgreen' %}bg-emerald-600{% elif exclusives_info.counterpart_theme == 'firered' %}bg-[#ea580c]{% elif exclusives_info.counterpart_theme == 'diamond' or exclusives_info.counterpart_theme == 'blue' %}bg-blue-600{% elif exclusives_info.counterpart_theme == 'pearl' %}bg-pink-500{% elif exclusives_info.counterpart_theme == 'amber' %}bg-amber-500{% elif exclusives_info.counterpart_theme == 'silver' %}bg-slate-400{% elif exclusives_info.counterpart_theme == 'gold' %}bg-[#c59b27]{% elif exclusives_info.counterpart_theme == 'crystal' %}bg-sky-500{% elif exclusives_info.counterpart_theme == 'white' %}bg-white{% elif exclusives_info.counterpart_theme == 'black' %}bg-slate-900{% elif exclusives_info.counterpart_theme == 'white2' %}bg-white{% elif exclusives_info.counterpart_theme == 'black2' %}bg-[#0f172a]{% else %}bg-red-600{% endif %}"></span>
-                    <span>Exclusivos de {{ exclusives_info.counterpart_short_name }} ({{ exclusives_info.counterpart_total }})</span>
+                    <span class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full shrink-0 border ring-2 ring-white/90 {% if exclusives_info.counterpart_theme == 'black' %}border-slate-700{% elif exclusives_info.counterpart_theme == 'white2' %}border-red-600{% elif exclusives_info.counterpart_theme == 'black2' %}border-sky-400{% else %}border-slate-950{% endif %} {% if exclusives_info.counterpart_theme == 'gold_silver' %}bg-[linear-gradient(90deg,#c59b27_50%,#94a3b8_50%)]{% elif exclusives_info.counterpart_theme == 'ruby_sapphire' %}bg-[linear-gradient(90deg,#991b1b_50%,#0f3870_50%)]{% elif exclusives_info.counterpart_theme == 'diamond_pearl' %}bg-[linear-gradient(90deg,#1e40af_50%,#be185d_50%)]{% elif exclusives_info.counterpart_theme == 'ruby' %}bg-rose-900{% elif exclusives_info.counterpart_theme == 'sapphire' %}bg-[#0f3870]{% elif exclusives_info.counterpart_theme == 'emerald' or exclusives_info.counterpart_theme == 'leafgreen' %}bg-emerald-600{% elif exclusives_info.counterpart_theme == 'firered' %}bg-[#ea580c]{% elif exclusives_info.counterpart_theme == 'diamond' or exclusives_info.counterpart_theme == 'blue' %}bg-blue-600{% elif exclusives_info.counterpart_theme == 'pearl' %}bg-pink-500{% elif exclusives_info.counterpart_theme == 'amber' %}bg-amber-500{% elif exclusives_info.counterpart_theme == 'silver' %}bg-slate-400{% elif exclusives_info.counterpart_theme == 'gold' %}bg-[#c59b27]{% elif exclusives_info.counterpart_theme == 'crystal' %}bg-sky-500{% elif exclusives_info.counterpart_theme == 'white' %}bg-white{% elif exclusives_info.counterpart_theme == 'black' %}bg-slate-900{% elif exclusives_info.counterpart_theme == 'white2' %}bg-white{% elif exclusives_info.counterpart_theme == 'black2' %}bg-[#0f172a]{% else %}bg-red-600{% endif %}"></span>
+                    <span class="sm:hidden">De {{ exclusives_info.counterpart_short_name }} ({{ exclusives_info.counterpart_total }})</span>
+                    <span class="hidden sm:inline">Exclusivos de {{ exclusives_info.counterpart_short_name }} ({{ exclusives_info.counterpart_total }})</span>
                 </button>
                 <button 
                     type="button" 
+                    role="tab"
+                    aria-selected="false"
                     id="tab-btn-own"
                     onclick="switchExclusivesTab('own')"
-                    class="flex-1 py-2 px-3 rounded-lg text-xs font-black uppercase tracking-wider border-2 border-slate-950 shadow-[2px_2px_0px_0px_#0f172a] transition-all bg-white hover:bg-slate-50 text-slate-700 flex items-center justify-center gap-2"
+                    class="w-full min-h-[44px] sm:min-h-0 py-2 px-2 sm:px-3 rounded-lg text-[11px] sm:text-xs font-black uppercase tracking-normal sm:tracking-wider border-2 border-slate-950 shadow-[2px_2px_0px_0px_#0f172a] transition-all bg-white hover:bg-slate-50 text-slate-700 flex items-center justify-center gap-1.5 sm:gap-2 leading-tight text-center cursor-pointer"
                 >
-                    <span class="w-3 h-3 rounded-full shrink-0 border ring-2 ring-white/90 {% if exclusives_info.own_theme == 'black' %}border-slate-700{% elif exclusives_info.own_theme == 'white2' %}border-red-600{% elif exclusives_info.own_theme == 'black2' %}border-sky-400{% else %}border-slate-950{% endif %} {% if exclusives_info.own_theme == 'emerald' or exclusives_info.own_theme == 'leafgreen' %}bg-emerald-600{% elif exclusives_info.own_theme == 'firered' %}bg-[#ea580c]{% elif exclusives_info.own_theme == 'ruby' %}bg-rose-900{% elif exclusives_info.own_theme == 'sapphire' %}bg-[#0f3870]{% elif exclusives_info.own_theme == 'diamond' or exclusives_info.own_theme == 'blue' %}bg-blue-600{% elif exclusives_info.own_theme == 'pearl' %}bg-pink-500{% elif exclusives_info.own_theme == 'platinum' %}bg-[#475569]{% elif exclusives_info.own_theme == 'amber' %}bg-amber-500{% elif exclusives_info.own_theme == 'silver' %}bg-slate-400{% elif exclusives_info.own_theme == 'gold' %}bg-[#c59b27]{% elif exclusives_info.own_theme == 'crystal' %}bg-sky-500{% elif exclusives_info.own_theme == 'black' %}bg-slate-900{% elif exclusives_info.own_theme == 'white' %}bg-white{% elif exclusives_info.own_theme == 'black2' %}bg-[#0f172a]{% elif exclusives_info.own_theme == 'white2' %}bg-white{% else %}bg-red-600{% endif %}"></span>
-                    <span>Exclusivos de tu Edición ({{ exclusives_info.own_total }})</span>
+                    <span class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full shrink-0 border ring-2 ring-white/90 {% if exclusives_info.own_theme == 'black' %}border-slate-700{% elif exclusives_info.own_theme == 'white2' %}border-red-600{% elif exclusives_info.own_theme == 'black2' %}border-sky-400{% else %}border-slate-950{% endif %} {% if exclusives_info.own_theme == 'emerald' or exclusives_info.own_theme == 'leafgreen' %}bg-emerald-600{% elif exclusives_info.own_theme == 'firered' %}bg-[#ea580c]{% elif exclusives_info.own_theme == 'ruby' %}bg-rose-900{% elif exclusives_info.own_theme == 'sapphire' %}bg-[#0f3870]{% elif exclusives_info.own_theme == 'diamond' or exclusives_info.own_theme == 'blue' %}bg-blue-600{% elif exclusives_info.own_theme == 'pearl' %}bg-pink-500{% elif exclusives_info.own_theme == 'platinum' %}bg-[#475569]{% elif exclusives_info.own_theme == 'amber' %}bg-amber-500{% elif exclusives_info.own_theme == 'silver' %}bg-slate-400{% elif exclusives_info.own_theme == 'gold' %}bg-[#c59b27]{% elif exclusives_info.own_theme == 'crystal' %}bg-sky-500{% elif exclusives_info.own_theme == 'black' %}bg-slate-900{% elif exclusives_info.own_theme == 'white' %}bg-white{% elif exclusives_info.own_theme == 'black2' %}bg-[#0f172a]{% elif exclusives_info.own_theme == 'white2' %}bg-white{% else %}bg-red-600{% endif %}"></span>
+                    <span class="sm:hidden">Tu edición ({{ exclusives_info.own_total }})</span>
+                    <span class="hidden sm:inline">Exclusivos de tu Edición ({{ exclusives_info.own_total }})</span>
                 </button>
             </div>
+        </div>
 
-            {% if exclusives_info.is_regional_filtered %}
-            <div id="exclusives-regional-filter-note" class="bg-sky-50 border-2 border-slate-950 rounded-xl px-3 py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-[2px_2px_0px_0px_#0f172a] text-xs">
+        {% if exclusives_info.is_regional_filtered %}
+        <!-- Aviso de Filtro Regional (scroll en móvil, parte de subcabecera en PC) -->
+        <div class="bg-slate-100 px-3 pt-2.5 pb-0 sm:bg-slate-100 sm:px-4 sm:pt-0 sm:pb-4 sm:border-b-2 sm:border-slate-950 shrink-0">
+            <div id="exclusives-regional-filter-note" class="bg-sky-50 border-2 border-slate-950 rounded-xl px-3 py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-[2px_2px_0px_0px_#0f172a] text-[11px] sm:text-xs">
                 <p class="font-bold text-slate-800 leading-snug">
                     Mostrando solo exclusivos de la <span class="font-black text-sky-900">Pokédex Regional</span>. Cambia al modo <span class="font-black text-sky-900">Nacional</span> para ver también <span class="font-black">{{ exclusives_info.hidden_national_total }}</span> exclusivos adicionales de post-juego{% if exclusives_info.hidden_national_counterpart_count and exclusives_info.hidden_national_own_count %} ({{ exclusives_info.hidden_national_counterpart_count }} de {{ exclusives_info.counterpart_short_name }} y {{ exclusives_info.hidden_national_own_count }} de tu edición){% endif %}.
                     {% if game.slug == 'platinum' %}
-                    <span class="block mt-1 text-[11px] font-bold text-sky-900">
+                    <span class="block mt-1 text-[10.5px] sm:text-[11px] font-bold text-sky-900">
                         Aclaración: los Pokémon obtenidos en la Pokédex Regional ampliada de Platino corresponden a la Pokédex Nacional de Diamante y Perla.
                     </span>
                     {% endif %}
@@ -92,16 +108,16 @@
                 <a
                     href="{% url 'tracker:pokedex_detail' game.slug 'national' %}#exclusivos"
                     onclick="closeExclusivesModal(false); return switchPokedexMode(this.href, event);"
-                    class="shrink-0 inline-flex items-center justify-center px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-black uppercase text-[10px] tracking-wider border-2 border-slate-950 shadow-[1.5px_1.5px_0px_0px_#0f172a] transition-all"
+                    class="shrink-0 inline-flex items-center justify-center px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-black uppercase text-[10px] tracking-wider border-2 border-slate-950 shadow-[1.5px_1.5px_0px_0px_#0f172a] transition-all self-start sm:self-auto"
                 >
                     Ver en Nacional
                 </a>
             </div>
-            {% endif %}
         </div>
+        {% endif %}
 
         <!-- Contenido de las Pestañas -->
-        <div class="p-4 sm:p-5 overflow-y-auto [scrollbar-gutter:stable] flex-1">
+        <div class="p-3 sm:p-5 sm:overflow-y-auto sm:[scrollbar-gutter:stable] sm:flex-1 sm:min-h-0">
             <!-- Panel 1: Exclusivos de la Contraparte (Tarjetas completas con acción de captura) -->
             <div id="exclusives-panel-counterpart" class="space-y-3">
                 <!-- Acordeón Cómic de Información de Exclusividad -->
@@ -110,16 +126,17 @@
                         type="button" 
                         id="exclusives-counterpart-accordion-btn"
                         onclick="toggleExclusivesAccordion('counterpart')"
-                        class="w-full px-3.5 py-2 sm:py-2.5 {{ exclusives_info.counterpart_theme_classes.acc_btn|default:'bg-amber-100/90 hover:bg-amber-100 text-amber-950' }} flex items-center justify-between gap-2.5 transition-colors text-left cursor-pointer select-none"
+                        class="w-full px-3 sm:px-3.5 py-2 sm:py-2.5 {{ exclusives_info.counterpart_theme_classes.acc_btn|default:'bg-amber-100/90 hover:bg-amber-100 text-amber-950' }} flex items-center justify-between gap-2 transition-colors text-left cursor-pointer select-none"
                         aria-expanded="false"
                         aria-controls="exclusives-counterpart-accordion-content"
                     >
-                        <div class="flex items-center gap-2 min-w-0">
-                            <img src="/media/items/linking-cord.png" alt="Intercambio" class="w-5 h-5 object-contain pixel-art shrink-0 drop-shadow-sm">
-                            <span class="font-black text-xs sm:text-sm uppercase tracking-wide truncate {{ exclusives_info.counterpart_theme_classes.acc_title|default:'text-amber-950' }}">
-                                Información de Exclusividad
+                        <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
+                            <img src="/media/items/linking-cord.png" alt="Intercambio" class="w-4 h-4 sm:w-5 sm:h-5 object-contain pixel-art shrink-0 drop-shadow-sm">
+                            <span class="font-black text-[11px] sm:text-sm uppercase tracking-wide truncate {{ exclusives_info.counterpart_theme_classes.acc_title|default:'text-amber-950' }}">
+                                <span class="sm:hidden">Info de exclusividad</span>
+                                <span class="hidden sm:inline">Información de Exclusividad</span>
                             </span>
-                            <span class="px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider border border-slate-950 bg-amber-300 text-slate-950 shrink-0">
+                            <span class="px-1.5 sm:px-2 py-0.5 rounded-full text-[9.5px] sm:text-[10px] font-black uppercase tracking-wider border border-slate-950 bg-amber-300 text-slate-950 shrink-0">
                                 1 nota
                             </span>
                         </div>
@@ -139,7 +156,7 @@
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3">
                     {% for item in exclusives_info.counterpart_list %}
                     <div 
                         id="excl-card-{{ item.national_number }}"
@@ -152,27 +169,27 @@
                         data-sprite-modern="{{ item.sprite_modern }}"
                         data-sprite-retro-shiny="{{ item.sprite_retro_shiny }}"
                         data-sprite-modern-shiny="{{ item.sprite_modern_shiny }}"
-                        class="bg-white border-2 border-slate-950 rounded-xl p-3 flex flex-col justify-between shadow-[2px_2px_0px_0px_#0f172a] hover:shadow-[3px_3px_0px_0px_#0f172a] transition-all relative overflow-hidden group cursor-pointer"
+                        class="bg-white border-2 border-slate-950 rounded-xl p-2.5 sm:p-3 flex flex-col justify-between shadow-[2px_2px_0px_0px_#0f172a] hover:shadow-[3px_3px_0px_0px_#0f172a] transition-all relative overflow-hidden group cursor-pointer"
                         onclick="{% if item.entry_id %}openPokemonModal({{ item.entry_id }}){% endif %}"
                     >
                         <!-- Cabecera de la ficha -->
-                        <div class="flex items-center justify-between gap-2">
-                            <div class="flex items-center gap-1.5 min-w-0">
-                                <span class="text-xs font-mono font-bold text-slate-500 shrink-0">#{{ item.number }}</span>
+                        <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-1 sm:gap-2">
+                            <div class="contents sm:flex sm:items-center sm:gap-1.5 sm:min-w-0">
+                                <span class="order-1 text-[11px] sm:text-xs font-mono font-bold text-slate-500 shrink-0">#{{ item.number }}</span>
                                 {% if item.origin_badge %}
-                                <span class="px-1.5 py-0.5 rounded text-[8px] sm:text-[8.5px] font-black uppercase border border-slate-950 text-center leading-tight tracking-tight inline-block shrink min-w-0 {% if 'Oro' in item.origin_badge and 'Plata' in item.origin_badge %}bg-amber-100 text-amber-900 border-amber-950{% elif 'Oro' in item.origin_badge %}bg-yellow-100 text-yellow-900 border-yellow-950{% elif 'Plata' in item.origin_badge %}bg-slate-200 text-slate-800 border-slate-950{% elif 'Rojo' in item.origin_badge and 'Azul' in item.origin_badge %}bg-purple-100 text-purple-900 border-purple-950{% elif 'Rubí' in item.origin_badge and 'Zafiro' in item.origin_badge %}bg-gradient-to-r from-red-100 to-blue-100 text-slate-900 border-slate-950{% elif 'Rubí' in item.origin_badge %}bg-rose-100 text-rose-900 border-rose-950{% elif 'Zafiro' in item.origin_badge %}bg-blue-100 text-blue-900 border-blue-950{% elif 'Diamante' in item.origin_badge and 'Perla' in item.origin_badge %}bg-gradient-to-r from-blue-100 to-pink-100 text-slate-900 border-slate-950{% elif 'Diamante' in item.origin_badge %}bg-blue-100 text-blue-900 border-blue-950{% elif 'Perla' in item.origin_badge %}bg-pink-100 text-pink-900 border-pink-950{% elif 'Blanco 2' in item.origin_badge %}bg-red-50 text-red-900 border-red-700{% elif 'Negro 2' in item.origin_badge %}bg-slate-900 text-sky-200 border-slate-950{% elif 'Blanco' in item.origin_badge %}bg-white text-slate-900 border-slate-950{% elif 'Negro' in item.origin_badge %}bg-slate-900 text-white border-slate-950{% elif 'Rojo' in item.origin_badge %}bg-red-100 text-red-900 border-red-950{% else %}bg-blue-100 text-blue-900 border-blue-950{% endif %}">{{ item.origin_badge }}</span>
+                                <span class="order-3 sm:order-2 w-full sm:w-auto px-1.5 py-0.5 rounded text-[8px] sm:text-[8.5px] font-black uppercase border border-slate-950 text-center leading-tight tracking-tight inline-block shrink min-w-0 truncate sm:whitespace-normal {% if 'Oro' in item.origin_badge and 'Plata' in item.origin_badge %}bg-amber-100 text-amber-900 border-amber-950{% elif 'Oro' in item.origin_badge %}bg-yellow-100 text-yellow-900 border-yellow-950{% elif 'Plata' in item.origin_badge %}bg-slate-200 text-slate-800 border-slate-950{% elif 'Rojo' in item.origin_badge and 'Azul' in item.origin_badge %}bg-purple-100 text-purple-900 border-purple-950{% elif 'Rubí' in item.origin_badge and 'Zafiro' in item.origin_badge %}bg-gradient-to-r from-red-100 to-blue-100 text-slate-900 border-slate-950{% elif 'Rubí' in item.origin_badge %}bg-rose-100 text-rose-900 border-rose-950{% elif 'Zafiro' in item.origin_badge %}bg-blue-100 text-blue-900 border-blue-950{% elif 'Diamante' in item.origin_badge and 'Perla' in item.origin_badge %}bg-gradient-to-r from-blue-100 to-pink-100 text-slate-900 border-slate-950{% elif 'Diamante' in item.origin_badge %}bg-blue-100 text-blue-900 border-blue-950{% elif 'Perla' in item.origin_badge %}bg-pink-100 text-pink-900 border-pink-950{% elif 'Blanco 2' in item.origin_badge %}bg-red-50 text-red-900 border-red-700{% elif 'Negro 2' in item.origin_badge %}bg-slate-900 text-sky-200 border-slate-950{% elif 'Blanco' in item.origin_badge %}bg-white text-slate-900 border-slate-950{% elif 'Negro' in item.origin_badge %}bg-slate-900 text-white border-slate-950{% elif 'Rojo' in item.origin_badge %}bg-red-100 text-red-900 border-red-950{% else %}bg-blue-100 text-blue-900 border-blue-950{% endif %}">{{ item.origin_badge }}</span>
                                 {% endif %}
                             </div>
                             <span 
                                 id="excl-status-badge-{{ item.national_number }}"
-                                class="px-1.5 py-0.5 rounded text-[9px] font-black uppercase tracking-tight border border-slate-950 shrink-0 text-center {% if is_shinydex_active %}{% if item.is_shiny_caught %}bg-emerald-400 text-slate-950{% else %}bg-slate-200 text-slate-600{% endif %}{% else %}{% if item.is_caught %}bg-emerald-400 text-slate-950{% else %}bg-slate-200 text-slate-600{% endif %}{% endif %}"
+                                class="order-2 sm:order-3 px-1.5 py-0.5 rounded text-[8.5px] sm:text-[9px] font-black uppercase tracking-tight border border-slate-950 shrink-0 text-center {% if is_shinydex_active %}{% if item.is_shiny_caught %}bg-emerald-400 text-slate-950{% else %}bg-slate-200 text-slate-600{% endif %}{% else %}{% if item.is_caught %}bg-emerald-400 text-slate-950{% else %}bg-slate-200 text-slate-600{% endif %}{% endif %}"
                             >
                                 {% if is_shinydex_active %}{% if item.is_shiny_caught %}✓ Atrapado{% else %}Pendiente{% endif %}{% else %}{% if item.is_caught %}✓ Atrapado{% else %}Pendiente{% endif %}{% endif %}
                             </span>
                         </div>
 
                         <!-- Sprite -->
-                        <div class="my-1 relative flex items-center justify-center h-24">
+                        <div class="my-1 relative flex items-center justify-center h-20 sm:h-24">
                             <img 
                                 id="excl-img-{{ item.national_number }}"
                                 src="{% if is_shinydex_active %}{% if is_modern_active %}{{ item.sprite_modern_shiny|default:item.sprite_retro_shiny }}{% else %}{{ item.sprite_retro_shiny }}{% endif %}{% else %}{% if is_modern_active %}{{ item.sprite_modern }}{% else %}{{ item.sprite_retro }}{% endif %}{% endif %}" 
@@ -185,19 +202,19 @@
                                 decoding="async"
                                 width="96"
                                 height="96"
-                                class="h-24 w-24 object-contain drop-shadow-md {% if not is_modern_active and game.has_retro_sprites %}pixel-art{% endif %} transition-transform group-hover:scale-110"
+                                class="h-20 w-20 sm:h-24 sm:w-24 object-contain drop-shadow-md {% if not is_modern_active and game.has_retro_sprites %}pixel-art{% endif %} transition-transform group-hover:scale-110"
                             >
                         </div>
 
                         <!-- Nombre y Tipos -->
                         <div class="text-center">
-                            <h4 class="font-black text-sm text-slate-900 truncate uppercase">{{ item.name }}</h4>
-                            <div class="flex items-center justify-center gap-1 mt-1">
-                                <span class="type-{{ item.primary_type|lower }} border border-slate-950 px-1.5 py-0.2 rounded text-[9px] font-bold uppercase shadow-sm">
+                            <h4 class="font-black text-xs sm:text-sm text-slate-900 truncate uppercase">{{ item.name }}</h4>
+                            <div class="flex items-center justify-center flex-wrap gap-1 mt-1">
+                                <span class="type-{{ item.primary_type|lower }} border border-slate-950 px-1.5 py-0.2 rounded text-[8.5px] sm:text-[9px] font-bold uppercase shadow-sm">
                                     {{ item.primary_type_es }}
                                 </span>
                                 {% if item.secondary_type %}
-                                <span class="type-{{ item.secondary_type|lower }} border border-slate-950 px-1.5 py-0.2 rounded text-[9px] font-bold uppercase shadow-sm">
+                                <span class="type-{{ item.secondary_type|lower }} border border-slate-950 px-1.5 py-0.2 rounded text-[8.5px] sm:text-[9px] font-bold uppercase shadow-sm">
                                     {{ item.secondary_type_es }}
                                 </span>
                                 {% endif %}
@@ -210,9 +227,9 @@
                             type="button" 
                             onclick="event.stopPropagation(); toggleExclusiveCatch({{ item.entry_id }}, {{ item.national_number }})" 
                             id="excl-btn-{{ item.national_number }}"
-                            class="mt-2.5 w-full py-1.5 px-2 rounded-lg text-xs font-black uppercase tracking-wider border-2 border-slate-950 shadow-[1.5px_1.5px_0px_0px_#0f172a] transition-all flex items-center justify-center gap-1 {% if is_shinydex_active %}{% if item.is_shiny_caught %}bg-rose-500 hover:bg-rose-600 text-white{% else %}bg-emerald-500 hover:bg-emerald-600 text-white{% endif %}{% else %}{% if item.is_caught %}bg-rose-500 hover:bg-rose-600 text-white{% else %}bg-emerald-500 hover:bg-emerald-600 text-white{% endif %}{% endif %}"
+                            class="mt-2 sm:mt-2.5 w-full py-1.5 px-2 rounded-lg text-[11px] sm:text-xs font-black uppercase tracking-wider border-2 border-slate-950 shadow-[1.5px_1.5px_0px_0px_#0f172a] transition-all flex items-center justify-center gap-1 {% if is_shinydex_active %}{% if item.is_shiny_caught %}bg-rose-500 hover:bg-rose-600 text-white{% else %}bg-emerald-500 hover:bg-emerald-600 text-white{% endif %}{% else %}{% if item.is_caught %}bg-rose-500 hover:bg-rose-600 text-white{% else %}bg-emerald-500 hover:bg-emerald-600 text-white{% endif %}{% endif %}"
                         >
-                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+                            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor">
                                 <path d="M12 2a10 10 0 0 0-10 10c0 5.18 3.95 9.45 9 9.95V14.83a3.5 3.5 0 0 1-2.5-3.33 3.5 3.5 0 0 1 2.5-3.33V2.05C11.34 2.02 11.67 2 12 2m1 0c.33 0 .66.02 1 .05v6.12a3.5 3.5 0 0 1 2.5 3.33 3.5 3.5 0 0 1-2.5 3.33v7.12c5.05-.5 9-4.77 9-9.95A10 10 0 0 0 13 2m-1 8a2 2 0 0 0-2 2 2 2 0 0 0 2 2 2 2 0 0 0 2-2 2 2 0 0 0 2-2z"/>
                             </svg>
                             <span id="excl-btn-text-{{ item.national_number }}">
@@ -233,20 +250,21 @@
                         type="button" 
                         id="exclusives-own-accordion-btn"
                         onclick="toggleExclusivesAccordion('own')"
-                        class="w-full px-3.5 py-2 sm:py-2.5 {{ exclusives_info.own_theme_classes.acc_btn|default:'bg-blue-100/90 hover:bg-blue-100 text-blue-950' }} flex items-center justify-between gap-2.5 transition-colors text-left cursor-pointer select-none"
+                        class="w-full px-3 sm:px-3.5 py-2 sm:py-2.5 {{ exclusives_info.own_theme_classes.acc_btn|default:'bg-blue-100/90 hover:bg-blue-100 text-blue-950' }} flex items-center justify-between gap-2 transition-colors text-left cursor-pointer select-none"
                         aria-expanded="false"
                         aria-controls="exclusives-own-accordion-content"
                     >
-                        <div class="flex items-center gap-2 min-w-0">
+                        <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
                             {% if exclusives_info.is_yellow or game.slug == 'emerald' %}
-                            <img src="/media/items/star-piece.png" alt="Especial" class="w-5 h-5 object-contain pixel-art shrink-0 drop-shadow-sm">
+                            <img src="/media/items/star-piece.png" alt="Especial" class="w-4 h-4 sm:w-5 sm:h-5 object-contain pixel-art shrink-0 drop-shadow-sm">
                             {% else %}
-                            <img src="/media/items/oaks-parcel.png" alt="Paquete" class="w-5 h-5 object-contain pixel-art shrink-0 drop-shadow-sm">
+                            <img src="/media/items/oaks-parcel.png" alt="Paquete" class="w-4 h-4 sm:w-5 sm:h-5 object-contain pixel-art shrink-0 drop-shadow-sm">
                             {% endif %}
-                            <span class="font-black text-xs sm:text-sm uppercase tracking-wide truncate {{ exclusives_info.own_theme_classes.acc_title|default:'text-blue-950' }}">
-                                Información de Exclusividad
+                            <span class="font-black text-[11px] sm:text-sm uppercase tracking-wide truncate {{ exclusives_info.own_theme_classes.acc_title|default:'text-blue-950' }}">
+                                <span class="sm:hidden">Info de exclusividad</span>
+                                <span class="hidden sm:inline">Información de Exclusividad</span>
                             </span>
-                            <span class="px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider border border-slate-950 bg-amber-300 text-slate-950 shrink-0">
+                            <span class="px-1.5 sm:px-2 py-0.5 rounded-full text-[9.5px] sm:text-[10px] font-black uppercase tracking-wider border border-slate-950 bg-amber-300 text-slate-950 shrink-0">
                                 1 nota
                             </span>
                         </div>
@@ -306,31 +324,31 @@
 
                 {% if exclusives_info.own_list %}
                 <!-- Cuadrícula compacta con los iconos de PC -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-2.5">
                     {% for item in exclusives_info.own_list %}
                     <div 
                         data-entry-id="{{ item.entry_id }}"
                         data-name="{{ item.pokemon_slug|default:item.name|lower }}"
                         data-number="{{ item.number }}"
-                        class="bg-white border-2 border-slate-950 rounded-xl p-2.5 flex items-center gap-2.5 shadow-[2px_2px_0px_0px_#0f172a] hover:shadow-[3px_3px_0px_0px_#0f172a] hover:bg-slate-50 transition-all cursor-pointer group"
+                        class="bg-white border-2 border-slate-950 rounded-xl p-2 sm:p-2.5 flex items-center gap-2 sm:gap-2.5 shadow-[2px_2px_0px_0px_#0f172a] hover:shadow-[3px_3px_0px_0px_#0f172a] hover:bg-slate-50 transition-all cursor-pointer group min-w-0"
                         onclick="{% if item.entry_id %}openPokemonModal({{ item.entry_id }}){% endif %}"
                         title="Ver detalles de {{ item.name }}"
                     >
                         <!-- Icono de PC oficial (32x32) -->
-                        <div class="w-9 h-9 rounded-lg bg-slate-100 border border-slate-300 flex items-center justify-center p-0.5 shrink-0 group-hover:scale-110 transition-transform">
-                            <img src="{{ item.pc_icon_url }}" alt="{{ item.name }}" width="32" height="32" loading="lazy" decoding="async" class="w-8 h-8 object-contain pixel-art drop-shadow-sm">
+                        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-slate-100 border border-slate-300 flex items-center justify-center p-0.5 shrink-0 group-hover:scale-110 transition-transform">
+                            <img src="{{ item.pc_icon_url }}" alt="{{ item.name }}" width="32" height="32" loading="lazy" decoding="async" class="w-7 h-7 sm:w-8 sm:h-8 object-contain pixel-art drop-shadow-sm">
                         </div>
                         <div class="min-w-0 flex-1">
-                            <div class="flex items-center gap-1.5">
-                                <span class="text-[10px] font-mono font-bold text-slate-400">#{{ item.number }}</span>
-                                <span class="font-black text-xs text-slate-900 uppercase leading-none">{{ item.name }}</span>
+                            <div class="flex items-center gap-1 sm:gap-1.5 min-w-0">
+                                <span class="text-[9.5px] sm:text-[10px] font-mono font-bold text-slate-400 shrink-0">#{{ item.number }}</span>
+                                <span class="font-black text-[11px] sm:text-xs text-slate-900 uppercase leading-none truncate">{{ item.name }}</span>
                             </div>
-                            <div class="flex items-center gap-1 mt-1">
-                                <span class="type-{{ item.primary_type|lower }} border border-slate-950 px-1.5 py-0.2 rounded text-[8px] font-bold uppercase shadow-sm">
+                            <div class="flex items-center flex-wrap gap-1 mt-1">
+                                <span class="type-{{ item.primary_type|lower }} border border-slate-950 px-1 sm:px-1.5 py-0.2 rounded text-[7.5px] sm:text-[8px] font-bold uppercase shadow-sm">
                                     {{ item.primary_type_es }}
                                 </span>
                                 {% if item.secondary_type %}
-                                <span class="type-{{ item.secondary_type|lower }} border border-slate-950 px-1.5 py-0.2 rounded text-[8px] font-bold uppercase shadow-sm">
+                                <span class="type-{{ item.secondary_type|lower }} border border-slate-950 px-1 sm:px-1.5 py-0.2 rounded text-[7.5px] sm:text-[8px] font-bold uppercase shadow-sm">
                                     {{ item.secondary_type_es }}
                                 </span>
                                 {% endif %}
@@ -343,15 +361,18 @@
             </div>
         </div>
 
+        </div>
+        <!-- Contenedor scrolleable unificado en móvil END -->
+
         <!-- Barra inferior -->
-        <div class="bg-slate-100 border-t-2 border-slate-950 px-4 py-3 flex items-center justify-between text-xs font-bold text-slate-600">
-            <div class="flex items-center gap-1.5">
-                <span>Registra cada exclusivo al recibirlo por intercambio con un amigo.</span>
+        <div class="bg-slate-100 border-t-2 border-slate-950 px-3.5 py-2.5 sm:px-4 sm:py-3 flex items-center justify-between gap-2 text-[11px] sm:text-xs font-bold text-slate-600 shrink-0">
+            <div class="flex items-center gap-1.5 min-w-0">
+                <span class="leading-snug">Registra cada exclusivo al recibirlo por intercambio con un amigo.</span>
             </div>
             <button 
                 type="button" 
                 onclick="closeExclusivesModal()" 
-                class="py-1.5 px-4 rounded-lg text-xs font-black uppercase tracking-wider border-2 border-slate-950 shadow-[2px_2px_0px_0px_#0f172a] bg-amber-400 hover:bg-amber-300 text-slate-950 transition-all"
+                class="min-h-[40px] sm:min-h-0 py-1.5 px-3.5 sm:px-4 rounded-lg text-xs font-black uppercase tracking-wider border-2 border-slate-950 shadow-[2px_2px_0px_0px_#0f172a] bg-amber-400 hover:bg-amber-300 text-slate-950 transition-all shrink-0 cursor-pointer"
             >
                 Cerrar
             </button>

@@ -99,19 +99,38 @@ export function switchExclusivesTab(tab) {
     const counterpartActiveClasses = EXCLUSIVES_TAB_ACTIVE_THEME[counterpartTheme] || 'bg-amber-400 text-slate-950 keep-dark-text';
     const ownActiveClasses = EXCLUSIVES_TAB_ACTIVE_THEME[ownTheme] || 'bg-amber-400 text-slate-950 keep-dark-text';
 
+    const baseTabCls = 'w-full min-h-[44px] sm:min-h-0 py-2 px-2 sm:px-3 rounded-lg text-[11px] sm:text-xs font-black uppercase tracking-normal sm:tracking-wider border-2 border-slate-950 shadow-[2px_2px_0px_0px_#0f172a] transition-all flex items-center justify-center gap-1.5 sm:gap-2 leading-tight text-center cursor-pointer';
+    const inactiveTabCls = `${baseTabCls} bg-white hover:bg-slate-50 text-slate-700`;
+
     if (tab === 'counterpart') {
         panelCounterpart.classList.remove('hidden');
         panelOwn.classList.add('hidden');
-        if (btnCounterpart) btnCounterpart.className = `flex-1 py-2 px-3 rounded-lg text-xs font-black uppercase tracking-wider border-2 border-slate-950 shadow-[2px_2px_0px_0px_#0f172a] transition-all ${counterpartActiveClasses} flex items-center justify-center gap-2`;
-        if (btnOwn) btnOwn.className = 'flex-1 py-2 px-3 rounded-lg text-xs font-black uppercase tracking-wider border-2 border-slate-950 shadow-[2px_2px_0px_0px_#0f172a] transition-all bg-white hover:bg-slate-50 text-slate-700 flex items-center justify-center gap-2';
+        if (btnCounterpart) {
+            btnCounterpart.className = `${baseTabCls} ${counterpartActiveClasses}`;
+            btnCounterpart.setAttribute('aria-selected', 'true');
+        }
+        if (btnOwn) {
+            btnOwn.className = inactiveTabCls;
+            btnOwn.setAttribute('aria-selected', 'false');
+        }
     } else {
         panelOwn.classList.remove('hidden');
         panelCounterpart.classList.add('hidden');
-        if (btnOwn) btnOwn.className = `flex-1 py-2 px-3 rounded-lg text-xs font-black uppercase tracking-wider border-2 border-slate-950 shadow-[2px_2px_0px_0px_#0f172a] transition-all ${ownActiveClasses} flex items-center justify-center gap-2`;
-        if (btnCounterpart) btnCounterpart.className = 'flex-1 py-2 px-3 rounded-lg text-xs font-black uppercase tracking-wider border-2 border-slate-950 shadow-[2px_2px_0px_0px_#0f172a] transition-all bg-white hover:bg-slate-50 text-slate-700 flex items-center justify-center gap-2';
+        if (btnOwn) {
+            btnOwn.className = `${baseTabCls} ${ownActiveClasses}`;
+            btnOwn.setAttribute('aria-selected', 'true');
+        }
+        if (btnCounterpart) {
+            btnCounterpart.className = inactiveTabCls;
+            btnCounterpart.setAttribute('aria-selected', 'false');
+        }
     }
     if (panelCounterpart.parentElement) {
         panelCounterpart.parentElement.scrollTop = 0;
+    }
+    const mobileScrollBody = document.getElementById('exclusives-scroll-body');
+    if (mobileScrollBody) {
+        mobileScrollBody.scrollTop = 0;
     }
 }
 
@@ -202,6 +221,28 @@ export function updateExclusivesProgressUI() {
     }
 }
 
+function applyExclusiveCardStatusUI(nationalNum, isCaught) {
+    const badge = document.getElementById(`excl-status-badge-${nationalNum}`);
+    const btn = document.getElementById(`excl-btn-${nationalNum}`);
+    const btnText = document.getElementById(`excl-btn-text-${nationalNum}`);
+
+    if (badge) {
+        const baseBadgeCls = 'order-2 sm:order-3 px-1.5 py-0.5 rounded text-[8.5px] sm:text-[9px] font-black uppercase tracking-tight border border-slate-950 shrink-0 text-center';
+        badge.className = isCaught
+            ? `${baseBadgeCls} bg-emerald-400 text-slate-950`
+            : `${baseBadgeCls} bg-slate-200 text-slate-600`;
+        badge.textContent = isCaught ? '✓ Atrapado' : 'Pendiente';
+    }
+
+    if (btn) {
+        const baseBtnCls = 'mt-2 sm:mt-2.5 w-full py-1.5 px-2 rounded-lg text-[11px] sm:text-xs font-black uppercase tracking-wider border-2 border-slate-950 shadow-[1.5px_1.5px_0px_0px_#0f172a] transition-all flex items-center justify-center gap-1';
+        btn.className = isCaught
+            ? `${baseBtnCls} bg-rose-500 hover:bg-rose-600 text-white`
+            : `${baseBtnCls} bg-emerald-500 hover:bg-emerald-600 text-white`;
+        if (btnText) btnText.textContent = isCaught ? 'Liberar' : 'Capturar';
+    }
+}
+
 export function updateExclusivesModalUI() {
     const counterpartCards = document.querySelectorAll("#exclusives-panel-counterpart [id^='excl-card-']");
     if (counterpartCards.length === 0) return;
@@ -209,9 +250,6 @@ export function updateExclusivesModalUI() {
     counterpartCards.forEach(card => {
         const nationalNum = card.id.replace('excl-card-', '');
         const img = document.getElementById(`excl-img-${nationalNum}`);
-        const badge = document.getElementById(`excl-status-badge-${nationalNum}`);
-        const btn = document.getElementById(`excl-btn-${nationalNum}`);
-        const btnText = document.getElementById(`excl-btn-text-${nationalNum}`);
         const isCaught = state.isShinydexMode 
             ? (card.dataset.shinyCaught === 'true')
             : (card.dataset.caught === 'true');
@@ -236,25 +274,7 @@ export function updateExclusivesModalUI() {
             }
         }
 
-        if (badge) {
-            if (isCaught) {
-                badge.className = 'px-1.5 py-0.5 rounded text-[9px] font-black uppercase tracking-tight border border-slate-950 shrink-0 text-center bg-emerald-400 text-slate-950';
-                badge.textContent = '✓ Atrapado';
-            } else {
-                badge.className = 'px-1.5 py-0.5 rounded text-[9px] font-black uppercase tracking-tight border border-slate-950 shrink-0 text-center bg-slate-200 text-slate-600';
-                badge.textContent = 'Pendiente';
-            }
-        }
-
-        if (btn) {
-            if (isCaught) {
-                btn.className = 'mt-2.5 w-full py-1.5 px-2 rounded-lg text-xs font-black uppercase tracking-wider border-2 border-slate-950 shadow-[1.5px_1.5px_0px_0px_#0f172a] transition-all flex items-center justify-center gap-1 bg-rose-500 hover:bg-rose-600 text-white';
-                if (btnText) btnText.textContent = 'Liberar';
-            } else {
-                btn.className = 'mt-2.5 w-full py-1.5 px-2 rounded-lg text-xs font-black uppercase tracking-wider border-2 border-slate-950 shadow-[1.5px_1.5px_0px_0px_#0f172a] transition-all flex items-center justify-center gap-1 bg-emerald-500 hover:bg-emerald-600 text-white';
-                if (btnText) btnText.textContent = 'Capturar';
-            }
-        }
+        applyExclusiveCardStatusUI(nationalNum, isCaught);
     });
 
     updateExclusivesProgressUI();
@@ -269,29 +289,7 @@ export function updateExclusivesCardStatus(entryId, isCaught) {
             card.dataset.caught = isCaught ? 'true' : 'false';
         }
         const nationalNum = card.id.replace('excl-card-', '');
-        const badge = document.getElementById(`excl-status-badge-${nationalNum}`);
-        const btn = document.getElementById(`excl-btn-${nationalNum}`);
-        const btnText = document.getElementById(`excl-btn-text-${nationalNum}`);
-
-        if (badge) {
-            if (isCaught) {
-                badge.className = 'px-1.5 py-0.5 rounded text-[9px] font-black uppercase tracking-tight border border-slate-950 shrink-0 text-center bg-emerald-400 text-slate-950';
-                badge.textContent = '✓ Atrapado';
-            } else {
-                badge.className = 'px-1.5 py-0.5 rounded text-[9px] font-black uppercase tracking-tight border border-slate-950 shrink-0 text-center bg-slate-200 text-slate-600';
-                badge.textContent = 'Pendiente';
-            }
-        }
-
-        if (btn) {
-            if (isCaught) {
-                btn.className = 'mt-2.5 w-full py-1.5 px-2 rounded-lg text-xs font-black uppercase tracking-wider border-2 border-slate-950 shadow-[1.5px_1.5px_0px_0px_#0f172a] transition-all flex items-center justify-center gap-1 bg-rose-500 hover:bg-rose-600 text-white';
-                if (btnText) btnText.textContent = 'Liberar';
-            } else {
-                btn.className = 'mt-2.5 w-full py-1.5 px-2 rounded-lg text-xs font-black uppercase tracking-wider border-2 border-slate-950 shadow-[1.5px_1.5px_0px_0px_#0f172a] transition-all flex items-center justify-center gap-1 bg-emerald-500 hover:bg-emerald-600 text-white';
-                if (btnText) btnText.textContent = 'Capturar';
-            }
-        }
+        applyExclusiveCardStatusUI(nationalNum, isCaught);
     }
 
     updateExclusivesProgressUI();
