@@ -1732,6 +1732,15 @@ html.dark #white-forest-modal-card #wf-results-content > .rounded-xl.border-slat
 html.dark #wf-results-empty {
     border-color: #64748b !important;
 }
+html.dark #wf-btn-clear-mobile {
+    color: #fb7185 !important;
+}
+html.dark #wf-btn-clear-mobile:hover:not(:disabled) {
+    color: #fda4af !important;
+}
+html.dark #wf-btn-clear-mobile:disabled {
+    opacity: 0.45 !important;
+}
 
 /* Botón Limpiar Filtros en panel avanzado (#filter-panel) */
 html.dark #btn-clear-filters {

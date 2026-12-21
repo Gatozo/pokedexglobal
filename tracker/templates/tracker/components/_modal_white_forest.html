@@ -1,7 +1,7 @@
 <!-- Modal Secundario: Configurador de Entrenadores del Bosque Blanco (Exclusivo Pokémon Blanco) -->
 <div
     id="white-forest-modal"
-    class="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-slate-950/85 backdrop-blur-sm opacity-0 pointer-events-none transition-all duration-200 select-none hidden"
+    class="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-slate-950/80 opacity-0 pointer-events-none transition-all duration-200 select-none hidden"
     onclick="handleWhiteForestBackdropClick(event)"
     aria-hidden="true"
     role="dialog"
@@ -10,21 +10,23 @@
 >
     <div
         id="white-forest-modal-card"
-        class="bg-[#fffef5] border-4 border-slate-950 rounded-2xl w-full max-w-6xl shadow-[8px_8px_0px_0px_#0f172a] transform scale-95 transition-all duration-200 overflow-hidden flex flex-col max-h-[92vh]"
+        class="bg-[#fffef5] border-4 border-slate-950 rounded-2xl w-full max-w-6xl shadow-[8px_8px_0px_0px_#0f172a] transform scale-95 transition-all duration-200 overflow-hidden flex flex-col h-[92dvh] max-h-[92dvh] lg:h-[88vh] lg:max-h-[88vh]"
         onclick="event.stopPropagation()"
     >
         <!-- Header del Modal -->
-        <div class="bg-emerald-400 border-b-4 border-slate-950 px-4 lg:pr-8 py-3 sm:py-3.5 flex items-center justify-between gap-3 comic-header-pattern relative shrink-0">
-            <div class="flex items-center gap-2.5 min-w-0">
-                <div class="w-9 h-9 rounded-xl border-2 border-slate-950 bg-white flex items-center justify-center shadow-[2px_2px_0px_0px_#0f172a] shrink-0">
-                    <img src="/media/items/nest-ball.png" alt="" class="w-6 h-6 object-contain pixel-art">
+        <div class="bg-emerald-400 border-b-4 border-slate-950 px-3.5 sm:px-4 lg:pr-8 py-2.5 sm:py-3.5 flex items-center justify-between gap-2 sm:gap-3 comic-header-pattern relative shrink-0">
+            <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
+                <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl border-2 border-slate-950 bg-white flex items-center justify-center shadow-[2px_2px_0px_0px_#0f172a] shrink-0">
+                    <img src="/media/items/nest-ball.png" alt="" class="w-5 h-5 sm:w-6 sm:h-6 object-contain pixel-art">
                 </div>
                 <div class="min-w-0">
                     <h3 id="wf-modal-title" class="text-sm sm:text-lg font-black text-slate-950 uppercase tracking-tight truncate leading-tight">
-                        Entrenadores del Bosque Blanco
+                        <span class="sm:hidden">Bosque Blanco</span>
+                        <span class="hidden sm:inline">Entrenadores del Bosque Blanco</span>
                     </h3>
-                    <p class="text-[11px] font-bold text-slate-900/90 leading-tight mt-0.5 truncate">
-                        Pokémon Blanco • Selecciona entre 1 y 10 residentes activos
+                    <p class="text-[10.5px] sm:text-[11px] font-bold text-slate-900/90 leading-tight mt-0.5 truncate">
+                        <span class="sm:hidden">Elige 1–10 residentes</span>
+                        <span class="hidden sm:inline">Pokémon Blanco • Selecciona entre 1 y 10 residentes activos</span>
                     </p>
                 </div>
             </div>
@@ -32,14 +34,14 @@
             <div class="flex items-center gap-2 shrink-0">
                 <span
                     id="wf-selected-counter"
-                    class="px-2.5 py-1 rounded-xl border-2 border-slate-950 bg-white text-slate-950 font-mono font-black text-xs shadow-[2px_2px_0px_0px_#0f172a] tabular-nums"
+                    class="px-2 sm:px-2.5 py-1 rounded-xl border-2 border-slate-950 bg-white text-slate-950 font-mono font-black text-xs shadow-[2px_2px_0px_0px_#0f172a] tabular-nums"
                 >
                     0 / 10
                 </span>
                 <button
                     type="button"
                     onclick="closeWhiteForestModal()"
-                    class="w-8 h-8 rounded-xl border-2 border-slate-950 bg-white text-slate-900 hover:bg-rose-500 hover:text-white transition-colors flex items-center justify-center font-black text-sm shadow-[2px_2px_0px_0px_#0f172a] cursor-pointer shrink-0"
+                    class="w-9 h-9 sm:w-8 sm:h-8 rounded-xl border-2 border-slate-950 bg-white text-slate-900 hover:bg-rose-500 hover:text-white transition-colors flex items-center justify-center font-black text-sm shadow-[2px_2px_0px_0px_#0f172a] cursor-pointer shrink-0"
                     aria-label="Cerrar ventana del Bosque Blanco"
                 >
                     ✕
@@ -47,13 +49,48 @@
             </div>
         </div>
 
-        <!-- Cuerpo de 2 Columnas -->
-        <div class="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 overflow-y-auto lg:overflow-hidden">
+        <!-- Selector de Pestañas en Móvil y Tablet (< lg); oculto en PC donde se muestran ambas columnas -->
+        <div id="wf-mobile-tabs" class="lg:hidden bg-slate-100 border-b-2 border-slate-950 px-3 py-2 shrink-0">
+            <div class="grid grid-cols-2 items-stretch gap-2" role="tablist" aria-label="Secciones del Bosque Blanco">
+                <button
+                    type="button"
+                    role="tab"
+                    aria-selected="true"
+                    aria-controls="wf-panel-residents"
+                    id="wf-tab-btn-residents"
+                    onclick="switchWhiteForestTab('residents')"
+                    class="w-full min-h-[44px] py-2 px-2 rounded-lg text-[11px] font-black uppercase tracking-wide border-2 border-slate-950 shadow-[2px_2px_0px_0px_#0f172a] transition-all bg-emerald-400 text-slate-950 keep-dark-text flex items-center justify-center gap-1 leading-tight text-center cursor-pointer"
+                >
+                    <span>Residentes</span>
+                    <span class="font-mono tabular-nums">(<span id="wf-tab-residents-count">0/10</span>)</span>
+                </button>
+                <button
+                    type="button"
+                    role="tab"
+                    aria-selected="false"
+                    aria-controls="wf-panel-results"
+                    id="wf-tab-btn-results"
+                    onclick="switchWhiteForestTab('results')"
+                    class="w-full min-h-[44px] py-2 px-2 rounded-lg text-[11px] font-black uppercase tracking-wide border-2 border-slate-950 shadow-[2px_2px_0px_0px_#0f172a] transition-all bg-white hover:bg-slate-50 text-slate-700 flex items-center justify-center gap-1 leading-tight text-center cursor-pointer"
+                >
+                    <span>Resultados</span>
+                    <span class="font-mono tabular-nums">(<span id="wf-tab-results-count">0</span>)</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Cuerpo de 2 Columnas (Pestañas en < lg, lado a lado en lg+) -->
+        <div class="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 overflow-hidden">
             <!-- Columna Izquierda: Selector de los 30 Entrenadores -->
-            <div class="lg:col-span-7 p-3.5 sm:p-4 flex flex-col min-h-0 lg:border-r-2 lg:border-slate-950 bg-slate-50/90">
-                <div class="rounded-xl border-2 border-slate-950 bg-white p-3 shadow-[2px_2px_0px_0px_#0f172a] flex flex-col flex-1 min-h-0">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3 shrink-0">
-                        <div class="relative flex-1">
+            <div
+                id="wf-panel-residents"
+                role="tabpanel"
+                aria-labelledby="wf-tab-btn-residents"
+                class="flex lg:flex lg:col-span-7 p-2.5 sm:p-4 flex-col min-h-0 h-full overflow-hidden lg:border-r-2 lg:border-slate-950 bg-slate-50/90"
+            >
+                <div class="rounded-xl border-2 border-slate-950 bg-white p-2.5 sm:p-3 shadow-[2px_2px_0px_0px_#0f172a] flex flex-col flex-1 min-h-0">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2 mb-2.5 sm:mb-3 shrink-0">
+                        <div class="relative flex-1 min-w-0">
                             <svg class="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
                             </svg>
@@ -61,8 +98,10 @@
                                 type="text"
                                 id="wf-search-input"
                                 placeholder="Buscar entrenador, Pokémon u objeto (ej. Pitu, Bagon, Piedra alba)..."
+                                data-desktop-placeholder="Buscar entrenador, Pokémon u objeto (ej. Pitu, Bagon, Piedra alba)..."
+                                data-mobile-placeholder="Buscar residente o Pokémon"
                                 oninput="filterWhiteForestResidents(this.value)"
-                                class="w-full pl-9 pr-8 py-1.5 rounded-xl border-2 border-slate-950 bg-white text-xs font-bold text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-400 shadow-[1.5px_1.5px_0px_0px_#0f172a]"
+                                class="w-full pl-9 pr-8 py-2 sm:py-1.5 rounded-xl border-2 border-slate-950 bg-white text-base sm:text-xs font-bold text-slate-900 placeholder:text-xs placeholder:font-semibold placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-400 shadow-[1.5px_1.5px_0px_0px_#0f172a]"
                             >
                             <button
                                 type="button"
@@ -74,15 +113,25 @@
                                 ✕
                             </button>
                         </div>
-                        <span id="wf-limit-hint" class="text-[10px] font-black uppercase tracking-wide text-slate-600 shrink-0 text-right">
-                            30 residentes disponibles
-                        </span>
+                        <div class="flex items-center justify-between gap-2 shrink-0">
+                            <span id="wf-limit-hint" class="text-[10px] font-black uppercase tracking-wide text-slate-600 shrink-0 sm:text-right">
+                                30 residentes disponibles
+                            </span>
+                            <button
+                                type="button"
+                                id="wf-btn-clear-mobile"
+                                onclick="clearWhiteForestSelection()"
+                                class="sm:hidden text-[10px] font-black uppercase tracking-wider text-rose-600 hover:text-rose-500 disabled:opacity-40 cursor-pointer shrink-0 py-0.5 px-1.5 -mr-1.5"
+                            >
+                                Limpiar
+                            </button>
+                        </div>
                     </div>
 
                     <!-- Cuadrícula de los 30 Entrenadores (Generada por JS) -->
                     <div
                         id="wf-residents-grid"
-                        class="grid grid-cols-2 sm:grid-cols-3 gap-2 overflow-y-auto pr-1 [scrollbar-gutter:stable] flex-1 max-h-[44vh] lg:max-h-none"
+                        class="grid grid-cols-2 sm:grid-cols-3 gap-2 overflow-y-auto pr-1 [scrollbar-gutter:stable] flex-1 min-h-0 content-start"
                     >
                         <!-- Generado dinámicamente por game_config.js -->
                     </div>
@@ -90,7 +139,12 @@
             </div>
 
             <!-- Columna Derecha: Resultados Calculados en Tiempo Real -->
-            <div class="lg:col-span-5 p-3.5 sm:p-4 bg-slate-50/90 border-t-2 lg:border-t-0 border-slate-950 overflow-y-auto [scrollbar-gutter:stable] flex flex-col gap-3">
+            <div
+                id="wf-panel-results"
+                role="tabpanel"
+                aria-labelledby="wf-tab-btn-results"
+                class="hidden lg:flex lg:col-span-5 p-3 sm:p-4 bg-slate-50/90 min-h-0 h-full overflow-y-auto [scrollbar-gutter:stable] flex-col gap-3"
+            >
                 <!-- Estado vacío (0 seleccionados) -->
                 <div id="wf-results-empty" class="my-auto py-8 px-4 text-center rounded-2xl border-2 border-dashed border-slate-300 bg-white">
                     <img src="/media/items/nest-ball.png" alt="" class="w-10 h-10 object-contain pixel-art mx-auto mb-2 opacity-80">
@@ -98,20 +152,27 @@
                         Selecciona tus residentes
                     </p>
                     <p class="text-xs font-semibold text-slate-500 leading-relaxed max-w-xs mx-auto">
-                        Elige entre <strong>1 y 10 entrenadores</strong> de la izquierda para calcular al instante los Pokémon salvajes (Hierba Alta y Surf) con su probabilidad exacta y los objetos diarios en el suelo.
+                        Elige entre <strong>1 y 10 entrenadores</strong> <span class="lg:hidden">en la pestaña <strong>Residentes</strong></span><span class="hidden lg:inline">de la izquierda</span> para calcular al instante los Pokémon salvajes (Hierba Alta y Surf) con su probabilidad exacta y los objetos diarios en el suelo.
                     </p>
+                    <button
+                        type="button"
+                        onclick="switchWhiteForestTab('residents')"
+                        class="lg:hidden mt-4 inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2 rounded-xl border-2 border-slate-950 bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-black text-xs uppercase tracking-wider shadow-[2px_2px_0px_0px_#0f172a] cursor-pointer"
+                    >
+                        Elegir residentes
+                    </button>
                 </div>
 
                 <!-- Resultados Activos (1 a 10 seleccionados) -->
                 <div id="wf-results-content" class="hidden space-y-3.5">
                     <!-- Bloque 1: Hierba Alta (Nv. 5) -->
                     <div class="rounded-xl border-2 border-slate-950 bg-white p-3 shadow-[2px_2px_0px_0px_#0f172a]">
-                        <div class="flex items-center justify-between gap-2 mb-2 pb-1.5 pr-[11px] border-b border-slate-200">
+                        <div class="flex items-center justify-between gap-2 mb-2 pb-1.5 lg:pr-[11px] border-b border-slate-200">
                             <span class="text-[11px] font-black uppercase tracking-wider text-emerald-800 flex items-center gap-1.5">
                                 <img src="/media/items/miracle-seed.png" alt="" class="w-5 h-5 object-contain pixel-art">
                                 <span>Hierba Alta (Nv. 5)</span>
                             </span>
-                            <span id="wf-grass-count" class="text-[10px] font-black px-2 py-0.5 rounded-md border border-slate-950 bg-emerald-200 text-emerald-950">
+                            <span id="wf-grass-count" class="text-[10px] font-black px-2 py-0.5 rounded-md border border-slate-950 bg-emerald-200 text-emerald-950 shrink-0">
                                 0 especies
                             </span>
                         </div>
@@ -122,12 +183,12 @@
 
                     <!-- Bloque 2: Surfeando (Nv. 5) -->
                     <div class="rounded-xl border-2 border-slate-950 bg-white p-3 shadow-[2px_2px_0px_0px_#0f172a]">
-                        <div class="flex items-center justify-between gap-2 mb-2 pb-1.5 pr-[11px] border-b border-slate-200">
+                        <div class="flex items-center justify-between gap-2 mb-2 pb-1.5 lg:pr-[11px] border-b border-slate-200">
                             <span class="text-[11px] font-black uppercase tracking-wider text-sky-800 flex items-center gap-1.5">
                                 <img src="/media/items/hm03.png" alt="" class="w-5 h-5 object-contain pixel-art">
                                 <span>Surfeando (Nv. 5)</span>
                             </span>
-                            <span id="wf-surf-count" class="text-[10px] font-black px-2 py-0.5 rounded-md border border-slate-950 bg-sky-200 text-sky-950">
+                            <span id="wf-surf-count" class="text-[10px] font-black px-2 py-0.5 rounded-md border border-slate-950 bg-sky-200 text-sky-950 shrink-0">
                                 0 especies
                             </span>
                         </div>
@@ -141,12 +202,12 @@
 
                     <!-- Bloque 3: Objetos Diarios en el Suelo -->
                     <div class="rounded-xl border-2 border-slate-950 bg-white p-3 shadow-[2px_2px_0px_0px_#0f172a]">
-                        <div class="flex items-center justify-between gap-2 mb-2 pb-1.5 pr-[11px] border-b border-slate-200">
+                        <div class="flex items-center justify-between gap-2 mb-2 pb-1.5 lg:pr-[11px] border-b border-slate-200">
                             <span class="text-[11px] font-black uppercase tracking-wider text-amber-800 flex items-center gap-1.5">
                                 <img src="/media/items/poke-ball.png" alt="" class="w-5 h-5 object-contain pixel-art">
                                 <span>Objetos Diarios en el Suelo</span>
                             </span>
-                            <span id="wf-items-count" class="text-[10px] font-black px-2 py-0.5 rounded-md border border-slate-950 bg-amber-200 text-amber-950">
+                            <span id="wf-items-count" class="text-[10px] font-black px-2 py-0.5 rounded-md border border-slate-950 bg-amber-200 text-amber-950 shrink-0">
                                 0 objetos
                             </span>
                         </div>
@@ -162,20 +223,20 @@
         </div>
 
         <!-- Footer del Modal -->
-        <div class="bg-slate-100 border-t-2 border-slate-950 px-4 lg:pr-8 py-3 flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div class="bg-slate-100 border-t-2 border-slate-950 px-3 sm:px-4 lg:pr-8 py-2.5 sm:py-3 flex items-center justify-between gap-2 shrink-0">
             <button
                 type="button"
                 id="wf-btn-clear"
                 onclick="clearWhiteForestSelection()"
-                class="px-3 py-1.5 rounded-xl text-xs font-black uppercase tracking-wider border-2 border-slate-950 bg-white hover:bg-rose-100 text-slate-800 hover:text-rose-700 shadow-[1.5px_1.5px_0px_0px_#0f172a] transition-all cursor-pointer"
+                class="hidden sm:inline-flex px-3 py-1.5 rounded-xl text-xs font-black uppercase tracking-wider border-2 border-slate-950 bg-white hover:bg-rose-100 text-slate-800 hover:text-rose-700 shadow-[1.5px_1.5px_0px_0px_#0f172a] transition-all cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
             >
                 Limpiar selección
             </button>
-            <div class="flex items-center gap-2">
+            <div class="grid grid-cols-2 sm:flex sm:items-center gap-2 w-full sm:w-auto">
                 <button
                     type="button"
                     onclick="closeWhiteForestModal()"
-                    class="px-3 py-1.5 rounded-xl text-xs font-black uppercase tracking-wider border-2 border-slate-950 bg-white hover:bg-slate-200 text-slate-800 shadow-[1.5px_1.5px_0px_0px_#0f172a] transition-all cursor-pointer"
+                    class="min-h-[44px] sm:min-h-0 px-3 py-2 sm:py-1.5 rounded-xl text-xs font-black uppercase tracking-wider border-2 border-slate-950 bg-white hover:bg-slate-200 text-slate-800 shadow-[1.5px_1.5px_0px_0px_#0f172a] transition-all cursor-pointer whitespace-nowrap"
                 >
                     Cancelar
                 </button>
@@ -183,9 +244,10 @@
                     type="button"
                     id="wf-btn-save"
                     onclick="saveWhiteForestConfig()"
-                    class="px-4 py-1.5 rounded-xl text-xs font-black uppercase tracking-wider border-2 border-slate-950 bg-emerald-400 hover:bg-emerald-300 text-slate-950 shadow-[2px_2px_0px_0px_#0f172a] transition-all cursor-pointer flex items-center gap-1.5"
+                    class="min-h-[44px] sm:min-h-0 px-3 sm:px-4 py-2 sm:py-1.5 rounded-xl text-xs font-black uppercase tracking-wider border-2 border-slate-950 bg-emerald-400 hover:bg-emerald-300 text-slate-950 shadow-[2px_2px_0px_0px_#0f172a] transition-all cursor-pointer flex items-center justify-center gap-1.5 whitespace-nowrap"
                 >
-                    <span>Guardar Configuración</span>
+                    <span class="sm:hidden">Guardar</span>
+                    <span class="hidden sm:inline">Guardar Configuración</span>
                 </button>
             </div>
         </div>

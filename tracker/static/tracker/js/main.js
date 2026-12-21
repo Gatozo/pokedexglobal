@@ -140,6 +140,7 @@ import {
     openWhiteForestModal,
     closeWhiteForestModal,
     handleWhiteForestBackdropClick,
+    switchWhiteForestTab,
     toggleWhiteForestResident,
     filterWhiteForestResidents,
     clearWhiteForestSearch,
@@ -258,6 +259,7 @@ window.toggleFeebasMapGrid = toggleFeebasMapGrid;
 window.openWhiteForestModal = openWhiteForestModal;
 window.closeWhiteForestModal = closeWhiteForestModal;
 window.handleWhiteForestBackdropClick = handleWhiteForestBackdropClick;
+window.switchWhiteForestTab = switchWhiteForestTab;
 window.toggleWhiteForestResident = toggleWhiteForestResident;
 window.filterWhiteForestResidents = filterWhiteForestResidents;
 window.clearWhiteForestSearch = clearWhiteForestSearch;

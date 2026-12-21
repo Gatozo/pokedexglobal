@@ -1349,12 +1349,57 @@ function formatWfPokemonName(name) {
 }
 
 /**
+ * Cambia la pestaña activa del modal del Bosque Blanco en móvil/tablet (< lg).
+ */
+export function switchWhiteForestTab(tab) {
+    const isResults = tab === 'results';
+    const residentsTabBtn = document.getElementById('wf-tab-btn-residents');
+    const resultsTabBtn = document.getElementById('wf-tab-btn-results');
+    const residentsPanel = document.getElementById('wf-panel-residents');
+    const resultsPanel = document.getElementById('wf-panel-results');
+
+    const activeClasses = ['bg-emerald-400', 'text-slate-950', 'keep-dark-text'];
+    const inactiveClasses = ['bg-white', 'hover:bg-slate-50', 'text-slate-700'];
+
+    if (residentsTabBtn) {
+        residentsTabBtn.setAttribute('aria-selected', isResults ? 'false' : 'true');
+        residentsTabBtn.classList.remove(...(isResults ? activeClasses : inactiveClasses));
+        residentsTabBtn.classList.add(...(isResults ? inactiveClasses : activeClasses));
+    }
+    if (resultsTabBtn) {
+        resultsTabBtn.setAttribute('aria-selected', isResults ? 'true' : 'false');
+        resultsTabBtn.classList.remove(...(isResults ? inactiveClasses : activeClasses));
+        resultsTabBtn.classList.add(...(isResults ? activeClasses : inactiveClasses));
+    }
+
+    if (residentsPanel) {
+        residentsPanel.classList.toggle('hidden', isResults);
+        residentsPanel.classList.toggle('flex', !isResults);
+    }
+    if (resultsPanel) {
+        resultsPanel.classList.toggle('hidden', !isResults);
+        resultsPanel.classList.toggle('flex', isResults);
+    }
+}
+
+function syncWhiteForestSearchPlaceholder() {
+    const searchInput = document.getElementById('wf-search-input');
+    if (!searchInput || !window.matchMedia) return;
+    const isDesktop = window.matchMedia('(min-width: 640px)').matches;
+    const next = isDesktop ? searchInput.dataset.desktopPlaceholder : searchInput.dataset.mobilePlaceholder;
+    if (next) searchInput.placeholder = next;
+}
+
+/**
  * Renderiza la cuadrícula de los 30 entrenadores del Bosque Blanco.
  */
 function renderWhiteForestGrid() {
     const grid = document.getElementById('wf-residents-grid');
     const counter = document.getElementById('wf-selected-counter');
+    const tabResidentsCount = document.getElementById('wf-tab-residents-count');
     const limitHint = document.getElementById('wf-limit-hint');
+    const clearBtn = document.getElementById('wf-btn-clear');
+    const clearMobileBtn = document.getElementById('wf-btn-clear-mobile');
     if (!grid) return;
 
     const selectedSet = new Set(wfDraftSelection);
@@ -1372,6 +1417,17 @@ function renderWhiteForestGrid() {
         }
     }
 
+    if (tabResidentsCount) {
+        tabResidentsCount.textContent = `${selectedSet.size}/${WHITE_FOREST_MAX_RESIDENTS}`;
+    }
+
+    if (clearBtn) {
+        clearBtn.disabled = selectedSet.size === 0;
+    }
+    if (clearMobileBtn) {
+        clearMobileBtn.disabled = selectedSet.size === 0;
+    }
+
     const filtered = WHITE_FOREST_RESIDENTS.filter(r => {
         if (!normQ) return true;
         const haystack = normalizeWfText(`${r.name} ${r.trainerClass} ${r.grass.name} ${r.surf.name} ${r.item.name}`);
@@ -1381,13 +1437,13 @@ function renderWhiteForestGrid() {
     if (limitHint) {
         if (isFull) {
             limitHint.textContent = 'Límite máximo (10/10) alcanzado';
-            limitHint.className = 'text-[10px] font-black uppercase tracking-wide text-amber-800 shrink-0 text-right';
+            limitHint.className = 'text-[10px] font-black uppercase tracking-wide text-amber-800 shrink-0 sm:text-right';
         } else if (normQ) {
             limitHint.textContent = `${filtered.length} de 30 residentes`;
-            limitHint.className = 'text-[10px] font-black uppercase tracking-wide text-slate-600 shrink-0 text-right';
+            limitHint.className = 'text-[10px] font-black uppercase tracking-wide text-slate-600 shrink-0 sm:text-right';
         } else {
             limitHint.textContent = '30 residentes disponibles';
-            limitHint.className = 'text-[10px] font-black uppercase tracking-wide text-slate-600 shrink-0 text-right';
+            limitHint.className = 'text-[10px] font-black uppercase tracking-wide text-slate-600 shrink-0 sm:text-right';
         }
     }
 
@@ -1417,9 +1473,9 @@ function renderWhiteForestGrid() {
                 aria-pressed="${isSelected ? 'true' : 'false'}"
                 class="relative text-left p-2 rounded-xl border-2 transition-all flex flex-col justify-between gap-1.5 ${cardClass}"
             >
-                <div class="flex items-center gap-2 min-w-0">
-                    <div class="w-10 h-10 rounded-lg border-2 ${isSelected ? 'border-emerald-700 bg-white' : 'border-slate-900 bg-slate-50'} flex items-center justify-center shrink-0 overflow-hidden">
-                        <img src="${r.sprite}" alt="${r.trainerClass} ${r.name}" class="w-8 h-8 object-contain pixel-art" loading="lazy">
+                <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
+                    <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-lg border-2 ${isSelected ? 'border-emerald-700 bg-white' : 'border-slate-900 bg-slate-50'} flex items-center justify-center shrink-0 overflow-hidden">
+                        <img src="${r.sprite}" alt="${r.trainerClass} ${r.name}" class="w-7 h-7 sm:w-8 sm:h-8 object-contain pixel-art" loading="lazy">
                     </div>
                     <div class="min-w-0 flex-1 pr-4">
                         <div class="text-xs font-black text-slate-950 truncate leading-tight">${r.name}</div>
@@ -1429,16 +1485,16 @@ function renderWhiteForestGrid() {
                         ✓
                     </span>
                 </div>
-                <div class="flex items-center justify-between gap-1.5 pt-1.5 border-t border-slate-200/80 text-[11px] font-bold text-slate-700">
-                    <span class="inline-flex items-center gap-1.5 min-w-0 truncate" title="Hierba Alta: ${r.grass.name}">
-                        <span class="w-12 h-12 overflow-hidden flex items-center justify-center shrink-0">
-                            <img src="/media/pokemon/sprites/white/${r.grass.id}.png" alt="" class="w-full h-full object-contain pixel-art scale-[1.5]" loading="lazy">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-1.5 pt-1.5 border-t border-slate-200/80 text-[10.5px] sm:text-[11px] font-bold text-slate-700 min-w-0">
+                    <div class="flex items-center justify-between gap-1.5 sm:contents">
+                        <span class="w-10 h-10 sm:w-12 sm:h-12 overflow-hidden flex items-center justify-center shrink-0 sm:order-1" title="Hierba Alta: ${r.grass.name}">
+                            <img src="/media/pokemon/sprites/white/${r.grass.id}.png" alt="" class="w-full h-full object-contain pixel-art scale-[1.35] sm:scale-[1.5]" loading="lazy">
                         </span>
-                        <span class="truncate">${formatWfPokemonName(r.grass.name)}</span>
-                    </span>
-                    <span class="inline-flex items-center justify-center shrink-0 pr-0.5 text-slate-600" title="Objeto diario: ${r.item.name} (${r.item.chance}%)">
-                        <img src="/media/items/${r.item.slug}.png" alt="" class="w-10 h-10 object-contain pixel-art shrink-0" loading="lazy">
-                    </span>
+                        <span class="inline-flex items-center justify-center shrink-0 sm:pr-0.5 text-slate-600 sm:order-3" title="Objeto diario: ${r.item.name} (${r.item.chance}%)">
+                            <img src="/media/items/${r.item.slug}.png" alt="" class="w-8 h-8 sm:w-10 sm:h-10 object-contain pixel-art shrink-0" loading="lazy">
+                        </span>
+                    </div>
+                    <span class="truncate text-center sm:text-left sm:flex-1 sm:min-w-0 sm:order-2 leading-tight" title="Hierba Alta: ${r.grass.name}">${formatWfPokemonName(r.grass.name)}</span>
                 </div>
             </button>
         `;
@@ -1457,8 +1513,15 @@ function renderWhiteForestResults() {
     const grassCount = document.getElementById('wf-grass-count');
     const surfCount = document.getElementById('wf-surf-count');
     const itemsCount = document.getElementById('wf-items-count');
+    const tabResultsCount = document.getElementById('wf-tab-results-count');
 
     const results = calculateWhiteForestResults(wfDraftSelection);
+    if (tabResultsCount) {
+        tabResultsCount.textContent = String(
+            results.grassEncounters.length + results.surfEncounters.length + results.dailyItems.length
+        );
+    }
+
     if (results.selectedResidents.length === 0) {
         if (emptyEl) emptyEl.classList.remove('hidden');
         if (contentEl) contentEl.classList.add('hidden');
@@ -1480,10 +1543,10 @@ function renderWhiteForestResults() {
 
     if (grassList) {
         grassList.innerHTML = results.grassEncounters.map(enc => `
-            <div class="flex items-center justify-between gap-2 px-2.5 py-1 rounded-lg bg-emerald-50/70 border border-emerald-200">
+            <div class="flex items-center justify-between gap-2 px-2 sm:px-2.5 py-1 rounded-lg bg-emerald-50/70 border border-emerald-200">
                 <div class="flex items-center gap-2 min-w-0">
-                    <span class="w-16 h-16 overflow-hidden flex items-center justify-center shrink-0">
-                        <img src="/media/pokemon/sprites/white/${enc.id}.png" alt="${enc.name}" class="w-full h-full object-contain pixel-art scale-[1.5]">
+                    <span class="w-11 h-11 sm:w-16 sm:h-16 overflow-hidden flex items-center justify-center shrink-0">
+                        <img src="/media/pokemon/sprites/white/${enc.id}.png" alt="${enc.name}" class="w-full h-full object-contain pixel-art scale-[1.35] sm:scale-[1.5]">
                     </span>
                     <div class="min-w-0">
                         <div class="text-xs font-black text-slate-900 truncate leading-tight">
@@ -1494,7 +1557,7 @@ function renderWhiteForestResults() {
                         </div>
                     </div>
                 </div>
-                <span class="px-2.5 py-0.5 rounded-md border border-slate-950 bg-emerald-300 text-slate-950 font-mono font-extrabold tracking-wide text-[11px] shrink-0 tabular-nums">
+                <span class="px-2 sm:px-2.5 py-0.5 rounded-md border border-slate-950 bg-emerald-300 text-slate-950 font-mono font-extrabold tracking-wide text-[10.5px] sm:text-[11px] shrink-0 tabular-nums">
                     ${enc.percentLabel}
                 </span>
             </div>
@@ -1505,10 +1568,10 @@ function renderWhiteForestResults() {
         surfList.innerHTML = results.surfEncounters.map(enc => {
             const names = enc.contributors.map(r => r.name).join(', ');
             return `
-                <div class="flex items-center justify-between gap-2 px-2.5 py-1 rounded-lg bg-sky-50/70 border border-sky-200">
+                <div class="flex items-center justify-between gap-2 px-2 sm:px-2.5 py-1 rounded-lg bg-sky-50/70 border border-sky-200">
                     <div class="flex items-center gap-2 min-w-0">
-                        <span class="w-16 h-16 overflow-hidden flex items-center justify-center shrink-0">
-                            <img src="/media/pokemon/sprites/white/${enc.id}.png" alt="${enc.name}" class="w-full h-full object-contain pixel-art scale-[1.5]">
+                        <span class="w-11 h-11 sm:w-16 sm:h-16 overflow-hidden flex items-center justify-center shrink-0">
+                            <img src="/media/pokemon/sprites/white/${enc.id}.png" alt="${enc.name}" class="w-full h-full object-contain pixel-art scale-[1.35] sm:scale-[1.5]">
                         </span>
                         <div class="min-w-0">
                             <div class="text-xs font-black text-slate-900 truncate leading-tight">
@@ -1519,7 +1582,7 @@ function renderWhiteForestResults() {
                             </div>
                         </div>
                     </div>
-                    <span class="px-2.5 py-0.5 rounded-md border border-slate-950 bg-sky-300 text-slate-950 font-mono font-extrabold tracking-wide text-[11px] shrink-0 tabular-nums">
+                    <span class="px-2 sm:px-2.5 py-0.5 rounded-md border border-slate-950 bg-sky-300 text-slate-950 font-mono font-extrabold tracking-wide text-[10.5px] sm:text-[11px] shrink-0 tabular-nums">
                         ${enc.percentLabel}
                     </span>
                 </div>
@@ -1533,9 +1596,9 @@ function renderWhiteForestResults() {
                 .map(c => item.contributors.length > 1 ? `${c.resident.name} (${c.chance}%)` : `${c.resident.trainerClass} ${c.resident.name}`)
                 .join(' + ');
             return `
-                <div class="flex items-center justify-between gap-2 px-2.5 py-1 rounded-lg bg-amber-50/70 border border-amber-200">
-                    <div class="flex items-center gap-2.5 min-w-0">
-                        <img src="${item.icon}" alt="${item.name}" class="w-12 h-12 object-contain pixel-art shrink-0">
+                <div class="flex items-center justify-between gap-2 px-2 sm:px-2.5 py-1 rounded-lg bg-amber-50/70 border border-amber-200">
+                    <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
+                        <img src="${item.icon}" alt="${item.name}" class="w-9 h-9 sm:w-12 sm:h-12 object-contain pixel-art shrink-0">
                         <div class="min-w-0">
                             <div class="text-xs font-black text-slate-900 truncate leading-tight">${item.name}</div>
                             <div class="text-[10px] font-bold text-slate-500 truncate leading-tight" title="${contribText}">
@@ -1543,7 +1606,7 @@ function renderWhiteForestResults() {
                             </div>
                         </div>
                     </div>
-                    <span class="px-2.5 py-0.5 rounded-md border border-slate-950 bg-amber-300 text-slate-950 font-mono font-extrabold tracking-wide text-[11px] shrink-0 tabular-nums" title="Probabilidad diaria">
+                    <span class="px-2 sm:px-2.5 py-0.5 rounded-md border border-slate-950 bg-amber-300 text-slate-950 font-mono font-extrabold tracking-wide text-[10px] sm:text-[11px] shrink-0 whitespace-nowrap tabular-nums" title="Probabilidad diaria">
                         ${item.chanceLabel} / día
                     </span>
                 </div>
@@ -1569,7 +1632,9 @@ export function openWhiteForestModal() {
     const searchClear = document.getElementById('wf-search-clear');
     if (searchInput) searchInput.value = '';
     if (searchClear) searchClear.classList.add('hidden');
+    syncWhiteForestSearchPlaceholder();
 
+    switchWhiteForestTab('residents');
     renderWhiteForestGrid();
     renderWhiteForestResults();
 
