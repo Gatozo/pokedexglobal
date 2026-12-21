@@ -1,17 +1,24 @@
 <!-- Modal de Localización de Objeto / Piedra Evolutiva -->
-<div id="stone-location-modal" class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 pt-20 sm:pt-24 pb-6 bg-slate-950/80 opacity-0 pointer-events-none transition-opacity duration-200 hidden" onclick="handleStoneModalBackdropClick(event)">
+<div
+    id="stone-location-modal"
+    class="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 sm:pt-24 sm:pb-6 bg-slate-950/80 opacity-0 pointer-events-none transition-opacity duration-200 hidden"
+    onclick="handleStoneModalBackdropClick(event)"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="stone-modal-title"
+>
     <!-- Panel de la Tarjeta del Objeto -->
-    <div id="stone-modal-card" class="relative w-full max-w-2xl bg-[#fffef5] text-slate-900 rounded-2xl comic-panel overflow-hidden transform scale-95 transition-all duration-200 shadow-2xl flex flex-col max-h-[80vh]">
+    <div id="stone-modal-card" class="relative w-full max-w-2xl bg-[#fffef5] text-slate-900 rounded-2xl comic-panel overflow-hidden transform scale-95 transition-all duration-200 shadow-2xl flex flex-col max-h-[92dvh] sm:max-h-[80vh]">
         
         <!-- Cabecera estilo cómic -->
-        <div class="{% if game.slug == 'blue' %}bg-blue-600{% elif game.slug == 'yellow' %}bg-amber-500 text-slate-950{% elif game.slug == 'gold' %}bg-[#c59b27] text-slate-950{% elif game.slug == 'silver' %}bg-slate-600 text-white{% elif game.slug == 'crystal' %}bg-sky-600 text-white{% elif game.slug == 'ruby' %}bg-rose-900 text-rose-100{% elif game.slug == 'sapphire' %}bg-[#0f3870] text-sky-100{% elif game.slug == 'emerald' %}bg-[#059669] text-emerald-100{% elif game.slug == 'diamond' %}bg-[#1e3a8a] text-sky-100{% elif game.slug == 'pearl' %}bg-[#be185d] text-pink-100{% elif game.slug == 'platinum' %}bg-[#475569] text-slate-100{% elif game.slug == 'heartgold' %}bg-[#b45309] text-amber-100{% elif game.slug == 'black' %}bg-slate-900 text-white{% elif game.slug == 'white' %}bg-slate-200 text-slate-950{% elif game.slug == 'black-2' %}bg-[#0f172a] text-sky-200{% elif game.slug == 'white-2' %}bg-gradient-to-r from-[#f8fafc] via-[#fee2e2] to-[#b91c1c] text-red-950{% else %}bg-red-600 text-white{% endif %} border-b-4 border-slate-950 px-4 py-3 flex items-center justify-between comic-header-pattern relative overflow-hidden">
-            <div class="flex items-center gap-2.5 z-10">
-                <span id="stone-modal-category-badge" class="border-2 border-slate-950 bg-amber-300 text-slate-950 font-black text-[10px] sm:text-xs uppercase px-2 py-0.5 rounded shadow-[2px_2px_0px_0px_#0f172a] transform -rotate-2">
+        <div class="{% if game.slug == 'blue' %}bg-blue-600{% elif game.slug == 'yellow' %}bg-amber-500 text-slate-950{% elif game.slug == 'gold' %}bg-[#c59b27] text-slate-950{% elif game.slug == 'silver' %}bg-slate-600 text-white{% elif game.slug == 'crystal' %}bg-sky-600 text-white{% elif game.slug == 'ruby' %}bg-rose-900 text-rose-100{% elif game.slug == 'sapphire' %}bg-[#0f3870] text-sky-100{% elif game.slug == 'emerald' %}bg-[#059669] text-emerald-100{% elif game.slug == 'diamond' %}bg-[#1e3a8a] text-sky-100{% elif game.slug == 'pearl' %}bg-[#be185d] text-pink-100{% elif game.slug == 'platinum' %}bg-[#475569] text-slate-100{% elif game.slug == 'heartgold' %}bg-[#b45309] text-amber-100{% elif game.slug == 'black' %}bg-slate-900 text-white{% elif game.slug == 'white' %}bg-slate-200 text-slate-950{% elif game.slug == 'black-2' %}bg-[#0f172a] text-sky-200{% elif game.slug == 'white-2' %}bg-gradient-to-r from-[#f8fafc] via-[#fee2e2] to-[#b91c1c] text-red-950{% else %}bg-red-600 text-white{% endif %} border-b-4 border-slate-950 px-3.5 py-2.5 sm:px-4 sm:py-3 flex items-center justify-between gap-2 comic-header-pattern relative overflow-hidden shrink-0">
+            <div class="flex flex-col items-start sm:flex-row sm:items-center gap-1 sm:gap-2.5 z-10 min-w-0 flex-1">
+                <span id="stone-modal-category-badge" class="border-2 border-slate-950 bg-amber-300 text-slate-950 font-black text-[9.5px] sm:text-xs uppercase px-1.5 sm:px-2 py-0.5 rounded shadow-[2px_2px_0px_0px_#0f172a] transform -rotate-2 whitespace-nowrap max-w-full truncate shrink-0">
                     Objeto Especial • {{ game.display_name|upper }}
                 </span>
-                <h3 id="stone-modal-title" class="{% if game.slug == 'yellow' or game.slug == 'gold' or game.slug == 'white' %}text-slate-950{% elif game.slug == 'white-2' %}text-red-950{% elif game.slug == 'crystal' or game.slug == 'sapphire' or game.slug == 'diamond' %}text-sky-100 [text-shadow:1.5px_1.5px_0px_#0f172a]{% elif game.slug == 'pearl' %}text-pink-100 [text-shadow:1.5px_1.5px_0px_#831843]{% elif game.slug == 'platinum' %}text-slate-100 [text-shadow:1.5px_1.5px_0px_#1e293b]{% elif game.slug == 'ruby' %}text-rose-100 [text-shadow:1.5px_1.5px_0px_#475569]{% elif game.slug == 'emerald' %}text-emerald-100 [text-shadow:1.5px_1.5px_0px_#064e3b]{% elif game.slug == 'heartgold' %}text-white [text-shadow:1.5px_1.5px_0px_#78350f]{% elif game.slug == 'black' %}text-white [text-shadow:1.5px_1.5px_0px_#020617]{% elif game.slug == 'black-2' %}text-sky-200 [text-shadow:1.5px_1.5px_0px_#020617]{% else %}text-white [text-shadow:1.5px_1.5px_0px_#0f172a]{% endif %} font-black text-base sm:text-lg tracking-wide uppercase antialiased flex items-center gap-2">
-                    <img id="stone-modal-icon-header" src="" alt="" class="w-5 h-5 object-contain pixel-art inline-block">
-                    <span id="stone-modal-name">PIEDRA LUNAR</span>
+                <h3 id="stone-modal-title" class="{% if game.slug == 'yellow' or game.slug == 'gold' or game.slug == 'white' %}text-slate-950{% elif game.slug == 'white-2' %}text-red-950{% elif game.slug == 'crystal' or game.slug == 'sapphire' or game.slug == 'diamond' %}text-sky-100 [text-shadow:1.5px_1.5px_0px_#0f172a]{% elif game.slug == 'pearl' %}text-pink-100 [text-shadow:1.5px_1.5px_0px_#831843]{% elif game.slug == 'platinum' %}text-slate-100 [text-shadow:1.5px_1.5px_0px_#1e293b]{% elif game.slug == 'ruby' %}text-rose-100 [text-shadow:1.5px_1.5px_0px_#475569]{% elif game.slug == 'emerald' %}text-emerald-100 [text-shadow:1.5px_1.5px_0px_#064e3b]{% elif game.slug == 'heartgold' %}text-white [text-shadow:1.5px_1.5px_0px_#78350f]{% elif game.slug == 'black' %}text-white [text-shadow:1.5px_1.5px_0px_#020617]{% elif game.slug == 'black-2' %}text-sky-200 [text-shadow:1.5px_1.5px_0px_#020617]{% else %}text-white [text-shadow:1.5px_1.5px_0px_#0f172a]{% endif %} font-black text-base sm:text-lg tracking-wide uppercase antialiased flex items-center gap-1.5 sm:gap-2 leading-tight min-w-0 max-w-full">
+                    <img id="stone-modal-icon-header" src="" alt="" class="w-5 h-5 object-contain pixel-art inline-block shrink-0">
+                    <span id="stone-modal-name" class="truncate">PIEDRA LUNAR</span>
                 </h3>
             </div>
 
@@ -19,7 +26,8 @@
             <button 
                 type="button" 
                 onclick="closeStoneModal()" 
-                class="z-10 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-base sm:text-lg border-2 border-slate-950 shadow-[2px_2px_0px_0px_#0f172a] flex items-center justify-center transition-transform"
+                aria-label="Cerrar ventana"
+                class="z-10 w-9 h-9 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-base sm:text-lg border-2 border-slate-950 shadow-[2px_2px_0px_0px_#0f172a] flex items-center justify-center transition-transform shrink-0 cursor-pointer"
                 title="Cerrar ventana"
             >
                 ✕
@@ -27,27 +35,27 @@
         </div>
 
         <!-- Contenido scrollable -->
-        <div class="p-4 sm:p-5 overflow-y-auto space-y-4 flex-1">
+        <div id="stone-modal-scroll-body" class="p-3 sm:p-5 overflow-y-auto [scrollbar-gutter:stable] space-y-3 sm:space-y-4 flex-1 min-h-0">
             <!-- Ficha del Objeto -->
-            <div class="bg-white border-2 border-slate-950 rounded-xl p-3.5 comic-card-inner flex items-center gap-3.5 shadow-sm">
-                <div class="w-14 h-14 bg-slate-100 rounded-lg border-2 border-slate-950 flex items-center justify-center shrink-0 shadow-[2px_2px_0px_0px_#0f172a]">
-                    <img id="stone-modal-img" src="" alt="" class="w-10 h-10 object-contain pixel-art drop-shadow">
+            <div class="bg-white border-2 border-slate-950 rounded-xl p-2.5 sm:p-3.5 comic-card-inner flex items-center gap-3 sm:gap-3.5 shadow-sm">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 bg-slate-100 rounded-lg border-2 border-slate-950 flex items-center justify-center shrink-0 shadow-[2px_2px_0px_0px_#0f172a]">
+                    <img id="stone-modal-img" src="" alt="" class="w-9 h-9 sm:w-10 sm:h-10 object-contain pixel-art drop-shadow">
                 </div>
                 <div class="space-y-1 flex-1 min-w-0">
-                    <div class="flex items-center gap-2 flex-wrap">
-                        <span id="stone-modal-badge-name" class="font-black text-sm uppercase text-slate-950"></span>
-                        <span id="stone-modal-price-badge" class="border border-slate-950 text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded shadow-sm"></span>
+                    <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+                        <span id="stone-modal-badge-name" class="font-black text-sm uppercase text-slate-950 leading-tight"></span>
+                        <span id="stone-modal-price-badge" class="border border-slate-950 text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded shadow-sm leading-tight"></span>
                     </div>
-                    <p id="stone-modal-description" class="text-xs text-slate-600 font-medium italic"></p>
+                    <p id="stone-modal-description" class="text-xs text-slate-600 font-medium italic leading-snug sm:leading-normal"></p>
                 </div>
             </div>
 
             <!-- Lista de Localizaciones en este juego -->
             <div>
-                <div class="inline-flex items-center gap-1.5 mb-2">
-                    <span class="bg-emerald-300 text-slate-950 border-2 border-slate-950 font-black text-[10px] sm:text-xs uppercase px-2 py-0.5 rounded shadow-[1.5px_1.5px_0px_0px_#0f172a] flex items-center gap-1">
-                        <img src="/media/items/town-map.png" alt="Mapa" class="w-3.5 h-3.5 object-contain pixel-art inline-block">
-                        Dónde conseguirlo en {{ game.display_name }}
+                <div class="inline-flex items-center gap-1.5 mb-2 max-w-full">
+                    <span class="bg-emerald-300 text-slate-950 border-2 border-slate-950 font-black text-[10px] sm:text-xs uppercase px-2 py-0.5 rounded shadow-[1.5px_1.5px_0px_0px_#0f172a] flex items-center gap-1 leading-tight">
+                        <img src="/media/items/town-map.png" alt="Mapa" class="w-3.5 h-3.5 object-contain pixel-art inline-block shrink-0">
+                        <span>Dónde conseguirlo en {{ game.display_name }}</span>
                     </span>
                 </div>
 
@@ -59,9 +67,9 @@
             <!-- Notas de versión (separadas de los métodos) -->
             <div id="stone-modal-notes-section" class="hidden space-y-2 pt-1">
                 <div class="inline-flex items-center gap-1.5">
-                    <span class="bg-amber-300 text-slate-950 border-2 border-slate-950 font-black text-[10px] sm:text-xs uppercase px-2 py-0.5 rounded shadow-[1.5px_1.5px_0px_0px_#0f172a] flex items-center gap-1">
-                        <img src="/media/items/rule-book.png" alt="Nota" class="w-3.5 h-3.5 object-contain pixel-art inline-block">
-                        Notas de versión
+                    <span class="bg-amber-300 text-slate-950 border-2 border-slate-950 font-black text-[10px] sm:text-xs uppercase px-2 py-0.5 rounded shadow-[1.5px_1.5px_0px_0px_#0f172a] flex items-center gap-1 leading-tight">
+                        <img src="/media/items/rule-book.png" alt="Nota" class="w-3.5 h-3.5 object-contain pixel-art inline-block shrink-0">
+                        <span>Notas de versión</span>
                     </span>
                 </div>
                 <div id="stone-modal-notes-list" class="space-y-2">
@@ -71,14 +79,14 @@
         </div>
 
         <!-- Footer del modal de piedra -->
-        <div class="bg-slate-100 border-t-2 border-slate-950 px-4 py-2.5 flex items-center justify-between">
-            <span id="stone-modal-footer-text" class="text-[11px] font-semibold text-slate-500">
+        <div class="bg-slate-100 border-t-2 border-slate-950 px-3.5 py-2.5 sm:px-4 flex items-center justify-between gap-2 shrink-0">
+            <span id="stone-modal-footer-text" class="text-[11px] font-semibold text-slate-500 leading-snug min-w-0">
                 Guía de obtención de objetos especiales • Gen {{ game.generation }}
             </span>
             <button 
                 type="button" 
                 onclick="closeStoneModal()" 
-                class="py-1 px-3 rounded-lg text-xs font-black uppercase border-2 border-slate-950 shadow-[1.5px_1.5px_0px_0px_#0f172a] bg-amber-400 hover:bg-amber-300 text-slate-950 transition-all"
+                class="min-h-[40px] sm:min-h-0 py-1.5 px-3.5 sm:py-1 sm:px-3 rounded-lg text-xs font-black uppercase border-2 border-slate-950 shadow-[1.5px_1.5px_0px_0px_#0f172a] bg-amber-400 hover:bg-amber-300 text-slate-950 transition-all shrink-0 cursor-pointer"
             >
                 Entendido
             </button>

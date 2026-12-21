@@ -92,6 +92,8 @@ export async function openStoneModal(stoneSlug, stoneName, updateHistory = true)
     const descEl = document.getElementById('stone-modal-description');
     const locContainer = document.getElementById('stone-modal-locations-list');
     const notesSection = document.getElementById('stone-modal-notes-section');
+    const scrollBody = document.getElementById('stone-modal-scroll-body');
+    if (scrollBody) scrollBody.scrollTop = 0;
 
     const fallbackName = stoneName || stoneSlug.replace(/-/g, ' ').toUpperCase();
     const fallbackIcon = `/media/items/${stoneSlug}.png`;
@@ -178,24 +180,24 @@ export async function openStoneModal(stoneSlug, stoneName, updateHistory = true)
     if (priceBadge) {
         const isFossil = stone.category === 'fossil' || stoneSlug.includes('fossil') || stoneSlug === 'old-amber';
         if (isFossil) {
-            priceBadge.className = 'border border-amber-950 bg-amber-200 text-amber-950 text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded shadow-sm';
+            priceBadge.className = 'border border-amber-950 bg-amber-200 text-amber-950 text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded shadow-sm leading-tight';
             priceBadge.textContent = 'Fósil Restaurable';
         } else if (isPurchasableInCurrentGame) {
-            priceBadge.className = 'border border-emerald-950 bg-emerald-200 text-emerald-950 text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded shadow-sm';
+            priceBadge.className = 'border border-emerald-950 bg-emerald-200 text-emerald-950 text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded shadow-sm leading-tight';
             priceBadge.textContent = price ? `En tienda: ${price.toLocaleString('es-ES')} ₽` : 'Compra en tienda';
         } else if (['black', 'white', 'black-2', 'white-2', 'black2', 'white2'].includes(cleanGameSlug)) {
             if (stoneSlug.endsWith('-incense')) {
-                priceBadge.className = 'border border-emerald-950 bg-emerald-200 text-emerald-950 text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded shadow-sm';
+                priceBadge.className = 'border border-emerald-950 bg-emerald-200 text-emerald-950 text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded shadow-sm leading-tight';
                 priceBadge.textContent = 'Mercado Fayenza: 9 600 ₽';
             } else if (['razor-claw', 'razor-fang'].includes(stoneSlug)) {
-                priceBadge.className = 'border border-sky-950 bg-sky-200 text-sky-950 text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded shadow-sm';
+                priceBadge.className = 'border border-sky-950 bg-sky-200 text-sky-950 text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded shadow-sm leading-tight';
                 if (['black-2', 'white-2', 'black2', 'white2'].includes(cleanGameSlug)) {
                     priceBadge.textContent = 'Metro Batalla / PWT (8 PB)';
                 } else {
                     priceBadge.textContent = 'Metro Batalla (48 PB)';
                 }
             } else if (stoneSlug.endsWith('-stone')) {
-                priceBadge.className = 'border border-sky-950 bg-sky-200 text-sky-950 text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded shadow-sm';
+                priceBadge.className = 'border border-sky-950 bg-sky-200 text-sky-950 text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded shadow-sm leading-tight';
                 if (cleanGameSlug === 'white') {
                     priceBadge.textContent = 'Nubes de polvo / Bosque Blanco';
                 } else if (cleanGameSlug === 'black') {
@@ -208,14 +210,14 @@ export async function openStoneModal(stoneSlug, stoneName, updateHistory = true)
                     priceBadge.textContent = 'Nubes de polvo / Galería Unión';
                 }
             } else {
-                priceBadge.className = 'border border-amber-950 bg-amber-200 text-amber-950 text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded shadow-sm';
+                priceBadge.className = 'border border-amber-950 bg-amber-200 text-amber-950 text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded shadow-sm leading-tight';
                 priceBadge.textContent = 'Objeto Especial';
             }
         } else if (['razor-claw', 'razor-fang'].includes(stoneSlug) && ['diamond', 'pearl', 'platinum', 'heartgold', 'soulsilver'].includes(cleanGameSlug)) {
-            priceBadge.className = 'border border-sky-950 bg-sky-200 text-sky-950 text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded shadow-sm';
+            priceBadge.className = 'border border-sky-950 bg-sky-200 text-sky-950 text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded shadow-sm leading-tight';
             priceBadge.textContent = 'Frente de Batalla (48 PB)';
         } else {
-            priceBadge.className = 'border border-amber-950 bg-amber-200 text-amber-950 text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded shadow-sm';
+            priceBadge.className = 'border border-amber-950 bg-amber-200 text-amber-950 text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded shadow-sm leading-tight';
             priceBadge.textContent = 'Objeto Limitado';
         }
     }
@@ -241,23 +243,27 @@ export async function openStoneModal(stoneSlug, stoneName, updateHistory = true)
                 locItem.className = 'bg-white border-2 border-slate-950 rounded-xl p-2.5 shadow-[1.5px_1.5px_0px_0px_#0f172a] flex items-start gap-2.5';
 
                 const numBadge = document.createElement('span');
-                numBadge.className = 'w-6 h-6 rounded-full bg-amber-300 border border-slate-950 font-black text-xs text-slate-950 flex items-center justify-center shrink-0 mt-0.5 shadow-sm';
+                numBadge.className = 'hidden sm:flex w-6 h-6 rounded-full bg-amber-300 border border-slate-950 font-black text-xs text-slate-950 items-center justify-center shrink-0 mt-0.5 shadow-sm';
                 numBadge.textContent = String(index + 1);
 
                 const body = document.createElement('div');
                 body.className = 'space-y-1 min-w-0 flex-1';
 
                 const heading = document.createElement('h5');
-                heading.className = 'text-xs font-black text-slate-900 uppercase flex items-center gap-1.5';
+                heading.className = 'text-xs font-black text-slate-900 uppercase flex items-center gap-1.5 leading-snug';
+                const numBadgeMobile = document.createElement('span');
+                numBadgeMobile.className = 'sm:hidden w-5 h-5 rounded-full bg-amber-300 border border-slate-950 font-black text-[11px] text-slate-950 inline-flex items-center justify-center shrink-0 shadow-sm';
+                numBadgeMobile.textContent = String(index + 1);
                 const mapIcon = document.createElement('img');
                 mapIcon.src = '/media/items/town-map.png';
                 mapIcon.alt = '';
                 mapIcon.className = 'w-3.5 h-3.5 object-contain pixel-art inline-block shrink-0';
+                heading.appendChild(numBadgeMobile);
                 heading.appendChild(mapIcon);
                 heading.appendChild(document.createTextNode(loc.area || ''));
 
                 const detailP = document.createElement('p');
-                detailP.className = 'text-[11px] text-slate-600 font-medium';
+                detailP.className = 'text-[11px] text-slate-600 font-medium leading-relaxed';
                 detailP.textContent = loc.detail || '';
 
                 body.appendChild(heading);
@@ -266,7 +272,7 @@ export async function openStoneModal(stoneSlug, stoneName, updateHistory = true)
                 if (Array.isArray(loc.extra_areas) && loc.extra_areas.length > 0) {
                     const toggleBtn = document.createElement('button');
                     toggleBtn.type = 'button';
-                    toggleBtn.className = 'inline-flex items-center gap-1 text-[11px] font-black uppercase text-sky-700 hover:text-sky-900 cursor-pointer select-none pt-0.5';
+                    toggleBtn.className = 'inline-flex items-center gap-1.5 min-h-[36px] sm:min-h-0 px-2.5 py-1 sm:px-0 sm:py-0 sm:pt-0.5 rounded-lg sm:rounded-none border border-sky-300 sm:border-0 bg-sky-50 sm:bg-transparent hover:bg-sky-100 sm:hover:bg-transparent text-[11px] font-black uppercase text-sky-700 hover:text-sky-900 cursor-pointer select-none transition-colors';
                     toggleBtn.setAttribute('aria-expanded', 'false');
 
                     const labelText = loc.extra_label || `Ver las ${loc.extra_areas.length} zonas posibles`;
