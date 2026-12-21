@@ -14,22 +14,24 @@
 
 ## 📖 Descripción General
 
-**Pokédex Global Tracker** es una plataforma web completa desarrollada con **Django 6.1.1** y **PostgreSQL**, diseñada para coleccionistas, entrenadores y entusiastas que desean registrar y monitorear su progreso de captura de Pokémon a través de todas las generaciones de videojuegos (desde la 1ª Generación en Kanto hasta la 9ª Generación en Paldea).
+**Pokédex Global Tracker** es una plataforma web completa desarrollada con **Django 6.1.1** y **PostgreSQL**, diseñada para coleccionistas y entrenadores que desean registrar y monitorear su progreso de captura Pokémon a través de las ediciones de la saga principal.
 
-El proyecto opera bajo una **Arquitectura de Catálogos Precompilados en Memoria (0 ms SQL)** que sirve las especies con latencia cero, reservando la base de datos relacional PostgreSQL de forma exclusiva para el seguimiento de capturas del usuario y metadatos de juegos.
+Actualmente incorpora **20 ediciones completamente compiladas de 1.ª a 5.ª Generación** (34 catálogos JSON regionales y nacionales) dentro de un **Game Hub de 38 juegos de la saga principal** (Gen 1–9). Opera bajo una **Arquitectura de Catálogos Precompilados en Memoria (0 ms SQL)** que sirve los datos canónicos de especies con latencia cero, reservando PostgreSQL exclusivamente para metadatos de juegos, perfiles de entrenador y seguimiento de capturas.
 
 ---
 
 ### 🌟 Características Principales
 
-- **Catálogos Inmutables en Memoria (0 ms SQL)**: Las listas de la Pokédex, estadísticas, sprites y encuentros se cargan instantáneamente desde archivos JSON estáticos (`tracker/data/catalogs/`) gestionados por `catalog_service.py`.
-- **Game Hub Interactivo (`/games/`)**: Selector visual de ediciones organizado por generaciones, con barras de progreso retro duales (progreso regional y nacional) y métricas de completitud.
-- **Fidelidad Canónica e Histórica**: Tipos elementales exactos según la generación seleccionada (ej: Magnemite es Eléctrico puro en Gen 1 y Eléctrico/Acero en Gen 2+; Clefairy es Normal en Gen 1-5 y Hada en Gen 6+).
-- **Inmersión Sonora Retro y Moderna**: Reproducción de gritos vintage chiptune en 8 bits para títulos de Generaciones 1 a 5 y gritos actualizados en alta fidelidad para títulos en 3D (Gen 6+).
-- **Seguimiento Dual (Normal y Variocolor / Shiny)**: Conmutador en vivo para alternar la vista entre capturas regulares y variantes shinies, con paletas doradas y porcentajes independientes.
-- **Álbum de Ruinas Unown**: Modal dedicado para registrar individualmente las 26 a 28 formas alfabéticas de Unown tanto en su variante normal como variocolor.
-- **Filtros Avanzados Reactivos**: Búsqueda instantánea en el cliente por nombre en español/inglés, número, tipos elementales, cañas de pescar (Vieja, Buena, Súper) y etiquetas especiales (Iniciales, Fósiles, Legendarios, Bebés, Exclusivos).
-- **Identidad Flexible de Usuario**: Soporte completo tanto para usuarios autenticados como para invitados anónimos (mediante cookies de sesión Django), sin forzar un registro previo.
+- **Catálogos Inmutables en Memoria (0 ms SQL)**: **20 ediciones completas** de Gen 1 a Gen 5 (*Rojo, Azul, Amarillo, Oro, Plata, Cristal, Rubí, Zafiro, Esmeralda, Rojo Fuego, Verde Hoja, Diamante, Perla, Platino, Oro HeartGold, Plata SoulSilver, Negro, Blanco, Negro 2 y Blanco 2*) servidas desde JSON estáticos (`tracker/data/catalogs/`) mediante `catalog_service.py`.
+- **Game Hub Interactivo (`/games/`)**: 38 títulos de la saga principal agrupados por familias generacionales (tríos, dúos y solitarios) con filtrado cruzado por Generación (Gen 1–9) y Consola (`GB`, `GBC`, `GBA`, `NDS`, `3DS`, `Switch`, incluyendo relanzamientos oficiales), buscador en vivo de Pokémon por edición con método nativo de obtención y barras duales de progreso regional y nacional.
+- **Perfil de Entrenador y Seguridad (`/profile/`)**: Gestión integral de cuenta con inicio de sesión híbrido (usuario o correo), **doble factor 2FA TOTP** (`pyotp` + QR SVG offline vía `qrcode` + 8 códigos de respaldo de un solo uso), protección contra fuerza bruta, modal de eliminación permanente de cuenta, mezclador global de sonido, **tema Claro / Oscuro / Sistema** y preferencias de Pokédex (visibilidad de juegos por generación, ocultar «Próximamente», persistencia de filtros, inicio en regional y confirmación al liberar).
+- **Fidelidad Canónica e Histórica**: Tipos elementales exactos según la generación (ej. Magnemite Eléctrico puro en Gen 1, Eléctrico/Acero en Gen 2+; Clefairy Normal en Gen 1–5), toponimia oficial en español (WikiDex), formas alternativas (`pokemon_forms.py`) y dimorfismo sexual visual desde Gen 4 (`gender_differences.py`).
+- **Modo Retro vs. Moderno (HOME) y Shinydex**: Conmutación SSR sin parpadeo mediante cookie entre sprites nativos del cartucho (estáticos en cuadrícula, animados GIF/APNG + rotación frente/espalda en modal) y renders oficiales de **Pokémon HOME**, además de seguimiento independiente Normal vs. Variocolor (Shiny).
+- **Calculadoras de Partida y Modales Especializados**:
+  - **Configuración de Partida**: Calculadora de Árboles de Munchlax (Sinnoh TID/SID), casillas de Feebas en Hoenn (TID + Frase de Pueblo Azuliza) y Sinnoh (Lotería de Jubileo TV / Group Seed), calculadora de Cástor/Primo (HG/SS: 3 huevos + 8 fondos del PC) y selector de residentes del Bosque Blanco (Pokémon Blanco, 30 entrenadores).
+  - **Mapa Interactivo de Feebas** (Ruta 119 y Monte Corona S1), **Álbum de Ruinas Unown** (Ruinas Alfa Gen 2 y HG/SS, Ruinas Sete y Ruinas Sosiego), **Exclusivos de Versión**, **Transferencias entre Generaciones** y **Piedras / Objetos Evolutivos**.
+- **Rendimiento AJAX Bajo Demanda y Experiencia Móvil**: Carga diferida del modal cómic (`/api/catalog/entry/<id>/modal/`) y del catálogo de piedras (`/api/catalog/<slug>/stones/`), cambio Regional/Nacional y de regiones nacionales sin recarga, barra inferior móvil con auto-ocultado y menú desplegable nativo (`popover="auto"`) en todas las vistas.
+- **Identidad Flexible de Usuario**: Seguimiento completo tanto para usuarios registrados como para invitados anónimos (sesiones Django), con fusión atómica automática de capturas al iniciar sesión o registrarse.
 
 ---
 
@@ -37,37 +39,41 @@ El proyecto opera bajo una **Arquitectura de Catálogos Precompilados en Memoria
 
 ```mermaid
 flowchart TD
-    subgraph Cliente ["Navegador Web (Frontend)"]
-        UI["Interfaz Estilo Cómic\n(Tailwind CSS + HTML5)"]
-        Hub["Game Hub\n(Progreso Regional y Nacional)"]
-        Modal["Modal Interactivo\n(Stats, Gritos, Zonas en Español)"]
-        Audio["Motor de Audio HTML5\n(Chiptune 8-bit / Moderno)"]
-        Ajax["Peticiones Asíncronas AJAX\n(Normal / Shiny / Unown)"]
+    subgraph Cliente ["Navegador Web (Desktop y Móvil)"]
+        UI["Interfaz Estilo Cómic\n(Tailwind CSS + Modo Oscuro + Nav Móvil)"]
+        Hub["Game Hub\n(38 Juegos, Buscador Vivo y Progreso Dual)"]
+        Modals["Modales y Calculadoras\n(Cómic, Unown, Feebas, Bosque Blanco, Piedras)"]
+        ProfileUI["Perfil de Entrenador\n(Cuenta, 2FA, Sonido, Tema, Prefs Pokédex)"]
+        Audio["Motor de Audio HTML5\n(Gritos Chiptune 8-bit / Modernos)"]
+        Ajax["Cliente AJAX\n(Capturas, JSON Modal, Parciales)"]
     end
 
     subgraph Backend ["Aplicación Django 6.1 (Backend)"]
-        Vistas["Vistas y Controladores\n(auth_portal, game_selector, pokedex_view)"]
-        AjaxEndpoints["Endpoints AJAX\n(toggle_catch, toggle_unown_catch)"]
-        CatService["Servicio de Catálogos\n(tracker.catalog_service)"]
+        Vistas["Vistas y Controladores\n(auth_portal, profile, game_selector, pokedex)"]
+        AjaxEndpoints["Endpoints AJAX\n(toggle_catch, unown, modal, stones, check_username)"]
+        Security["Capa de Seguridad\n(tracker.security: 2FA TOTP, Lockout, Rate Limit)"]
+        CatService["Servicio de Catálogos\n(tracker.catalog_service + forms + gender)"]
         AdminSite["Panel de Administración\n(fixtures_util)"]
     end
 
     subgraph Datos ["Almacenamiento y Persistencia"]
-        Postgres[(PostgreSQL: Game, Pokedex, UserPokemonCatch)]
-        CatalogsJSON["Catálogos JSON Compilados\n(tracker/data/catalogs/<slug>.json)"]
-        MediaFiles["Archivos Multimedia Locales\n(media/pokemon/sprites, cries, icons)"]
+        Postgres[("PostgreSQL: Game, Pokedex,\nUserPokemonCatch, UserProfile")]
+        CatalogsJSON["Catálogos JSON Compilados (34)\n(tracker/data/catalogs/*.json)"]
+        MediaFiles["Archivos Multimedia Locales\n(sprites, HOME, cries, icons, items)"]
         FixturesJSON["Fixtures Estructurales\n(tracker/fixtures/pokedex_entries.json)"]
     end
 
     UI --> Hub
-    UI --> Modal
-    Modal --> Audio
+    UI --> Modals
+    UI --> ProfileUI
+    Modals --> Audio
     UI --> Ajax
 
     Hub --> Vistas
-    Modal --> Ajax
+    ProfileUI --> Vistas
     Ajax --> AjaxEndpoints
 
+    Vistas --> Security
     Vistas --> CatService
     AjaxEndpoints --> CatService
     CatService --> CatalogsJSON
@@ -82,7 +88,7 @@ flowchart TD
 
 ## 🚀 Requisitos Previos e Instalación
 
-### Requisitos del Sistema:
+### Requisitos del Sistema
 - **Python 3.12+**
 - **PostgreSQL 16+**
 - **Git**
@@ -106,23 +112,27 @@ pip install -r requirements.txt
 ```
 
 ### 3. Configurar Variables de Entorno (`.env`)
-Crea un archivo `.env` en la raíz del proyecto basándote en la configuración de PostgreSQL local:
+Copia `.env.example` como `.env` en la raíz del proyecto y ajusta tus valores locales:
 ```env
 DEBUG=True
 SECRET_KEY=clave_secreta_de_desarrollo_insegura
+ALLOWED_HOSTS=127.0.0.1,localhost
+
 DB_NAME=pokedex_db
 DB_USER=postgres
 DB_PASSWORD=tu_contraseña
 DB_HOST=127.0.0.1
 DB_PORT=5432
 ```
+> [!NOTE]
+> Cuando `DEBUG=False`, Django falla en el arranque (`ImproperlyConfigured`) si faltan `SECRET_KEY` o `ALLOWED_HOSTS`. Las variables opcionales de caché (`CACHE_BACKEND`, `CACHE_LOCATION`) y HTTPS/HSTS (`SECURE_SSL_REDIRECT`, `SECURE_HSTS_SECONDS`, `SECURE_HSTS_INCLUDE_SUBDOMAINS`, `SECURE_HSTS_PRELOAD`) están documentadas en `.env.example`.
 
 ### 4. Ejecutar Migraciones y Cargar Metadatos de Juegos
 ```bash
-# Aplicar migraciones estructurales
+# Aplicar migraciones estructurales y de datos
 python manage.py migrate
 
-# Cargar catálogo de ediciones y Pokédex desde fixture
+# Cargar metadatos estructurales de ediciones y Pokédex (una vez exportados desde BD actualizada)
 python manage.py loaddata tracker/fixtures/pokedex_entries.json
 ```
 
@@ -138,6 +148,7 @@ python manage.py runserver 127.0.0.1:8000
 Accede desde tu navegador web:
 - **Portal de Acceso / Inicio**: [http://127.0.0.1:8000/](http://127.0.0.1:8000/)
 - **Game Hub (Selector de Juegos)**: [http://127.0.0.1:8000/games/](http://127.0.0.1:8000/games/)
+- **Perfil de Entrenador**: [http://127.0.0.1:8000/profile/](http://127.0.0.1:8000/profile/)
 - **Pokédex Regional de Kanto (Rojo)**: [http://127.0.0.1:8000/red/](http://127.0.0.1:8000/red/)
 - **Panel Administrativo**: [http://127.0.0.1:8000/admin/](http://127.0.0.1:8000/admin/)
 
@@ -145,13 +156,13 @@ Accede desde tu navegador web:
 
 ## 🧪 Ejecución de Pruebas Automatizadas
 
-El proyecto cuenta con **173 pruebas unitarias y de integración** organizadas modularmente en `tracker/tests/`. Se ejecutan reutilizando la base de datos de pruebas mediante `--keepdb`:
+El proyecto cuenta con **302 pruebas unitarias y de integración** organizadas modularmente en `tracker/tests/`. Se ejecutan reutilizando la base de datos de pruebas mediante `--keepdb`:
 
 ```bash
 # Ejecución focalizada por módulo:
-python manage.py test tracker.tests.test_auth --keepdb      # Autenticación y sesiones (29 tests)
-python manage.py test tracker.tests.test_views --keepdb     # Vistas, Game Hub e interactividad (34 tests)
-python manage.py test tracker.tests.test_catalogs --keepdb  # Catálogos y canon (65 tests)
+python manage.py test tracker.tests.test_auth --keepdb      # Autenticación, sesiones, perfil y 2FA (48 tests)
+python manage.py test tracker.tests.test_views --keepdb     # Vistas, Game Hub, API e interactividad (59 tests)
+python manage.py test tracker.tests.test_catalogs --keepdb  # Catálogos y canon Gen 1–5 (150 tests)
 python manage.py test tracker.tests.test_fixtures --keepdb  # Fixtures y mecánicas de Gen 2 (45 tests)
 
 # Ejecución de la suite completa:
@@ -172,4 +183,3 @@ Para profundizar en cada subsistema, consulta los manuales especializados de la 
   - [🎨 Interfaz Estilo Cómic y Componentes](docs/es/interfaz-y-componentes.md)
   - [🛡️ Panel de Administración y Fixtures](docs/es/administracion-y-fixtures.md)
   - [🧪 Guía de Pruebas Automatizadas](docs/es/guia-de-pruebas.md)
-- [📖 Guía de Integración de Nuevos Juegos](guides/especificacion-nuevo-juego.md)

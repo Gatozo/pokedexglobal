@@ -14,11 +14,11 @@ Esta regla define cómo y cuándo los agentes deben ejecutar pruebas automatizad
 ## 2. Ejecución Focalizada por Módulo (Prohibido correr la suite completa indiscriminadamente)
 Cuando se apliquen modificaciones de código, el agente debe deducir automáticamente el área afectada y ejecutar **únicamente** el submódulo correspondiente con `--keepdb`:
 
-- **Autenticación (login, registro, formularios, sesiones, contraseñas):**
+- **Autenticación (login, registro, perfil, 2FA, formularios, sesiones, contraseñas):**
   `python manage.py test tracker.tests.test_auth --keepdb`
-- **Vistas, componentes HTML, AJAX toggle o interfaz:**
+- **Vistas, componentes HTML, AJAX toggle, APIs de catálogo o interfaz:**
   `python manage.py test tracker.tests.test_views --keepdb`
-- **Catálogos de Pokémon y datos regionales (Gen 1, Gen 2, Gen 3):**
+- **Catálogos de Pokémon y datos regionales/nacionales (Gen 1 a Gen 5):**
   `python manage.py test tracker.tests.test_catalogs --keepdb`
 - **Fixtures y mecánicas de Gen 2 (exclusivos, Unown, crianza, piedras):**
   `python manage.py test tracker.tests.test_fixtures --keepdb`

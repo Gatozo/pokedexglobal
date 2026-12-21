@@ -1,13 +1,13 @@
-# 🏛️ Architecture and System Design (English)
+# 🏛️ System Architecture & Design (English)
 
 ## 1. System Overview
 
-**Pokédex Global Tracker** is engineered as a high-performance Django web platform tailored for multi-generational Pokémon tracking and historical canon preservation.
+**Pokédex Global Tracker** is a Django web platform designed for multi-generational Pokémon catch tracking and historical canon preservation. It currently covers **20 fully compiled editions across Generations I through V** (34 static JSON catalogs) inside a Game Hub listing all **38 main-series titles** (Gen 1–9).
 
-The system is built upon a strategic decoupling between **canonical static data** and **dynamic user progress**:
-1. **In-Memory Immutable Catalogs (0 ms SQL)**: Pokémon species, regional numbering, stats, historical typings, official encounter methods in Spanish, and sprite paths are not queried from heavy database tables on every request. Instead, they are loaded into memory from precompiled JSON files managed by `catalog_service.py`.
-2. **Lightweight Relational Persistence**: PostgreSQL exclusively stores game structural entities (`Game`, `Pokedex`) and user catch records (`UserPokemonCatch`), supporting both anonymous guest sessions and authenticated user accounts.
-3. **Retro-Interactive User Experience**: Comic-book aesthetic (Ben-Day dots, hard ink drop shadows), dynamic chiptune/orchestrated cries, generational Game Hub, shiny variant tracking, and Unown glyph albums.
+The architecture strictly decouples **immutable canonical data** from **dynamic user state and security**:
+1. **In-Memory Immutable Catalogs (0 ms SQL)**: Species, regional/national numbers, historical typings, alternate forms, gender differences, Pokédex descriptions, and Spanish encounter locations are served from static JSON files cached in memory by `tracker.catalog_service`.
+2. **Lightweight Relational Persistence**: PostgreSQL exclusively stores game metadata (`Game`, `Pokedex`), transactional user catches (`UserPokemonCatch`), and trainer account, 2FA security, and preference settings (`UserProfile`).
+3. **Modular Frontend with On-Demand Loading & Flicker-Free SSR**: Django templates pair with 22 ES6 modules, an early priority dispatcher (`pokedex-early-dispatcher`), AJAX on-demand modals/regions, and SSR cookies for sprite style and Shinydex mode without FOUC.
 
 ---
 
@@ -15,72 +15,77 @@ The system is built upon a strategic decoupling between **canonical static data*
 
 ```mermaid
 graph TB
-    subgraph Client ["Client Layer (Browser)"]
-        Browser["Web Browser (Desktop / Mobile)"]
-        DOM["DOM + Comic-Book Components"]
-        AudioEngine["HTML5 Audio Engine (8-bit vs Modern Cries)"]
-        Hub["Game Hub (Game Selector & Progress)"]
-        CatchState["Reactive Catch State (Normal / Shiny / Unown)"]
+    subgraph Client ["Client Layer (Browser — Desktop & Mobile)"]
+        DOM["Comic-Book DOM + Light/Dark Theme"]
+        Early["Early Dispatcher (pokedex-early-dispatcher)"]
+        Modules["22 ES6 Modules (main.js, modal_comic.js, game_config.js...)"]
+        AudioEngine["HTML5 Audio Engine (8-bit / Modern Cries)"]
+        MobileNav["Mobile Bottom Nav + Popover Bottom Sheet"]
     end
 
     subgraph Django ["Django 6.1 Server (Backend)"]
         subgraph Middleware
-            SecMid["Security Middleware"]
-            SessMid["Session Middleware"]
-            AuthMid["Authentication Middleware"]
-            CsrfMid["CSRF Protection"]
+            GZipMid["GZipMiddleware"]
+            SecMid["Security + CSRF + Session + Auth Middleware"]
         end
 
-        subgraph Controllers ["Views & Controllers"]
-            AuthView["auth_portal_view / guest_continue_view"]
-            HubView["game_selector_view (Game Hub)"]
-            DexView["pokedex_view(game_slug, pokedex_slug)"]
-            AjaxCatch["toggle_catch (POST - Normal & Shiny)"]
-            AjaxUnown["toggle_unown_catch (POST - Unown Forms)"]
-            AdminSite["Custom Admin Panel & Exporter"]
+        subgraph Controllers ["Views & Endpoints"]
+            AuthView["auth_portal_view / register / guest / logout (POST)"]
+            ProfileView["profile_view (/profile/ — HTML & AJAX)"]
+            HubView["game_selector_view (/games/)"]
+            DexView["pokedex_view (HTML & AJAX Partials)"]
+            ApiEndpoints["AJAX API (catch, unown, modal, stones, check_username)"]
+            AdminSite["Django Admin + Sidebar Backup"]
         end
 
         subgraph Services ["Domain Services"]
-            CatService["catalog_service.py (In-Memory Catalog Service)"]
-            FixtureUtil["fixtures_util.py (Game Metadata Exporter)"]
+            CatService["catalog_service.py + pokemon_forms.py + gender_differences.py"]
+            ExclNav["exclusives.py + national_dex.py + unown_data.py"]
+            SecuritySvc["security.py (TOTP 2FA, Lockouts, Rate Limit) + backends.py"]
+            FixtureUtil["fixtures_util.py (JSON Exporter)"]
         end
     end
 
     subgraph Storage ["Storage & Persistence"]
         subgraph PostgreSQL ["PostgreSQL Database"]
-            T_Game[(tracker_game)]
-            T_Dex[(tracker_pokedex)]
-            T_Catch[(tracker_userpokemoncatch)]
+            T_Game[("tracker_game")]
+            T_Dex[("tracker_pokedex")]
+            T_Catch[("tracker_userpokemoncatch")]
+            T_Profile[("tracker_userprofile")]
         end
 
-        subgraph StaticFiles ["Local Disk Storage"]
-            CatalogsJSON["tracker/data/catalogs/<slug>.json"]
-            MediaRoot["media/pokemon/ (Sprites, Cries, Icons)"]
+        subgraph Disk ["Local Offline-First Storage"]
+            CatalogsJSON["tracker/data/catalogs/*.json (34 catalogs)"]
+            AuxJSON["tracker/data/evolution_stones.json"]
+            MediaRoot["media/ (sprites, home, cries, icons, items, maps)"]
             FixturesJSON["tracker/fixtures/pokedex_entries.json"]
         end
     end
 
-    Browser --> DOM
+    DOM --> Early
+    DOM --> Modules
     DOM --> AudioEngine
-    DOM --> Hub
-    DOM --> CatchState
+    DOM --> MobileNav
 
-    CatchState --> AjaxCatch
-    CatchState --> AjaxUnown
-    Hub --> HubView
-    DOM --> DexView
+    Modules --> HubView
+    Modules --> DexView
+    Modules --> ProfileView
+    Modules --> ApiEndpoints
     DOM --> AuthView
 
+    AuthView --> SecuritySvc
+    ProfileView --> SecuritySvc
     DexView --> CatService
-    AjaxCatch --> CatService
+    DexView --> ExclNav
+    ApiEndpoints --> CatService
     CatService --> CatalogsJSON
+    ApiEndpoints --> AuxJSON
 
     DexView --> T_Game
     DexView --> T_Dex
     DexView --> T_Catch
-
-    AjaxCatch --> T_Catch
-    AjaxUnown --> T_Catch
+    ProfileView --> T_Profile
+    ApiEndpoints --> T_Catch
 
     AdminSite --> FixtureUtil
     FixtureUtil --> T_Game
@@ -90,70 +95,84 @@ graph TB
 
 ---
 
-## 3. System Evolution: In-Memory Precompiled Catalogs Architecture (0 ms SQL)
+## 3. In-Memory Precompiled Catalogs Architecture (0 ms SQL)
 
 > [!NOTE]
-> **Design Rationale:** In early versions, species and pokedex entries were stored as traditional Django ORM tables (`Pokemon`, `PokedexEntry`, `Move`). This resulted in thousands of static database rows, complex $N+1$ queries for grid rendering, and recurring database migration overhead when introducing new games.
+> **Design Rationale:** Early versions persisted species and entries in ORM tables (`Pokemon`, `PokedexEntry`, `Move`), causing thousands of static rows, `N+1` queries, and constant migrations. Those tables were removed in migration `0009` in favor of compiled JSON catalogs.
 
-To eliminate this bottleneck and provide an instant, zero-latency *Offline-First* experience:
-1. **Precompiled Immutable Catalogs**: Canonical game data is compiled into static JSON files under `tracker/data/catalogs/<game_slug>.json`.
-2. **In-Memory `CatalogService`**: When handling requests, `tracker.catalog_service` deserializes and caches catalog entries (`_CATALOG_CACHE`), validating file `mtime` for hot-reloads during development.
-3. **Dedicated Relational Tracking**: PostgreSQL resources are dedicated to indexing user progress (`UserPokemonCatch`) with optimized composite indices.
+1. **Edition Catalogs (`tracker/data/catalogs/`)**:
+   * **Gen 1 & Gen 2 (6 files):** `<slug>.json` (`red`, `blue`, `yellow`, `gold`, `silver`, `crystal`). National view reorders the base catalog in memory by national number.
+   * **Gen 3, Gen 4 & Gen 5 (28 files):** `<slug>.json` (Regional) + `<slug>_national.json` (National) for `ruby`, `sapphire`, `emerald`, `firered`, `leafgreen`, `diamond`, `pearl`, `platinum`, `heartgold`, `soulsilver`, `black`, `white`, `black-2`, and `white-2`.
+2. **`O(1)` In-Memory Indices (`tracker/catalog_service.py`)**:
+   * Maintains module-level lookup maps (`_CATALOG_CACHE`, `_ENTRY_BY_ID_CACHE`, `_ENTRY_BY_GAME_ID_CACHE`, `_ENTRY_BY_GAME_MODE_ID_CACHE`, `_POKEMON_BY_NATIONAL_CACHE`, `_ENTRY_ID_TO_NATIONAL_CACHE`, `_NATIONAL_TO_ENTRY_IDS_CACHE`, `_GAME_EVO_SETS`).
+   * In development (`DEBUG=True`), checks file `mtime` for transparent hot-reloading; in production (`DEBUG=False`), serves straight from memory without disk `stat()` overhead.
+3. **In-Memory Domain Enrichment**:
+   * `tracker/pokemon_forms.py`: canonical alternate forms per edition (Castform, Deoxys, Burmy, Wormadam, Cherrim, Shellos, Gastrodon, Rotom, Giratina, Shaymin, Arceus, Spiky-eared Pichu, Basculin, Darmanitan, Deerling, Sawsbuck, Meloetta, Genesect, etc.).
+   * `tracker/gender_differences.py`: canonical Gen 4+ visual gender differences, single-gender species, and genderless species.
+   * `tracker/exclusives.py`, `tracker/unown_data.py`, and `tracker/national_dex.py`: version exclusives, cross-gen transfers, Unown chambers, and National Dex region tabs.
 
 ---
 
-## 4. Catch Lifecycle and Tracking Mechanics
+## 4. Identity, Security & Authentication (`tracker/security.py` & `tracker/backends.py`)
 
-### 4.1 Dual User Identity (Guest vs Authenticated)
-The platform allows immediate catching without forced registration by utilizing Django anonymous sessions:
+### 4.1 Hybrid Authentication & Two-Factor Auth (TOTP 2FA)
+* **`EmailOrUsernameModelBackend`**: Supports case-insensitive sign-in with either username or email address.
+* **TOTP 2FA Flow (RFC 6238)**:
+  * Powered by `pyotp` with offline SVG QR generation (`qrcode`), keeping secrets completely local.
+  * TOTP secrets are stored encrypted in `UserProfile.totp_secret` with an `enc1:` envelope (keystream derived from `SECRET_KEY` + `HMAC-SHA256` integrity tag).
+  * Enabling or regenerating 2FA produces **8 single-use backup codes** (`XXXX-XXXX`) stored as Django password hashes (`make_password`).
+  * Login with 2FA enabled uses a session-scoped challenge with a strict **5-minute expiration** (`pending_2fa_expires_at`).
+
+### 4.2 Active Security Hardening
+* **Brute-Force Lockouts**: 5 failed attempts trigger a **10-minute lockout** per IP and per account/user across three independent scopes: Login, 2FA verification, and Account Deletion.
+* **Username Check Rate-Limiting**: `/api/auth/check-username/` enforces **20 requests/minute per IP**, returning HTTP `429` when exceeded.
+* **Open Redirect Prevention**: `_sanitize_next_url()` validates `next` targets with `url_has_allowed_host_and_scheme` and blocks backslashes or external schemes.
+* **CSRF-Protected Logout**: `/logout/` strictly requires `POST` (`@require_POST`).
+* **Production Hardening (`pokedex/settings.py`)**:
+  * Fail-fast startup (`ImproperlyConfigured`) when `DEBUG=False` and `SECRET_KEY` or `ALLOWED_HOSTS` are missing.
+  * `HttpOnly` session cookies, `SameSite='Lax'`, `X_FRAME_OPTIONS='DENY'`, `SECURE_CONTENT_TYPE_NOSNIFF=True`, `SECURE_REFERRER_POLICY='same-origin'`, and environment-configurable HTTPS/HSTS headers in production.
+
+---
+
+## 5. Catch Tracking Lifecycle
+
+### 5.1 Dual User Identity & Atomic Session Merging
+Visitors can track catches immediately as **anonymous guests** (`session_key`) or as **authenticated trainers** (`user`). Upon login or registration, `merge_session_catches_to_user()` atomically (`transaction.atomic()`) merges normal catches, shiny flags, and Unown forms from the guest session into the user's account.
+
+### 5.2 Canonical Regional / National Unification
+For games with both Regional and National Pokédexes, `_get_or_migrate_canonical_catch()` normalizes `UserPokemonCatch` records using the species **`national_number`** as the canonical `entry_number`, unifying progress across modes and migrating legacy IDs (`crystal` and `soulsilver`) transparently.
 
 ```mermaid
 sequenceDiagram
     autonumber
-    actor User as User / Browser
+    actor User as Browser
     participant View as views.toggle_catch
-    participant Session as Django Session Engine
     participant Cat as catalog_service
     participant DB as UserPokemonCatch (PostgreSQL)
 
-    User->>View: POST /api/catch/toggle/ {"entry_id": 25, "is_shiny": false}
-    View->>Cat: get_catalog_entry_by_id(25)
-    Cat-->>View: CatalogEntry(game_slug="red", entry_number=25)
-    View->>Session: Inspect request.user and request.session
-    alt Authenticated User
-        Session-->>View: user = request.user, session_key = None
-        View->>DB: get_or_create(game_slug="red", entry_number=25, user=user)
-    else Anonymous Guest
-        opt Session without assigned key
-            Session->>Session: request.session.save()
-        end
-        Session-->>View: user = None, session_key = session.session_key
-        View->>DB: get_or_create(game_slug="red", entry_number=25, session_key=session_key)
-    end
-    View->>DB: Toggle is_caught (or is_shiny) and update timestamp
-    View->>DB: Count active catches for this game
-    View-->>User: 200 OK JSON {success: true, is_caught: true, caught_count: 12, percent: 7.9}
-    User->>User: Update retro card border, shiny star, and progress bar
+    User->>View: POST /api/catch/toggle/ {"entry_id": 25, "game_slug": "red", "is_shiny": false, "target_status": true}
+    View->>Cat: get_catalog_entry_by_id(25, game_slug="red", is_national=...)
+    Cat-->>View: CatalogEntry (game_slug="red", national_number=25)
+    View->>View: Resolve (user | session_key) and verify game is not hidden
+    View->>DB: atomic() -> _get_or_migrate_canonical_catch(owner, entry, create=True)
+    View->>DB: Update is_caught (or is_shiny) idempotently
+    View->>DB: _compute_active_catalog_catch_stats(owner, game_slug, is_national, is_shiny)
+    View-->>User: 200 OK JSON {success, entry_id, national_number, is_caught, is_shiny, caught_count, total_count, percent}
 ```
 
-### 4.2 Dual Mode Tracking (Normal vs Shiny)
-* The `/api/catch/toggle/` endpoint accepts the boolean flag `is_shiny`.
-* The database stores `is_caught` and `is_shiny` independently on the same `UserPokemonCatch` record identified by `(game_slug, entry_number)`.
-* This allows live switching between normal and shiny modes without page reloads.
-
-### 4.3 Unown Glyph Tracking
-* For titles with ruins (Gen 2 Gold/Silver/Crystal, Gen 3 FireRed/LeafGreen), `/api/unown-catch/toggle/` updates the native `JSONField(unown_forms_caught)`.
-* Payload structure: `{"normal": ["A", "F", "R"], "shiny": ["A"]}`.
-* Catching at least one glyph registers Unown as caught in the overall Pokédex while preserving individual letter tracking in the dedicated album modal.
+### 5.3 Shiny Mode & Unown Glyphs
+* `is_caught` and `is_shiny` coexist on the same `UserPokemonCatch` record, enabling independent completion percentages for Normal and Shinydex modes.
+* `/api/unown-catch/toggle/` updates `unown_forms_caught` (`{"normal": [...], "shiny": [...]}` using lowercase `'a'..'z'`, `'exclamation'`, `'question'`, 26 forms in Gen 2 and 28 in Gen 3+) and keeps `is_caught` / `is_shiny` synchronized automatically.
 
 ---
 
-## 5. Performance Optimizations
+## 6. Performance Optimizations
 
-1. **$O(1)$ Catalog Access**: Instant in-memory retrieval without database locks or transaction overhead.
-2. **In-Memory Set Lookup**: In `pokedex_view`, user catches for the active game are fetched in a single indexed query (`values_list('entry_number', flat=True)`) and evaluated in constant time $O(1)$.
-3. **Composite Database Indices**:
-   * `[user, game_slug]`
-   * `[session_key, game_slug]`
-   * `[game_slug, entry_number]`
-4. **Reactive Cache Invalidation**: Django signals (`post_save`, `post_delete`) on `Game` invalidate the `all_games_catalog` cache key upon admin edits.
+1. **On-Demand Modal & Stones Fetching**: Grid cards no longer embed per-Pokémon JSON payloads, dramatically shrinking initial HTML. Opening a card queries `/api/catalog/entry/<id>/modal/` with client-side `Map` caching and adjacent-card prefetching; stones/items load from `/api/catalog/<slug>/stones/` with `Cache-Control: public, max-age=86400`.
+2. **Reload-Free Mode & Region Switching**: Switching between Regional and National (`?partial=pokedex_mode`) or National regions (`?partial=grid&gen=...`) updates only targeted DOM fragments.
+3. **Flicker-Free SSR Cookies**: `pokedex_view` reads `pokedex_sprite_style` (`retro`/`modern`) and `pokedex_shinydex_<slug>` from `request.COOKIES` server-side.
+4. **Consolidated Queries & Memory Caches**:
+   * `pokedex_view` retrieves normal, shiny, and Unown catches in a single indexed projection (`values(...)`).
+   * `game_selector_view` uses in-memory LRU caches (`_get_game_catalog_metadata`, `_get_base_pokemon_search_index`) plus Django cache (`all_games_catalog`) invalidated via `post_save`/`post_delete` signals on `Game`.
+   * HTTP response compression via `GZipMiddleware`.
+5. **Immediate Interactivity**: `<link rel="modulepreload">` for ES6 modules in `<head>` paired with `pokedex-early-dispatcher` (`_scripts.html`) before the grid ensures instant click handling before `main.js` finishes loading asynchronously.

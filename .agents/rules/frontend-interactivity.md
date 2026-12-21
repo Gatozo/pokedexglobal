@@ -19,7 +19,7 @@ Queda estrictamente prohibido introducir cambios, rediseños o refactorizaciones
 - `_scripts.html` DEBE incluirse en `pokedex_detail.html` ANTES de la grilla `#pokemon-grid`.
 - El bloque `<script id="pokedex-early-dispatcher">` es OBLIGATORIO y no debe moverse ni eliminarse:
   1. Expone inmediatamente stubs funcionales en `window` para `openPokemonModal`, `toggleCatch`, `openExclusivesModal`, `openTransfersModal`, `openStoneModal`, `toggleFilterPanel`, `setStatusFilter`, `setSpriteStyle`, etc.
-  2. Implementa renderizado optimista instantáneo (<5 ms) para el modal cómic leyendo directamente el bloque `#entry-data-{id}` ya presente en el elemento de la tarjeta visible.
+  2. Implementa apertura optimista instantánea (<5 ms) para el modal cómic leyendo los atributos `data-*` y la imagen de la tarjeta visible (`card.dataset` / `#img-{id}`) —con respaldo si existiese un bloque `#entry-data-{id}`— mientras `modal_comic.js` completa el detalle bajo demanda vía `/api/catalog/entry/<id>/modal/`.
   3. Mantiene una cola de acciones `window.__pokedexActionQueue` para diferir cualquier sincronización con la API sin perder clics del usuario.
   4. Registra un interceptor en fase de captura (`capture: true`) en el `document` para capturar clics antes del bubble normal.
 

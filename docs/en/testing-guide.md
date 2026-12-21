@@ -2,30 +2,28 @@
 
 ## 1. Testing Philosophy & Coverage
 
-The automated test suite of **Pokédex Global Tracker** consists of **173 unit and integration tests** organized across four modular suites in `tracker/tests/`:
+The automated test suite of **Pokédex Global Tracker** contains **302 unit and integration tests** organized across four modules in `tracker/tests/`:
 
-* **Offline-First Isolation**: All tests run against local in-memory catalogs or test databases without making outbound HTTP requests to PokeAPI.
-* **Canonical Data Integrity**: Validates that historical typings, localized Spanish locations, and Pokédex numbers strictly follow official generation rules.
-* **Session & Catch Isolation**: Guarantees that progress remains isolated between authenticated users and guest sessions.
-* **API Contract Verification**: Validates status codes, headers, and JSON payloads for AJAX endpoints (`toggle_catch`, `toggle_unown_catch`, `check_username`).
+* **Offline-First Network Isolation:** Every test runs against local compiled catalogs and the local test database with zero outbound HTTP calls to PokeAPI or WikiDex.
+* **Optimized Speed (`MD5PasswordHasher` + `--keepdb`):** In `pokedex/settings.py`, whenever `'test' in sys.argv`, Django automatically switches to `MD5PasswordHasher` to dramatically accelerate auth tests, combined with `--keepdb` to reuse the test database schema.
+* **Canonical Integrity (Gen 1–5):** Validates regional and national catalogs, historical typings, alternate forms, Gen 4+ gender differences, breeding rules (`is_hatchable`), version exclusives, transfers, and media asset paths.
+* **Security, Profile & API Contracts:** Verifies hybrid login, TOTP 2FA and backup codes, brute-force lockouts, username rate-limiting (`429`), open-redirect protection, `POST`-only logout, profile preferences, on-demand modal APIs, and early frontend interactivity invariants.
 
 ---
 
-## 2. Fast Targeted Execution with `--keepdb`
+## 2. Targeted Execution with `--keepdb`
 
-In accordance with the project workflow, tests must be run using the `--keepdb` flag to reuse the test database, keeping execution times under 1 to 5 seconds per module.
+Run only the module affected by your changes, always passing `--keepdb`:
 
-### Modular Test Commands:
-
-* **Authentication & Sessions (29 tests):**
+* **Authentication, Sessions, Profile & 2FA (48 tests):**
   ```bash
   python manage.py test tracker.tests.test_auth --keepdb
   ```
-* **Views, Game Hub & Interactivity (34 tests):**
+* **Views, AJAX API, Game Hub & Interactivity (59 tests):**
   ```bash
   python manage.py test tracker.tests.test_views --keepdb
   ```
-* **Compiled Catalogs & Canonical Rules (65 tests):**
+* **Compiled Catalogs, Forms, Gender & Gen 1–5 Canon (150 tests):**
   ```bash
   python manage.py test tracker.tests.test_catalogs --keepdb
   ```
@@ -34,12 +32,20 @@ In accordance with the project workflow, tests must be run using the `--keepdb` 
   python manage.py test tracker.tests.test_fixtures --keepdb
   ```
 
-### Running a Specific Test:
+### Running a Specific Test Class or Method
 ```bash
+# Frontend early interactivity invariants
+python manage.py test tracker.tests.test_views.FrontendInteractivityInvariantsTests --keepdb
+
+# Trainer profile & TOTP 2FA suite
+python manage.py test tracker.tests.test_auth.ProfileAndTwoFactorTests --keepdb
+
+# Single test method
 python manage.py test tracker.tests.test_views.PokedexTrackerTests.test_toggle_catch_anonymous_user --keepdb
 ```
 
-### Running the Full Test Suite:
+### Running the Full Test Suite (302 tests)
+Reserved for cross-cutting changes (`settings.py`, global migrations, shared refactors, or final verification):
 ```bash
 python manage.py test --keepdb
 ```
@@ -48,9 +54,9 @@ python manage.py test --keepdb
 
 ## 3. Test Suite Breakdown
 
-| Module | File | Tests | Key Focus Areas |
+| Module | File | Tests | Key Test Classes & Coverage Areas |
 | :--- | :--- | :---: | :--- |
-| **Authentication** | `tracker/tests/test_auth.py` | 29 | Login, reactive registration, guest sessions, password hashing, and session security. |
-| **Views & UI** | `tracker/tests/test_views.py` | 34 | AJAX catch endpoints (normal and shiny), Game Hub, cry audio, and template invariants. |
-| **Catalogs & Canon** | `tracker/tests/test_catalogs.py` | 65 | JSON catalog loading, historical typings per generation, Spanish location strings, and sprites. |
-| **Fixtures & Mechanics** | `tracker/tests/test_fixtures.py` | 45 | Fixture exports (`export_tracker_fixtures`), 26 Unown forms, evolution stones, and breeding. |
+| **Authentication & Profile** | `tracker/tests/test_auth.py` | **48** | `AuthenticationBackendTests`, `AuthenticationFormsTests`, `ViewsAndFlowTests`, `ProfileAndTwoFactorTests`: hybrid login, registration, guests, atomic catch merge, brute-force lockouts, `check_username` rate limit, open-redirect blocking, `POST` logout, TOTP 2FA/QR/backup codes, sound/theme/Pokédex preferences, and account deletion. |
+| **Views, API & UI** | `tracker/tests/test_views.py` | **59** | `PokedexTrackerTests`, `FrontendInteractivityInvariantsTests`, `NationalGenerationBarTests`, `GameSelectorHubTests`, `GameSelectorClassificationTests`: AJAX APIs (`toggle_catch`, `toggle_unown_catch`, `catalog_entry_modal`, `catalog_stones_api`), SSR sprite/Shinydex cookies, Regional/National switching, National region bar, 38-game Hub, and native obtaining classification. |
+| **Catalogs & Canon** | `tracker/tests/test_catalogs.py` | **150** | `CompiledCatalogsAndServiceTests`, dedicated Gen 3 (`Ruby`–`LeafGreen`), Gen 4 (`Diamond`–`SoulSilver`), and Gen 5 (`Black`–`White 2`) suites, `GenderDifferencesAndModalDataTests`, `JohtoSafariZoneTests`, `HeartGoldAdvancedFiltersTests`, `GlobalFormContractInvariantsTests`: integrity of all 34 catalogs, alternate forms, gender differences, advanced filters, and global contracts. |
+| **Fixtures & Mechanics** | `tracker/tests/test_fixtures.py` | **45** | `FixtureExportTests`, `Gen2MechanicsAndExclusivesTests`: structural fixture export (`export_tracker_fixtures`), superuser access restrictions, 26 Unown glyphs, evolution stones, exclusives, and Gen 2 breeding rules. |
