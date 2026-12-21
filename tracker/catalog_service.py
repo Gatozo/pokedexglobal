@@ -828,7 +828,7 @@ class CatalogEntry:
             from .gender_differences import get_pokemon_gender_info
             gender_info = get_pokemon_gender_info(nat_num, self.game_slug)
 
-        return json.dumps({
+        raw_json = json.dumps({
             "id": self.id,
             "number": self.display_number,
             "name": self.pokemon.display_name,

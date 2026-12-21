@@ -58,8 +58,8 @@ def get_fixture_info(file_path: Path = DEFAULT_FIXTURE_PATH) -> Dict[str, Any]:
 
 def export_tracker_fixtures(file_path: Path = DEFAULT_FIXTURE_PATH) -> Dict[str, Any]:
     """
-    Exporta los modelos estructurales y personalizados de la Pokedex
-    (Game, Pokedex, PokedexEntry) a un archivo fixture JSON en codificacion UTF-8.
+    Exporta los modelos estructurales de la Pokédex
+    (Game y Pokedex) a un archivo fixture JSON en codificación UTF-8.
     """
     file_path.parent.mkdir(parents=True, exist_ok=True)
 

@@ -1,13 +1,258 @@
 [
 {
   "model": "tracker.game",
-  "pk": 4,
+  "pk": 1,
   "fields": {
-    "name": "Pokémon Red",
+    "name": "Pokémon Rojo",
     "slug": "red",
     "generation": 1,
     "cover_image": null,
-    "created_at": "2026-09-21T17:22:47.275Z"
+    "created_at": "2026-09-12T17:45:39.914Z"
+  }
+},
+{
+  "model": "tracker.game",
+  "pk": 2,
+  "fields": {
+    "name": "Pokémon Azul",
+    "slug": "blue",
+    "generation": 1,
+    "cover_image": null,
+    "created_at": "2026-09-14T14:42:20.777Z"
+  }
+},
+{
+  "model": "tracker.game",
+  "pk": 3,
+  "fields": {
+    "name": "Pokémon Amarillo",
+    "slug": "yellow",
+    "generation": 1,
+    "cover_image": null,
+    "created_at": "2026-09-16T17:07:55.170Z"
+  }
+},
+{
+  "model": "tracker.game",
+  "pk": 4,
+  "fields": {
+    "name": "Pokémon Oro",
+    "slug": "gold",
+    "generation": 2,
+    "cover_image": null,
+    "created_at": "2026-09-21T19:11:03.857Z"
+  }
+},
+{
+  "model": "tracker.game",
+  "pk": 5,
+  "fields": {
+    "name": "Pokémon Plata",
+    "slug": "silver",
+    "generation": 2,
+    "cover_image": null,
+    "created_at": "2026-09-23T19:23:06.844Z"
+  }
+},
+{
+  "model": "tracker.game",
+  "pk": 6,
+  "fields": {
+    "name": "Pokémon Cristal",
+    "slug": "crystal",
+    "generation": 2,
+    "cover_image": null,
+    "created_at": "2026-09-24T18:18:43.310Z"
+  }
+},
+{
+  "model": "tracker.game",
+  "pk": 7,
+  "fields": {
+    "name": "Pokémon Rubí",
+    "slug": "ruby",
+    "generation": 3,
+    "cover_image": null,
+    "created_at": "2026-09-25T21:16:46.811Z"
+  }
+},
+{
+  "model": "tracker.game",
+  "pk": 8,
+  "fields": {
+    "name": "Pokémon Zafiro",
+    "slug": "sapphire",
+    "generation": 3,
+    "cover_image": null,
+    "created_at": "2026-09-29T21:15:54.259Z"
+  }
+},
+{
+  "model": "tracker.game",
+  "pk": 9,
+  "fields": {
+    "name": "Pokémon Esmeralda",
+    "slug": "emerald",
+    "generation": 3,
+    "cover_image": null,
+    "created_at": "2026-09-29T22:08:03.260Z"
+  }
+},
+{
+  "model": "tracker.game",
+  "pk": 10,
+  "fields": {
+    "name": "Pokémon Rojo Fuego",
+    "slug": "firered",
+    "generation": 3,
+    "cover_image": null,
+    "created_at": "2026-10-01T22:13:53.686Z"
+  }
+},
+{
+  "model": "tracker.game",
+  "pk": 50,
+  "fields": {
+    "name": "Pokémon Verde Hoja",
+    "slug": "leafgreen",
+    "generation": 3,
+    "cover_image": null,
+    "created_at": "2026-10-05T17:55:46.539Z"
+  }
+},
+{
+  "model": "tracker.game",
+  "pk": 51,
+  "fields": {
+    "name": "Pokémon Diamante",
+    "slug": "diamond",
+    "generation": 4,
+    "cover_image": null,
+    "created_at": "2026-10-06T21:37:57.136Z"
+  }
+},
+{
+  "model": "tracker.game",
+  "pk": 52,
+  "fields": {
+    "name": "Pokémon Perla",
+    "slug": "pearl",
+    "generation": 4,
+    "cover_image": null,
+    "created_at": "2026-10-23T17:11:13.836Z"
+  }
+},
+{
+  "model": "tracker.game",
+  "pk": 53,
+  "fields": {
+    "name": "Pokémon Platino",
+    "slug": "platinum",
+    "generation": 4,
+    "cover_image": null,
+    "created_at": "2026-10-26T17:11:36.626Z"
+  }
+},
+{
+  "model": "tracker.game",
+  "pk": 54,
+  "fields": {
+    "name": "Pokémon Oro HeartGold",
+    "slug": "heartgold",
+    "generation": 4,
+    "cover_image": null,
+    "created_at": "2026-10-30T14:57:49.648Z"
+  }
+},
+{
+  "model": "tracker.game",
+  "pk": 55,
+  "fields": {
+    "name": "Pokémon Plata SoulSilver",
+    "slug": "soulsilver",
+    "generation": 4,
+    "cover_image": null,
+    "created_at": "2026-11-10T16:53:44.839Z"
+  }
+},
+{
+  "model": "tracker.game",
+  "pk": 56,
+  "fields": {
+    "name": "Pokémon Negro",
+    "slug": "black",
+    "generation": 5,
+    "cover_image": null,
+    "created_at": "2026-11-12T15:28:21.748Z"
+  }
+},
+{
+  "model": "tracker.game",
+  "pk": 57,
+  "fields": {
+    "name": "Pokémon Blanco",
+    "slug": "white",
+    "generation": 5,
+    "cover_image": null,
+    "created_at": "2026-11-23T14:39:17.957Z"
+  }
+},
+{
+  "model": "tracker.game",
+  "pk": 58,
+  "fields": {
+    "name": "Pokémon Negro 2",
+    "slug": "black-2",
+    "generation": 5,
+    "cover_image": null,
+    "created_at": "2026-11-26T14:07:38.286Z"
+  }
+},
+{
+  "model": "tracker.game",
+  "pk": 59,
+  "fields": {
+    "name": "Pokémon Blanco 2",
+    "slug": "white-2",
+    "generation": 5,
+    "cover_image": null,
+    "created_at": "2026-12-03T14:37:59.995Z"
+  }
+},
+{
+  "model": "tracker.pokedex",
+  "pk": 1,
+  "fields": {
+    "game": 1,
+    "name": "Pokédex de Kanto",
+    "slug": "kanto",
+    "is_national": false,
+    "pokeapi_name": "kanto",
+    "created_at": "2026-09-12T17:45:39.921Z"
+  }
+},
+{
+  "model": "tracker.pokedex",
+  "pk": 2,
+  "fields": {
+    "game": 2,
+    "name": "Pokédex de Kanto",
+    "slug": "kanto",
+    "is_national": false,
+    "pokeapi_name": "kanto",
+    "created_at": "2026-09-14T14:42:20.784Z"
+  }
+},
+{
+  "model": "tracker.pokedex",
+  "pk": 3,
+  "fields": {
+    "game": 3,
+    "name": "Pokédex Regional de Kanto",
+    "slug": "kanto",
+    "is_national": false,
+    "pokeapi_name": "kanto",
+    "created_at": "2026-09-16T17:07:55.174Z"
   }
 },
 {
@@ -15,27 +260,407 @@
   "pk": 4,
   "fields": {
     "game": 4,
-    "name": "Pokédex de Kanto",
-    "slug": "kanto",
+    "name": "Pokédex de Johto",
+    "slug": "johto",
     "is_national": false,
-    "pokeapi_name": "",
-    "created_at": "2026-09-21T17:22:47.276Z"
+    "pokeapi_name": "original-johto",
+    "created_at": "2026-09-21T19:11:03.864Z"
   }
 },
 {
-  "model": "tracker.pokedexentry",
+  "model": "tracker.pokedex",
   "pk": 5,
   "fields": {
-    "pokedex": 4,
-    "pokemon": 5,
-    "entry_number": 1,
-    "game_sprite_url": null,
-    "primary_type": null,
-    "secondary_type": null,
-    "flavor_text": "",
-    "obtaining_info": {},
-    "game_data": {},
-    "is_custom_override": false
+    "game": 4,
+    "name": "Pokédex Nacional",
+    "slug": "national",
+    "is_national": true,
+    "pokeapi_name": "national",
+    "created_at": "2026-09-21T19:13:41.079Z"
+  }
+},
+{
+  "model": "tracker.pokedex",
+  "pk": 7,
+  "fields": {
+    "game": 5,
+    "name": "Pokédex de Johto",
+    "slug": "johto",
+    "is_national": false,
+    "pokeapi_name": "original-johto",
+    "created_at": "2026-09-23T19:23:48.811Z"
+  }
+},
+{
+  "model": "tracker.pokedex",
+  "pk": 8,
+  "fields": {
+    "game": 5,
+    "name": "Pokédex Nacional",
+    "slug": "national",
+    "is_national": true,
+    "pokeapi_name": "national",
+    "created_at": "2026-09-23T19:24:06.376Z"
+  }
+},
+{
+  "model": "tracker.pokedex",
+  "pk": 9,
+  "fields": {
+    "game": 6,
+    "name": "Pokédex de Johto",
+    "slug": "johto",
+    "is_national": false,
+    "pokeapi_name": "original-johto",
+    "created_at": "2026-09-24T18:18:43.325Z"
+  }
+},
+{
+  "model": "tracker.pokedex",
+  "pk": 10,
+  "fields": {
+    "game": 6,
+    "name": "Pokédex Nacional",
+    "slug": "national",
+    "is_national": true,
+    "pokeapi_name": "national",
+    "created_at": "2026-09-24T18:19:17.689Z"
+  }
+},
+{
+  "model": "tracker.pokedex",
+  "pk": 11,
+  "fields": {
+    "game": 7,
+    "name": "Pokédex Regional de Hoenn",
+    "slug": "hoenn",
+    "is_national": false,
+    "pokeapi_name": "",
+    "created_at": "2026-09-25T21:16:46.833Z"
+  }
+},
+{
+  "model": "tracker.pokedex",
+  "pk": 12,
+  "fields": {
+    "game": 7,
+    "name": "Pokédex Nacional",
+    "slug": "national",
+    "is_national": true,
+    "pokeapi_name": "",
+    "created_at": "2026-09-25T21:16:46.853Z"
+  }
+},
+{
+  "model": "tracker.pokedex",
+  "pk": 13,
+  "fields": {
+    "game": 8,
+    "name": "Pokédex Regional de Hoenn",
+    "slug": "hoenn",
+    "is_national": false,
+    "pokeapi_name": "",
+    "created_at": "2026-09-29T21:15:54.273Z"
+  }
+},
+{
+  "model": "tracker.pokedex",
+  "pk": 14,
+  "fields": {
+    "game": 8,
+    "name": "Pokédex Nacional",
+    "slug": "national",
+    "is_national": true,
+    "pokeapi_name": "",
+    "created_at": "2026-09-29T21:15:54.278Z"
+  }
+},
+{
+  "model": "tracker.pokedex",
+  "pk": 15,
+  "fields": {
+    "game": 9,
+    "name": "Pokédex Regional de Hoenn",
+    "slug": "hoenn",
+    "is_national": false,
+    "pokeapi_name": "hoenn",
+    "created_at": "2026-09-29T22:08:20.708Z"
+  }
+},
+{
+  "model": "tracker.pokedex",
+  "pk": 16,
+  "fields": {
+    "game": 9,
+    "name": "Pokédex Nacional",
+    "slug": "national",
+    "is_national": true,
+    "pokeapi_name": "national",
+    "created_at": "2026-09-29T22:08:20.718Z"
+  }
+},
+{
+  "model": "tracker.pokedex",
+  "pk": 17,
+  "fields": {
+    "game": 10,
+    "name": "Pokédex Regional de Kanto",
+    "slug": "kanto",
+    "is_national": false,
+    "pokeapi_name": "",
+    "created_at": "2026-10-01T22:13:53.784Z"
+  }
+},
+{
+  "model": "tracker.pokedex",
+  "pk": 18,
+  "fields": {
+    "game": 10,
+    "name": "Pokédex Nacional",
+    "slug": "national",
+    "is_national": true,
+    "pokeapi_name": "",
+    "created_at": "2026-10-01T22:13:53.824Z"
+  }
+},
+{
+  "model": "tracker.pokedex",
+  "pk": 19,
+  "fields": {
+    "game": 50,
+    "name": "Kanto",
+    "slug": "kanto",
+    "is_national": false,
+    "pokeapi_name": "",
+    "created_at": "2026-10-05T17:55:46.543Z"
+  }
+},
+{
+  "model": "tracker.pokedex",
+  "pk": 20,
+  "fields": {
+    "game": 50,
+    "name": "Nacional",
+    "slug": "national",
+    "is_national": true,
+    "pokeapi_name": "",
+    "created_at": "2026-10-05T17:55:46.547Z"
+  }
+},
+{
+  "model": "tracker.pokedex",
+  "pk": 21,
+  "fields": {
+    "game": 51,
+    "name": "Pokédex Regional de Sinnoh",
+    "slug": "sinnoh",
+    "is_national": false,
+    "pokeapi_name": "original-sinnoh",
+    "created_at": "2026-10-06T21:37:57.152Z"
+  }
+},
+{
+  "model": "tracker.pokedex",
+  "pk": 22,
+  "fields": {
+    "game": 51,
+    "name": "Pokédex Nacional",
+    "slug": "national",
+    "is_national": true,
+    "pokeapi_name": "national",
+    "created_at": "2026-10-06T21:37:57.160Z"
+  }
+},
+{
+  "model": "tracker.pokedex",
+  "pk": 23,
+  "fields": {
+    "game": 52,
+    "name": "Pokédex Regional de Sinnoh",
+    "slug": "sinnoh",
+    "is_national": false,
+    "pokeapi_name": "original-sinnoh",
+    "created_at": "2026-10-23T17:11:26.843Z"
+  }
+},
+{
+  "model": "tracker.pokedex",
+  "pk": 24,
+  "fields": {
+    "game": 52,
+    "name": "Pokédex Nacional",
+    "slug": "national",
+    "is_national": true,
+    "pokeapi_name": "national",
+    "created_at": "2026-10-23T17:11:26.850Z"
+  }
+},
+{
+  "model": "tracker.pokedex",
+  "pk": 25,
+  "fields": {
+    "game": 53,
+    "name": "Pokédex Regional de Sinnoh",
+    "slug": "sinnoh",
+    "is_national": false,
+    "pokeapi_name": "",
+    "created_at": "2026-10-26T17:11:53.019Z"
+  }
+},
+{
+  "model": "tracker.pokedex",
+  "pk": 26,
+  "fields": {
+    "game": 53,
+    "name": "Pokédex Nacional",
+    "slug": "national",
+    "is_national": true,
+    "pokeapi_name": "",
+    "created_at": "2026-10-26T17:11:53.025Z"
+  }
+},
+{
+  "model": "tracker.pokedex",
+  "pk": 27,
+  "fields": {
+    "game": 54,
+    "name": "Pokédex de Johto",
+    "slug": "johto",
+    "is_national": false,
+    "pokeapi_name": "updated-johto",
+    "created_at": "2026-10-30T15:26:23.388Z"
+  }
+},
+{
+  "model": "tracker.pokedex",
+  "pk": 28,
+  "fields": {
+    "game": 54,
+    "name": "Pokédex Nacional",
+    "slug": "national",
+    "is_national": true,
+    "pokeapi_name": "national",
+    "created_at": "2026-10-30T15:26:23.407Z"
+  }
+},
+{
+  "model": "tracker.pokedex",
+  "pk": 29,
+  "fields": {
+    "game": 55,
+    "name": "Pokédex de Johto",
+    "slug": "johto",
+    "is_national": false,
+    "pokeapi_name": "updated-johto",
+    "created_at": "2026-11-10T16:53:44.855Z"
+  }
+},
+{
+  "model": "tracker.pokedex",
+  "pk": 30,
+  "fields": {
+    "game": 55,
+    "name": "Pokédex Nacional",
+    "slug": "national",
+    "is_national": true,
+    "pokeapi_name": "national",
+    "created_at": "2026-11-10T16:53:44.859Z"
+  }
+},
+{
+  "model": "tracker.pokedex",
+  "pk": 31,
+  "fields": {
+    "game": 56,
+    "name": "Pokédex Regional de Teselia",
+    "slug": "unova",
+    "is_national": false,
+    "pokeapi_name": "unova",
+    "created_at": "2026-11-12T15:28:21.760Z"
+  }
+},
+{
+  "model": "tracker.pokedex",
+  "pk": 32,
+  "fields": {
+    "game": 56,
+    "name": "Pokédex Nacional",
+    "slug": "national",
+    "is_national": true,
+    "pokeapi_name": "national",
+    "created_at": "2026-11-12T15:28:21.765Z"
+  }
+},
+{
+  "model": "tracker.pokedex",
+  "pk": 33,
+  "fields": {
+    "game": 57,
+    "name": "Pokédex Regional de Teselia",
+    "slug": "unova",
+    "is_national": false,
+    "pokeapi_name": "unova",
+    "created_at": "2026-11-23T14:39:17.976Z"
+  }
+},
+{
+  "model": "tracker.pokedex",
+  "pk": 34,
+  "fields": {
+    "game": 57,
+    "name": "Pokédex Nacional",
+    "slug": "national",
+    "is_national": true,
+    "pokeapi_name": "national",
+    "created_at": "2026-11-23T14:39:17.979Z"
+  }
+},
+{
+  "model": "tracker.pokedex",
+  "pk": 35,
+  "fields": {
+    "game": 58,
+    "name": "Pokédex Regional de Teselia",
+    "slug": "unova",
+    "is_national": false,
+    "pokeapi_name": "updated-unova",
+    "created_at": "2026-11-26T14:07:38.304Z"
+  }
+},
+{
+  "model": "tracker.pokedex",
+  "pk": 36,
+  "fields": {
+    "game": 58,
+    "name": "Pokédex Nacional",
+    "slug": "national",
+    "is_national": true,
+    "pokeapi_name": "national",
+    "created_at": "2026-11-26T14:07:38.307Z"
+  }
+},
+{
+  "model": "tracker.pokedex",
+  "pk": 37,
+  "fields": {
+    "game": 59,
+    "name": "Pokédex Regional de Teselia",
+    "slug": "unova",
+    "is_national": false,
+    "pokeapi_name": "updated-unova",
+    "created_at": "2026-12-03T14:38:00.013Z"
+  }
+},
+{
+  "model": "tracker.pokedex",
+  "pk": 38,
+  "fields": {
+    "game": 59,
+    "name": "Pokédex Nacional",
+    "slug": "national",
+    "is_national": true,
+    "pokeapi_name": "national",
+    "created_at": "2026-12-03T14:38:00.020Z"
   }
 }
 ]
