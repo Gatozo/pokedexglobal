@@ -1921,6 +1921,69 @@ class FooterAndLegalPagesTests(TestCase):
         self._assert_unified_footer(resp_profile)
         self.assertContains(resp_profile, "Mi Perfil y Seguridad")
 
+    def test_game_properties_post_dexit_rods_regions_and_template_themes(self):
+        """Verifica region_name, has_national_dex, cañas por mecánica, legends-za y tematización de SoulSilver/FRLG."""
+        from tracker.catalog_service import get_game_generation
+        from tracker.models import GAME_NAMES_ES
+        from tracker.unown_data import get_game_unown_chambers, get_unown_catalog
+
+        self.assertIn("legends-za", GAME_NAMES_ES)
+        self.assertEqual(get_game_generation("legends-za"), 9)
+
+        # Propiedades de región, Nacional y cañas en distintas generaciones (incluyendo Gen 6, BDSP y Post-Dexit)
+        samples = [
+            ("red", 1, "Kanto", False, True, False),
+            ("black", 5, "Teselia", True, False, True),
+            ("x", 6, "Kalos", True, True, False),
+            ("omega-ruby", 6, "Hoenn", True, True, False),
+            ("sun", 7, "Alola", True, False, False),
+            ("lets-go-pikachu", 7, "Kanto", False, False, False),
+            ("sword", 8, "Galar", False, False, False),
+            ("brilliant-diamond", 8, "Sinnoh", True, True, False),
+            ("legends-arceus", 8, "Hisui", False, False, False),
+            ("scarlet", 9, "Paldea", False, False, False),
+            ("legends-za", 9, "Kalos", False, False, False),
+        ]
+        for slug, gen, exp_region, exp_nat, exp_classic_rods, exp_single_super in samples:
+            g = Game(slug=slug, name=slug, generation=gen)
+            self.assertEqual(g.region_name, exp_region, slug)
+            self.assertEqual(g.has_national_dex, exp_nat, slug)
+            self.assertEqual(g.has_classic_rods, exp_classic_rods, slug)
+            self.assertEqual(g.has_single_super_rod, exp_single_super, slug)
+
+        # Game Hub: Post-Dexit y LGPE no deben marcar has_national_dex=True; BDSP sí
+        resp_hub = self.client.get(reverse("tracker:game_selector"))
+        self.assertEqual(resp_hub.status_code, 200)
+        cards_by_slug = {c["slug"]: c for c in resp_hub.context["games_cards"]}
+        self.assertFalse(cards_by_slug["lets-go-pikachu"]["has_national_dex"])
+        self.assertFalse(cards_by_slug["sword"]["has_national_dex"])
+        self.assertTrue(cards_by_slug["brilliant-diamond"]["has_national_dex"])
+        self.assertFalse(cards_by_slug["legends-arceus"]["has_national_dex"])
+        self.assertFalse(cards_by_slug["scarlet"]["has_national_dex"])
+        self.assertFalse(cards_by_slug["legends-za"]["has_national_dex"])
+
+        # Unown en Gen 6+ no cae al fallback de Johto Gen 2
+        self.assertEqual(get_game_unown_chambers("x"), {})
+        unown_x = get_unown_catalog("x")
+        self.assertEqual(len(unown_x), 28)
+        self.assertEqual(unown_x[0]["chamber_key"], "")
+
+        # SoulSilver, FireRed y LeafGreen aplican su paleta propia (no fallback rojo) en hero y modales base
+        for slug, expected_bg in [
+            ("soulsilver", "bg-[#475569]"),
+            ("firered", "bg-[#ea580c]"),
+            ("leafgreen", "bg-[#16a34a]"),
+        ]:
+            Game.objects.get_or_create(slug=slug, defaults={"name": GAME_NAMES_ES[slug], "generation": get_game_generation(slug)})
+            game_obj = Game.objects.get(slug=slug)
+            if not game_obj.pokedexes.exists():
+                Pokedex.objects.create(game=game_obj, slug="regional", name="Pokédex Regional", is_national=False)
+            resp = self.client.get(reverse("tracker:pokedex_default", kwargs={"game_slug": slug}))
+            self.assertEqual(resp.status_code, 200)
+            html = resp.content.decode("utf-8")
+            self.assertIn(expected_bg, html, f"{slug} debe renderizar {expected_bg}")
+
+
 
 
 

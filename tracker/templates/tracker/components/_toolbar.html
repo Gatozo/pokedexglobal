@@ -336,7 +336,7 @@
                         <img src="/media/items/hm03.png" alt="" class="w-4 h-4 sm:w-6 sm:h-6 object-contain inline-block pixel-art shrink-0">
                         <span>Surf</span>
                     </button>
-                    {% if game.generation >= 5 and pokedex.is_national %}
+                    {% if game.has_single_super_rod and pokedex.is_national %}
                     <button type="button" onclick="toggleFilterTag('rod_super', this)" class="filter-tag-pill h-8 px-2 sm:px-3 rounded-lg text-[10px] sm:text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex flex-auto sm:flex-none items-center justify-center gap-1.5 whitespace-nowrap" data-tag="rod_super">
                         <img src="/media/items/super-rod.png" alt="" class="w-4 h-4 sm:w-6 sm:h-6 object-contain inline-block pixel-art shrink-0">
                         <span>Supercaña</span>
@@ -368,7 +368,7 @@
 
             <!-- Sección 3: Pesca con Caña / Estaciones & Encuentros Especiales -->
             <div class="flex flex-col gap-2 sm:gap-3">
-                {% if game.generation < 5 %}
+                {% if game.has_classic_rods %}
                 <div class="filter-section-box bg-white/80 p-2.5 rounded-xl border border-slate-200" data-filter-section="fishing">
                     <button
                         type="button"

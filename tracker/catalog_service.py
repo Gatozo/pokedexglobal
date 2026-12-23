@@ -96,7 +96,7 @@ GAME_GENERATION_MAP: Dict[str, int] = {
     # Gen 8
     "sword": 8, "shield": 8, "brilliant-diamond": 8, "shining-pearl": 8, "legends-arceus": 8,
     # Gen 9
-    "scarlet": 9, "violet": 9,
+    "scarlet": 9, "violet": 9, "legends-za": 9,
 }
 
 

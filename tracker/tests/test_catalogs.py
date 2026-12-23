@@ -4629,6 +4629,26 @@ class GlobalFormContractInvariantsTests(TestCase):
                                         f"Sprite animado de 1 solo fotograma no permitido en {query_slug} #{nid} {key} ({field}): {url}",
                                     )
 
+                        for modern_field, expected_prefix in (
+                            ("sprite_modern", "/media/pokemon/home/"),
+                            ("sprite_modern_shiny", "/media/pokemon/home/shiny/"),
+                        ):
+                            modern_url = form.get(modern_field)
+                            if not modern_url:
+                                continue
+                            self.assertTrue(
+                                modern_url.startswith(expected_prefix),
+                                f"{query_slug} #{nid} {key} ({modern_field}) debe apuntar a {expected_prefix}: {modern_url}",
+                            )
+                            rel_modern = modern_url.removeprefix("/media/")
+                            if rel_modern not in checked_images:
+                                disk_modern = media_root / rel_modern
+                                self.assertTrue(
+                                    disk_modern.exists() and disk_modern.stat().st_size > 0,
+                                    f"Render HOME faltante o vacío para {query_slug} #{nid} {key} ({modern_field}): {disk_modern}",
+                                )
+                                checked_images[rel_modern] = 1
+
                         if cfg["gen"] == 5 and query_slug == slug:
                             text_blob = f"{form.get('summary', '')} {form.get('locations', '')} {form.get('note', '')}"
                             for forbidden in forbidden_gen5_terms:

@@ -50,6 +50,7 @@ GAME_NAMES_ES = {
     # Gen 9
     'scarlet': 'Pokémon Escarlata',
     'violet': 'Pokémon Púrpura',
+    'legends-za': 'Leyendas Pokémon: Z-A',
 }
 
 TYPE_NAMES_ES = {
@@ -106,6 +107,55 @@ class Game(models.Model):
 
     def __str__(self):
         return f"{self.display_name} (Gen {self.generation})"
+
+    @property
+    def region_name(self):
+        """Retorna el nombre canónico en español de la región principal del cartucho."""
+        region_by_slug = {
+            "red": "Kanto", "blue": "Kanto", "yellow": "Kanto",
+            "firered": "Kanto", "leafgreen": "Kanto",
+            "lets-go-pikachu": "Kanto", "lets-go-eevee": "Kanto",
+            "gold": "Johto", "silver": "Johto", "crystal": "Johto",
+            "heartgold": "Johto", "soulsilver": "Johto",
+            "ruby": "Hoenn", "sapphire": "Hoenn", "emerald": "Hoenn",
+            "omega-ruby": "Hoenn", "alpha-sapphire": "Hoenn",
+            "diamond": "Sinnoh", "pearl": "Sinnoh", "platinum": "Sinnoh",
+            "brilliant-diamond": "Sinnoh", "shining-pearl": "Sinnoh",
+            "black": "Teselia", "white": "Teselia", "black-2": "Teselia", "white-2": "Teselia",
+            "x": "Kalos", "y": "Kalos", "legends-za": "Kalos",
+            "sun": "Alola", "moon": "Alola", "ultra-sun": "Alola", "ultra-moon": "Alola",
+            "sword": "Galar", "shield": "Galar",
+            "legends-arceus": "Hisui",
+            "scarlet": "Paldea", "violet": "Paldea",
+        }
+        if self.slug in region_by_slug:
+            return region_by_slug[self.slug]
+        gen_defaults = {
+            1: "Kanto", 2: "Johto", 3: "Hoenn", 4: "Sinnoh",
+            5: "Teselia", 6: "Kalos", 7: "Alola", 8: "Galar", 9: "Paldea",
+        }
+        return gen_defaults.get(self.generation, "Kanto")
+
+    @property
+    def has_national_dex(self):
+        """Indica si el cartucho dispone de Pokédex Nacional independiente (Gen 3–6, SM/USUM y BDSP)."""
+        return (
+            self.generation in (3, 4, 5, 6)
+            or self.slug in ["sun", "moon", "ultra-sun", "ultra-moon", "brilliant-diamond", "shining-pearl"]
+        )
+
+    @property
+    def has_classic_rods(self):
+        """Indica si el juego dispone de las 3 cañas clásicas (Vieja, Buena y Supercaña)."""
+        return (
+            self.generation <= 4
+            or self.slug in ["x", "y", "omega-ruby", "alpha-sapphire", "brilliant-diamond", "shining-pearl"]
+        )
+
+    @property
+    def has_single_super_rod(self):
+        """Indica si el juego dispone únicamente de Supercaña (post-game / Nacional en Gen 5)."""
+        return self.slug in ["black", "white", "black-2", "white-2"]
 
     @property
     def has_retro_sprites(self):
@@ -223,7 +273,11 @@ class Game(models.Model):
     @property
     def has_regional_babies(self):
         """Determina si la Pokédex regional de este juego incluye Pokémon Bebés nativos."""
-        return (2 <= self.generation < 5) or self.slug in ["black-2", "white-2"]
+        return (
+            (2 <= self.generation < 5)
+            or self.slug in ["black-2", "white-2"]
+            or (self.generation >= 6 and self.slug not in ["lets-go-pikachu", "lets-go-eevee"])
+        )
 
     @property
     def has_seasons(self):

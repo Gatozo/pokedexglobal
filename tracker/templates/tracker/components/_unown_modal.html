@@ -35,8 +35,10 @@
                             <span>Ruinas Sete</span> • <span>{{ unown_total_forms }} Formas</span>
                         {% elif is_sinnoh %}
                             <span>Ruinas Sosiego</span> • <span>{{ unown_total_forms }} Formas</span>
-                        {% else %}
+                        {% elif game.slug == 'ruby' or game.slug == 'sapphire' or game.slug == 'emerald' %}
                             <span>Hoenn (Transferencia)</span> • <span>{{ unown_total_forms }} Formas</span>
+                        {% else %}
+                            <span>{{ game.region_name }} (Transferencia)</span> • <span>{{ unown_total_forms }} Formas</span>
                         {% endif %}
                     </div>
                     <h2 id="unown-modal-title" class="text-base sm:text-2xl font-black uppercase tracking-wide leading-tight truncate {% if game.slug == 'yellow' or game.slug == 'gold' or game.slug == 'white' %}text-slate-950{% elif game.slug == 'white-2' %}text-red-950{% elif game.slug == 'black-2' %}text-sky-200 [text-shadow:2px_2px_0px_#020617] drop-shadow-[0_2px_4px_rgba(0,0,0,0.6)]{% else %}text-white [text-shadow:2px_2px_0px_#0f172a] drop-shadow-[0_2px_4px_rgba(0,0,0,0.6)]{% endif %}">
@@ -462,12 +464,20 @@
                 <span class="location-marquee-text inline sm:inline-block whitespace-normal sm:whitespace-nowrap leading-snug">Unown no aparece en estado salvaje en esta región. Sus 28 formas se obtienen mediante transferencia con el Pokétransfer (Laboratorio de Pokétransfer, Ruta 15) desde juegos de 4.ª generación.</span>
             </span>
         </div>
-        {% else %}
+        {% elif game.slug == 'ruby' or game.slug == 'sapphire' or game.slug == 'emerald' %}
         <!-- Chamber Secret Hint Box for Hoenn (Sin ruinas/cámaras salvajes) -->
         <div id="unown-hoenn-hint" class="px-3.5 sm:px-5 py-2 sm:py-2.5 bg-slate-100 border-b border-slate-200 text-[11px] sm:text-xs text-slate-700 shrink-0 min-h-[36px] flex flex-col sm:flex-row sm:items-center gap-0.5 sm:gap-1.5 sm:overflow-hidden">
             <span class="font-black text-slate-900 shrink-0">Hoenn:</span>
             <span class="sm:overflow-hidden sm:whitespace-nowrap location-marquee-wrapper flex-1 min-w-0">
                 <span class="location-marquee-text inline sm:inline-block whitespace-normal sm:whitespace-nowrap leading-snug">Unown no aparece en estado salvaje en esta región. Sus 28 formas se obtienen mediante transferencia externa (GBA / Colosseum).</span>
+            </span>
+        </div>
+        {% else %}
+        <!-- Chamber Secret Hint Box genérico para regiones sin ruinas salvajes -->
+        <div id="unown-transfer-hint" class="px-3.5 sm:px-5 py-2 sm:py-2.5 bg-slate-100 border-b border-slate-200 text-[11px] sm:text-xs text-slate-700 shrink-0 min-h-[36px] flex flex-col sm:flex-row sm:items-center gap-0.5 sm:gap-1.5 sm:overflow-hidden">
+            <span class="font-black text-slate-900 shrink-0">{{ game.region_name }}:</span>
+            <span class="sm:overflow-hidden sm:whitespace-nowrap location-marquee-wrapper flex-1 min-w-0">
+                <span class="location-marquee-text inline sm:inline-block whitespace-normal sm:whitespace-nowrap leading-snug">Unown no aparece en estado salvaje en esta edición. Sus {{ unown_total_forms }} formas se obtienen mediante transferencia externa.</span>
             </span>
         </div>
         {% endif %}

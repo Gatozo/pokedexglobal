@@ -46,7 +46,9 @@ from .forms import (
 from .catalog_service import (
     get_compiled_catalog,
     get_catalog_entry_by_id,
+    get_existing_icons,
     get_game_entry_id_to_national_map,
+    get_game_generation,
     get_equivalent_entry_ids_for_species,
 )
 from .exclusives import get_version_exclusives_context, get_version_transfers_context
@@ -141,6 +143,14 @@ def _build_pokedex_games_groups(hidden_games_set):
                 game_obj = available_by_slug[slug]
                 hub_item = meta_by_slug.get(slug, {})
                 mascot_icon_id = hub_item.get("mascot_home_id") or hub_item.get("mascot_num", 25)
+                existing_icons = get_existing_icons()
+                icon_filename = f"{mascot_icon_id}.png"
+                if ("gen8", icon_filename) in existing_icons:
+                    mascot_icon_url = f"/media/pokemon/icons/gen8/{icon_filename}"
+                elif ("gen9", icon_filename) in existing_icons:
+                    mascot_icon_url = f"/media/pokemon/icons/gen9/{icon_filename}"
+                else:
+                    mascot_icon_url = hub_item.get("mascot_home_sprite", f"/media/pokemon/home/{mascot_icon_id}.png")
                 gen_games.append({
                     "slug": slug,
                     "name": hub_item.get("name", game_obj.display_name),
@@ -148,7 +158,7 @@ def _build_pokedex_games_groups(hidden_games_set):
                     "platform": hub_item.get("platform", ""),
                     "swatch_class": game_obj.swatch_class,
                     "mascot_num": mascot_icon_id,
-                    "mascot_icon": f"/media/pokemon/icons/gen8/{mascot_icon_id}.png",
+                    "mascot_icon": mascot_icon_url,
                     "is_visible": slug not in hidden_games_set,
                 })
         if gen_games:
@@ -1296,7 +1306,10 @@ def game_selector_view(request):
             reg_caught = len(game_catches.intersection(reg_ids))
             reg_percent = round((reg_caught / reg_total * 100), 1) if reg_total else 0.0
 
-            has_national_dex = (item["generation"] >= 3)
+            has_national_dex = (
+                item["generation"] in (3, 4, 5, 6)
+                or g_slug in ("sun", "moon", "ultra-sun", "ultra-moon", "brilliant-diamond", "shining-pearl")
+            )
             nat_total_dex = nat_total if has_national_dex else 0
             nat_caught = len(game_catches.intersection(nat_ids)) if has_national_dex else 0
             nat_percent = round((nat_caught / nat_total_dex * 100), 1) if nat_total_dex else 0.0
@@ -1317,7 +1330,10 @@ def game_selector_view(request):
             card_data["badge_bg"] = "bg-slate-600 text-white"
             card_data["border_color"] = "border-slate-500"
             card_data["progress_color"] = "bg-slate-500"
-            card_data["has_national_dex"] = (item["generation"] >= 3)
+            card_data["has_national_dex"] = (
+                item["generation"] in (3, 4, 5, 6)
+                or g_slug in ("sun", "moon", "ultra-sun", "ultra-moon", "brilliant-diamond", "shining-pearl")
+            )
             card_data["reg_total"] = 0
             card_data["reg_caught"] = 0
             card_data["reg_percent"] = 0.0
@@ -2446,7 +2462,7 @@ def toggle_unown_catch(request):
 
     normal_unown_count = len(forms_data.get("normal", []))
     shiny_unown_count = len(forms_data.get("shiny", []))
-    total_unown_forms = 28 if entry.game_slug in ["ruby", "sapphire", "emerald", "firered", "leafgreen", "diamond", "pearl", "platinum", "heartgold", "soulsilver", "black", "white", "black-2", "white-2"] else 26
+    total_unown_forms = 28 if get_game_generation(entry.game_slug) >= 3 else 26
 
     return JsonResponse({
         "success": True,

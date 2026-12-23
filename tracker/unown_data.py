@@ -70,7 +70,7 @@ HGSS_UNOWN_CHAMBERS = {
         "key": "omanyte",
         "name": "Cámara de Omanyte (Ruinas Alfa)",
         "chamber_title": "Omanyte",
-        "access": "Suroeste (Vía Cueva Unión B1F/B2F - Requiere Surf + Fuerza)",
+        "access": "Suroeste (Vía Cueva Unión S1/S2 - Requiere Surf + Fuerza)",
         "letters": ["k", "l", "m", "n", "o", "p", "q"],
         "secret_requirement": "Usar Piedra Agua (Water Stone) frente a la inscripción trasera.",
         "secret_rewards": ["Agua Mística", "Fragmento Estrella", "Polvoestelar", "Baya Safre"],
@@ -80,7 +80,7 @@ HGSS_UNOWN_CHAMBERS = {
         "key": "ho_oh",
         "name": "Cámara de Ho-Oh (Ruinas Alfa)",
         "chamber_title": "Ho-Oh",
-        "access": "Noroeste (Vía Cueva Unión B1F - Requiere Surf)",
+        "access": "Noroeste (Vía Cueva Unión S1 - Requiere Surf)",
         "letters": ["w", "x", "y", "z"],
         "secret_requirement": "Llevar a Ho-Oh de acompañante en la 1.ª posición del equipo frente a la pared.",
         "secret_rewards": ["Ceniza Sagrada", "Carbón", "Seguro Debilidad", "Baya Zanama"],
@@ -176,7 +176,7 @@ SINNOH_UNOWN_CHAMBERS = {
         "key": "friend",
         "name": "Ruinas Sosiego (Ruta Central FRIEND)",
         "chamber_title": "Ruta FRIEND",
-        "access": "Entrada principal y descenso central (Pisos 1F a B5F)",
+        "access": "Entrada principal y descenso central (Plantas P1 a S5)",
         "letters": ["f", "r", "i", "e", "n", "d"],
         "secret_requirement": "Seguir la secuencia de escaleras de la inscripción de la entrada (Arriba-Der, Abajo-Izq, Arriba-Der, Arriba-Izq, Arriba-Izq, Abajo-Izq). Cada nivel alberga exclusivamente una de las 6 letras que deletrean FRIEND.",
         "badge_class": "bg-amber-100 text-amber-900 border-amber-950",
@@ -212,14 +212,18 @@ GEN2_LEGIT_SHINY_LETTERS = {"i", "v"}
 
 def get_game_unown_chambers(game_slug: str = "gold"):
     """Retorna el diccionario de cámaras correspondiente al juego actual."""
+    from .catalog_service import get_game_generation
+
     clean_slug = (game_slug or "gold").replace("_national", "")
     if clean_slug in ["firered", "leafgreen"]:
         return TANOBY_UNOWN_CHAMBERS
-    if clean_slug in ["diamond", "pearl", "platinum"]:
+    if clean_slug in ["diamond", "pearl", "platinum", "brilliant-diamond", "shining-pearl"]:
         return SINNOH_UNOWN_CHAMBERS
     if clean_slug in ["heartgold", "soulsilver"]:
         return HGSS_UNOWN_CHAMBERS
-    if clean_slug in ["ruby", "sapphire", "emerald", "black", "white", "black-2", "white-2"]:
+    if clean_slug in ["gold", "silver", "crystal"]:
+        return JOHTO_UNOWN_CHAMBERS
+    if get_game_generation(clean_slug) >= 3:
         return {}
     return JOHTO_UNOWN_CHAMBERS
 
@@ -229,13 +233,16 @@ def get_unown_catalog(game_slug: str = "gold"):
     Retorna la lista de las 26 formas de Unown (Gen 2) o 28 formas (Gen 3+) con información de cámara,
     sprites locales de 56x56 / DS, iconos y particularidad shiny de Gen 2.
     """
+    from .catalog_service import get_game_generation
+
     clean_slug = (game_slug or "gold").replace("_national", "")
+    gen = get_game_generation(clean_slug)
     is_tanoby = clean_slug in ["firered", "leafgreen"]
-    is_sinnoh = clean_slug in ["diamond", "pearl", "platinum"]
+    is_sinnoh = clean_slug in ["diamond", "pearl", "platinum", "brilliant-diamond", "shining-pearl"]
     is_hoenn = clean_slug in ["ruby", "sapphire", "emerald"]
     is_hgss = clean_slug in ["heartgold", "soulsilver"]
     is_unova = clean_slug in ["black", "white", "black-2", "white-2"]
-    is_gen3_plus = is_hoenn or is_tanoby or is_sinnoh or is_hgss or is_unova
+    is_gen3_plus = is_hoenn or is_tanoby or is_sinnoh or is_hgss or is_unova or gen >= 3
 
     if is_unova:
         sprite_slug = clean_slug
@@ -254,7 +261,7 @@ def get_unown_catalog(game_slug: str = "gold"):
         chambers = SINNOH_UNOWN_CHAMBERS
     elif is_hgss:
         chambers = HGSS_UNOWN_CHAMBERS
-    elif is_hoenn or is_unova:
+    elif is_hoenn or is_unova or gen >= 6:
         chambers = {}
     else:
         chambers = JOHTO_UNOWN_CHAMBERS
@@ -294,6 +301,13 @@ def get_unown_catalog(game_slug: str = "gold"):
             chamber_badge = "hidden"
             hint = "No aparece en estado salvaje en Teselia. Se obtiene mediante el Laboratorio de Pokétransfer (Ruta 15) desde juegos de 4.ª Generación."
             rate_val = ""
+        elif not ch and gen >= 6:
+            chamber_key = ""
+            chamber_title = ""
+            chamber_name = "Transferencia externa"
+            chamber_badge = "hidden"
+            hint = "No aparece en estado salvaje en esta edición. Se obtiene mediante transferencia externa."
+            rate_val = ""
         else:
             chamber_key = ch["key"] if ch else ""
             chamber_title = ch.get("chamber_title", ch["name"]) if ch else ""
@@ -302,7 +316,7 @@ def get_unown_catalog(game_slug: str = "gold"):
             hint = ch["secret_requirement"] if ch else ""
             rate_val = ch.get("rates", {}).get(letter, "") if ch else ""
 
-        if is_unova:
+        if is_unova or gen >= 6:
             icon_gen = "gen5"
         elif is_sinnoh or is_hgss:
             icon_gen = "gen4"

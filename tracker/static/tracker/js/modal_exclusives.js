@@ -85,6 +85,84 @@ const EXCLUSIVES_TAB_ACTIVE_THEME = {
     red: 'bg-red-600 text-white',
 };
 
+const EXCLUSIVES_PROGRESS_COLOR_THEME = {
+    gold_silver: 'text-amber-700',
+    ruby_sapphire: 'text-rose-900',
+    diamond_pearl: 'text-blue-700',
+    ruby: 'text-rose-900',
+    sapphire: 'text-[#0f3870]',
+    emerald: 'text-emerald-700',
+    leafgreen: 'text-emerald-700',
+    firered: 'text-orange-600',
+    diamond: 'text-blue-600',
+    blue: 'text-blue-600',
+    pearl: 'text-pink-600',
+    platinum: 'text-[#475569]',
+    amber: 'text-amber-600',
+    silver: 'text-slate-600',
+    soulsilver: 'text-slate-600',
+    gold: 'text-[#9e7514]',
+    heartgold: 'text-[#b45309]',
+    crystal: 'text-sky-600',
+    white: 'text-slate-800',
+    black: 'text-slate-900',
+    white2: 'text-red-700',
+    black2: 'text-sky-700',
+    red: 'text-red-600',
+};
+
+const EXCLUSIVES_PROGRESS_BAR_THEME = {
+    gold_silver: 'bg-gradient-to-r from-[#c59b27] to-[#94a3b8]',
+    ruby_sapphire: 'bg-gradient-to-r from-rose-900 to-[#0f3870]',
+    diamond_pearl: 'bg-gradient-to-r from-blue-700 to-pink-700',
+    ruby: 'bg-rose-900',
+    sapphire: 'bg-[#0f3870]',
+    emerald: 'bg-emerald-600',
+    leafgreen: 'bg-emerald-600',
+    firered: 'bg-[#ea580c]',
+    diamond: 'bg-blue-600',
+    blue: 'bg-blue-600',
+    pearl: 'bg-pink-500',
+    platinum: 'bg-[#475569]',
+    amber: 'bg-amber-500',
+    silver: 'bg-slate-500',
+    soulsilver: 'bg-slate-500',
+    gold: 'bg-[#c59b27]',
+    heartgold: 'bg-[#b45309]',
+    crystal: 'bg-sky-500',
+    white: 'bg-gradient-to-r from-slate-400 to-slate-200',
+    black: 'bg-slate-900',
+    white2: 'bg-red-600',
+    black2: 'bg-sky-600',
+    red: 'bg-red-600',
+};
+
+const EXCLUSIVES_PROGRESS_DOT_THEME = {
+    gold_silver: 'bg-gradient-to-r from-[#d4af37] to-[#94a3b8]',
+    ruby_sapphire: 'bg-gradient-to-r from-rose-900 to-[#0f3870]',
+    diamond_pearl: 'bg-[linear-gradient(90deg,#1e40af_50%,#be185d_50%)]',
+    ruby: 'bg-rose-900',
+    sapphire: 'bg-[#0f3870]',
+    emerald: 'bg-emerald-600',
+    leafgreen: 'bg-emerald-600',
+    firered: 'bg-[#ea580c]',
+    diamond: 'bg-blue-500',
+    blue: 'bg-blue-500',
+    pearl: 'bg-pink-500',
+    platinum: 'bg-[#475569]',
+    amber: 'bg-amber-500',
+    silver: 'bg-slate-400',
+    soulsilver: 'bg-slate-400',
+    gold: 'bg-[#c59b27]',
+    heartgold: 'bg-[#b45309]',
+    crystal: 'bg-sky-500',
+    white: 'bg-white',
+    black: 'bg-slate-900',
+    white2: 'bg-red-600',
+    black2: 'bg-sky-500',
+    red: 'bg-red-500',
+};
+
 export function switchExclusivesTab(tab) {
     const panelCounterpart = document.getElementById('exclusives-panel-counterpart');
     const panelOwn = document.getElementById('exclusives-panel-own');
@@ -164,28 +242,9 @@ export function updateExclusivesProgressUI() {
 
     const modal = document.getElementById('exclusives-modal');
     const counterpartTheme = modal ? modal.dataset.counterpartTheme : 'red';
-    const themeColorClass = (counterpartTheme === 'blue' || counterpartTheme === 'diamond') ? 'text-blue-600' :
-        ((counterpartTheme === 'pearl') ? 'text-pink-600' :
-        ((counterpartTheme === 'amber') ? 'text-amber-600' :
-        ((counterpartTheme === 'silver') ? 'text-slate-600' :
-        ((counterpartTheme === 'gold') ? 'text-[#9e7514]' :
-        ((counterpartTheme === 'gold_silver') ? 'text-amber-700' :
-        ((counterpartTheme === 'white') ? 'text-slate-900' :
-        ((counterpartTheme === 'black') ? 'text-slate-900' :
-        ((counterpartTheme === 'white2') ? 'text-red-700' :
-        ((counterpartTheme === 'black2') ? 'text-sky-700' :
-        ((counterpartTheme === 'crystal') ? 'text-sky-600' : 'text-red-600'))))))))));
-    const themeBarClass = (counterpartTheme === 'blue' || counterpartTheme === 'diamond') ? 'bg-blue-600' :
-        ((counterpartTheme === 'pearl') ? 'bg-pink-500' :
-        ((counterpartTheme === 'amber') ? 'bg-amber-500' :
-        ((counterpartTheme === 'silver') ? 'bg-slate-500' :
-        ((counterpartTheme === 'gold') ? 'bg-[#c59b27]' :
-        ((counterpartTheme === 'gold_silver') ? 'bg-gradient-to-r from-[#c59b27] to-[#94a3b8]' :
-        ((counterpartTheme === 'white') ? 'bg-slate-300' :
-        ((counterpartTheme === 'black') ? 'bg-slate-900' :
-        ((counterpartTheme === 'white2') ? 'bg-red-600' :
-        ((counterpartTheme === 'black2') ? 'bg-sky-600' :
-        ((counterpartTheme === 'crystal') ? 'bg-sky-500' : 'bg-red-600'))))))))));
+    const themeColorClass = EXCLUSIVES_PROGRESS_COLOR_THEME[counterpartTheme] || 'text-red-600';
+    const themeBarClass = EXCLUSIVES_PROGRESS_BAR_THEME[counterpartTheme] || 'bg-red-600';
+    const themeDotClass = EXCLUSIVES_PROGRESS_DOT_THEME[counterpartTheme] || 'bg-red-500';
 
     const caughtElem = document.getElementById('excl-progress-caught');
     if (caughtElem) {
@@ -206,10 +265,7 @@ export function updateExclusivesProgressUI() {
 
     const dotElem = document.getElementById('excl-progress-dot');
     if (dotElem) {
-        const themeDotClass = (counterpartTheme === 'gold_silver')
-            ? 'bg-gradient-to-r from-[#d4af37] to-[#94a3b8]'
-            : ((counterpartTheme === 'white') ? 'bg-white' : themeBarClass);
-        dotElem.className = 'w-3.5 h-3.5 rounded-full border border-slate-950 shrink-0 ' + (state.isShinydexMode ? 'bg-amber-400' : themeDotClass);
+        dotElem.className = 'w-3.5 h-3.5 rounded-full border border-slate-950 shrink-0 mt-0.5 sm:mt-0 ' + (state.isShinydexMode ? 'bg-amber-400' : themeDotClass);
     }
 
     const titleElem = document.getElementById('excl-progress-title');
