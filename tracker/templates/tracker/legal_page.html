@@ -59,27 +59,29 @@
 
     <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
         <!-- Aviso de Borrador Pre-Producción -->
-        <div class="bg-amber-100 border-4 border-slate-950 rounded-2xl p-4 shadow-[4px_4px_0px_#0f172a] flex items-start gap-3">
-            <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-amber-400 border-2 border-slate-950 text-slate-950 font-black text-sm shrink-0 shadow-[2px_2px_0px_#0f172a]" aria-hidden="true">!</span>
-            <div class="space-y-1">
-                <p class="text-xs font-black uppercase tracking-wider text-amber-950">
-                    Borrador base v0.1 • Proyecto en desarrollo (Pre-producción)
-                </p>
-                <p class="text-xs font-bold text-amber-900 leading-relaxed">
-                    Este documento refleja el funcionamiento técnico actual de Pokédex Global bajo principios generales de protección de datos y buenas prácticas web. No constituye asesoría legal y deberá revisarse y completarse (incluyendo identificación del responsable y canal oficial de contacto) antes del lanzamiento público.
-                </p>
-            </div>
+        <div class="bg-amber-100 border-4 border-slate-950 rounded-2xl p-4 shadow-[4px_4px_0px_#0f172a] grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-2 sm:gap-y-1">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-amber-400 border-2 border-slate-950 text-slate-950 font-black text-sm shrink-0 shadow-[2px_2px_0px_#0f172a] sm:row-span-2 sm:self-start" aria-hidden="true">!</span>
+            <p class="text-xs font-black uppercase tracking-wider text-amber-950 leading-snug">
+                Borrador base v0.1 • Proyecto en desarrollo (Pre-producción)
+            </p>
+            <p class="col-span-2 sm:col-span-1 sm:col-start-2 text-xs font-bold text-amber-900 leading-relaxed">
+                Este documento refleja el funcionamiento técnico actual de Pokédex Global bajo principios generales de protección de datos y buenas prácticas web. No constituye asesoría legal y deberá revisarse y completarse (incluyendo identificación del responsable y canal oficial de contacto) antes del lanzamiento público.
+            </p>
         </div>
 
         <!-- Navegación entre documentos legales -->
-        <nav aria-label="Documentos legales" class="flex flex-wrap gap-2">
+        <nav aria-label="Documentos legales" class="grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
             {% for item in legal_nav %}
             <a
                 href="{% url item.url_name %}"
                 {% if item.slug == active_slug %}aria-current="page"{% endif %}
-                class="px-3.5 py-2 rounded-xl border-2 border-slate-950 text-xs font-black uppercase tracking-wide transition-all {% if item.slug == active_slug %}bg-amber-400 text-slate-950 shadow-[3px_3px_0px_#0f172a]{% else %}bg-white hover:bg-amber-50 text-slate-800 shadow-[2px_2px_0px_#0f172a]{% endif %}"
+                class="min-h-[44px] sm:min-h-0 flex sm:inline-flex items-center justify-center text-center px-3.5 py-2 rounded-xl border-2 border-slate-950 text-xs font-black uppercase tracking-wide transition-all {% if item.slug == active_slug %}bg-amber-400 text-slate-950 shadow-[3px_3px_0px_#0f172a]{% else %}bg-white hover:bg-amber-50 text-slate-800 shadow-[2px_2px_0px_#0f172a]{% endif %}"
             >
-                {{ item.label }}
+                {% if item.slug == 'terminos' %}
+                    <span class="sm:hidden">Términos</span><span class="hidden sm:inline">{{ item.label }}</span>
+                {% else %}
+                    {{ item.label }}
+                {% endif %}
             </a>
             {% endfor %}
         </nav>
@@ -91,11 +93,11 @@
                     <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 border border-slate-950 text-[10px] font-black uppercase tracking-widest">
                         {{ doc.badge }}
                     </span>
-                    <span class="text-[11px] font-bold text-slate-300">
-                        Última actualización: {{ doc.updated_at }} • Versión {{ doc.version }}
+                    <span class="text-[11px] font-bold text-slate-300 leading-snug">
+                        Última actualización: {{ doc.updated_at }}<span class="hidden sm:inline"> • </span><span class="block sm:inline">Versión {{ doc.version }}</span>
                     </span>
                 </div>
-                <h1 class="text-2xl sm:text-3xl font-black uppercase tracking-wide text-white [text-shadow:2px_2px_0px_#020617]">
+                <h1 class="text-xl sm:text-3xl font-black uppercase tracking-wide text-white [text-shadow:2px_2px_0px_#020617]">
                     {{ doc.title }}
                 </h1>
                 <p class="text-xs sm:text-sm font-semibold text-slate-300 mt-1.5 max-w-3xl leading-relaxed">
