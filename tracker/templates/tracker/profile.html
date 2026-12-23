@@ -298,9 +298,8 @@
         <span id="profile-toast-message" class="leading-snug"></span>
     </div>
 
-    <footer class="border-t-2 border-slate-950/15 pt-6 pb-24 sm:py-6 text-center text-xs font-bold text-slate-600">
-        Pokédex Global • Perfil de Entrenador y Seguridad de Cuenta
-    </footer>
+    <!-- Footer Unificado -->
+    {% include 'tracker/components/_footer.html' %}
 
     {% include 'tracker/components/_mobile_bottom_nav.html' with mobile_nav_context='profile' %}
 

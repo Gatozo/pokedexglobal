@@ -1,0 +1,55 @@
+<section class="space-y-2.5">
+    <h2 class="text-base sm:text-lg font-black uppercase tracking-wide text-slate-950 border-b-2 border-slate-950/15 pb-1.5">
+        1. Aviso de marcas registradas
+    </h2>
+    <p>
+        <strong>Pokédex Global</strong> es un proyecto independiente creado por fans con fines informativos y de colección personal. No está afiliado, patrocinado, avalado ni administrado por <strong>Nintendo</strong>, <strong>Creatures Inc.</strong>, <strong>GAME FREAK inc.</strong> ni <strong>The Pokémon Company</strong>.
+    </p>
+    <p>
+        «Pokémon» y todos los nombres de especies, regiones, objetos, personajes, gráficos, sprites, renders y audios asociados son marcas comerciales y propiedad intelectual de sus respectivos titulares.
+    </p>
+</section>
+
+<section class="space-y-2.5">
+    <h2 class="text-base sm:text-lg font-black uppercase tracking-wide text-slate-950 border-b-2 border-slate-950/15 pb-1.5">
+        2. Fuentes de datos y comunidad
+    </h2>
+    <ul class="list-disc list-inside space-y-2 pl-1">
+        <li>
+            <strong>PokeAPI:</strong> fuente principal de datos base de especies, Pokédex, gritos y sprites de referencia utilizados para construir los catálogos del proyecto —
+            <a href="https://pokeapi.co/" target="_blank" rel="noopener noreferrer" class="font-bold text-red-700 dark:text-amber-300 underline underline-offset-2 hover:text-red-600 dark:hover:text-amber-200">pokeapi.co</a>.
+        </li>
+        <li>
+            <strong>WikiDex:</strong> referencia comunitaria para toponimia y nomenclatura oficial en español —
+            <a href="https://www.wikidex.net/" target="_blank" rel="noopener noreferrer" class="font-bold text-red-700 dark:text-amber-300 underline underline-offset-2 hover:text-red-600 dark:hover:text-amber-200">wikidex.net</a>.
+        </li>
+        <li>
+            <strong>Mow (PokéMow) y comunidad de investigación RNG:</strong> agradecimiento especial por la documentación e ingeniería inversa de algoritmos clásicos de Nintendo DS (como las calculadoras de Feebas, Munchlax y Primo/Cástor).
+        </li>
+    </ul>
+</section>
+
+<section class="space-y-2.5">
+    <h2 class="text-base sm:text-lg font-black uppercase tracking-wide text-slate-950 border-b-2 border-slate-950/15 pb-1.5">
+        3. Tecnologías de código abierto
+    </h2>
+    <p>
+        La aplicación está desarrollada sobre tecnologías open source como <strong>Django</strong>, <strong>PostgreSQL</strong>, <strong>Tailwind CSS</strong>, <strong>pyotp</strong> y <strong>qrcode</strong>, manteniendo la lógica de catálogos precompilados y el diseño de interfaz orientados al rendimiento.
+    </p>
+</section>
+
+<section class="space-y-2.5">
+    <h2 class="text-base sm:text-lg font-black uppercase tracking-wide text-slate-950 border-b-2 border-slate-950/15 pb-1.5">
+        4. Correcciones de atribución o retirada
+    </h2>
+    {% if site_contact_email %}
+    <p>
+        Si eres titular de derechos o autor de un recurso referenciado y deseas solicitar una corrección de crédito o retirada de contenido, escríbenos a:
+        <a href="mailto:{{ site_contact_email }}" class="font-bold text-red-700 dark:text-amber-300 underline underline-offset-2">{{ site_contact_email }}</a>.
+    </p>
+    {% else %}
+    <div class="bg-slate-100 border-2 border-slate-950 rounded-xl p-4 text-xs font-bold text-slate-700">
+        Pendiente de configuración antes del lanzamiento público: aquí se publicará el correo de contacto para atender solicitudes de atribución, corrección de créditos o retirada de contenido.
+    </div>
+    {% endif %}
+</section>

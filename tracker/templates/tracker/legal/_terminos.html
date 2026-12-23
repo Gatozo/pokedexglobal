@@ -1,0 +1,99 @@
+<section class="space-y-2.5">
+    <h2 class="text-base sm:text-lg font-black uppercase tracking-wide text-slate-950 border-b-2 border-slate-950/15 pb-1.5">
+        1. Naturaleza del servicio y estado actual
+    </h2>
+    <p>
+        <strong>Pokédex Global</strong> es una aplicación web independiente y gratuita diseñada para que coleccionistas y entrenadores puedan llevar el seguimiento personal de sus capturas Pokémon en las ediciones de la saga principal.
+    </p>
+    <p>
+        El proyecto se encuentra actualmente en fase <strong>Beta / en desarrollo</strong>. Algunas ediciones, herramientas y funcionalidades pueden ampliarse, modificarse o encontrarse temporalmente incompletas mientras avanza su construcción.
+    </p>
+</section>
+
+<section class="space-y-2.5">
+    <h2 class="text-base sm:text-lg font-black uppercase tracking-wide text-slate-950 border-b-2 border-slate-950/15 pb-1.5">
+        2. Cuentas de entrenador y modo invitado
+    </h2>
+    <ul class="list-disc list-inside space-y-1.5 pl-1">
+        <li>Puedes utilizar la plataforma en <strong>modo invitado</strong> (asociado a una sesión temporal de navegador) o creando una <strong>cuenta registrada</strong> con nombre de usuario, correo electrónico y contraseña.</li>
+        <li>Eres responsable de mantener la confidencialidad de tu contraseña y de cualquier actividad realizada desde tu cuenta. Recomendamos activar la <strong>autenticación de doble factor (2FA TOTP)</strong> disponible en tu Perfil de Entrenador.</li>
+        <li>Puedes actualizar tus datos o eliminar permanentemente tu cuenta y todo tu progreso en cualquier momento desde la sección <em>Eliminar Cuenta</em> en tu perfil.</li>
+    </ul>
+</section>
+
+<section class="space-y-2.5">
+    <h2 class="text-base sm:text-lg font-black uppercase tracking-wide text-slate-950 border-b-2 border-slate-950/15 pb-1.5">
+        3. Uso aceptable
+    </h2>
+    <p>Al acceder o utilizar Pokédex Global te comprometes a no realizar las siguientes acciones:</p>
+    <ul class="list-disc list-inside space-y-1.5 pl-1">
+        <li>Intentar vulnerar la seguridad, acceder a cuentas ajenas o interferir con el funcionamiento normal del servidor o de sus endpoints.</li>
+        <li>Realizar consultas automatizadas masivas (<em>scraping</em> abusivo o ataques de denegación de servicio) que afecten la disponibilidad del sitio.</li>
+        <li>Suplantar la identidad de otras personas o registrar nombres de usuario ofensivos o ilícitos.</li>
+    </ul>
+</section>
+
+<section class="space-y-2.5">
+    <h2 class="text-base sm:text-lg font-black uppercase tracking-wide text-slate-950 border-b-2 border-slate-950/15 pb-1.5">
+        4. Menores de edad
+    </h2>
+    <p>
+        Si eres menor de edad según la normativa aplicable en tu país de residencia, deberás contar con la autorización y supervisión de tu padre, madre o representante legal para crear una cuenta registrada y suministrar un correo electrónico.
+    </p>
+</section>
+
+<section class="space-y-2.5">
+    <h2 class="text-base sm:text-lg font-black uppercase tracking-wide text-slate-950 border-b-2 border-slate-950/15 pb-1.5">
+        5. Propiedad intelectual y no afiliación
+    </h2>
+    <p>
+        Pokédex Global es un proyecto no oficial realizado por fans. No está afiliado, patrocinado ni respaldado por Nintendo, Creatures Inc., GAME FREAK inc. ni The Pokémon Company. Pokémon y todos los nombres, personajes, marcas, sprites y recursos audiovisuales relacionados pertenecen a sus respectivos titulares.
+    </p>
+    <p>
+        Puedes consultar el detalle de las fuentes de datos y atribuciones de la comunidad en la sección de
+        <a href="{% url 'tracker:legal_credits' %}" class="font-bold text-red-700 dark:text-amber-300 underline underline-offset-2 hover:text-red-600 dark:hover:text-amber-200">Créditos y Atribuciones</a>.
+    </p>
+</section>
+
+<section class="space-y-2.5">
+    <h2 class="text-base sm:text-lg font-black uppercase tracking-wide text-slate-950 border-b-2 border-slate-950/15 pb-1.5">
+        6. Disponibilidad, cambios y limitación de responsabilidad
+    </h2>
+    <p>
+        El servicio se ofrece <strong>«tal cual»</strong> y según disponibilidad, sin garantías de funcionamiento ininterrumpido o libre de errores. Aunque procuramos proteger la integridad de los datos almacenados, no podemos garantizar ausencia absoluta de interrupciones, mantenimientos o incidentes técnicos durante la etapa de desarrollo o en producción.
+    </p>
+</section>
+
+<section class="space-y-2.5">
+    <h2 class="text-base sm:text-lg font-black uppercase tracking-wide text-slate-950 border-b-2 border-slate-950/15 pb-1.5">
+        7. Anuncios y donaciones
+    </h2>
+    <p>
+        Actualmente Pokédex Global <strong>no muestra publicidad ni procesa pagos</strong>. Si en el futuro se incorpora un enlace opcional y no invasivo de donaciones voluntarias o algún esquema de publicidad para sostener el alojamiento del sitio, estos términos y la Política de Privacidad/Cookies se actualizarán previamente.
+    </p>
+</section>
+
+<section class="space-y-2.5">
+    <h2 class="text-base sm:text-lg font-black uppercase tracking-wide text-slate-950 border-b-2 border-slate-950/15 pb-1.5">
+        8. Alcance internacional y modificaciones
+    </h2>
+    <p>
+        Pokédex Global es un proyecto operado desde Colombia y accesible desde cualquier país, por lo que estos términos están redactados con un enfoque general e internacional. Antes del lanzamiento público se precisará la cláusula de ley aplicable y resolución de controversias que corresponda. Nos reservamos el derecho de actualizar estos términos a medida que el proyecto evolucione; la fecha de última actualización se indicará siempre en la parte superior.
+    </p>
+</section>
+
+<section class="space-y-2.5">
+    <h2 class="text-base sm:text-lg font-black uppercase tracking-wide text-slate-950 border-b-2 border-slate-950/15 pb-1.5">
+        9. Canal de contacto
+    </h2>
+    {% if site_contact_email %}
+    <p>
+        Para consultas sobre estos términos o solicitudes relacionadas con derechos de autor, puedes escribir a:
+        <a href="mailto:{{ site_contact_email }}" class="font-bold text-red-700 dark:text-amber-300 underline underline-offset-2">{{ site_contact_email }}</a>.
+    </p>
+    {% else %}
+    <div class="bg-slate-100 border-2 border-slate-950 rounded-xl p-4 text-xs font-bold text-slate-700">
+        Pendiente de configuración antes del lanzamiento público: aquí se publicará el correo oficial de contacto y el canal para solicitudes de soporte o derechos de autor.
+    </div>
+    {% endif %}
+</section>

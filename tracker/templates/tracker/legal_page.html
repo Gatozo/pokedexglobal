@@ -1,0 +1,128 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es" class="h-full scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    {% include 'tracker/components/_theme_head.html' %}
+    <title>{{ doc.title }} | Pokédex Global</title>
+    <link rel="icon" type="image/png" href="{% static 'tracker/img/favicon.png' %}">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        pokeRed: '#EE1515',
+                        pokeDark: '#1E2328',
+                    },
+                    borderWidth: {
+                        '3': '3px',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="{% static 'tracker/css/pokedex.css' %}">
+</head>
+<body data-page="legal" class="game-hub-page min-h-full flex flex-col font-sans text-slate-900 selection:bg-amber-400 selection:text-slate-950">
+
+    <!-- Top Navigation Header -->
+    <header class="border-b-4 border-slate-950 bg-slate-900 sticky top-0 z-40 shadow-md">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+            <a href="{% url 'tracker:game_selector' %}" class="flex items-center space-x-3 group" title="Volver al Selector de Juegos">
+                <div class="w-10 h-10 rounded-full bg-red-600 border-2 border-slate-950 shadow-[2px_2px_0px_#0f172a] flex items-center justify-center group-hover:scale-105 transition-transform">
+                    <div class="w-3.5 h-3.5 rounded-full bg-white keep-light border-2 border-slate-950"></div>
+                </div>
+                <div>
+                    <span class="text-xl sm:text-2xl font-black tracking-wider uppercase text-white flex items-center gap-1.5 antialiased [text-shadow:2px_2px_0px_#0f172a]">
+                        Pokédex <span class="text-amber-400">Global</span>
+                    </span>
+                    <p class="text-[11px] font-bold text-slate-400 uppercase tracking-widest">Centro Legal y Transparencia</p>
+                </div>
+            </a>
+
+            <div class="flex items-center gap-2 shrink-0">
+                {% include 'tracker/components/_theme_switch.html' %}
+                <a
+                    href="{% url 'tracker:game_selector' %}"
+                    class="h-9 bg-amber-400 hover:bg-amber-300 text-slate-950 border-2 border-slate-950 font-black text-xs uppercase px-3 rounded-xl shadow-[2px_2px_0px_#0f172a] transition-all inline-flex items-center gap-1.5"
+                >
+                    <span>&larr;</span>
+                    <span class="hidden sm:inline">Volver al Game Hub</span>
+                    <span class="sm:hidden">Juegos</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+        <!-- Aviso de Borrador Pre-Producción -->
+        <div class="bg-amber-100 border-4 border-slate-950 rounded-2xl p-4 shadow-[4px_4px_0px_#0f172a] flex items-start gap-3">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-amber-400 border-2 border-slate-950 text-slate-950 font-black text-sm shrink-0 shadow-[2px_2px_0px_#0f172a]" aria-hidden="true">!</span>
+            <div class="space-y-1">
+                <p class="text-xs font-black uppercase tracking-wider text-amber-950">
+                    Borrador base v0.1 • Proyecto en desarrollo (Pre-producción)
+                </p>
+                <p class="text-xs font-bold text-amber-900 leading-relaxed">
+                    Este documento refleja el funcionamiento técnico actual de Pokédex Global bajo principios generales de protección de datos y buenas prácticas web. No constituye asesoría legal y deberá revisarse y completarse (incluyendo identificación del responsable y canal oficial de contacto) antes del lanzamiento público.
+                </p>
+            </div>
+        </div>
+
+        <!-- Navegación entre documentos legales -->
+        <nav aria-label="Documentos legales" class="flex flex-wrap gap-2">
+            {% for item in legal_nav %}
+            <a
+                href="{% url item.url_name %}"
+                {% if item.slug == active_slug %}aria-current="page"{% endif %}
+                class="px-3.5 py-2 rounded-xl border-2 border-slate-950 text-xs font-black uppercase tracking-wide transition-all {% if item.slug == active_slug %}bg-amber-400 text-slate-950 shadow-[3px_3px_0px_#0f172a]{% else %}bg-white hover:bg-amber-50 text-slate-800 shadow-[2px_2px_0px_#0f172a]{% endif %}"
+            >
+                {{ item.label }}
+            </a>
+            {% endfor %}
+        </nav>
+
+        <!-- Tarjeta Principal del Documento -->
+        <article class="bg-[#fffef5] border-4 border-slate-950 rounded-3xl shadow-[6px_6px_0px_0px_#0f172a] overflow-hidden">
+            <div class="bg-slate-900 border-b-4 border-slate-950 px-6 py-5 text-white">
+                <div class="flex flex-wrap items-center gap-2 mb-2">
+                    <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 border border-slate-950 text-[10px] font-black uppercase tracking-widest">
+                        {{ doc.badge }}
+                    </span>
+                    <span class="text-[11px] font-bold text-slate-300">
+                        Última actualización: {{ doc.updated_at }} • Versión {{ doc.version }}
+                    </span>
+                </div>
+                <h1 class="text-2xl sm:text-3xl font-black uppercase tracking-wide text-white [text-shadow:2px_2px_0px_#020617]">
+                    {{ doc.title }}
+                </h1>
+                <p class="text-xs sm:text-sm font-semibold text-slate-300 mt-1.5 max-w-3xl leading-relaxed">
+                    {{ doc.subtitle }}
+                </p>
+            </div>
+
+            <div class="p-6 sm:p-8 space-y-7 text-sm font-medium text-slate-800 leading-relaxed">
+                {% include doc.content_template %}
+            </div>
+
+            <div class="bg-slate-100 border-t-4 border-slate-950 px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <p class="text-xs font-bold text-slate-600">
+                    Alcance internacional • Proyecto operado desde Colombia
+                </p>
+                <a
+                    href="{% url 'tracker:home' %}"
+                    class="inline-flex items-center justify-center px-4 py-2 rounded-xl border-2 border-slate-950 bg-white hover:bg-amber-50 text-slate-900 text-xs font-black uppercase tracking-wide shadow-[2px_2px_0px_#0f172a] transition-colors"
+                >
+                    Ir al Portal Principal
+                </a>
+            </div>
+        </article>
+    </main>
+
+    {% include 'tracker/components/_footer.html' %}
+
+    {% include 'tracker/components/_mobile_bottom_nav.html' with mobile_nav_context='game_hub' %}
+</body>
+</html>

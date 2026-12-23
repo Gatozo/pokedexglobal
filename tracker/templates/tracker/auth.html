@@ -54,8 +54,9 @@
         }
     </style>
 </head>
-<body data-page="auth" class="min-h-full flex flex-col justify-center items-center py-6 pb-24 sm:py-8 px-4 sm:px-6 font-sans selection:bg-red-500 selection:text-white">
+<body data-page="auth" class="min-h-full flex flex-col font-sans selection:bg-red-500 selection:text-white">
 
+    <main class="flex-1 w-full flex flex-col justify-center items-center py-6 sm:py-10 px-4 sm:px-6">
     <!-- Tarjeta Principal Pokédex Cómic -->
     <div class="w-full max-w-md bg-[#fffef5] text-slate-900 comic-border rounded-3xl comic-shadow overflow-hidden transition-all duration-300">
         
@@ -354,7 +355,14 @@
                         {% endif %}
                     </div>
 
-                    <button type="submit" class="w-full mt-3 py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-black text-sm uppercase tracking-wider rounded-xl comic-border-sm comic-shadow-btn transition-transform cursor-pointer">
+                    <p class="text-[11px] font-bold text-slate-600 leading-relaxed text-center pt-1">
+                        Al crear una cuenta aceptas los
+                        <a href="{% url 'tracker:legal_terms' %}" class="font-black text-red-700 dark:text-amber-300 underline underline-offset-2 hover:text-red-600 dark:hover:text-amber-200">Términos y Condiciones</a>
+                        y la
+                        <a href="{% url 'tracker:legal_privacy' %}" class="font-black text-red-700 dark:text-amber-300 underline underline-offset-2 hover:text-red-600 dark:hover:text-amber-200">Política de Privacidad</a>.
+                    </p>
+
+                    <button type="submit" class="w-full mt-2 py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-black text-sm uppercase tracking-wider rounded-xl comic-border-sm comic-shadow-btn transition-transform cursor-pointer">
                         Registrarme e Iniciar
                     </button>
 
@@ -404,6 +412,10 @@
             </p>
         </div>
     </div>
+    </main>
+
+    <!-- Footer Unificado -->
+    {% include 'tracker/components/_footer.html' %}
 
     <!-- Scripts Interactivos para Autenticación y Seguridad -->
     <script>

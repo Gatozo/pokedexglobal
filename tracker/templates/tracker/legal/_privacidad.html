@@ -1,0 +1,120 @@
+<section class="space-y-2.5">
+    <h2 class="text-base sm:text-lg font-black uppercase tracking-wide text-slate-950 border-b-2 border-slate-950/15 pb-1.5">
+        1. Alcance y principios generales
+    </h2>
+    <p>
+        Esta Política de Privacidad describe cómo <strong>Pokédex Global</strong> recopila, usa, almacena y protege los datos personales en su estado actual de desarrollo. Se redacta como borrador base con un enfoque general e internacional, siguiendo principios reconocidos de transparencia, minimización de datos, finalidad y seguridad.
+    </p>
+</section>
+
+<section class="space-y-2.5">
+    <h2 class="text-base sm:text-lg font-black uppercase tracking-wide text-slate-950 border-b-2 border-slate-950/15 pb-1.5">
+        2. Responsable del tratamiento
+    </h2>
+    {% if site_contact_email %}
+    <p>
+        Operador del sitio: <strong>Pokédex Global</strong> (proyecto operado desde Colombia, disponible para usuarios de cualquier país). Correo de contacto para consultas y ejercicio de derechos:
+        <a href="mailto:{{ site_contact_email }}" class="font-bold text-red-700 dark:text-amber-300 underline underline-offset-2">{{ site_contact_email }}</a>.
+    </p>
+    {% else %}
+    <div class="bg-slate-100 border-2 border-slate-950 rounded-xl p-4 text-xs font-bold text-slate-700">
+        Pendiente de completar antes de producción: identificación del responsable del tratamiento y correo oficial dedicado para atender consultas, solicitudes y reclamos relacionados con privacidad y protección de datos.
+    </div>
+    {% endif %}
+    <p class="text-xs font-bold text-slate-600">
+        Al utilizar el servicio desde tu país, ten en cuenta que el proyecto se opera desde Colombia y que el almacenamiento técnico podrá alojarse en servidores del proveedor tecnológico elegido (en Colombia u otros países según el despliegue definitivo).
+    </p>
+</section>
+
+<section class="space-y-2.5">
+    <h2 class="text-base sm:text-lg font-black uppercase tracking-wide text-slate-950 border-b-2 border-slate-950/15 pb-1.5">
+        3. Datos que recopilamos realmente hoy
+    </h2>
+    <p>Únicamente almacenamos la información estrictamente necesaria para el funcionamiento de la plataforma:</p>
+    <div class="overflow-x-auto rounded-2xl border-2 border-slate-950">
+        <table class="w-full text-left text-xs border-collapse">
+            <thead class="bg-slate-900 text-amber-300 uppercase tracking-wider">
+                <tr>
+                    <th class="px-4 py-3 font-black border-b-2 border-slate-950">Categoría</th>
+                    <th class="px-4 py-3 font-black border-b-2 border-slate-950">Datos</th>
+                    <th class="px-4 py-3 font-black border-b-2 border-slate-950">Finalidad</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-950/15 bg-white">
+                <tr>
+                    <td class="px-4 py-3 font-black text-slate-900">Cuenta registrada</td>
+                    <td class="px-4 py-3">Nombre de usuario, correo electrónico, contraseña (almacenada mediante hash seguro de Django), estado de verificación y correo pendiente de cambio.</td>
+                    <td class="px-4 py-3">Crear y autenticar tu cuenta de entrenador y permitir su gestión.</td>
+                </tr>
+                <tr>
+                    <td class="px-4 py-3 font-black text-slate-900">Seguridad 2FA (opcional)</td>
+                    <td class="px-4 py-3">Secreto TOTP y códigos de respaldo de un solo uso.</td>
+                    <td class="px-4 py-3">Proteger tu cuenta mediante verificación en dos pasos.</td>
+                </tr>
+                <tr>
+                    <td class="px-4 py-3 font-black text-slate-900">Progreso y preferencias</td>
+                    <td class="px-4 py-3">Capturas, shinies, formas registradas (p. ej. Unown), tema visual, preferencias de sonido y juegos visibles/ocultos.</td>
+                    <td class="px-4 py-3">Guardar y sincronizar tu experiencia entre sesiones.</td>
+                </tr>
+                <tr>
+                    <td class="px-4 py-3 font-black text-slate-900">Modo invitado</td>
+                    <td class="px-4 py-3">Identificador técnico de sesión (<code>session_key</code>) y capturas asociadas a esa sesión.</td>
+                    <td class="px-4 py-3">Permitir usar la plataforma sin registrarse y fusionar el progreso si luego creas cuenta.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <p class="text-xs font-bold text-slate-600">
+        Actualmente <strong>NO</strong> solicitamos ni almacenamos documento de identidad, dirección física, teléfono, geolocalización GPS, datos financieros ni perfiles publicitarios.
+    </p>
+</section>
+
+<section class="space-y-2.5">
+    <h2 class="text-base sm:text-lg font-black uppercase tracking-wide text-slate-950 border-b-2 border-slate-950/15 pb-1.5">
+        4. Derechos sobre tus datos personales
+    </h2>
+    <p>De acuerdo con los principios generales de protección de datos y según la normativa aplicable en tu país de residencia, puedes:</p>
+    <ul class="list-disc list-inside space-y-1.5 pl-1">
+        <li><strong>Acceder, conocer, actualizar y rectificar</strong> tus datos personales.</li>
+        <li><strong>Eliminar</strong> tus datos y/o <strong>revocar tu consentimiento</strong> cuando corresponda.</li>
+        <li>Solicitar información clara sobre el uso que se da a tu cuenta y los datos asociados.</li>
+        <li>Presentar una reclamación ante la autoridad competente de protección de datos de tu país si consideras que tus derechos no han sido atendidos adecuadamente.</li>
+    </ul>
+    <p>
+        <strong>Autogestión disponible hoy:</strong> si tienes una cuenta, puedes editar tus datos básicos y ejecutar la <strong>eliminación permanente de tu cuenta, perfil y todo tu progreso</strong> directamente desde la sección
+        {% if request.user.is_authenticated %}
+            <a href="{% url 'tracker:profile' %}#eliminar-cuenta" class="font-bold text-red-700 dark:text-amber-300 underline underline-offset-2">Eliminar Cuenta en tu Perfil</a>.
+        {% else %}
+            <em>Eliminar Cuenta</em> en tu Perfil de Entrenador tras iniciar sesión.
+        {% endif %}
+    </p>
+</section>
+
+<section class="space-y-2.5">
+    <h2 class="text-base sm:text-lg font-black uppercase tracking-wide text-slate-950 border-b-2 border-slate-950/15 pb-1.5">
+        5. Privacidad de menores de edad
+    </h2>
+    <p>
+        El tratamiento de datos personales de menores de edad debe respetar siempre su interés superior y sus derechos fundamentales. Si un usuario es menor de la edad mínima exigida por la normativa de su país para otorgar consentimiento por sí mismo, deberá contar con la autorización previa de su padre, madre o representante legal.
+    </p>
+</section>
+
+<section class="space-y-2.5">
+    <h2 class="text-base sm:text-lg font-black uppercase tracking-wide text-slate-950 border-b-2 border-slate-950/15 pb-1.5">
+        6. Servicios externos y ausencia de rastreadores
+    </h2>
+    <ul class="list-disc list-inside space-y-1.5 pl-1">
+        <li>Hoy Pokédex Global <strong>no vende ni comparte datos personales</strong> con anunciantes, no integra publicidad ni utiliza analítica de terceros.</li>
+        <li>En esta etapa de desarrollo se cargan algunos recursos técnicos de interfaz desde redes de distribución de contenido (CDN de Tailwind CSS y, únicamente en navegadores antiguos sin soporte nativo de <code>popover</code>, un polyfill desde unpkg). Al solicitar dichos archivos, el proveedor técnico recibe datos estándar de red como la dirección IP.</li>
+        <li>Si en el futuro se incorporan donaciones voluntarias externas, herramientas de analítica o anuncios, esta política se actualizará antes de su activación.</li>
+    </ul>
+</section>
+
+<section class="space-y-2.5">
+    <h2 class="text-base sm:text-lg font-black uppercase tracking-wide text-slate-950 border-b-2 border-slate-950/15 pb-1.5">
+        7. Seguridad y conservación
+    </h2>
+    <p>
+        Aplicamos medidas técnicas razonables para proteger tu información: hash criptográfico de contraseñas, cookies de sesión marcadas como <code>HttpOnly</code> y <code>SameSite=Lax</code>, protección CSRF, soporte opcional de 2FA TOTP y configuración lista para HTTPS/HSTS en producción. Conservamos los datos de tu cuenta mientras esta permanezca activa o hasta que solicites su eliminación.
+    </p>
+</section>

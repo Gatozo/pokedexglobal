@@ -2509,3 +2509,70 @@ def catalog_stones_api(request, game_slug):
     response = JsonResponse(stones)
     response["Cache-Control"] = "public, max-age=86400"
     return response
+
+
+LEGAL_DOCUMENTS = {
+    "terminos": {
+        "slug": "terminos",
+        "label": "Términos y Condiciones",
+        "url_name": "tracker:legal_terms",
+        "badge": "Condiciones de Uso",
+        "title": "Términos y Condiciones",
+        "subtitle": "Reglas básicas de uso, alcance del servicio en fase Beta y responsabilidades aplicables a Pokédex Global.",
+        "version": "0.1 (Borrador)",
+        "updated_at": "23 de diciembre de 2026",
+        "content_template": "tracker/legal/_terminos.html",
+    },
+    "privacidad": {
+        "slug": "privacidad",
+        "label": "Privacidad",
+        "url_name": "tracker:legal_privacy",
+        "badge": "Protección de Datos",
+        "title": "Política de Privacidad",
+        "subtitle": "Transparencia sobre los datos personales que realmente almacena la aplicación hoy y cómo ejercer tus derechos.",
+        "version": "0.1 (Borrador)",
+        "updated_at": "23 de diciembre de 2026",
+        "content_template": "tracker/legal/_privacidad.html",
+    },
+    "cookies": {
+        "slug": "cookies",
+        "label": "Cookies",
+        "url_name": "tracker:legal_cookies",
+        "badge": "Almacenamiento Local",
+        "title": "Política de Cookies y Almacenamiento",
+        "subtitle": "Detalle técnico de las cookies propias, localStorage y sessionStorage empleados actualmente (sin rastreadores).",
+        "version": "0.1 (Borrador)",
+        "updated_at": "23 de diciembre de 2026",
+        "content_template": "tracker/legal/_cookies.html",
+    },
+    "creditos": {
+        "slug": "creditos",
+        "label": "Créditos",
+        "url_name": "tracker:legal_credits",
+        "badge": "Atribuciones y Marcas",
+        "title": "Créditos y Atribuciones",
+        "subtitle": "Descargo de marcas registradas de Pokémon, fuentes de datos comunitarias y tecnologías de código abierto.",
+        "version": "0.1 (Borrador)",
+        "updated_at": "23 de diciembre de 2026",
+        "content_template": "tracker/legal/_creditos.html",
+    },
+}
+
+LEGAL_NAV_ORDER = ("terminos", "privacidad", "cookies", "creditos")
+
+
+def legal_page_view(request, slug="terminos"):
+    """Renderiza las páginas legales y de transparencia del sitio (Términos, Privacidad, Cookies y Créditos)."""
+    doc = LEGAL_DOCUMENTS.get(slug)
+    if not doc:
+        raise Http404("Documento legal no encontrado.")
+
+    legal_nav = [LEGAL_DOCUMENTS[key] for key in LEGAL_NAV_ORDER]
+    context = {
+        "doc": doc,
+        "active_slug": doc["slug"],
+        "legal_nav": legal_nav,
+        "user_theme_pref": _get_user_theme_preference(request),
+        "site_contact_email": getattr(settings, "SITE_CONTACT_EMAIL", "").strip(),
+    }
+    return render(request, "tracker/legal_page.html", context)

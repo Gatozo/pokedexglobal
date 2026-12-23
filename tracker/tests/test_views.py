@@ -1,5 +1,6 @@
 import json
 from unittest.mock import patch
+from django.contrib.auth.models import User
 from django.test import TestCase, Client
 from django.urls import reverse
 from tracker.models import Game, Pokedex, UserPokemonCatch
@@ -1831,6 +1832,94 @@ class GameSelectorClassificationTests(TestCase):
         positions = [dropdown_html.find(f'data-game-option="{s}"') for s in expected_order]
         self.assertTrue(all(p != -1 for p in positions))
         self.assertEqual(positions, sorted(positions))
+
+
+class FooterAndLegalPagesTests(TestCase):
+    """Pruebas del footer unificado y las páginas legales/de transparencia (/legal/...)."""
+
+    def setUp(self):
+        self.game, _ = Game.objects.get_or_create(
+            slug="red",
+            defaults={"name": "Pokémon Rojo", "generation": 1},
+        )
+        Pokedex.objects.get_or_create(
+            game=self.game,
+            slug="kanto",
+            defaults={
+                "name": "Pokédex de Kanto",
+                "is_national": False,
+                "pokeapi_name": "kanto",
+            },
+        )
+        self.user = User.objects.create_user(
+            username="legal_trainer",
+            email="legal@example.com",
+            password="StrongPassword123!",
+        )
+
+    def _assert_unified_footer(self, resp):
+        html = resp.content.decode("utf-8")
+        self.assertIn("<footer", html)
+        self.assertIn('aria-label="Información legal"', html)
+        for url_name in (
+            "tracker:legal_terms",
+            "tracker:legal_privacy",
+            "tracker:legal_cookies",
+            "tracker:legal_credits",
+        ):
+            self.assertIn(f'href="{reverse(url_name)}"', html)
+        self.assertIn("Nintendo, Creatures Inc., GAME FREAK inc.", html)
+        self.assertNotIn('href="#"', html[html.find("<footer"):])
+
+    def test_legal_routes_render_without_game_slug_collision(self):
+        routes = [
+            ("tracker:legal_index", "Términos y Condiciones"),
+            ("tracker:legal_terms", "Términos y Condiciones"),
+            ("tracker:legal_privacy", "Política de Privacidad"),
+            ("tracker:legal_cookies", "Política de Cookies y Almacenamiento"),
+            ("tracker:legal_credits", "Créditos y Atribuciones"),
+        ]
+        for url_name, expected_heading in routes:
+            with self.subTest(url_name=url_name):
+                resp = self.client.get(reverse(url_name))
+                self.assertEqual(resp.status_code, 200)
+                self.assertTemplateUsed(resp, "tracker/legal_page.html")
+                self.assertContains(resp, expected_heading)
+                self.assertContains(resp, "Borrador base v0.1")
+                self._assert_unified_footer(resp)
+
+    def test_legal_contact_email_renders_only_when_configured(self):
+        resp_empty = self.client.get(reverse("tracker:legal_privacy"))
+        self.assertContains(resp_empty, "Pendiente de completar antes de producción")
+        self.assertNotContains(resp_empty, "mailto:")
+
+        with self.settings(SITE_CONTACT_EMAIL="privacidad@pokedexglobal.example"):
+            resp_set = self.client.get(reverse("tracker:legal_privacy"))
+            self.assertContains(resp_set, 'mailto:privacidad@pokedexglobal.example')
+
+    def test_unified_footer_present_across_all_main_views(self):
+        # Portal de acceso (incluye enlace de aceptación en el registro)
+        resp_auth = self.client.get(reverse("tracker:home"))
+        self.assertEqual(resp_auth.status_code, 200)
+        self._assert_unified_footer(resp_auth)
+        self.assertContains(resp_auth, "Al crear una cuenta aceptas los")
+
+        # Game Hub
+        resp_hub = self.client.get(reverse("tracker:game_selector"))
+        self.assertEqual(resp_hub.status_code, 200)
+        self._assert_unified_footer(resp_hub)
+
+        # Pokédex Detail
+        resp_dex = self.client.get(reverse("tracker:pokedex_default", kwargs={"game_slug": "red"}))
+        self.assertEqual(resp_dex.status_code, 200)
+        self._assert_unified_footer(resp_dex)
+
+        # Perfil autenticado
+        self.client.force_login(self.user)
+        resp_profile = self.client.get(reverse("tracker:profile"))
+        self.assertEqual(resp_profile.status_code, 200)
+        self._assert_unified_footer(resp_profile)
+        self.assertContains(resp_profile, "Mi Perfil y Seguridad")
 
 
 
