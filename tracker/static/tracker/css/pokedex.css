@@ -2255,3 +2255,11 @@ html.dark .mobile-more-sheet .bg-slate-300 {
     }
 }
 
+/* Centrado vertical 100% para renders oficiales de Pokémon HOME en Modo Moderno.
+   Usa la propiedad independiente `translate` para no interferir con `transform` (hover:scale-110). */
+body[data-sprite-style="modern"] .pokemon-img[data-home-y],
+body[data-sprite-style="modern"] .home-centered-img[data-home-y] {
+    translate: 0 var(--pg-home-y, 0%);
+}
+
+

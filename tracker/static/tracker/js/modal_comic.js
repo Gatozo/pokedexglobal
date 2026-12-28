@@ -15,7 +15,7 @@ import {
 } from './url_sync.js';
 import { openStoneModal, prefetchStonesCatalog } from './modal_stones.js';
 import { openUnownModal } from './modal_unown.js';
-import { toggleCatch } from './cards.js';
+import { toggleCatch, setElementHomeOffset } from './cards.js';
 import { loadGameConfig, getMunchlaxTreeNames } from './game_config.js';
 import { calculatePrimoWords } from './primo_calculator.js';
 import { getWhiteForestPokemonStatus } from './white_forest_data.js';
@@ -206,6 +206,26 @@ export function updateModalSpriteDisplay() {
     }
 
     if (targetSrc) {
+        let targetHomeY = '';
+        if (targetSrc.includes('/home/')) {
+            if (hasForms && form) {
+                targetHomeY = isModalBackView ? (form.home_y_back || '') : (form.home_y || '');
+            } else {
+                const isFemale = (activeModalGender === 'female');
+                const femaleSprites = (isFemale && data.gender_info && data.gender_info.female_sprites) ? data.gender_info.female_sprites : null;
+                if (isModalBackView) {
+                    targetHomeY = (femaleSprites && femaleSprites.modern_back)
+                        ? (femaleSprites.home_y_back || '')
+                        : (data.home_y_back || '');
+                } else {
+                    targetHomeY = (femaleSprites && (state.isShinydexMode ? femaleSprites.modern_shiny : femaleSprites.modern))
+                        ? (femaleSprites.home_y || '')
+                        : (data.home_y || '');
+                }
+            }
+        }
+        setElementHomeOffset(modalImg, targetHomeY);
+
         const requestToken = ++_modalSpriteRequestToken;
         const needsPreScale = isCroppedGen5AnimSrc(targetSrc);
         const currentAttrSrc = modalImg.getAttribute('src') || '';
@@ -246,6 +266,9 @@ export function updateModalSpriteDisplay() {
                     : (state.isShinydexMode ? (data.sprite_retro_shiny || data.sprite_modern_shiny) : (data.sprite_retro || data.sprite_modern));
             }
             if (fallback && modalImg.getAttribute('src') !== fallback && modalImg.src !== fallback) {
+                if (!fallback.includes('/home/')) {
+                    setElementHomeOffset(modalImg, '');
+                }
                 if (!isCroppedGen5AnimSrc(fallback)) {
                     modalImg.style.width = '';
                     modalImg.style.height = '';
@@ -490,6 +513,8 @@ export function applyCardForm(entryId, formIdx) {
         };
 
         if (targetSrc) {
+            const formHomeY = Object.prototype.hasOwnProperty.call(form, 'home_y') ? form.home_y : (data.home_y || '');
+            setElementHomeOffset(img, targetSrc.includes('/home/') ? formHomeY : '');
             img.src = targetSrc;
         }
         img.alt = form.display_name || form.name || data.name;
@@ -2274,6 +2299,7 @@ export function closePokemonModal(syncUrl = true) {
         modalImg.style.width = '';
         modalImg.style.height = '';
         modalImg.style.opacity = '';
+        setElementHomeOffset(modalImg, '');
     }
     const detailsContainer = document.getElementById('modal-obtaining-details');
     if (detailsContainer) detailsContainer.innerHTML = '';

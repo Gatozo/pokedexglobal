@@ -129,6 +129,18 @@ function getCardSeasonSprites(card) {
     return card._seasonSpritesCache;
 }
 
+export function setElementHomeOffset(img, offsetValue) {
+    if (!img) return;
+    const val = (offsetValue || '').trim();
+    if (val) {
+        img.dataset.homeY = val;
+        img.style.setProperty('--pg-home-y', val);
+    } else {
+        delete img.dataset.homeY;
+        img.style.removeProperty('--pg-home-y');
+    }
+}
+
 export function applyCardSprite(card) {
     if (!card) return;
     const entryId = card.dataset.entryId;
@@ -162,6 +174,11 @@ export function applyCardSprite(card) {
             img.classList.remove('pixel-art');
         }
     }
+
+    const homeY = (seasonEntry && Object.prototype.hasOwnProperty.call(seasonEntry, 'home_y'))
+        ? seasonEntry.home_y
+        : (card.dataset.homeY || '');
+    setElementHomeOffset(img, (targetSrc && targetSrc.includes('/home/')) ? homeY : '');
 
     if (targetSrc && img.getAttribute('src') !== targetSrc) {
         img.src = targetSrc;
@@ -241,6 +258,9 @@ export function applyShinydexMode(active, options = {}) {
 
 export function setSpriteStyle(style) {
     state.currentSpriteStyle = style;
+    if (document.body) {
+        document.body.dataset.spriteStyle = style;
+    }
     const btnRetro = document.getElementById('btn-style-retro');
     const btnModern = document.getElementById('btn-style-modern');
 

@@ -207,6 +207,47 @@ EVOLUTION_STONES_PATH = Path(__file__).resolve().parent / "data" / "evolution_st
 _STONES_CACHE: Optional[Dict[str, Any]] = None
 _STONES_CACHE_MTIME: float = 0.0
 
+HOME_VERTICAL_OFFSETS_PATH = Path(__file__).resolve().parent / "data" / "home_vertical_offsets.json"
+_HOME_OFFSETS_CACHE: Optional[Dict[str, float]] = None
+_HOME_OFFSETS_MTIME: float = 0.0
+
+
+def get_home_vertical_offsets(force_reload: bool = False) -> Dict[str, float]:
+    """Carga y cachea en memoria el mapa precalculado de centrado vertical para renders de Pokémon HOME."""
+    global _HOME_OFFSETS_CACHE, _HOME_OFFSETS_MTIME
+    mtime = HOME_VERTICAL_OFFSETS_PATH.stat().st_mtime if HOME_VERTICAL_OFFSETS_PATH.exists() else 0.0
+    if _HOME_OFFSETS_CACHE is None or force_reload or mtime != _HOME_OFFSETS_MTIME:
+        if HOME_VERTICAL_OFFSETS_PATH.exists():
+            try:
+                with open(HOME_VERTICAL_OFFSETS_PATH, "r", encoding="utf-8") as f:
+                    _HOME_OFFSETS_CACHE = json.load(f)
+                    _HOME_OFFSETS_MTIME = mtime
+            except Exception:
+                _HOME_OFFSETS_CACHE = {}
+        else:
+            _HOME_OFFSETS_CACHE = {}
+    return _HOME_OFFSETS_CACHE
+
+
+def get_home_vertical_offset_for_url(url: Optional[str]) -> str:
+    """
+    Retorna el desplazamiento CSS porcentual (ej. '-31.3%') para centrar verticalmente
+    al 100% una URL de sprite de Pokémon HOME, o '' si no aplica o ya está centrado.
+    """
+    if not url or "/pokemon/home/" not in url:
+        return ""
+    rel = url.split("/pokemon/home/", 1)[1].split("?", 1)[0].strip("/")
+    if rel.startswith("shiny/"):
+        rel = rel[len("shiny/"):]
+    if rel.lower().endswith(".png"):
+        rel = rel[:-4]
+    if not rel:
+        return ""
+    val = get_home_vertical_offsets().get(rel)
+    if not val:
+        return ""
+    return f"{val:g}%"
+
 
 def get_evolution_stones_catalog(force_reload: bool = False) -> Dict[str, Any]:
     """Carga y cachea en memoria el catálogo canónico de piedras evolutivas con recarga automática por mtime."""

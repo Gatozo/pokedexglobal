@@ -1985,6 +1985,90 @@ class FooterAndLegalPagesTests(TestCase):
             self.assertIn(expected_bg, html, f"{slug} debe renderizar {expected_bg}")
 
 
+class ModernHomeVerticalCenteringTests(TestCase):
+    """Verifica el centrado vertical al 100% de los renders de Pokémon HOME en Modo Moderno."""
+
+    def test_home_vertical_offsets_lookup_and_normalization(self):
+        from tracker.utils import get_home_vertical_offsets, get_home_vertical_offset_for_url
+
+        offsets = get_home_vertical_offsets()
+        self.assertGreater(len(offsets), 500)
+        self.assertEqual(get_home_vertical_offset_for_url("/media/pokemon/home/264.png"), "-31.3%")
+        self.assertEqual(get_home_vertical_offset_for_url("/media/pokemon/home/shiny/264.png"), "-31.3%")
+        self.assertEqual(get_home_vertical_offset_for_url("/media/pokemon/home/263.png"), "-23.6%")
+        self.assertEqual(get_home_vertical_offset_for_url("/media/pokemon/home/658.png"), "-23.5%")
+        self.assertEqual(get_home_vertical_offset_for_url("/media/pokemon/home/female/668.png"), "-7.5%")
+        self.assertEqual(get_home_vertical_offset_for_url("/media/pokemon/home/back/255.png"), "-10.5%")
+        # Especies ya centradas y sprites retro/3DS no reciben offset
+        self.assertEqual(get_home_vertical_offset_for_url("/media/pokemon/home/663.png"), "")
+        self.assertEqual(get_home_vertical_offset_for_url("/media/pokemon/sprites/x/264.png"), "")
+        self.assertEqual(get_home_vertical_offset_for_url(""), "")
+
+    def test_pokedex_detail_cards_modals_and_api_expose_home_vertical_offsets(self):
+        from pathlib import Path
+        from django.conf import settings
+        from tracker.catalog_service import get_compiled_catalog
+
+        game_x, _ = Game.objects.get_or_create(slug="x", defaults={"name": "Pokémon X", "generation": 6})
+        Pokedex.objects.get_or_create(game=game_x, slug="regional", defaults={"name": "Pokédex de Kalos", "is_national": False})
+        Pokedex.objects.get_or_create(game=game_x, slug="national", defaults={"name": "Pokédex Nacional", "is_national": True})
+
+        # 1. Cookie retro vs modern en <body data-sprite-style="..."> y tarjeta de Linoone (#264)
+        url_x = reverse("tracker:pokedex_default", kwargs={"game_slug": "x"})
+        resp_retro = self.client.get(url_x)
+        self.assertEqual(resp_retro.status_code, 200)
+        self.assertContains(resp_retro, 'data-sprite-style="retro"')
+
+        self.client.cookies["pokedex_sprite_style"] = "modern"
+        resp_modern = self.client.get(url_x)
+        self.assertEqual(resp_modern.status_code, 200)
+        html_modern = resp_modern.content.decode("utf-8")
+        self.assertIn('data-sprite-style="modern"', html_modern)
+        self.assertIn('data-home-y="-31.3%" style="--pg-home-y: -31.3%;"', html_modern)
+
+        # 2. API de modal incluye home_y para base, hembra (Pyroar #668) y formas (Deerling #585)
+        cat_x = get_compiled_catalog("x", is_national=False)
+        linoone_entry = next(e for e in cat_x if e.pokemon.national_number == 264)
+        pyroar_entry = next(e for e in cat_x if e.pokemon.national_number == 668)
+        talonflame_entry = next(e for e in cat_x if e.pokemon.national_number == 663)
+
+        r_linoone = self.client.get(f"/api/catalog/entry/{linoone_entry.id}/modal/?game=x&national=0")
+        self.assertEqual(r_linoone.status_code, 200)
+        self.assertEqual(r_linoone.json()["home_y"], "-31.3%")
+
+        r_talonflame = self.client.get(f"/api/catalog/entry/{talonflame_entry.id}/modal/?game=x&national=0")
+        self.assertEqual(r_talonflame.status_code, 200)
+        self.assertEqual(r_talonflame.json()["home_y"], "")
+
+        r_pyroar = self.client.get(f"/api/catalog/entry/{pyroar_entry.id}/modal/?game=x&national=0")
+        self.assertEqual(r_pyroar.status_code, 200)
+        pyroar_payload = r_pyroar.json()
+        self.assertEqual(pyroar_payload["home_y"], "-5%")
+        self.assertEqual(pyroar_payload["gender_info"]["female_sprites"]["home_y"], "-7.5%")
+
+        # 3. Modales parciales (Exclusivos y Transferencias) incluyen home-centered-img y --pg-home-y
+        resp_excl = self.client.get(f"{url_x}?partial=modal_exclusives")
+        self.assertEqual(resp_excl.status_code, 200)
+        excl_html = resp_excl.content.decode("utf-8")
+        self.assertIn("home-centered-img", excl_html)
+        self.assertIn("--pg-home-y:", excl_html)
+
+        url_x_nat = reverse("tracker:pokedex_detail", kwargs={"game_slug": "x", "pokedex_slug": "national"})
+        resp_trans = self.client.get(f"{url_x_nat}?partial=modal_transfers")
+        self.assertEqual(resp_trans.status_code, 200)
+        trans_html = resp_trans.content.decode("utf-8")
+        self.assertIn("home-centered-img", trans_html)
+        self.assertIn("--pg-home-y:", trans_html)
+
+        # 4. CSS aplica translate solo en Modo Moderno para preservar transform (hover:scale-110)
+        css_path = Path(settings.BASE_DIR) / "tracker" / "static" / "tracker" / "css" / "pokedex.css"
+        css_text = css_path.read_text(encoding="utf-8")
+        self.assertIn('body[data-sprite-style="modern"] .pokemon-img[data-home-y]', css_text)
+        self.assertIn('body[data-sprite-style="modern"] .home-centered-img[data-home-y]', css_text)
+        self.assertIn("translate: 0 var(--pg-home-y, 0%);", css_text)
+
+
+
 
 
 

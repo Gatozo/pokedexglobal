@@ -20,6 +20,7 @@
     data-sprite-modern="{{ entry.pokemon.sprite_url }}"
     data-sprite-retro-shiny="{{ entry.game_sprite_shiny_url }}"
     data-sprite-modern-shiny="{{ entry.modern_sprite_shiny_url }}"
+    {% if entry.home_vertical_offset %}data-home-y="{{ entry.home_vertical_offset }}"{% endif %}
     {% if entry.season_sprites_json %}data-season-sprites="{{ entry.season_sprites_json|escape }}"{% endif %}
     onclick="openPokemonModal({{ entry.id }})"
 >
@@ -78,6 +79,7 @@
             decoding="async"
             width="96"
             height="96"
+            {% if entry.home_vertical_offset %}data-home-y="{{ entry.home_vertical_offset }}" style="--pg-home-y: {{ entry.home_vertical_offset }};"{% endif %}
             class="pokemon-img h-24 w-24 object-contain transition-transform duration-200 group-hover:scale-110 {% if not is_modern_active and game.has_retro_sprites %}pixel-art{% endif %} relative z-10"
         >
     </div>

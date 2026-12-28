@@ -175,8 +175,17 @@
                         }
                         if (!isModern || src.indexOf('/home/') === -1) {
                             imgEl.classList.add('pixel-art');
+                            delete imgEl.dataset.homeY;
+                            imgEl.style.removeProperty('--pg-home-y');
                         } else {
                             imgEl.classList.remove('pixel-art');
+                            if (data.home_y) {
+                                imgEl.dataset.homeY = data.home_y;
+                                imgEl.style.setProperty('--pg-home-y', data.home_y);
+                            } else {
+                                delete imgEl.dataset.homeY;
+                                imgEl.style.removeProperty('--pg-home-y');
+                            }
                         }
                     }
                 }
@@ -184,7 +193,16 @@
                 if (numEl && card.dataset.number) numEl.textContent = '#' + String(card.dataset.number).padStart(3, '0');
                 if (nameEl && card.dataset.display) nameEl.textContent = card.dataset.display.toUpperCase();
                 const cardImg = document.getElementById('img-' + id);
-                if (imgEl && cardImg) imgEl.src = cardImg.src;
+                if (imgEl && cardImg) {
+                    imgEl.src = cardImg.src;
+                    if (window.POKEDEX_CONFIG?.isModernActive && cardImg.dataset.homeY && cardImg.src.indexOf('/home/') !== -1) {
+                        imgEl.dataset.homeY = cardImg.dataset.homeY;
+                        imgEl.style.setProperty('--pg-home-y', cardImg.dataset.homeY);
+                    } else {
+                        delete imgEl.dataset.homeY;
+                        imgEl.style.removeProperty('--pg-home-y');
+                    }
+                }
             }
 
             if (card) {
@@ -239,6 +257,8 @@
                 modalImg.style.width = '';
                 modalImg.style.height = '';
                 modalImg.style.opacity = '';
+                delete modalImg.dataset.homeY;
+                modalImg.style.removeProperty('--pg-home-y');
             }
             const detailsContainer = document.getElementById('modal-obtaining-details');
             if (detailsContainer) detailsContainer.innerHTML = '';
@@ -781,7 +801,10 @@
         }
     };
     window.setStatusFilter = function(status) { queueOrRun('setStatusFilter', [status]); };
-    window.setSpriteStyle = function(style) { queueOrRun('setSpriteStyle', [style]); };
+    window.setSpriteStyle = function(style) {
+        if (document.body && style) document.body.dataset.spriteStyle = style;
+        queueOrRun('setSpriteStyle', [style]);
+    };
     window.toggleShinydexMode = function() { queueOrRun('toggleShinydexMode', []); };
     window.filterCards = function() { queueOrRun('filterCards', []); };
     window.clearAllFilters = function() { queueOrRun('clearAllFilters', []); };

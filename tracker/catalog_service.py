@@ -10,6 +10,7 @@ import re
 from pathlib import Path
 from typing import Dict, List, Optional, Any
 from django.conf import settings
+from .utils import get_home_vertical_offset_for_url
 
 CATALOGS_DIR = Path(__file__).resolve().parent / "data" / "catalogs"
 
@@ -805,6 +806,11 @@ class CatalogEntry:
 
 
     @property
+    def home_vertical_offset(self) -> str:
+        """Desplazamiento vertical CSS porcentual para centrar el render de Pokémon HOME en Modo Moderno."""
+        return get_home_vertical_offset_for_url(getattr(self.pokemon, "sprite_url", ""))
+
+    @property
     def forms(self) -> List[dict]:
         """Retorna las formas alternativas disponibles para este Pokémon en este juego (ej: Castform, Unown)."""
         nat_num = getattr(self.pokemon, "national_number", 0)
@@ -821,12 +827,14 @@ class CatalogEntry:
         for idx, form in enumerate(self.forms):
             fk = form.get("form_key")
             if fk in ("spring", "summer", "autumn", "winter"):
+                modern_url = form.get("sprite_modern", "")
                 season_map[fk] = {
                     "index": idx,
                     "retro": form.get("sprite_retro", ""),
-                    "modern": form.get("sprite_modern", ""),
+                    "modern": modern_url,
                     "retro_shiny": form.get("sprite_retro_shiny", ""),
                     "modern_shiny": form.get("sprite_modern_shiny", ""),
+                    "home_y": get_home_vertical_offset_for_url(modern_url),
                 }
         return json.dumps(season_map, ensure_ascii=False) if season_map else ""
 
@@ -837,7 +845,27 @@ class CatalogEntry:
         gender_info = None
         if gen >= 4:
             from .gender_differences import get_pokemon_gender_info
-            gender_info = get_pokemon_gender_info(nat_num, self.game_slug)
+            raw_gender = get_pokemon_gender_info(nat_num, self.game_slug)
+            if isinstance(raw_gender, dict):
+                gender_info = dict(raw_gender)
+                f_sprites = gender_info.get("female_sprites")
+                if isinstance(f_sprites, dict):
+                    f_copy = dict(f_sprites)
+                    f_copy["home_y"] = get_home_vertical_offset_for_url(f_copy.get("modern", ""))
+                    f_copy["home_y_back"] = get_home_vertical_offset_for_url(f_copy.get("modern_back", ""))
+                    gender_info["female_sprites"] = f_copy
+
+        enriched_forms = []
+        for form in (self.forms or []):
+            if isinstance(form, dict):
+                f_copy = dict(form)
+                f_copy["home_y"] = get_home_vertical_offset_for_url(f_copy.get("sprite_modern", ""))
+                f_copy["home_y_back"] = get_home_vertical_offset_for_url(f_copy.get("sprite_modern_back", ""))
+                enriched_forms.append(f_copy)
+            else:
+                enriched_forms.append(form)
+
+        sprite_modern_back = f"/media/pokemon/home/back/{nat_num}.png" if nat_num in {255, 399, 418, 419} else ""
 
         raw_json = json.dumps({
             "id": self.id,
@@ -854,8 +882,10 @@ class CatalogEntry:
             "sprite_modern_shiny": self.modern_sprite_shiny_url,
             "sprite_retro_back": self.modal_retro_sprite_back_url,
             "sprite_retro_shiny_back": self.modal_retro_sprite_shiny_back_url,
-            "sprite_modern_back": f"/media/pokemon/home/back/{nat_num}.png" if nat_num in {255, 399, 418, 419} else "",
+            "sprite_modern_back": sprite_modern_back,
             "sprite_modern_shiny_back": f"/media/pokemon/home/shiny/back/{nat_num}.png" if nat_num in {255, 399, 418, 419} else "",
+            "home_y": self.home_vertical_offset,
+            "home_y_back": get_home_vertical_offset_for_url(sprite_modern_back),
             "pc_icon_url": self.pc_icon_url,
             "height": self.pokemon.height or 0,
             "weight": self.pokemon.weight or 0,
@@ -866,7 +896,7 @@ class CatalogEntry:
             "is_caught": getattr(self, "is_caught", False),
             "is_shiny_caught": getattr(self, "is_shiny_caught", False),
             "cry_url": self.cry_url,
-            "forms": self.forms,
+            "forms": enriched_forms,
             "gender_info": gender_info,
         }, ensure_ascii=False)
         return raw_json.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")

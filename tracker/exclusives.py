@@ -12,6 +12,8 @@ from .models import Game, Pokedex
 
 from .catalog_service import CatalogEntry, get_pokemon_by_national_number
 
+from .utils import get_home_vertical_offset_for_url
+
 
 
 
@@ -2912,6 +2914,8 @@ def _build_exclusive_item(
         'sprite_retro_shiny': sprite_retro_shiny,
 
         'sprite_modern_shiny': sprite_modern_shiny,
+
+        'home_vertical_offset': get_home_vertical_offset_for_url(sprite_modern),
 
         'pc_icon_url': pc_icon_url,
 
