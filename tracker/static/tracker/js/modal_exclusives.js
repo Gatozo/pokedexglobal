@@ -68,6 +68,8 @@ const EXCLUSIVES_TAB_ACTIVE_THEME = {
     white: 'bg-slate-200 text-slate-950',
     white2: 'bg-gradient-to-r from-[#f8fafc] to-[#fee2e2] text-red-950 keep-dark-text',
     black2: 'bg-sky-200 text-slate-950 keep-dark-text',
+    x: 'bg-blue-600 text-white',
+    y: 'bg-red-600 text-white',
     black: 'bg-slate-900 text-white',
     blue: 'bg-blue-600 text-white',
     diamond: 'bg-[#1e40af] text-blue-100',
@@ -108,6 +110,8 @@ const EXCLUSIVES_PROGRESS_COLOR_THEME = {
     black: 'text-slate-900',
     white2: 'text-red-700',
     black2: 'text-sky-700',
+    x: 'text-blue-700',
+    y: 'text-red-700',
     red: 'text-red-600',
 };
 
@@ -134,6 +138,8 @@ const EXCLUSIVES_PROGRESS_BAR_THEME = {
     black: 'bg-slate-900',
     white2: 'bg-red-600',
     black2: 'bg-sky-600',
+    x: 'bg-blue-600',
+    y: 'bg-red-600',
     red: 'bg-red-600',
 };
 
@@ -160,6 +166,8 @@ const EXCLUSIVES_PROGRESS_DOT_THEME = {
     black: 'bg-slate-900',
     white2: 'bg-red-600',
     black2: 'bg-sky-500',
+    x: 'bg-blue-500',
+    y: 'bg-red-500',
     red: 'bg-red-500',
 };
 

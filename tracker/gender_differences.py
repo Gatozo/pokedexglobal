@@ -15,14 +15,18 @@ GENDERLESS_SPECIES = {
     462, 474, 479, 480, 481, 482, 483, 484, 486, 487, 489, 490, 491,
     492, 493,
     # Gen 5
-    494, 599, 600, 601, 615, 622, 623, 638, 639, 640, 643, 644, 646, 647, 648, 649
+    494, 599, 600, 601, 615, 622, 623, 638, 639, 640, 643, 644, 646, 647, 648, 649,
+    # Gen 6
+    703, 716, 717, 718, 719, 720, 721,
 }
 
 # Especies exclusivamente hembra (100% hembra)
 FEMALE_ONLY_SPECIES = {
     29, 30, 31, 113, 115, 124, 238, 241, 242, 314, 380, 413, 416, 440, 478, 488,
     # Gen 5
-    548, 549, 629, 630
+    548, 549, 629, 630,
+    # Gen 6
+    669, 670, 671,
 }
 
 # Especies exclusivamente macho (100% macho)
@@ -129,12 +133,21 @@ GENDER_DIFFERENCES_GEN4: Dict[int, str] = {
     473: "Los colmillos de hielo de la hembra son más pequeños.",
 }
 
-# Las 97 especies canónicas de 5ª Generación con diferencias visuales físicas entre macho y hembra
+# Las 96 especies canónicas de 5ª Generación con diferencias visuales físicas entre macho y hembra
 GENDER_DIFFERENCES_GEN5: Dict[int, str] = {
     **GENDER_DIFFERENCES_GEN4,
     521: "El macho luce una vistosa máscara y penacho rosa con el vientre verde; la hembra es de tono marrón sin penacho.",
     592: "El macho es azul con ceño fruncido y cuello ondulado; la hembra es rosa con ceño sereno y cuello de volantes.",
     593: "El macho es azul con un gran bigote blanco; la hembra es rosa con cuello abullonado y marcas de corazón.",
+}
+
+# Las 98 especies canónicas de 6ª Generación (3DS) con diferencias visuales físicas entre macho y hembra
+GENDER_DIFFERENCES_GEN6: Dict[int, str] = {
+    **{k: v for k, v in GENDER_DIFFERENCES_GEN5.items() if k not in {277, 278}},
+    111: "El cuerno nasal de la hembra es más pequeño que el del macho.",
+    112: "El cuerno superior de la hembra es más pequeño que el del macho.",
+    668: "El macho luce una gran melena en forma de corona; la hembra posee una melena larga y fluida hacia atrás.",
+    678: "El macho es azul oscuro con detalles blancos (enfocado en apoyo); la hembra es blanca con detalles azules (enfocada en ataque) y aprende movimientos y habilidades distintas.",
 }
 
 
@@ -186,7 +199,12 @@ def get_pokemon_gender_info(national_number: int, game_slug: str) -> Optional[Di
             "female_sprites": None,
         }
 
-    diff_dict = GENDER_DIFFERENCES_GEN5 if gen >= 5 else GENDER_DIFFERENCES_GEN4
+    if gen >= 6:
+        diff_dict = GENDER_DIFFERENCES_GEN6
+    elif gen >= 5:
+        diff_dict = GENDER_DIFFERENCES_GEN5
+    else:
+        diff_dict = GENDER_DIFFERENCES_GEN4
     has_diff = national_number in diff_dict
     diff_note = diff_dict.get(national_number)
 

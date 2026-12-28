@@ -4544,7 +4544,7 @@ class GlobalFormContractInvariantsTests(TestCase):
         from tracker.pokemon_forms import GAME_SPRITE_CONFIG, get_pokemon_forms
 
         media_root = Path(settings.MEDIA_ROOT)
-        form_species = [172, 201, 351, 386, 412, 413, 421, 422, 423, 479, 487, 492, 493, 550, 555, 585, 586, 641, 642, 645, 646, 647, 648, 649]
+        form_species = [3, 6, 150, 172, 201, 351, 386, 412, 413, 421, 422, 423, 448, 479, 487, 492, 493, 550, 555, 585, 586, 641, 642, 645, 646, 647, 648, 649, 666, 669, 670, 671, 676, 681, 710, 711, 716]
         forbidden_gen5_terms = ("Sinnoh", "Hoenn", "Johto", "Kanto", "Árboles de Miel", "Monte Corona", "Pokéwalker")
         checked_images = {}
 
@@ -4622,7 +4622,8 @@ class GlobalFormContractInvariantsTests(TestCase):
 
                             if field.startswith("modal_retro_sprite") and anim_dir and sprite_folder.startswith(anim_dir):
                                 is_cherrim_gen4_sunshine = (cfg["gen"] == 4 and nid == 421 and key == "sunshine")
-                                if not is_cherrim_gen4_sunshine:
+                                is_darmanitan_gen6_zen = (cfg["gen"] == 6 and nid == 555 and key == "zen")
+                                if not is_cherrim_gen4_sunshine and not is_darmanitan_gen6_zen:
                                     self.assertGreater(
                                         checked_images[rel_path],
                                         1,
@@ -5728,8 +5729,8 @@ class PokemonWhiteGen5Tests(TestCase):
         gen_forms = get_genesect_forms("white")
         self.assertIn("Pokémon Blanco", next(f for f in gen_forms if f["form_key"] == "douse")["notes"][0]["text"])
 
-        # Todos los 42 objetos en evolution_stones.json tienen games.white limpio
-        stones = get_evolution_stones_catalog(force_reload=True)
+        # Todos los 42 objetos de Gen 1-5 en evolution_stones.json tienen games.white limpio
+        stones = {k: v for k, v in get_evolution_stones_catalog(force_reload=True).items() if int(v.get("introduced_generation", 1)) <= 5}
         self.assertEqual(len(stones), 42)
         wf_residents = {
             "fire-stone": "Vito",
@@ -6042,8 +6043,8 @@ class PokemonBlack2Gen5Tests(TestCase):
         for baby_id, expected_incense in INCENSE_BABY_MAP.items():
             self.assertEqual(nat_by[baby_id].evolution_stone["slug"], expected_incense)
 
-        # Todos los 42 objetos evolutivos tienen games["black-2"] y precios/notas exactos de B2W2
-        stones = get_evolution_stones_catalog(force_reload=True)
+        # Todos los 42 objetos evolutivos de Gen 1-5 tienen games["black-2"] y precios/notas exactos de B2W2
+        stones = {k: v for k, v in get_evolution_stones_catalog(force_reload=True).items() if int(v.get("introduced_generation", 1)) <= 5}
         self.assertEqual(len(stones), 42)
         for slug, item in stones.items():
             b2_locs = item.get("games", {}).get("black-2", [])
@@ -6359,7 +6360,8 @@ class PokemonWhite2Gen5Tests(TestCase):
         self.assertIn("predominante", basculin[1]["notes"][0]["text"])
 
         stones_path = Path(settings.BASE_DIR) / "tracker" / "data" / "evolution_stones.json"
-        items = _json.loads(stones_path.read_text(encoding="utf-8"))
+        all_items = _json.loads(stones_path.read_text(encoding="utf-8"))
+        items = {k: v for k, v in all_items.items() if int(v.get("introduced_generation", 1)) <= 5}
         self.assertEqual(len(items), 42)
 
         for item_id, item in items.items():
@@ -6424,6 +6426,154 @@ class PokemonWhite2Gen5Tests(TestCase):
                 self.assertIn("zona desierto", darmanitan.filter_locations.lower())
                 self.assertNotIn("surf", darmanitan.filter_tags.split())
                 self.assertNotIn("hidden_grotto", darmanitan.filter_tags.split())
+
+
+class PokemonXGen6Tests(TestCase):
+    """Suite de verificación integral para Pokémon X (Gen 6 — Nintendo 3DS, Era 3D)."""
+
+    def test_x_catalogs_counts_ids_kalos_sections_and_cries(self):
+        from tracker.catalog_service import get_compiled_catalog
+
+        regional = get_compiled_catalog("x", force_reload=True, is_national=False)
+        national = get_compiled_catalog("x", force_reload=True, is_national=True)
+
+        self.assertIsNotNone(regional)
+        self.assertIsNotNone(national)
+        self.assertEqual(len(regional), 457)
+        self.assertEqual(len(national), 721)
+
+        self.assertEqual(regional[0].id, 13001)
+        self.assertEqual(regional[-1].id, 13457)
+        self.assertEqual(national[0].id, 13501)
+        self.assertEqual(national[-1].id, 14221)
+
+        # 3 secciones exactas de Kalos: Centro (153), Costa (153), Montaña (151)
+        sections = [e.game_data.get("kalos_section") for e in regional]
+        self.assertEqual(sections.count("central"), 153)
+        self.assertEqual(sections.count("coastal"), 153)
+        self.assertEqual(sections.count("mountain"), 151)
+
+        # Gritos remasterizados 3DS en /media/pokemon/cries/latest/
+        self.assertEqual(national[649].cry_url, "/media/pokemon/cries/latest/650.ogg")
+        self.assertEqual(national[715].cry_url, "/media/pokemon/cries/latest/716.ogg")
+
+        # Tipo Hada activo en Gen 6 (Clefairy, Gardevoir, Mawile, Xerneas)
+        nat_by = {e.pokemon.national_number: e for e in national}
+        self.assertEqual(nat_by[35].primary_type, "fairy")
+        self.assertEqual(nat_by[282].secondary_type, "fairy")
+        self.assertEqual(nat_by[303].secondary_type, "fairy")
+        self.assertEqual(nat_by[716].primary_type, "fairy")
+
+        # Xerneas usa Forma Activa (colorida) en HOME por defecto
+        self.assertEqual(nat_by[716].pokemon.sprite_url, "/media/pokemon/home/716-active.png")
+        self.assertEqual(nat_by[716].modern_sprite_shiny_url, "/media/pokemon/home/shiny/716-active.png")
+
+    def test_x_exclusives_transfers_forms_genders_and_stones(self):
+        from pathlib import Path
+        from django.conf import settings
+        from tracker.exclusives import (
+            GAME_VERSION_EXCLUSIVES_NOTICES,
+            VERSION_EXCLUSIVES_CATALOG,
+            VERSION_TRANSFERS_CATALOG,
+            VERSION_TRANSFERS_META,
+        )
+        from tracker.gender_differences import GENDER_DIFFERENCES_GEN6, get_pokemon_gender_info
+        from tracker.pokemon_forms import GAME_SPRITE_CONFIG, get_pokemon_forms
+        from tracker.utils import get_evolution_stones_for_game
+
+        self.assertEqual(len(VERSION_EXCLUSIVES_CATALOG["x"]), 20)
+        self.assertEqual(len(VERSION_EXCLUSIVES_CATALOG["y"]), 20)
+        self.assertIn("x", GAME_VERSION_EXCLUSIVES_NOTICES)
+        self.assertIn("Safari Amistad", GAME_VERSION_EXCLUSIVES_NOTICES["x"])
+
+        transfers = VERSION_TRANSFERS_CATALOG["x"]
+        self.assertEqual(len(transfers), 125)
+        self.assertTrue(all(n <= 649 for n in transfers))
+        self.assertIn("historical_note", VERSION_TRANSFERS_META["x"])
+
+        # Formas XY (28 Megas, Vivillon 20, Furfrou 10, Flabébé/Floette/Florges 5, Arceus 18 con Hada, Xerneas 2 con Activa primero, Yveltal 0)
+        self.assertIn("x", GAME_SPRITE_CONFIG)
+        self.assertEqual(len(get_pokemon_forms(493, "x")), 18)
+        self.assertEqual(len(get_pokemon_forms(666, "x")), 20)
+        self.assertEqual(len(get_pokemon_forms(669, "x")), 5)
+        self.assertEqual(len(get_pokemon_forms(670, "x")), 5)  # Sin Floette Flor Eterna
+        self.assertEqual(len(get_pokemon_forms(676, "x")), 10)
+        self.assertEqual(len(get_pokemon_forms(681, "x")), 2)
+        self.assertEqual(len(get_pokemon_forms(710, "x")), 4)
+        self.assertEqual(len(get_pokemon_forms(6, "x")), 3)   # Base + Mega X + Mega Y
+        self.assertEqual(len(get_pokemon_forms(150, "x")), 3) # Base + Mega X + Mega Y
+        self.assertEqual(get_pokemon_forms(380, "x"), [])     # Sin Mega-Latias en XY
+        self.assertEqual(get_pokemon_forms(381, "x"), [])     # Sin Mega-Latios en XY
+        self.assertEqual(get_pokemon_forms(717, "x"), [])     # Yveltal forma única
+
+        xerneas_forms = get_pokemon_forms(716, "x")
+        self.assertEqual([f["form_key"] for f in xerneas_forms], ["active", "neutral"])
+        self.assertEqual(xerneas_forms[0]["sprite_modern"], "/media/pokemon/home/716-active.png")
+        self.assertEqual(xerneas_forms[1]["sprite_modern"], "/media/pokemon/home/716-neutral.png")
+
+        # Género Gen 6 (98 especies incl. Rhyhorn, Rhydon, Pyroar y Meowstic)
+        self.assertEqual(len(GENDER_DIFFERENCES_GEN6), 98)
+        for nid in (111, 112, 668, 678):
+            ginfo = get_pokemon_gender_info(nid, "x")
+            self.assertTrue(ginfo["has_visual_differences"])
+            self.assertTrue((Path(settings.MEDIA_ROOT) / ginfo["female_sprites"]["retro"].removeprefix("/media/")).exists())
+
+        # Los 46 objetos evolutivos / fósiles / inciensos disponibles para X
+        x_stones = get_evolution_stones_for_game("x")
+        self.assertEqual(len(x_stones), 46)
+        for slug in ("jaw-fossil", "sail-fossil", "sachet", "whipped-dream"):
+            self.assertIn(slug, x_stones)
+            self.assertTrue(x_stones[slug]["games"]["x"])
+
+    def test_x_views_kalos_sections_3ds_label_and_lazy_modals(self):
+        from django.urls import reverse
+        from tracker.models import Game
+
+        game = Game.objects.get(slug="x")
+        self.assertFalse(game.has_retro_sprites)
+        self.assertTrue(game.has_native_sprites)
+        self.assertTrue(game.has_hordes)
+        self.assertTrue(game.has_friend_safari)
+        self.assertTrue(game.has_classic_rods)
+
+        # Vista Regional: por defecto Kalos Centro (153 tarjetas, NO 457) y etiqueta 3DS/Moderno
+        res_reg = self.client.get(reverse("tracker:pokedex_default", kwargs={"game_slug": "x"}))
+        self.assertEqual(res_reg.status_code, 200)
+        self.assertEqual(len(res_reg.context["entries"]), 153)
+        self.assertEqual(res_reg.context["total_pokemon"], 457)
+        html_reg = res_reg.content.decode("utf-8")
+        self.assertIn("Kalos Centro", html_reg)
+        self.assertIn("Kalos Costa", html_reg)
+        self.assertIn("Kalos Montaña", html_reg)
+        self.assertIn('data-filter-by="entry_number"', html_reg)
+        self.assertIn("<span>3DS</span>", html_reg)
+        self.assertNotIn("<span>Retro</span>", html_reg)
+        self.assertIn('data-tag="horde"', html_reg)
+
+        # Cambio de sección regional a Kalos Montaña (151 tarjetas)
+        res_mtn = self.client.get(reverse("tracker:pokedex_default", kwargs={"game_slug": "x"}) + "?gen=mountain")
+        self.assertEqual(res_mtn.status_code, 200)
+        self.assertEqual(len(res_mtn.context["entries"]), 151)
+
+        # Vista Nacional + modales diferidos + API stones + Game Hub
+        res_nat = self.client.get("/x/national/")
+        self.assertEqual(res_nat.status_code, 200)
+        self.assertEqual(res_nat.context["total_pokemon"], 721)
+        self.assertIn('data-tag="friend_safari"', res_nat.content.decode("utf-8"))
+
+        for partial in ("modal_exclusives", "modal_transfers", "modal_unown"):
+            r = self.client.get(f"/x/national/?partial={partial}")
+            self.assertEqual(r.status_code, 200)
+            self.assertTrue(len(r.content) > 100)
+
+        res_stones = self.client.get("/api/catalog/x/stones/")
+        self.assertEqual(res_stones.status_code, 200)
+        self.assertEqual(len(res_stones.json()), 46)
+
+        res_hub = self.client.get("/games/")
+        self.assertEqual(res_hub.status_code, 200)
+        self.assertIn("/media/pokemon/home/716-active.png", res_hub.content.decode("utf-8"))
+
 
 
 

@@ -48,13 +48,17 @@ GAME_SPRITE_CONFIG: Dict[str, Dict[str, Any]] = {
     "white":      {"gen": 5, "static_dir": "white",      "anim_dir": "white_animated",      "anim_ext": ".gif", "has_animated_back": True,  "back_modal_mode": "animated"},
     "black-2":    {"gen": 5, "static_dir": "black-2",    "anim_dir": "black-2_animated",    "anim_ext": ".gif", "has_animated_back": True,  "back_modal_mode": "animated"},
     "white-2":    {"gen": 5, "static_dir": "white-2",    "anim_dir": "white-2_animated",    "anim_ext": ".gif", "has_animated_back": True,  "back_modal_mode": "animated"},
+    # Gen 6 (Nintendo 3DS)
+    "x":          {"gen": 6, "static_dir": "x",          "anim_dir": "x_animated",          "anim_ext": ".gif", "has_animated_back": True,  "back_modal_mode": "animated"},
 }
 
 GEN2_FORM_GAMES = {s for s, cfg in GAME_SPRITE_CONFIG.items() if cfg["gen"] == 2}
 GEN3_FORM_GAMES = {s for s, cfg in GAME_SPRITE_CONFIG.items() if cfg["gen"] == 3}
 GEN4_FORM_GAMES = {s for s, cfg in GAME_SPRITE_CONFIG.items() if cfg["gen"] == 4}
 GEN5_FORM_GAMES = {s for s, cfg in GAME_SPRITE_CONFIG.items() if cfg["gen"] == 5}
+GEN6_FORM_GAMES = {s for s, cfg in GAME_SPRITE_CONFIG.items() if cfg["gen"] == 6}
 B2W2_FORM_GAMES = {"black-2", "white-2"}
+XY_FORM_GAMES = {"x", "y"}
 
 TRANSFER_TEMPLATES_BY_GEN: Dict[int, Dict[str, Any]] = {
     5: {
@@ -64,6 +68,26 @@ TRANSFER_TEMPLATES_BY_GEN: Dict[int, Dict[str, Any]] = {
         "badge_color": "amber",
         "type": "transfer",
     },
+    6: {
+        "area": "Banco de Pokémon / Poké Trasladador",
+        "method": "Transferencia desde 5.ª generación (Banco de Pokémon)",
+        "badge_label": "Banco de Pokémon",
+        "badge_color": "amber",
+        "type": "transfer",
+    },
+}
+
+_GEN6_CANONICAL_STEM_MAP = {
+    "deoxys/normal": "386",
+    "burmy/plant": "412",
+    "wormadam/plant": "413",
+    "cherrim/overcast": "421",
+    "shellos/west": "422",
+    "gastrodon/west": "423",
+    "arceus/normal": "493",
+    "basculin/blue": "basculin/blue-striped",
+    "deerling/spring": "585",
+    "sawsbuck/spring": "586",
 }
 
 
@@ -118,6 +142,12 @@ def _build_retro_form_sprites(
     anim_stem = rel_anim or rel_static
     static_back_stem = rel_back_static or rel_static
     anim_back_stem = rel_back_anim or rel_back_static or anim_stem
+
+    if cfg["gen"] >= 6:
+        rel_static = _GEN6_CANONICAL_STEM_MAP.get(rel_static, rel_static)
+        anim_stem = _GEN6_CANONICAL_STEM_MAP.get(anim_stem, anim_stem)
+        static_back_stem = _GEN6_CANONICAL_STEM_MAP.get(static_back_stem, static_back_stem)
+        anim_back_stem = _GEN6_CANONICAL_STEM_MAP.get(anim_back_stem, anim_back_stem)
 
     modal_front = f"/media/pokemon/sprites/{anim_dir}/{anim_stem}{anim_ext}" if anim_dir else None
     modal_front_shiny = f"/media/pokemon/sprites/{anim_dir}_shiny/{anim_stem}{anim_ext}" if anim_dir else None
@@ -1214,6 +1244,10 @@ def get_arceus_forms(game_slug: str = "diamond") -> List[Dict[str, Any]]:
         ("steel", "Tabla Acero", "Acero", "steel", "Acero", "", "", "Tabla Acero", "/media/items/iron-plate.png", "Al equipar la Tabla Acero, su habilidad Multitipo cambia su tipo elemental a Acero puro."),
         ("dark", "Tabla Oscura", "Siniestro", "dark", "Siniestro", "", "", "Tabla Oscura", "/media/items/dread-plate.png", "Al equipar la Tabla Oscura, su habilidad Multitipo cambia su tipo elemental a Siniestro puro."),
     ]
+    if get_game_sprite_config(slug)["gen"] >= 6:
+        plates_def.append(
+            ("fairy", "Tabla Duende", "Hada", "fairy", "Hada", "", "", "Tabla Duende", "/media/items/pixie-plate.png", "Introducida en 6.ª Generación. Al equipar la Tabla Duende, su habilidad Multitipo cambia su tipo elemental a Hada puro.")
+        )
 
     forms = []
     for f_key, f_name, d_name, p_type, p_type_es, s_type, s_type_es, plate_name, plate_icon, note_desc in plates_def:
@@ -1325,6 +1359,18 @@ def get_unown_forms(game_slug: str = "gold") -> List[Dict[str, Any]]:
             badge_color = "emerald"
             badge_label = "Salvaje"
             obt_type = "wild"
+        elif clean_slug in GEN6_FORM_GAMES:
+            summary = "No disponible en estado salvaje en Kalos. Se obtiene transfiriéndolo desde juegos anteriores mediante el Banco de Pokémon y el Poké Trasladador."
+            locations = [
+                {
+                    "area": "Banco de Pokémon / Poké Trasladador",
+                    "method": "Transferencia desde 5.ª generación (Banco de Pokémon)"
+                }
+            ]
+            badge_color = "amber"
+            badge_label = "Banco de Pokémon"
+            obt_type = "transfer"
+            ch_name = "Kalos (Banco de Pokémon)"
         elif clean_slug in GEN5_FORM_GAMES:
             summary = "No disponible en estado salvaje en Teselia. Se obtiene mediante transferencia externa con el Pokétransfer en el Laboratorio de Pokétransfer (Ruta 15), desde juegos de 4.ª generación (Pokémon Diamante, Perla, Platino, Oro HeartGold o Plata SoulSilver)."
             locations = [
@@ -2300,6 +2346,7 @@ def get_pokemon_forms(national_number: int, game_slug: str = "ruby") -> List[Dic
     gen = cfg["gen"]
     is_gen4 = (gen == 4)
     is_gen5 = (gen == 5)
+    is_gen6 = (gen == 6)
 
     # 1. Pichu Picoreja (#172) disponible en HeartGold y SoulSilver
     if national_number == 172 and clean_slug in ["heartgold", "soulsilver"]:
@@ -2313,55 +2360,103 @@ def get_pokemon_forms(national_number: int, game_slug: str = "ruby") -> List[Dic
     elif national_number == 351 and gen >= 3:
         return get_castform_forms(clean_slug)
 
-    # 4. Formas activas en Gen 4 y Gen 5
-    elif is_gen4 or is_gen5:
+    # 4. Formas activas en Gen 4, Gen 5 y Gen 6+
+    if is_gen4 or is_gen5 or is_gen6:
+        inherited_forms = None
         if national_number == 386:
-            return get_deoxys_forms(clean_slug)
+            inherited_forms = get_deoxys_forms(clean_slug)
         elif national_number == 412:
-            return get_burmy_forms(clean_slug)
+            inherited_forms = get_burmy_forms(clean_slug)
         elif national_number == 413:
-            return get_wormadam_forms(clean_slug)
+            inherited_forms = get_wormadam_forms(clean_slug)
         elif national_number == 421:
-            return get_cherrim_forms(clean_slug)
+            inherited_forms = get_cherrim_forms(clean_slug)
         elif national_number == 422:
-            return get_shellos_forms(clean_slug)
+            inherited_forms = get_shellos_forms(clean_slug)
         elif national_number == 423:
-            return get_gastrodon_forms(clean_slug)
-        elif national_number == 479 and (clean_slug in ["platinum", "heartgold", "soulsilver"] or is_gen5):
-            return get_rotom_forms(clean_slug)
-        elif national_number == 487 and (clean_slug in ["platinum", "heartgold", "soulsilver"] or is_gen5):
-            return get_giratina_forms(clean_slug)
-        elif national_number == 492 and (clean_slug in ["platinum", "heartgold", "soulsilver"] or is_gen5):
-            return get_shaymin_forms(clean_slug)
+            inherited_forms = get_gastrodon_forms(clean_slug)
+        elif national_number == 479 and (clean_slug in ["platinum", "heartgold", "soulsilver"] or is_gen5 or is_gen6):
+            inherited_forms = get_rotom_forms(clean_slug)
+        elif national_number == 487 and (clean_slug in ["platinum", "heartgold", "soulsilver"] or is_gen5 or is_gen6):
+            inherited_forms = get_giratina_forms(clean_slug)
+        elif national_number == 492 and (clean_slug in ["platinum", "heartgold", "soulsilver"] or is_gen5 or is_gen6):
+            inherited_forms = get_shaymin_forms(clean_slug)
         elif national_number == 493:
-            return get_arceus_forms(clean_slug)
+            inherited_forms = get_arceus_forms(clean_slug)
 
-    # 5. Formas exclusivas de 5.ª Generación (Teselia)
-    if is_gen5:
+        if inherited_forms is not None:
+            if is_gen6:
+                from .pokemon_forms_gen6 import adapt_inherited_forms_for_kalos
+                return adapt_inherited_forms_for_kalos(national_number, inherited_forms, clean_slug)
+            return inherited_forms
+
+    # 5. Formas introducidas en 5.ª Generación (Teselia) y heredadas en Gen 6+
+    if is_gen5 or is_gen6:
+        gen5_forms = None
         if national_number == 550:
-            return get_basculin_forms(clean_slug)
+            gen5_forms = get_basculin_forms(clean_slug)
         elif national_number == 555:
-            return get_darmanitan_forms(clean_slug)
+            gen5_forms = get_darmanitan_forms(clean_slug)
         elif national_number == 585:
-            return get_deerling_forms(clean_slug)
+            gen5_forms = get_deerling_forms(clean_slug)
         elif national_number == 586:
-            return get_sawsbuck_forms(clean_slug)
+            gen5_forms = get_sawsbuck_forms(clean_slug)
         elif national_number == 648:
-            return get_meloetta_forms(clean_slug)
+            gen5_forms = get_meloetta_forms(clean_slug)
         elif national_number == 649:
-            return get_genesect_forms(clean_slug)
+            gen5_forms = get_genesect_forms(clean_slug)
+        elif (clean_slug in B2W2_FORM_GAMES or is_gen6):
+            if national_number == 641:
+                gen5_forms = get_tornadus_forms(clean_slug)
+            elif national_number == 642:
+                gen5_forms = get_thundurus_forms(clean_slug)
+            elif national_number == 645:
+                gen5_forms = get_landorus_forms(clean_slug)
+            elif national_number == 646:
+                gen5_forms = get_kyurem_forms(clean_slug)
+            elif national_number == 647:
+                gen5_forms = get_keldeo_forms(clean_slug)
 
-    # 6. Formas introducidas exclusivamente en Pokémon Negro 2 y Blanco 2 (Teselia 2)
-    if clean_slug in B2W2_FORM_GAMES:
-        if national_number == 641:
-            return get_tornadus_forms(clean_slug)
-        elif national_number == 642:
-            return get_thundurus_forms(clean_slug)
-        elif national_number == 645:
-            return get_landorus_forms(clean_slug)
-        elif national_number == 646:
-            return get_kyurem_forms(clean_slug)
-        elif national_number == 647:
-            return get_keldeo_forms(clean_slug)
+        if gen5_forms is not None:
+            if is_gen6:
+                from .pokemon_forms_gen6 import adapt_inherited_forms_for_kalos
+                return adapt_inherited_forms_for_kalos(national_number, gen5_forms, clean_slug)
+            return gen5_forms
+
+    # 6. Formas y 28 Megaevoluciones oficiales de 6.ª Generación (Pokémon X/Y)
+    if is_gen6:
+        from .pokemon_forms_gen6 import (
+            XY_MEGA_SPECIES_DATA,
+            get_aegislash_forms,
+            get_flabebe_forms,
+            get_floette_forms,
+            get_florges_forms,
+            get_furfrou_forms,
+            get_gourgeist_forms,
+            get_pumpkaboo_forms,
+            get_vivillon_forms,
+            get_xerneas_forms,
+            get_xy_mega_forms,
+        )
+        if national_number == 666:
+            return get_vivillon_forms(clean_slug)
+        elif national_number == 669:
+            return get_flabebe_forms(clean_slug)
+        elif national_number == 670:
+            return get_floette_forms(clean_slug)
+        elif national_number == 671:
+            return get_florges_forms(clean_slug)
+        elif national_number == 676:
+            return get_furfrou_forms(clean_slug)
+        elif national_number == 681:
+            return get_aegislash_forms(clean_slug)
+        elif national_number == 710:
+            return get_pumpkaboo_forms(clean_slug)
+        elif national_number == 711:
+            return get_gourgeist_forms(clean_slug)
+        elif national_number == 716:
+            return get_xerneas_forms(clean_slug)
+        elif national_number in XY_MEGA_SPECIES_DATA:
+            return get_xy_mega_forms(national_number, clean_slug)
 
     return []

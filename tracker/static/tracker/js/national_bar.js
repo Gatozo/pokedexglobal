@@ -52,6 +52,15 @@ export function getRegionBounds(slug) {
     return { start, end };
 }
 
+function getCardRangeNumber(card) {
+    const bar = document.getElementById('national-generation-bar');
+    if (bar && bar.dataset.filterBy === 'entry_number') {
+        const entryNum = parseInt(card.dataset.entryNumber, 10);
+        if (!isNaN(entryNum)) return entryNum;
+    }
+    return parseInt(card.dataset.nationalNumber || card.dataset.number, 10);
+}
+
 /**
  * Aísla y purga estrictamente cualquier tarjeta en la grilla que no pertenezca al rango de la región activa.
  * Previene que el parser del navegador o respuestas cruzadas filtren Pokémon de otra región.
@@ -68,7 +77,7 @@ export function isolateGridCards(slug) {
 
     const cards = grid.querySelectorAll('.pokemon-card');
     cards.forEach(card => {
-        const natNum = parseInt(card.dataset.nationalNumber || card.dataset.number, 10);
+        const natNum = getCardRangeNumber(card);
         if (!isNaN(natNum) && (natNum < bounds.start || natNum > bounds.end)) {
             card.remove();
         }
@@ -98,7 +107,7 @@ export function setupGridObserver() {
             for (const node of m.addedNodes) {
                 if (node.nodeType === 1) { // Node.ELEMENT_NODE
                     if (node.classList && node.classList.contains('pokemon-card')) {
-                        const num = parseInt(node.dataset.nationalNumber || node.dataset.number, 10);
+                        const num = getCardRangeNumber(node);
                         if (!isNaN(num) && (num < bounds.start || num > bounds.end)) {
                             node.remove();
                         }
@@ -192,7 +201,7 @@ export function updateNationalBadgesForFilter() {
 
     const visibleNums = [];
     visibleCards.forEach(card => {
-        const num = parseInt(card.dataset.nationalNumber || card.dataset.number, 10);
+        const num = getCardRangeNumber(card);
         if (!isNaN(num)) visibleNums.push(num);
     });
 

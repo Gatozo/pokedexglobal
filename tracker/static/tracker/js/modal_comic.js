@@ -87,7 +87,7 @@ export function updateRotateButtonUI() {
     }
 }
 
-const GEN5_CROPPED_ANIM_RE = /\/(black|white|black-2|white-2)_animated(_shiny)?\//;
+const GEN5_CROPPED_ANIM_RE = /\/(black|white|black-2|white-2|x|y)_animated(_shiny)?\//;
 let _modalSpriteRequestToken = 0;
 
 function isCroppedGen5AnimSrc(src) {

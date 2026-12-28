@@ -424,6 +424,11 @@ body[data-game="white-2"] {
     background-image: radial-gradient(rgba(185, 28, 28, 0.14) 1.5px, transparent 1.5px);
     background-size: 16px 16px;
 }
+body[data-game="x"] {
+    background-color: #eff6ff;
+    background-image: radial-gradient(rgba(37, 99, 235, 0.16) 1.5px, transparent 1.5px);
+    background-size: 16px 16px;
+}
 body,
 body[data-game="red"] {
     background-color: #faebed;
@@ -979,6 +984,36 @@ body[data-game="white-2"] .status-caught-active {
     border-color: #dc2626 !important;
 }
 
+/* Pokémon X (Xerneas / Azul Kalos) */
+body[data-game="x"] .comic-header-pattern {
+    background: repeating-linear-gradient(
+        -45deg,
+        #1d4ed8,
+        #1d4ed8 12px,
+        #1e40af 12px,
+        #1e40af 24px
+    );
+}
+body[data-game="x"] #exclusives-modal .comic-header-pattern {
+    background: repeating-linear-gradient(
+        -45deg,
+        #dc2626,
+        #dc2626 12px,
+        #b91c1c 12px,
+        #b91c1c 24px
+    );
+}
+body[data-game="x"] .pokemon-card.caught-card {
+    background-color: #eff6ff !important;
+    border-color: #2563eb !important;
+    box-shadow: 3px 3px 0px 0px #1e3a8a;
+}
+body[data-game="x"] .status-caught-active {
+    background-color: #1d4ed8 !important;
+    color: #ffffff !important;
+    border-color: #1e3a8a !important;
+}
+
 /* Default / Red */
 .comic-header-pattern,
 body[data-game="red"] .comic-header-pattern {
@@ -1063,6 +1098,7 @@ html.dark body[data-game="leafgreen"] { background-image: radial-gradient(rgba(1
 html.dark body[data-game="firered"] { background-image: radial-gradient(rgba(249, 115, 22, 0.18) 1.5px, transparent 1.5px) !important; }
 html.dark body[data-game="pearl"] { background-image: radial-gradient(rgba(236, 72, 153, 0.18) 1.5px, transparent 1.5px) !important; }
 html.dark body[data-game="white-2"] { background-image: radial-gradient(rgba(239, 68, 68, 0.16) 1.5px, transparent 1.5px) !important; }
+html.dark body[data-game="x"] { background-image: radial-gradient(rgba(59, 130, 246, 0.18) 1.5px, transparent 1.5px) !important; }
 
 /* Superficies principales y paneles cómic */
 html.dark [class*="bg-[#fffef5]"],
@@ -1508,6 +1544,14 @@ html.dark body[data-game="white-2"] {
     --pg-caught-bg: #29161b;
     --pg-caught-border: #ef4444;
     --pg-caught-shadow: #b91c1c;
+}
+html.dark body[data-game="x"] {
+    --pg-uncaught-border: rgba(59, 130, 246, 0.75);
+    --pg-uncaught-border-hover: #60a5fa;
+    --pg-uncaught-shadow: #1e3a8a;
+    --pg-caught-bg: #10203d;
+    --pg-caught-border: #3b82f6;
+    --pg-caught-shadow: #1d4ed8;
 }
 html.dark body[data-game="blue"] {
     --pg-uncaught-border: rgba(59, 130, 246, 0.75);

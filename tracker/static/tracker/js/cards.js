@@ -43,6 +43,7 @@ const PROGRESS_BAR_THEME = {
     white: 'bg-slate-400',
     'black-2': 'bg-sky-600',
     'white-2': 'bg-red-600',
+    x: 'bg-blue-600',
 };
 
 const PROGRESS_DOT_THEME = {
@@ -65,6 +66,7 @@ const PROGRESS_DOT_THEME = {
     white: 'bg-slate-300 border border-slate-950',
     'black-2': 'bg-sky-500',
     'white-2': 'bg-red-600',
+    x: 'bg-blue-500',
 };
 
 export function updateProgressBarUI() {
@@ -487,7 +489,8 @@ export async function toggleCatch(entryId) {
                 }
             }
             if (natNum) {
-                updateNationalRegionsBadgeUI(natNum, data.is_caught);
+                const entryNum = card && card.dataset.entryNumber ? parseInt(card.dataset.entryNumber, 10) : null;
+                updateNationalRegionsBadgeUI(natNum, data.is_caught, entryNum);
             }
             invalidateNationalRegionCache();
             invalidatePokedexModeCache();
@@ -524,9 +527,11 @@ export async function toggleCatch(entryId) {
     }
 }
 
-export function updateNationalRegionsBadgeUI(nationalNumber, isCaught) {
-    if (!nationalNumber) return;
-    const num = parseInt(nationalNumber, 10);
+export function updateNationalRegionsBadgeUI(nationalNumber, isCaught, entryNumber = null) {
+    const bar = document.getElementById('national-generation-bar');
+    const useEntryNum = bar && bar.dataset.filterBy === 'entry_number';
+    const num = parseInt(useEntryNum && entryNumber ? entryNumber : nationalNumber, 10);
+    if (!num || isNaN(num)) return;
     const regionButtons = document.querySelectorAll("[id^='btn-nat-gen-']");
     regionButtons.forEach(btn => {
         const start = parseInt(btn.dataset.start, 10);

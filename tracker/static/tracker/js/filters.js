@@ -273,6 +273,8 @@ const LOCATION_SCOPED_TAGS = new Set([
     'hidden_grotto',
     'white_forest',
     'dream_radar',
+    'horde',
+    'friend_safari',
     'rod_old',
     'rod_good',
     'rod_super',

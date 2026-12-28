@@ -475,6 +475,24 @@
           "area": "Habilidad Recogida",
           "detail": "Puede recogerse tras combatir con un Pokémon con Recogida (Nv. 41–100)."
         }
+      ],
+      "x": [
+        {
+          "area": "Cueva Reflejos",
+          "detail": "Objeto en el suelo en el interior de la cueva."
+        },
+        {
+          "area": "Cueva Desenlace",
+          "detail": "Objeto en el suelo en los niveles inferiores."
+        },
+        {
+          "area": "Superentrenamiento secreto",
+          "detail": "Recompensa repetible al completar el reto del globo de Hydreigon."
+        },
+        {
+          "area": "Cueva Brillante (Pokémon salvajes)",
+          "detail": "Equipado ocasionalmente (5 %) por Lunatone salvajes."
+        }
       ]
     }
   },
@@ -807,6 +825,20 @@
         {
           "area": "Festival Nexo (Zona Nexo)",
           "detail": "En las Misiones Festival del Nexárbol (C-Gear → Zona Nexo), a la venta en «¡Bueno, bonito y barato!» (post-Liga en Blanco 2), o mediante conexión inalámbrica con un anfitrión de Pokémon Negro 2 en «¡Busca los minerales misteriosos!» (10% en cuevas) y «Regateo sin concesiones»."
+        }
+      ],
+      "x": [
+        {
+          "area": "Ciudad Luminalia (Boutique de la Piedra)",
+          "detail": "A la venta de forma ilimitada por 2 100 ₽ en la Avenida Primavera."
+        },
+        {
+          "area": "Ruta 9",
+          "detail": "Objeto en el suelo accesible montando en Rhyhorn."
+        },
+        {
+          "area": "Superentrenamiento secreto",
+          "detail": "Recompensa repetible al completar el reto del globo de Charizard."
         }
       ]
     }
@@ -1161,6 +1193,20 @@
           "area": "Festival Nexo (Zona Nexo)",
           "detail": "En las Misiones Festival del Nexárbol (C-Gear → Zona Nexo), a la venta en «¡Bueno, bonito y barato!» (post-Liga en Blanco 2), o mediante conexión inalámbrica con un anfitrión de Pokémon Negro 2 en «¡Busca los minerales misteriosos!» (10% en cuevas) y «Regateo sin concesiones»."
         }
+      ],
+      "x": [
+        {
+          "area": "Ciudad Luminalia (Boutique de la Piedra)",
+          "detail": "A la venta de forma ilimitada por 2 100 ₽ en la Avenida Primavera."
+        },
+        {
+          "area": "Ruta 8",
+          "detail": "Objeto en el suelo en la zona costera (acceso mediante Surf)."
+        },
+        {
+          "area": "Superentrenamiento secreto",
+          "detail": "Recompensa repetible al completar el reto del globo de Blastoise."
+        }
       ]
     }
   },
@@ -1501,6 +1547,20 @@
         {
           "area": "Festival Nexo (Zona Nexo)",
           "detail": "En las Misiones Festival del Nexárbol (C-Gear → Zona Nexo), en «¡Busca los minerales brillantes!» (10% en cuevas, Blanco 2) o a la venta en «¡Bueno, bonito y barato!» (post-Liga en Blanco 2) y «Regateo sin concesiones» (con anfitrión de Negro 2)."
+        }
+      ],
+      "x": [
+        {
+          "area": "Ruta 10",
+          "detail": "Objeto en el suelo entre los menhires de la ruta."
+        },
+        {
+          "area": "Ruta 11",
+          "detail": "Objeto en el suelo en la zona elevada de la ruta."
+        },
+        {
+          "area": "Superentrenamiento secreto",
+          "detail": "Recompensa repetible al completar el reto del globo de Stunfisk."
         }
       ]
     }
@@ -1847,6 +1907,20 @@
           "area": "Festival Nexo (Zona Nexo)",
           "detail": "En las Misiones Festival del Nexárbol (C-Gear → Zona Nexo), en «¡Busca los minerales brillantes!» (10% en cuevas, Blanco 2) o a la venta en «¡Bueno, bonito y barato!» (post-Liga en Blanco 2) y «Regateo sin concesiones» (con anfitrión de Negro 2)."
         }
+      ],
+      "x": [
+        {
+          "area": "Ciudad Luminalia (Boutique de la Piedra)",
+          "detail": "A la venta de forma ilimitada por 2 100 ₽ en la Avenida Primavera."
+        },
+        {
+          "area": "Ruta 8",
+          "detail": "Objeto en el suelo en la parte superior de la ruta."
+        },
+        {
+          "area": "Superentrenamiento secreto",
+          "detail": "Recompensa repetible al completar el reto del globo de Venusaur."
+        }
       ]
     }
   },
@@ -2140,6 +2214,24 @@
           "area": "Habilidad Recogida",
           "detail": "Puede recogerse tras combatir con un Pokémon con Recogida (Nv. 31–100)."
         }
+      ],
+      "x": [
+        {
+          "area": "Ciudad Yantra",
+          "detail": "Regalo de un Montañero situado al noroeste de la ciudad."
+        },
+        {
+          "area": "Ruta 13",
+          "detail": "Objeto en el suelo en el Páramo de Luminalia."
+        },
+        {
+          "area": "Superentrenamiento secreto",
+          "detail": "Recompensa repetible al completar el reto del globo de Hydreigon."
+        },
+        {
+          "area": "Cueva Brillante (Pokémon salvajes)",
+          "detail": "Equipado ocasionalmente (5 %) por Solrock salvajes."
+        }
       ]
     }
   },
@@ -2405,6 +2497,16 @@
           "area": "Habilidad Recogida",
           "detail": "Puede recogerse tras combatir con un Pokémon con Recogida (Nv. 11–30)."
         }
+      ],
+      "x": [
+        {
+          "area": "Ciudad Luminalia (Café Lysson)",
+          "detail": "Regalo de Lysson durante la segunda visita a Ciudad Luminalia."
+        },
+        {
+          "area": "Kalos (Pokémon salvajes)",
+          "detail": "Equipado ocasionalmente (5 %) por Poliwhirl, Slowpoke y Hawlucha salvajes."
+        }
       ]
     }
   },
@@ -2650,6 +2752,16 @@
           "area": "Pokémon salvajes",
           "detail": "5% de probabilidad de que Magnemite, Magneton, Magnezone, Steelix, Metang, Metagross, Bronzor o Bronzong salvajes lo lleven equipado."
         }
+      ],
+      "x": [
+        {
+          "area": "Fábrica de Poké Balls",
+          "detail": "Objeto en el suelo en el interior de la fábrica."
+        },
+        {
+          "area": "Hotel Desolación (Pokémon salvajes)",
+          "detail": "Equipado ocasionalmente (5 %) por Magneton salvajes (y Metang/Bronzong en Safari Amistad de tipo Acero)."
+        }
       ]
     }
   },
@@ -2875,6 +2987,16 @@
           "area": "Pokémon salvajes",
           "detail": "5% de probabilidad de que Horsea, Seadra, Kingdra (Rutas 17–18 / Laboratorio P+P), Dratini, Dragonair o Dragonite (Torre Duodraco) la lleven equipada."
         }
+      ],
+      "x": [
+        {
+          "area": "Cueva Desenlace",
+          "detail": "Objeto en el suelo en la pequeña gruta accesible bajo las vías de la Ruta 18."
+        },
+        {
+          "area": "Pueblo Petroglifo / Ciudad Relieve (Pesca)",
+          "detail": "Equipado ocasionalmente (5 %) por Horsea y Seadra salvajes (y Dratini/Dragonair en Ruta 21)."
+        }
       ]
     }
   },
@@ -3048,6 +3170,12 @@
           "area": "Festival Nexo (Zona Nexo)",
           "detail": "En puntos brillantes de la Misión Festival «Objetos Perdidos sin encontrar» (5%, C-Gear → Zona Nexo, post-Liga en Blanco 2)."
         }
+      ],
+      "x": [
+        {
+          "area": "Ciudad Batik (Mansión Batalla)",
+          "detail": "Canjeable por 32 PB en el Servicio de Intercambio de la Mansión Batalla (post-Liga)."
+        }
       ]
     }
   },
@@ -3210,6 +3338,16 @@
         {
           "area": "Pokémon salvajes",
           "detail": "5% de probabilidad de que Carvanha, Sharpedo o Basculin (Raya Roja) salvajes lo lleven equipado."
+        }
+      ],
+      "x": [
+        {
+          "area": "Bahía Azul",
+          "detail": "Objeto en el suelo en una de las islas de la bahía (requiere Surf)."
+        },
+        {
+          "area": "Ruta 12 / Bahía Azul (Pesca)",
+          "detail": "Equipado ocasionalmente (5 %) por Carvanha y Huntail salvajes."
         }
       ]
     }
@@ -3374,6 +3512,16 @@
           "area": "Pokémon salvajes",
           "detail": "5% de probabilidad de que Chinchou, Lanturn, Gorebyss, Relicanth o Basculin (Raya Azul) salvajes la lleven equipada."
         }
+      ],
+      "x": [
+        {
+          "area": "Bahía Azul",
+          "detail": "Objeto en el suelo en una de las islas de la bahía (requiere Surf)."
+        },
+        {
+          "area": "Ruta 8 / Ruta 12 (Pesca)",
+          "detail": "Equipado ocasionalmente (5 %) por Chinchou, Lanturn y Gorebyss salvajes."
+        }
       ]
     }
   },
@@ -3470,6 +3618,12 @@
           "area": "Mercado de Fayenza",
           "detail": "A la venta por 9 600 ₽ en el puesto de inciensos del Mercado de Fayenza."
         }
+      ],
+      "x": [
+        {
+          "area": "Ciudad Témpera",
+          "detail": "A la venta por 9 600 ₽ en el puesto de inciensos de la zona marítima."
+        }
       ]
     }
   },
@@ -3565,6 +3719,12 @@
         {
           "area": "Mercado de Fayenza",
           "detail": "A la venta por 9 600 ₽ en el puesto de inciensos del Mercado de Fayenza."
+        }
+      ],
+      "x": [
+        {
+          "area": "Ciudad Témpera",
+          "detail": "A la venta por 9 600 ₽ en el puesto de inciensos de la zona marítima."
         }
       ]
     }
@@ -3782,6 +3942,16 @@
         {
           "area": "Festival Nexo (Zona Nexo)",
           "detail": "En puntos brillantes de cuevas durante la Misión Festival «¡Busca los minerales brillantes!» (5%, C-Gear → Zona Nexo, Blanco 2)."
+        }
+      ],
+      "x": [
+        {
+          "area": "Ruta 12",
+          "detail": "Objeto en el suelo accesible saltando los desniveles montado en Skiddo."
+        },
+        {
+          "area": "Superentrenamiento secreto",
+          "detail": "Recompensa repetible al completar el reto del globo de Roserade."
         }
       ]
     }
@@ -4008,6 +4178,20 @@
           "area": "Festival Nexo (Zona Nexo)",
           "detail": "En puntos brillantes de cuevas durante la Misión Festival «¡Busca los minerales misteriosos!» (5%, C-Gear → Zona Nexo, participando mediante conexión inalámbrica con un anfitrión de Pokémon Negro 2)."
         }
+      ],
+      "x": [
+        {
+          "area": "Cueva Desenlace",
+          "detail": "Objeto en el suelo en el interior de la cueva."
+        },
+        {
+          "area": "Ciudad Romantis (Post-Liga)",
+          "detail": "Regalo de un recluta del Team Flare tras superar la Liga Pokémon."
+        },
+        {
+          "area": "Superentrenamiento secreto",
+          "detail": "Recompensa repetible al completar el reto del globo de Aegislash."
+        }
       ]
     }
   },
@@ -4205,6 +4389,16 @@
           "area": "Festival Nexo (Zona Nexo)",
           "detail": "Recompensa o canje en la Misión Festival «¡Intercambiando, que es gerundio!» (C-Gear → Zona Nexo, post-Liga)."
         }
+      ],
+      "x": [
+        {
+          "area": "Ruta 3",
+          "detail": "Objeto en el suelo al otro lado del estanque (requiere Surf)."
+        },
+        {
+          "area": "Superentrenamiento secreto",
+          "detail": "Recompensa repetible al completar el reto del globo de Gallade."
+        }
       ]
     }
   },
@@ -4354,6 +4548,16 @@
           "area": "Festival Nexo (Zona Nexo)",
           "detail": "Recompensa o canje en la Misión Festival «¡Intercambiando, que es gerundio!» (C-Gear → Zona Nexo, post-Liga)."
         }
+      ],
+      "x": [
+        {
+          "area": "Mazmorra Rara (Villa Pokémon)",
+          "detail": "Objeto oculto en una roca dentro de la cueva (post-Liga)."
+        },
+        {
+          "area": "Ciudad Batik (Safari Amistad • Tipo Normal)",
+          "detail": "Equipado ocasionalmente (50 %) por Chansey salvajes."
+        }
       ]
     }
   },
@@ -4446,6 +4650,16 @@
         {
           "area": "Galería Unión (Anticuario • Tipo 4)",
           "detail": "Obtenible aleatoriamente al tasar cajas (Caja gigante, Caja grande, Caja normal o Caja pequeña) en un Anticuario de Tipo 4 (Montañero Jules, Criador Amando / amigo de Negro 2)."
+        }
+      ],
+      "x": [
+        {
+          "area": "Hotel Desolación",
+          "detail": "Objeto en el suelo en la sala accesible aprendiendo el truco de patines."
+        },
+        {
+          "area": "Ciudad Batik (Mansión Batalla)",
+          "detail": "Canjeable por 32 PB en el Servicio de Intercambio de la Mansión Batalla (post-Liga)."
         }
       ]
     }
@@ -4554,6 +4768,12 @@
           "is_note": true,
           "detail": "En Pokémon Blanco 2 la Fragata Plasma contiene el Electrizador en lugar del Magmatizador (en Negro 2 aparece el Magmatizador en su lugar)."
         }
+      ],
+      "x": [
+        {
+          "area": "Ciudad Batik (Mansión Batalla)",
+          "detail": "Canjeable por 32 PB en el Servicio de Intercambio de la Mansión Batalla (post-Liga)."
+        }
       ]
     }
   },
@@ -4652,6 +4872,12 @@
           "area": "Nota de versión",
           "is_note": true,
           "detail": "En Pokémon Blanco 2 la Fragata Plasma contiene el Electrizador en lugar del Magmatizador (en Negro 2 sí aparece en la Fragata Plasma)."
+        }
+      ],
+      "x": [
+        {
+          "area": "Ciudad Batik (Mansión Batalla)",
+          "detail": "Canjeable por 32 PB en el Servicio de Intercambio de la Mansión Batalla (post-Liga)."
         }
       ]
     }
@@ -4753,6 +4979,12 @@
         {
           "area": "Festival Nexo (Zona Nexo)",
           "detail": "En puntos brillantes durante la Misión Festival «Objetos Perdidos... en el olvido» (5%, C-Gear → Zona Nexo, participando mediante conexión inalámbrica con un anfitrión de Pokémon Negro 2 tras superar la Liga Pokémon)."
+        }
+      ],
+      "x": [
+        {
+          "area": "Ciudad Batik (Mansión Batalla)",
+          "detail": "Canjeable por 32 PB en el Servicio de Intercambio de la Mansión Batalla (post-Liga)."
         }
       ]
     }
@@ -4858,6 +5090,16 @@
         {
           "area": "Festival Nexo (Zona Nexo)",
           "detail": "Recompensa o canje en la Misión Festival «¡Intercambiando, que es gerundio!» (C-Gear → Zona Nexo, post-Liga)."
+        }
+      ],
+      "x": [
+        {
+          "area": "Cueva Desenlace",
+          "detail": "Objeto en el suelo en los niveles inferiores de la cueva."
+        },
+        {
+          "area": "Ciudad Batik (Mansión Batalla)",
+          "detail": "Canjeable por 32 PB en el Servicio de Intercambio de la Mansión Batalla (post-Liga)."
         }
       ]
     }
@@ -4976,6 +5218,12 @@
           "area": "Pokémon World Tournament / Metro Batalla",
           "detail": "Canjeable por 8 PB en los puestos de premios."
         }
+      ],
+      "x": [
+        {
+          "area": "Ciudad Batik (Mansión Batalla)",
+          "detail": "Canjeable por 48 PB en el Servicio de Intercambio de la Mansión Batalla (post-Liga)."
+        }
       ]
     }
   },
@@ -5081,6 +5329,12 @@
           "area": "Pokémon World Tournament / Metro Batalla",
           "detail": "Canjeable por 8 PB en los puestos de premios."
         }
+      ],
+      "x": [
+        {
+          "area": "Ciudad Batik (Mansión Batalla)",
+          "detail": "Canjeable por 48 PB en el Servicio de Intercambio de la Mansión Batalla (post-Liga)."
+        }
       ]
     }
   },
@@ -5146,6 +5400,12 @@
         {
           "area": "Mercado de Fayenza",
           "detail": "A la venta por 9 600 ₽ en el puesto de inciensos del Mercado de Fayenza."
+        }
+      ],
+      "x": [
+        {
+          "area": "Ciudad Témpera",
+          "detail": "A la venta por 9 600 ₽ en el puesto de inciensos de la zona marítima."
         }
       ]
     }
@@ -5213,6 +5473,12 @@
           "area": "Mercado de Fayenza",
           "detail": "A la venta por 9 600 ₽ en el puesto de inciensos del Mercado de Fayenza."
         }
+      ],
+      "x": [
+        {
+          "area": "Ciudad Témpera",
+          "detail": "A la venta por 9 600 ₽ en el puesto de inciensos de la zona marítima."
+        }
       ]
     }
   },
@@ -5278,6 +5544,12 @@
         {
           "area": "Mercado de Fayenza",
           "detail": "A la venta por 9 600 ₽ en el puesto de inciensos del Mercado de Fayenza."
+        }
+      ],
+      "x": [
+        {
+          "area": "Ciudad Témpera",
+          "detail": "A la venta por 9 600 ₽ en el puesto de inciensos de la zona marítima."
         }
       ]
     }
@@ -5353,6 +5625,12 @@
           "area": "Festival Nexo (Zona Nexo)",
           "detail": "Recompensa o canje en la Misión Festival «¡Intercambiando, que es gerundio!» (C-Gear → Zona Nexo, post-Liga)."
         }
+      ],
+      "x": [
+        {
+          "area": "Ciudad Témpera",
+          "detail": "A la venta por 9 600 ₽ en el puesto de inciensos de la zona marítima."
+        }
       ]
     }
   },
@@ -5427,6 +5705,12 @@
           "area": "Festival Nexo (Zona Nexo)",
           "detail": "Recompensa o canje en la Misión Festival «¡Intercambiando, que es gerundio!» (C-Gear → Zona Nexo, post-Liga)."
         }
+      ],
+      "x": [
+        {
+          "area": "Ciudad Témpera",
+          "detail": "A la venta por 9 600 ₽ en el puesto de inciensos de la zona marítima."
+        }
       ]
     }
   },
@@ -5493,6 +5777,12 @@
           "area": "Mercado de Fayenza",
           "detail": "A la venta por 9 600 ₽ en el puesto de inciensos del Mercado de Fayenza."
         }
+      ],
+      "x": [
+        {
+          "area": "Ciudad Témpera",
+          "detail": "A la venta por 9 600 ₽ en el puesto de inciensos de la zona marítima."
+        }
       ]
     }
   },
@@ -5558,6 +5848,12 @@
         {
           "area": "Mercado de Fayenza",
           "detail": "A la venta por 9 600 ₽ en el puesto de inciensos del Mercado de Fayenza."
+        }
+      ],
+      "x": [
+        {
+          "area": "Ciudad Témpera",
+          "detail": "A la venta por 9 600 ₽ en el puesto de inciensos de la zona marítima."
         }
       ]
     }
@@ -5641,6 +5937,16 @@
         {
           "area": "Habilidad Recogida",
           "detail": "Puede recogerse tras combatir con un Pokémon con Recogida (Nv. 51–100)."
+        }
+      ],
+      "x": [
+        {
+          "area": "Ciudad Luminalia (Bulevar Norte)",
+          "detail": "Regalo de una niña en la P3 del edificio frente a la Cafetería Quintaesencia."
+        },
+        {
+          "area": "Ciudad Témpera",
+          "detail": "Objeto oculto junto a la zona portuaria (usar Zahorí)."
         }
       ]
     }
@@ -5771,6 +6077,13 @@
           "area": "Festival Nexo (Zona Nexo)",
           "detail": "A la venta (5%) en la Misión Festival «¡Bueno, bonito y barato!» (C-Gear → Zona Nexo, post-Liga en Blanco 2). Restaurable en el Museo de Ciudad Esmalte."
         }
+      ],
+      "x": [
+        {
+          "area": "Exclusivo de Pokémon Y",
+          "detail": "En Pokémon X no aparece en las rocas de Cueva Brillante; es exclusivo de Pokémon Y (post-Liga) y requiere intercambio.",
+          "is_note": true
+        }
       ]
     }
   },
@@ -5900,6 +6213,13 @@
           "area": "Festival Nexo (Zona Nexo)",
           "detail": "A la venta en la Misión Festival «Regateo sin concesiones» (C-Gear → Zona Nexo, participando mediante conexión inalámbrica con un anfitrión de Pokémon Negro 2 tras superar la Liga Pokémon). Restaurable en el Museo de Ciudad Esmalte."
         }
+      ],
+      "x": [
+        {
+          "area": "Exclusivo de Pokémon Y",
+          "detail": "En Pokémon X no aparece en las rocas de Cueva Brillante; es exclusivo de Pokémon Y (post-Liga) y requiere intercambio.",
+          "is_note": true
+        }
       ]
     }
   },
@@ -6025,6 +6345,12 @@
           "area": "Festival Nexo (Zona Nexo)",
           "detail": "A la venta (1%) en las Misiones Festival «¡Bueno, bonito y barato!» (post-Liga en Blanco 2) o «Regateo sin concesiones» (C-Gear → Zona Nexo, con anfitrión de Negro 2). Restaurable en el Museo de Ciudad Esmalte."
         }
+      ],
+      "x": [
+        {
+          "area": "Cueva Brillante",
+          "detail": "Obtenible aleatoriamente rompiendo rocas con Golpe Roca en el interior de la cueva. Restaurar en el Instituto Paleontológico de Pueblo Petroglifo."
+        }
       ]
     }
   },
@@ -6143,6 +6469,12 @@
         {
           "area": "Festival Nexo (Zona Nexo)",
           "detail": "A la venta en la Misión Festival «Regateo sin concesiones» (C-Gear → Zona Nexo, participando mediante conexión inalámbrica con un anfitrión de Pokémon Negro 2 tras superar la Liga Pokémon). Restaurable en el Museo de Ciudad Esmalte."
+        }
+      ],
+      "x": [
+        {
+          "area": "Cueva Brillante (Post-Liga)",
+          "detail": "Exclusivo de Pokémon X: obtenible aleatoriamente con Golpe Roca en las rocas del interior tras superar la Liga Pokémon. Restaurar en Pueblo Petroglifo."
         }
       ]
     }
@@ -6263,6 +6595,12 @@
           "area": "Festival Nexo (Zona Nexo)",
           "detail": "A la venta (5%) en la Misión Festival «¡Bueno, bonito y barato!» (C-Gear → Zona Nexo, post-Liga en Blanco 2). Restaurable en el Museo de Ciudad Esmalte."
         }
+      ],
+      "x": [
+        {
+          "area": "Cueva Brillante (Post-Liga)",
+          "detail": "Exclusivo de Pokémon X: obtenible aleatoriamente con Golpe Roca en las rocas del interior tras superar la Liga Pokémon. Restaurar en Pueblo Petroglifo."
+        }
       ]
     }
   },
@@ -6352,6 +6690,12 @@
         {
           "area": "Festival Nexo (Zona Nexo)",
           "detail": "A la venta en la Misión Festival «Regateo sin concesiones» (C-Gear → Zona Nexo, participando mediante conexión inalámbrica con un anfitrión de Pokémon Negro 2 tras superar la Liga Pokémon). Restaurable en el Museo de Ciudad Esmalte."
+        }
+      ],
+      "x": [
+        {
+          "area": "Cueva Brillante (Post-Liga)",
+          "detail": "Obtenible aleatoriamente con Golpe Roca en las rocas del interior tras superar la Liga Pokémon. Restaurar en el Instituto Paleontológico de Pueblo Petroglifo."
         }
       ]
     }
@@ -6443,6 +6787,12 @@
           "area": "Festival Nexo (Zona Nexo)",
           "detail": "A la venta (5%) en la Misión Festival «¡Bueno, bonito y barato!» (C-Gear → Zona Nexo, post-Liga en Blanco 2). Restaurable en el Museo de Ciudad Esmalte."
         }
+      ],
+      "x": [
+        {
+          "area": "Cueva Brillante (Post-Liga)",
+          "detail": "Obtenible aleatoriamente con Golpe Roca en las rocas del interior tras superar la Liga Pokémon. Restaurar en el Instituto Paleontológico de Pueblo Petroglifo."
+        }
       ]
     }
   },
@@ -6497,6 +6847,12 @@
         {
           "area": "Festival Nexo (Zona Nexo)",
           "detail": "En puntos brillantes de «Objetos Perdidos... en el olvido» (10%) y a la venta en «Regateo sin concesiones» (C-Gear → Zona Nexo, participando mediante conexión inalámbrica con un anfitrión de Pokémon Negro 2 tras superar la Liga Pokémon). Restaurable en el Museo de Ciudad Esmalte."
+        }
+      ],
+      "x": [
+        {
+          "area": "Cueva Brillante (Post-Liga)",
+          "detail": "Obtenible aleatoriamente con Golpe Roca en las rocas del interior tras superar la Liga Pokémon. Restaurar en el Instituto Paleontológico de Pueblo Petroglifo."
         }
       ]
     }
@@ -6553,7 +6909,101 @@
           "area": "Festival Nexo (Zona Nexo)",
           "detail": "En puntos brillantes de «Objetos Perdidos sin encontrar» (10%) y a la venta (1%) en «¡Bueno, bonito y barato!» (C-Gear → Zona Nexo, post-Liga en Blanco 2). Restaurable en el Museo de Ciudad Esmalte."
         }
+      ],
+      "x": [
+        {
+          "area": "Cueva Brillante (Post-Liga)",
+          "detail": "Obtenible aleatoriamente con Golpe Roca en las rocas del interior tras superar la Liga Pokémon. Restaurar en el Instituto Paleontológico de Pueblo Petroglifo."
+        }
       ]
     }
+  },
+  "jaw-fossil": {
+    "slug": "jaw-fossil",
+    "name_es": "Fósil Mandíbula",
+    "icon_url": "/media/items/jaw-fossil.png",
+    "category": "fossil",
+    "description_es": "Fósil de un Pokémon prehistórico que vivió en tierra firme. Parece ser parte de una gran mandíbula.",
+    "is_purchasable": false,
+    "price": null,
+    "availability_note": "Elección única por partida en la Cueva Brillante (frente al Fósil Aleta). Restaurar en el Instituto Paleontológico de Pueblo Petroglifo.",
+    "games": {
+      "x": [
+        {
+          "area": "Cueva Brillante",
+          "detail": "Elección única frente al Fósil Aleta entregada por el científico al final de la cueva. Restaurar en el Instituto Paleontológico de Pueblo Petroglifo."
+        }
+      ]
+    },
+    "introduced_generation": 6
+  },
+  "sail-fossil": {
+    "slug": "sail-fossil",
+    "name_es": "Fósil Aleta",
+    "icon_url": "/media/items/sail-fossil.png",
+    "category": "fossil",
+    "description_es": "Fósil de un Pokémon prehistórico que vivió en tierra firme. Parece ser parte de una aleta.",
+    "is_purchasable": false,
+    "price": null,
+    "availability_note": "Elección única por partida en la Cueva Brillante (frente al Fósil Mandíbula). Restaurar en el Instituto Paleontológico de Pueblo Petroglifo.",
+    "games": {
+      "x": [
+        {
+          "area": "Cueva Brillante",
+          "detail": "Elección única frente al Fósil Mandíbula entregada por el científico al final de la cueva. Restaurar en el Instituto Paleontológico de Pueblo Petroglifo."
+        }
+      ]
+    },
+    "introduced_generation": 6
+  },
+  "sachet": {
+    "slug": "sachet",
+    "name_es": "Saquito Fragante",
+    "icon_url": "/media/items/sachet.png",
+    "category": "trade",
+    "description_es": "Saquito lleno de esencias que emanan un aroma penetrante. Hace evolucionar a Spritzee por intercambio.",
+    "is_purchasable": false,
+    "price": null,
+    "availability_note": "Obtenible en Kalos (Ruta 12) o canjeable por 32 PB en la Mansión Batalla (Ciudad Batik).",
+    "games": {
+      "x": [
+        {
+          "area": "Ruta 12 (Rancho Skiddo)",
+          "detail": "Objeto en el suelo detrás del Rancho Skiddo (requiere Corte)."
+        },
+        {
+          "area": "Ciudad Batik (Mansión Batalla)",
+          "detail": "Canjeable por 32 PB en el Servicio de Intercambio de la Mansión Batalla (post-Liga)."
+        }
+      ]
+    },
+    "introduced_generation": 6
+  },
+  "whipped-dream": {
+    "slug": "whipped-dream",
+    "name_es": "Dulce de Nata",
+    "icon_url": "/media/items/whipped-dream.png",
+    "category": "trade",
+    "description_es": "Dulce esponjoso y suave con un delicioso aroma. Hace evolucionar a Swirlix por intercambio.",
+    "is_purchasable": false,
+    "price": null,
+    "availability_note": "Obtenible en Kalos (Ciudad Relieve, Ruta 12) o canjeable por 32 PB en la Mansión Batalla (Ciudad Batik).",
+    "games": {
+      "x": [
+        {
+          "area": "Ciudad Relieve",
+          "detail": "Regalo de un cocinero en la casa más al sur de la ciudad (exclusivo de Pokémon X)."
+        },
+        {
+          "area": "Ruta 12 (Rancho Skiddo)",
+          "detail": "Objeto en el suelo al sureste del Rancho Skiddo (requiere montar en Skiddo)."
+        },
+        {
+          "area": "Ciudad Batik (Mansión Batalla)",
+          "detail": "Canjeable por 32 PB en el Servicio de Intercambio de la Mansión Batalla (post-Liga)."
+        }
+      ]
+    },
+    "introduced_generation": 6
   }
 }

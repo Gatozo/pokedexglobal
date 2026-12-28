@@ -393,6 +393,7 @@ EXTERNAL_KEYWORDS = [
     "conseguir mediante intercambio",
     "poké transfer", "poke transfer", "laboratorio transfer",
     "pokétransfer", "poketransfer", "laboratorio de pokétransfer",
+    "banco de pokémon", "banco de pokemon", "poké trasladador", "poke trasladador",
     "orbe reluciente"
 ]
 
@@ -408,6 +409,10 @@ def _extract_local_locations(locs, g_slug: str):
         game_external_keywords.extend(["edición blanco 2", "edicion blanco 2", "cavernogal blanco", "bosque blanco", "clave iceberg"])
     elif g_slug == "white-2":
         game_external_keywords.extend(["edición negro 2", "edicion negro 2", "rascacielos negro", "ciudad negra", "clave hierro"])
+    elif g_slug == "x":
+        game_external_keywords.extend(["edición y", "edicion y", "pokémon y", "pokemon y"])
+    elif g_slug == "y":
+        game_external_keywords.extend(["edición x", "edicion x", "pokémon x", "pokemon x"])
 
     local_locs = []
     for l in locs:
@@ -530,7 +535,7 @@ def _classify_catalog_for_game(nat_cat, game_slug=None):
 
         # Exclusivos de versión contraparte: Si está marcado como exclusivo de otra edición
         # y no cuenta con captura salvaje local directa, debe descartarse inequívocamente.
-        wild_kw = ["hierba", "pesca", "caña", "surf", "cueva", "buceo", "roca", "pantano", "charco", "arena", "safari", "puente", "polvo", "sombra", "remolino", "claro oculto"]
+        wild_kw = ["hierba", "pesca", "caña", "surf", "cueva", "buceo", "roca", "pantano", "charco", "arena", "safari", "puente", "polvo", "sombra", "remolino", "claro oculto", "horda", "emboscada", "árbol de bayas", "flores", "basura", "techo", "golpe roca"]
         has_wild = (
             obt_type == "wild"
             or any(kw in methods_str for kw in wild_kw)
@@ -724,7 +729,7 @@ def _classify_catalog_for_game(nat_cat, game_slug=None):
                 return res
 
         # Si evoluciona de otro Pokémon nativo
-        evo_from = obt.get("evolution_info", {}).get("from", "")
+        evo_from = (obt.get("evolution_info") or {}).get("from", "")
         if evo_from:
             res = resolve_line(evo_from.lower(), visited)
             native_status[p_name] = res
@@ -806,7 +811,7 @@ def _classify_obtaining_method(entry):
     areas_str = " ".join([l.get("area", "").lower() for l in local_locs])
     full_str = methods_str + " " + areas_str + " " + summary
 
-    wild_kw = ["hierba", "pesca", "caña", "surf", "cueva", "buceo", "roca", "pantano", "charco", "arena", "safari", "puente", "polvo", "sombra", "remolino", "claro oculto"]
+    wild_kw = ["hierba", "pesca", "caña", "surf", "cueva", "buceo", "roca", "pantano", "charco", "arena", "safari", "puente", "polvo", "sombra", "remolino", "claro oculto", "horda", "emboscada", "árbol de bayas", "flores", "basura", "techo", "golpe roca"]
     has_wild = (
         obt_type == "wild"
         or any(kw in methods_str for kw in wild_kw)
@@ -2199,22 +2204,33 @@ def pokedex_view(request, game_slug="red", pokedex_slug=None):
                 item_copy["is_shiny_caught"] = l in unown_shiny_caught
                 unown_catalog.append(item_copy)
 
-    # Barra de Generaciones/Regiones para Pokédex Nacional (Gen >= 3)
-    from .national_dex import get_national_regions_context
+    # Barra de Generaciones/Regiones (Pokédex Nacional Gen >= 3) o Secciones Regionales (Kalos)
+    from .national_dex import get_national_regions_context, get_regional_sections_context
     requested_gen = request.GET.get("gen")
-    session_gen_key = f"national_gen_{game.slug}"
+    session_gen_key = f"national_gen_{game.slug}" if is_national else f"regional_sec_{game.slug}"
     if not requested_gen:
         requested_gen = request.session.get(session_gen_key)
 
-    national_regions_ctx = get_national_regions_context(
-        game=game,
-        pokedex=pokedex,
-        entries_by_num=entries_by_num,
-        caught_entry_ids=caught_entry_ids,
-        shiny_caught_entry_ids=shiny_caught_entry_ids,
-        requested_slug=requested_gen,
-        is_shinydex=is_shinydex_active,
-    )
+    if is_national:
+        national_regions_ctx = get_national_regions_context(
+            game=game,
+            pokedex=pokedex,
+            entries_by_num=entries_by_num,
+            caught_entry_ids=caught_entry_ids,
+            shiny_caught_entry_ids=shiny_caught_entry_ids,
+            requested_slug=requested_gen,
+            is_shinydex=is_shinydex_active,
+        )
+    else:
+        national_regions_ctx = get_regional_sections_context(
+            game=game,
+            pokedex=pokedex,
+            entries_list=entries_list,
+            caught_entry_ids=caught_entry_ids,
+            shiny_caught_entry_ids=shiny_caught_entry_ids,
+            requested_slug=requested_gen,
+            is_shinydex=is_shinydex_active,
+        )
 
     rendered_entries = entries_list
     if national_regions_ctx:
@@ -2222,9 +2238,14 @@ def pokedex_view(request, game_slug="red", pokedex_slug=None):
         if active_slug != "all":
             request.session[session_gen_key] = active_slug
         start_id, end_id = national_regions_ctx["active_range"]
-        rendered_entries = [
-            e for e in entries_list if start_id <= e.pokemon.national_number <= end_id
-        ]
+        if national_regions_ctx.get("filter_by") == "entry_number":
+            rendered_entries = [
+                e for e in entries_list if start_id <= e.entry_number <= end_id
+            ]
+        else:
+            rendered_entries = [
+                e for e in entries_list if start_id <= e.pokemon.national_number <= end_id
+            ]
 
     context = {
         "game": game,
@@ -2252,6 +2273,7 @@ def pokedex_view(request, game_slug="red", pokedex_slug=None):
         "is_tanoby": (game.slug in ["firered", "leafgreen"]),
         "is_sinnoh": (game.slug in ["diamond", "pearl", "platinum"]),
         "is_unova": (game.slug in ["black", "white", "black-2", "white-2"] or game.generation == 5),
+        "is_kalos": (game.slug in ["x", "y"] or game.generation == 6),
         "unown_entry": unown_entry,
         "unown_catalog": unown_catalog,
         "unown_chambers": unown_chambers,

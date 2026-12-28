@@ -159,8 +159,13 @@ class Game(models.Model):
 
     @property
     def has_retro_sprites(self):
-        """Hasta la Gen 5 (Blanco/Negro 2) los juegos usaban sprites 2D."""
+        """Hasta la Gen 5 (Blanco/Negro 2) los juegos usaban sprites 2D pixel-art."""
         return self.generation <= 5
+
+    @property
+    def has_native_sprites(self):
+        """Indica si el cartucho dispone de sprites nativos propios (2D Retro Gen 1-5 o 3DS Gen 6+)."""
+        return self.generation <= 5 or self.slug in ["x", "y"]
 
     @property
     def has_safari_zone(self):
@@ -195,11 +200,22 @@ class Game(models.Model):
 
     @property
     def has_poke_radar(self):
-        """Determina si este juego cuenta con Poké Radar (Sinnoh)."""
+        """Determina si este juego cuenta con Poké Radar (Sinnoh o Kalos)."""
         return self.slug in [
             "diamond", "pearl", "platinum",
+            "x", "y",
             "brilliant-diamond", "shining-pearl"
         ]
+
+    @property
+    def has_hordes(self):
+        """Determina si este juego cuenta con encuentros en Horda de 5 Pokémon (Gen 6)."""
+        return self.slug in ["x", "y"]
+
+    @property
+    def has_friend_safari(self):
+        """Determina si este juego cuenta con Safari Amistad en Ciudad Batik (X/Y)."""
+        return self.slug in ["x", "y"]
 
     @property
     def has_dream_radar(self):
@@ -257,7 +273,8 @@ class Game(models.Model):
             "ruby", "sapphire", "emerald",
             "firered", "leafgreen",
             "diamond", "pearl", "platinum",
-            "heartgold", "soulsilver"
+            "heartgold", "soulsilver",
+            "x", "y"
         ]
 
     @property

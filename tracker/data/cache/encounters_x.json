@@ -1,0 +1,8736 @@
+{
+  "1": [
+    {
+      "area_raw": "lumiose-city-area",
+      "method_raw": "gift",
+      "conditions": []
+    }
+  ],
+  "2": [
+    {
+      "area_raw": "friend-safari-grass",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-2"
+      ]
+    }
+  ],
+  "3": [],
+  "4": [
+    {
+      "area_raw": "lumiose-city-area",
+      "method_raw": "gift",
+      "conditions": []
+    }
+  ],
+  "5": [
+    {
+      "area_raw": "friend-safari-fire",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-2"
+      ]
+    }
+  ],
+  "6": [],
+  "7": [
+    {
+      "area_raw": "lumiose-city-area",
+      "method_raw": "gift",
+      "conditions": []
+    }
+  ],
+  "8": [
+    {
+      "area_raw": "friend-safari-water",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-2"
+      ]
+    }
+  ],
+  "9": [],
+  "10": [
+    {
+      "area_raw": "santalune-forest-area",
+      "method_raw": "walk",
+      "conditions": []
+    }
+  ],
+  "11": [],
+  "12": [
+    {
+      "area_raw": "friend-safari-bug",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-1"
+      ]
+    }
+  ],
+  "13": [
+    {
+      "area_raw": "kalos-route-2-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-2-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "santalune-forest-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "santalune-forest-area",
+      "method_raw": "walk",
+      "conditions": []
+    }
+  ],
+  "14": [
+    {
+      "area_raw": "santalune-forest-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-poison",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-1"
+      ]
+    }
+  ],
+  "15": [],
+  "16": [
+    {
+      "area_raw": "kalos-route-2-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-2-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-3-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-flying",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-1"
+      ]
+    }
+  ],
+  "17": [],
+  "18": [],
+  "19": [],
+  "20": [],
+  "21": [
+    {
+      "area_raw": "friend-safari-flying",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-1"
+      ]
+    }
+  ],
+  "22": [
+    {
+      "area_raw": "kalos-victory-road-outside",
+      "method_raw": "sky-ambush",
+      "conditions": []
+    }
+  ],
+  "23": [
+    {
+      "area_raw": "kalos-route-14-area",
+      "method_raw": "horde",
+      "conditions": []
+    }
+  ],
+  "24": [
+    {
+      "area_raw": "kalos-route-19-area",
+      "method_raw": "horde",
+      "conditions": []
+    }
+  ],
+  "25": [
+    {
+      "area_raw": "kalos-route-3-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-3-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "santalune-forest-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "santalune-forest-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-electric",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-2"
+      ]
+    }
+  ],
+  "26": [],
+  "27": [
+    {
+      "area_raw": "friend-safari-ground",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-1"
+      ]
+    }
+  ],
+  "28": [
+    {
+      "area_raw": "kalos-route-18-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-18-area",
+      "method_raw": "red-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-18-area",
+      "method_raw": "red-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-1f",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-1f",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-b1f-left",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-b1f-left",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-b1f-right",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-b1f-right",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-b2f",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-b2f",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-zygardes-chamber",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-zygardes-chamber",
+      "method_raw": "walk",
+      "conditions": []
+    }
+  ],
+  "29": [
+    {
+      "area_raw": "kalos-route-11-area",
+      "method_raw": "horde",
+      "conditions": []
+    }
+  ],
+  "30": [
+    {
+      "area_raw": "kalos-route-11-area",
+      "method_raw": "walk",
+      "conditions": []
+    }
+  ],
+  "31": [],
+  "32": [
+    {
+      "area_raw": "kalos-route-11-area",
+      "method_raw": "horde",
+      "conditions": []
+    }
+  ],
+  "33": [
+    {
+      "area_raw": "kalos-route-11-area",
+      "method_raw": "walk",
+      "conditions": []
+    }
+  ],
+  "34": [],
+  "35": [
+    {
+      "area_raw": "friend-safari-fairy",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-3"
+      ]
+    }
+  ],
+  "36": [],
+  "37": [],
+  "38": [
+    {
+      "area_raw": "friend-safari-fire",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-3"
+      ]
+    }
+  ],
+  "39": [
+    {
+      "area_raw": "kalos-route-20-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-20-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-20-area",
+      "method_raw": "red-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "pokemon-village-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "pokemon-village-area",
+      "method_raw": "purple-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "pokemon-village-area",
+      "method_raw": "purple-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-fairy",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-2"
+      ]
+    }
+  ],
+  "40": [],
+  "41": [
+    {
+      "area_raw": "connecting-cave-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "connecting-cave-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "connecting-cave-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "connecting-cave-area",
+      "method_raw": "horde",
+      "conditions": []
+    }
+  ],
+  "42": [],
+  "43": [
+    {
+      "area_raw": "kalos-route-6-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-6-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-6-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-grass",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-1"
+      ]
+    }
+  ],
+  "44": [
+    {
+      "area_raw": "friend-safari-poison",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-1"
+      ]
+    }
+  ],
+  "45": [],
+  "46": [
+    {
+      "area_raw": "friend-safari-bug",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-1"
+      ]
+    }
+  ],
+  "47": [],
+  "48": [],
+  "49": [
+    {
+      "area_raw": "friend-safari-poison",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-2"
+      ]
+    },
+    {
+      "area_raw": "friend-safari-bug",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-3"
+      ]
+    }
+  ],
+  "50": [],
+  "51": [
+    {
+      "area_raw": "kalos-route-13-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-13-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-13-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-13-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-13-area",
+      "method_raw": "ground-ambush",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-ground",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-2"
+      ]
+    }
+  ],
+  "52": [],
+  "53": [],
+  "54": [
+    {
+      "area_raw": "kalos-route-7-area",
+      "method_raw": "horde",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-22-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-22-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-22-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-22-area",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-22-area",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-22-area",
+      "method_raw": "surf",
+      "conditions": []
+    }
+  ],
+  "55": [],
+  "56": [
+    {
+      "area_raw": "friend-safari-fighting",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-1"
+      ]
+    }
+  ],
+  "57": [],
+  "58": [
+    {
+      "area_raw": "friend-safari-fire",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-1"
+      ]
+    }
+  ],
+  "59": [],
+  "60": [
+    {
+      "area_raw": "couriway-town-area",
+      "method_raw": "old-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "couriway-town-area",
+      "method_raw": "old-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "couriway-town-area",
+      "method_raw": "old-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "laverre-city-area",
+      "method_raw": "old-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "laverre-city-area",
+      "method_raw": "old-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "laverre-city-area",
+      "method_raw": "old-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-14-area",
+      "method_raw": "old-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-14-area",
+      "method_raw": "old-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-14-area",
+      "method_raw": "old-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-15-area",
+      "method_raw": "old-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-15-area",
+      "method_raw": "old-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-15-area",
+      "method_raw": "old-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-16-area",
+      "method_raw": "old-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-16-area",
+      "method_raw": "old-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-16-area",
+      "method_raw": "old-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-19-area",
+      "method_raw": "old-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-19-area",
+      "method_raw": "old-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-19-area",
+      "method_raw": "old-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-21-area",
+      "method_raw": "old-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-21-area",
+      "method_raw": "old-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-21-area",
+      "method_raw": "old-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-313",
+      "method_raw": "old-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-313",
+      "method_raw": "old-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-313",
+      "method_raw": "old-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-315",
+      "method_raw": "old-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-315",
+      "method_raw": "old-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-315",
+      "method_raw": "old-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "pokemon-village-area",
+      "method_raw": "old-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "pokemon-village-area",
+      "method_raw": "old-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "pokemon-village-area",
+      "method_raw": "old-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "pokemon-village-area",
+      "method_raw": "horde",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-322",
+      "method_raw": "old-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-322",
+      "method_raw": "old-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-322",
+      "method_raw": "old-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-outside",
+      "method_raw": "old-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-outside",
+      "method_raw": "old-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-outside",
+      "method_raw": "old-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-328",
+      "method_raw": "old-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-328",
+      "method_raw": "old-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-328",
+      "method_raw": "old-rod",
+      "conditions": []
+    }
+  ],
+  "61": [
+    {
+      "area_raw": "couriway-town-area",
+      "method_raw": "good-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "couriway-town-area",
+      "method_raw": "super-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "couriway-town-area",
+      "method_raw": "super-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "laverre-city-area",
+      "method_raw": "good-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "laverre-city-area",
+      "method_raw": "super-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "laverre-city-area",
+      "method_raw": "super-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-14-area",
+      "method_raw": "good-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-14-area",
+      "method_raw": "super-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-14-area",
+      "method_raw": "super-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-15-area",
+      "method_raw": "good-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-15-area",
+      "method_raw": "super-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-15-area",
+      "method_raw": "super-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-16-area",
+      "method_raw": "good-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-16-area",
+      "method_raw": "super-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-16-area",
+      "method_raw": "super-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-19-area",
+      "method_raw": "good-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-19-area",
+      "method_raw": "super-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-21-area",
+      "method_raw": "good-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-21-area",
+      "method_raw": "super-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-313",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-313",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-313",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-313",
+      "method_raw": "good-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-313",
+      "method_raw": "super-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-313",
+      "method_raw": "super-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-315",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-315",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-315",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-315",
+      "method_raw": "good-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-315",
+      "method_raw": "super-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-315",
+      "method_raw": "super-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "pokemon-village-area",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "pokemon-village-area",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "pokemon-village-area",
+      "method_raw": "good-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "pokemon-village-area",
+      "method_raw": "super-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "pokemon-village-area",
+      "method_raw": "super-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-322",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-322",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-322",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-322",
+      "method_raw": "good-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-322",
+      "method_raw": "super-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-322",
+      "method_raw": "super-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-outside",
+      "method_raw": "good-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-outside",
+      "method_raw": "super-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-outside",
+      "method_raw": "super-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-328",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-328",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-328",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-328",
+      "method_raw": "good-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-328",
+      "method_raw": "super-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-water",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-3"
+      ]
+    }
+  ],
+  "62": [
+    {
+      "area_raw": "kalos-victory-road-unknown-area-328",
+      "method_raw": "super-rod",
+      "conditions": []
+    }
+  ],
+  "63": [
+    {
+      "area_raw": "kalos-route-5-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-5-area",
+      "method_raw": "purple-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-psychic",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-1"
+      ]
+    }
+  ],
+  "64": [],
+  "65": [],
+  "66": [
+    {
+      "area_raw": "glittering-cave-unknown-area-303",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "glittering-cave-unknown-area-303",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "glittering-cave-unknown-area-303",
+      "method_raw": "walk",
+      "conditions": []
+    }
+  ],
+  "67": [
+    {
+      "area_raw": "friend-safari-fighting",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-1"
+      ]
+    }
+  ],
+  "68": [],
+  "69": [
+    {
+      "area_raw": "kalos-route-14-area",
+      "method_raw": "horde",
+      "conditions": []
+    }
+  ],
+  "70": [
+    {
+      "area_raw": "kalos-route-14-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-14-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-16-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-16-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-19-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-19-area",
+      "method_raw": "purple-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-19-area",
+      "method_raw": "purple-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-19-area",
+      "method_raw": "horde",
+      "conditions": []
+    }
+  ],
+  "71": [],
+  "72": [
+    {
+      "area_raw": "ambrette-town-area",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "ambrette-town-area",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "ambrette-town-area",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "cyllage-city-area",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "cyllage-city-area",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "cyllage-city-area",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "shalour-city-area",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "shalour-city-area",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "shalour-city-area",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-8-area",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-8-area",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-8-area",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-12-area",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-12-area",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-12-area",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "azure-bay-area",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "azure-bay-area",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "azure-bay-area",
+      "method_raw": "surf",
+      "conditions": []
+    }
+  ],
+  "73": [],
+  "74": [
+    {
+      "area_raw": "kalos-route-18-area",
+      "method_raw": "horde",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-322",
+      "method_raw": "horde",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-324",
+      "method_raw": "horde",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-326",
+      "method_raw": "horde",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-328",
+      "method_raw": "horde",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-1f",
+      "method_raw": "horde",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-b1f-left",
+      "method_raw": "horde",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-b1f-right",
+      "method_raw": "horde",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-b2f",
+      "method_raw": "horde",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-zygardes-chamber",
+      "method_raw": "horde",
+      "conditions": []
+    }
+  ],
+  "75": [
+    {
+      "area_raw": "kalos-route-13-area",
+      "method_raw": "rock-smash",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-13-area",
+      "method_raw": "rock-smash",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-13-area",
+      "method_raw": "rock-smash",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-18-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-18-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-18-area",
+      "method_raw": "red-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-18-area",
+      "method_raw": "red-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-18-area",
+      "method_raw": "rock-smash",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-18-area",
+      "method_raw": "rock-smash",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-18-area",
+      "method_raw": "rock-smash",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-322",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-322",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-322",
+      "method_raw": "rock-smash",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-322",
+      "method_raw": "rock-smash",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-322",
+      "method_raw": "rock-smash",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-322",
+      "method_raw": "ceiling-ambush",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-324",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-324",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-324",
+      "method_raw": "rock-smash",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-324",
+      "method_raw": "rock-smash",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-324",
+      "method_raw": "rock-smash",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-324",
+      "method_raw": "horde",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-324",
+      "method_raw": "ceiling-ambush",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-326",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-326",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-326",
+      "method_raw": "horde",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-326",
+      "method_raw": "ceiling-ambush",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-328",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-328",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-328",
+      "method_raw": "ceiling-ambush",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-1f",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-1f",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-1f",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-1f",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-1f",
+      "method_raw": "rock-smash",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-1f",
+      "method_raw": "rock-smash",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-1f",
+      "method_raw": "rock-smash",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-b1f-left",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-b1f-left",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-b1f-left",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-b1f-left",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-b1f-left",
+      "method_raw": "rock-smash",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-b1f-left",
+      "method_raw": "rock-smash",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-b1f-left",
+      "method_raw": "rock-smash",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-b1f-right",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-b1f-right",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-b1f-right",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-b1f-right",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-b1f-right",
+      "method_raw": "rock-smash",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-b1f-right",
+      "method_raw": "rock-smash",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-b1f-right",
+      "method_raw": "rock-smash",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-b2f",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-b2f",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-b2f",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-b2f",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-zygardes-chamber",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-zygardes-chamber",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-zygardes-chamber",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-zygardes-chamber",
+      "method_raw": "walk",
+      "conditions": []
+    }
+  ],
+  "76": [],
+  "77": [
+    {
+      "area_raw": "friend-safari-fire",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-1"
+      ]
+    }
+  ],
+  "78": [],
+  "79": [
+    {
+      "area_raw": "kalos-route-12-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-12-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-12-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-12-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "azure-bay-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "azure-bay-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "azure-bay-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "azure-bay-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "azure-bay-area",
+      "method_raw": "horde",
+      "conditions": []
+    }
+  ],
+  "80": [],
+  "81": [],
+  "82": [
+    {
+      "area_raw": "lost-hotel-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "lost-hotel-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-steel",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-1"
+      ]
+    }
+  ],
+  "83": [
+    {
+      "area_raw": "kalos-route-22-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-22-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-flying",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-1"
+      ]
+    }
+  ],
+  "84": [
+    {
+      "area_raw": "kalos-route-5-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-5-area",
+      "method_raw": "purple-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-flying",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-1"
+      ]
+    }
+  ],
+  "85": [],
+  "86": [],
+  "87": [
+    {
+      "area_raw": "friend-safari-ice",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-3"
+      ]
+    }
+  ],
+  "88": [],
+  "89": [
+    {
+      "area_raw": "friend-safari-poison",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-3"
+      ]
+    }
+  ],
+  "90": [],
+  "91": [
+    {
+      "area_raw": "friend-safari-ice",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-3"
+      ]
+    }
+  ],
+  "92": [],
+  "93": [
+    {
+      "area_raw": "kalos-route-14-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-14-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-19-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-19-area",
+      "method_raw": "purple-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-19-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-314",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-314",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-314",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-315",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-315",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-315",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-316",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-316",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-316",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-317",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-317",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-317",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-322",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-324",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-326",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-328",
+      "method_raw": "walk",
+      "conditions": []
+    }
+  ],
+  "94": [],
+  "95": [
+    {
+      "area_raw": "cyllage-city-area",
+      "method_raw": "rock-smash",
+      "conditions": []
+    },
+    {
+      "area_raw": "cyllage-city-area",
+      "method_raw": "rock-smash",
+      "conditions": []
+    },
+    {
+      "area_raw": "cyllage-city-area",
+      "method_raw": "rock-smash",
+      "conditions": []
+    },
+    {
+      "area_raw": "glittering-cave-unknown-area-303",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "glittering-cave-unknown-area-304",
+      "method_raw": "rock-smash",
+      "conditions": []
+    },
+    {
+      "area_raw": "glittering-cave-unknown-area-304",
+      "method_raw": "rock-smash",
+      "conditions": []
+    },
+    {
+      "area_raw": "glittering-cave-unknown-area-304",
+      "method_raw": "rock-smash",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-rock",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-2"
+      ]
+    }
+  ],
+  "96": [
+    {
+      "area_raw": "friend-safari-psychic",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-1"
+      ]
+    }
+  ],
+  "97": [],
+  "98": [
+    {
+      "area_raw": "friend-safari-water",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-1"
+      ]
+    }
+  ],
+  "99": [],
+  "100": [],
+  "101": [
+    {
+      "area_raw": "lost-hotel-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "lost-hotel-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-electric",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-1"
+      ]
+    }
+  ],
+  "102": [
+    {
+      "area_raw": "kalos-route-12-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-12-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "azure-bay-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "azure-bay-area",
+      "method_raw": "horde",
+      "conditions": []
+    }
+  ],
+  "103": [],
+  "104": [
+    {
+      "area_raw": "glittering-cave-unknown-area-303",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "glittering-cave-unknown-area-303",
+      "method_raw": "walk",
+      "conditions": []
+    }
+  ],
+  "105": [
+    {
+      "area_raw": "friend-safari-ground",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-2"
+      ]
+    }
+  ],
+  "106": [],
+  "107": [],
+  "108": [
+    {
+      "area_raw": "kalos-victory-road-unknown-area-322",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-322",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-322",
+      "method_raw": "horde",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-324",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-324",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-324",
+      "method_raw": "horde",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-326",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-326",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-326",
+      "method_raw": "horde",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-328",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-328",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-328",
+      "method_raw": "horde",
+      "conditions": []
+    }
+  ],
+  "109": [],
+  "110": [],
+  "111": [
+    {
+      "area_raw": "glittering-cave-unknown-area-303",
+      "method_raw": "walk",
+      "conditions": []
+    }
+  ],
+  "112": [
+    {
+      "area_raw": "friend-safari-rock",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-3"
+      ]
+    }
+  ],
+  "113": [
+    {
+      "area_raw": "friend-safari-normal",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-3"
+      ]
+    }
+  ],
+  "114": [
+    {
+      "area_raw": "friend-safari-grass",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-1"
+      ]
+    }
+  ],
+  "115": [
+    {
+      "area_raw": "glittering-cave-unknown-area-303",
+      "method_raw": "walk",
+      "conditions": []
+    }
+  ],
+  "116": [
+    {
+      "area_raw": "ambrette-town-area",
+      "method_raw": "good-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "cyllage-city-area",
+      "method_raw": "good-rod",
+      "conditions": []
+    }
+  ],
+  "117": [
+    {
+      "area_raw": "ambrette-town-area",
+      "method_raw": "super-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "cyllage-city-area",
+      "method_raw": "super-rod",
+      "conditions": []
+    }
+  ],
+  "118": [
+    {
+      "area_raw": "kalos-route-3-area",
+      "method_raw": "good-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-3-area",
+      "method_raw": "good-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-22-area",
+      "method_raw": "good-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-22-area",
+      "method_raw": "good-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "parfum-palace-area",
+      "method_raw": "good-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "parfum-palace-area",
+      "method_raw": "good-rod",
+      "conditions": []
+    }
+  ],
+  "119": [
+    {
+      "area_raw": "kalos-route-3-area",
+      "method_raw": "super-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-22-area",
+      "method_raw": "super-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "parfum-palace-area",
+      "method_raw": "super-rod",
+      "conditions": []
+    }
+  ],
+  "120": [
+    {
+      "area_raw": "kalos-route-8-area",
+      "method_raw": "good-rod",
+      "conditions": []
+    }
+  ],
+  "121": [
+    {
+      "area_raw": "kalos-route-8-area",
+      "method_raw": "super-rod",
+      "conditions": []
+    }
+  ],
+  "122": [
+    {
+      "area_raw": "reflection-cave-unknown-area-305",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "reflection-cave-unknown-area-305",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "reflection-cave-unknown-area-306",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "reflection-cave-unknown-area-306",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "reflection-cave-unknown-area-307",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "reflection-cave-unknown-area-307",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "reflection-cave-unknown-area-308",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "reflection-cave-unknown-area-308",
+      "method_raw": "walk",
+      "conditions": []
+    }
+  ],
+  "123": [
+    {
+      "area_raw": "kalos-route-21-area",
+      "method_raw": "purple-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-21-area",
+      "method_raw": "purple-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-21-area",
+      "method_raw": "purple-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-21-area",
+      "method_raw": "red-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-21-area",
+      "method_raw": "red-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-21-area",
+      "method_raw": "red-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-21-area",
+      "method_raw": "horde",
+      "conditions": []
+    }
+  ],
+  "124": [
+    {
+      "area_raw": "frost-cavern-unknown-area-314",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-314",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-315",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-315",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-316",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-316",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-317",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-317",
+      "method_raw": "walk",
+      "conditions": []
+    }
+  ],
+  "125": [
+    {
+      "area_raw": "friend-safari-electric",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-2"
+      ]
+    }
+  ],
+  "126": [
+    {
+      "area_raw": "friend-safari-fire",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-1"
+      ]
+    }
+  ],
+  "127": [
+    {
+      "area_raw": "kalos-route-12-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-12-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-bug",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-3"
+      ]
+    }
+  ],
+  "128": [
+    {
+      "area_raw": "kalos-route-12-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-12-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-12-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-12-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-12-area",
+      "method_raw": "horde",
+      "conditions": []
+    }
+  ],
+  "129": [
+    {
+      "area_raw": "kalos-route-3-area",
+      "method_raw": "old-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-3-area",
+      "method_raw": "old-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-3-area",
+      "method_raw": "old-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-22-area",
+      "method_raw": "old-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-22-area",
+      "method_raw": "old-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-22-area",
+      "method_raw": "old-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "parfum-palace-area",
+      "method_raw": "old-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "parfum-palace-area",
+      "method_raw": "old-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "parfum-palace-area",
+      "method_raw": "old-rod",
+      "conditions": []
+    }
+  ],
+  "130": [
+    {
+      "area_raw": "kalos-route-3-area",
+      "method_raw": "super-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-22-area",
+      "method_raw": "super-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "parfum-palace-area",
+      "method_raw": "super-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-water",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-2"
+      ]
+    }
+  ],
+  "131": [
+    {
+      "area_raw": "kalos-route-12-area",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-12-area",
+      "method_raw": "gift",
+      "conditions": []
+    },
+    {
+      "area_raw": "azure-bay-area",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-ice",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-3"
+      ]
+    }
+  ],
+  "132": [
+    {
+      "area_raw": "pokemon-village-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "pokemon-village-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "pokemon-village-area",
+      "method_raw": "purple-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-normal",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-3"
+      ]
+    }
+  ],
+  "133": [
+    {
+      "area_raw": "kalos-route-10-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-10-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-10-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-normal",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-3"
+      ]
+    }
+  ],
+  "134": [],
+  "135": [],
+  "136": [],
+  "137": [],
+  "138": [],
+  "139": [],
+  "140": [],
+  "141": [],
+  "142": [],
+  "143": [
+    {
+      "area_raw": "kalos-route-7-area",
+      "method_raw": "static",
+      "conditions": []
+    }
+  ],
+  "144": [
+    {
+      "area_raw": "sea-spirits-den-area",
+      "method_raw": "static",
+      "conditions": [
+        "starter-chespin",
+        "other-found-11-times-roaming"
+      ]
+    },
+    {
+      "area_raw": "roaming-kalos-area",
+      "method_raw": "static",
+      "conditions": [
+        "starter-chespin"
+      ]
+    }
+  ],
+  "145": [
+    {
+      "area_raw": "sea-spirits-den-area",
+      "method_raw": "static",
+      "conditions": [
+        "starter-fennekin",
+        "other-found-11-times-roaming"
+      ]
+    },
+    {
+      "area_raw": "roaming-kalos-area",
+      "method_raw": "static",
+      "conditions": [
+        "starter-fennekin"
+      ]
+    }
+  ],
+  "146": [
+    {
+      "area_raw": "sea-spirits-den-area",
+      "method_raw": "static",
+      "conditions": [
+        "starter-froakie",
+        "other-found-11-times-roaming"
+      ]
+    },
+    {
+      "area_raw": "roaming-kalos-area",
+      "method_raw": "static",
+      "conditions": [
+        "starter-froakie"
+      ]
+    }
+  ],
+  "147": [
+    {
+      "area_raw": "kalos-route-21-area",
+      "method_raw": "good-rod",
+      "conditions": []
+    }
+  ],
+  "148": [
+    {
+      "area_raw": "kalos-route-21-area",
+      "method_raw": "super-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-dragon",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-2"
+      ]
+    }
+  ],
+  "149": [],
+  "150": [
+    {
+      "area_raw": "unknown-dungeon-area",
+      "method_raw": "static",
+      "conditions": [
+        "story-progress-hall-of-fame"
+      ]
+    }
+  ],
+  "151": [],
+  "152": [],
+  "153": [],
+  "154": [],
+  "155": [],
+  "156": [],
+  "157": [],
+  "158": [],
+  "159": [],
+  "160": [],
+  "161": [
+    {
+      "area_raw": "kalos-route-6-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-6-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    }
+  ],
+  "162": [],
+  "163": [
+    {
+      "area_raw": "friend-safari-flying",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-2"
+      ]
+    }
+  ],
+  "164": [
+    {
+      "area_raw": "kalos-route-20-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-20-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-20-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-20-area",
+      "method_raw": "red-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "pokemon-village-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "pokemon-village-area",
+      "method_raw": "purple-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "pokemon-village-area",
+      "method_raw": "purple-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "pokemon-village-area",
+      "method_raw": "purple-flowers",
+      "conditions": []
+    }
+  ],
+  "165": [
+    {
+      "area_raw": "kalos-route-4-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-4-area",
+      "method_raw": "red-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-4-area",
+      "method_raw": "red-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-4-area",
+      "method_raw": "red-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-bug",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-1"
+      ]
+    },
+    {
+      "area_raw": "kalos-berry-fields-area",
+      "method_raw": "berry-trees",
+      "conditions": [
+        "berry-tree-type-red"
+      ]
+    }
+  ],
+  "166": [],
+  "167": [],
+  "168": [
+    {
+      "area_raw": "kalos-victory-road-unknown-area-322",
+      "method_raw": "ceiling-ambush",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-324",
+      "method_raw": "ceiling-ambush",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-326",
+      "method_raw": "ceiling-ambush",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-328",
+      "method_raw": "ceiling-ambush",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-1f",
+      "method_raw": "ceiling-ambush",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-b1f-left",
+      "method_raw": "ceiling-ambush",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-b1f-right",
+      "method_raw": "ceiling-ambush",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-b2f",
+      "method_raw": "ceiling-ambush",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-zygardes-chamber",
+      "method_raw": "ceiling-ambush",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-poison",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-2"
+      ]
+    }
+  ],
+  "169": [],
+  "170": [
+    {
+      "area_raw": "shalour-city-area",
+      "method_raw": "good-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "azure-bay-area",
+      "method_raw": "good-rod",
+      "conditions": []
+    }
+  ],
+  "171": [
+    {
+      "area_raw": "shalour-city-area",
+      "method_raw": "super-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "azure-bay-area",
+      "method_raw": "super-rod",
+      "conditions": []
+    }
+  ],
+  "172": [],
+  "173": [],
+  "174": [],
+  "175": [
+    {
+      "area_raw": "friend-safari-fairy",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-1"
+      ]
+    }
+  ],
+  "176": [],
+  "177": [],
+  "178": [
+    {
+      "area_raw": "friend-safari-psychic",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-3"
+      ]
+    }
+  ],
+  "179": [
+    {
+      "area_raw": "kalos-route-12-area",
+      "method_raw": "horde",
+      "conditions": []
+    }
+  ],
+  "180": [],
+  "181": [],
+  "182": [],
+  "183": [
+    {
+      "area_raw": "kalos-route-3-area",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-3-area",
+      "method_raw": "surf",
+      "conditions": []
+    }
+  ],
+  "184": [
+    {
+      "area_raw": "kalos-route-22-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-22-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-22-area",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-22-area",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-water",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-3"
+      ]
+    }
+  ],
+  "185": [
+    {
+      "area_raw": "kalos-route-20-area",
+      "method_raw": "horde",
+      "conditions": []
+    }
+  ],
+  "186": [
+    {
+      "area_raw": "kalos-route-19-area",
+      "method_raw": "super-rod",
+      "conditions": []
+    }
+  ],
+  "187": [
+    {
+      "area_raw": "kalos-route-7-area",
+      "method_raw": "horde",
+      "conditions": []
+    }
+  ],
+  "188": [],
+  "189": [],
+  "190": [
+    {
+      "area_raw": "friend-safari-normal",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-1"
+      ]
+    }
+  ],
+  "191": [
+    {
+      "area_raw": "friend-safari-grass",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-1"
+      ]
+    }
+  ],
+  "192": [],
+  "193": [
+    {
+      "area_raw": "kalos-route-10-area",
+      "method_raw": "horde",
+      "conditions": []
+    }
+  ],
+  "194": [
+    {
+      "area_raw": "friend-safari-ground",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-1"
+      ]
+    }
+  ],
+  "195": [
+    {
+      "area_raw": "kalos-route-14-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-14-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-14-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-14-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-14-area",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-19-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-19-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-19-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-19-area",
+      "method_raw": "purple-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-19-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-19-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-19-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-19-area",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-water",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-2"
+      ]
+    }
+  ],
+  "196": [],
+  "197": [],
+  "198": [
+    {
+      "area_raw": "kalos-route-15-area",
+      "method_raw": "horde",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-16-area",
+      "method_raw": "horde",
+      "conditions": []
+    }
+  ],
+  "199": [],
+  "200": [],
+  "201": [],
+  "202": [
+    {
+      "area_raw": "reflection-cave-unknown-area-305",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "reflection-cave-unknown-area-306",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "reflection-cave-unknown-area-307",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "reflection-cave-unknown-area-308",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-psychic",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-2"
+      ]
+    }
+  ],
+  "203": [
+    {
+      "area_raw": "friend-safari-psychic",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-3"
+      ]
+    }
+  ],
+  "204": [],
+  "205": [
+    {
+      "area_raw": "friend-safari-steel",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-2"
+      ]
+    }
+  ],
+  "206": [
+    {
+      "area_raw": "kalos-route-3-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-22-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-22-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-normal",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-1"
+      ]
+    }
+  ],
+  "207": [
+    {
+      "area_raw": "kalos-route-19-area",
+      "method_raw": "horde",
+      "conditions": []
+    }
+  ],
+  "208": [],
+  "209": [
+    {
+      "area_raw": "kalos-route-10-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-10-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-10-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-10-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-fairy",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-1"
+      ]
+    }
+  ],
+  "210": [],
+  "211": [
+    {
+      "area_raw": "kalos-route-8-area",
+      "method_raw": "super-rod",
+      "conditions": []
+    }
+  ],
+  "212": [],
+  "213": [
+    {
+      "area_raw": "kalos-route-18-area",
+      "method_raw": "rock-smash",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-18-area",
+      "method_raw": "rock-smash",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-322",
+      "method_raw": "rock-smash",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-322",
+      "method_raw": "rock-smash",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-324",
+      "method_raw": "rock-smash",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-324",
+      "method_raw": "rock-smash",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-1f",
+      "method_raw": "rock-smash",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-1f",
+      "method_raw": "rock-smash",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-b1f-left",
+      "method_raw": "rock-smash",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-b1f-left",
+      "method_raw": "rock-smash",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-b1f-right",
+      "method_raw": "rock-smash",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-b1f-right",
+      "method_raw": "rock-smash",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-rock",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-3"
+      ]
+    }
+  ],
+  "214": [
+    {
+      "area_raw": "friend-safari-bug",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-3"
+      ]
+    }
+  ],
+  "215": [
+    {
+      "area_raw": "kalos-route-17-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-17-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-17-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-17-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-ice",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-2"
+      ]
+    },
+    {
+      "area_raw": "friend-safari-dark",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-2"
+      ]
+    }
+  ],
+  "216": [
+    {
+      "area_raw": "friend-safari-normal",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-1"
+      ]
+    }
+  ],
+  "217": [
+    {
+      "area_raw": "kalos-route-21-area",
+      "method_raw": "purple-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-21-area",
+      "method_raw": "red-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-21-area",
+      "method_raw": "red-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-21-area",
+      "method_raw": "red-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-21-area",
+      "method_raw": "red-flowers",
+      "conditions": []
+    }
+  ],
+  "218": [
+    {
+      "area_raw": "kalos-route-13-area",
+      "method_raw": "rock-smash",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-13-area",
+      "method_raw": "rock-smash",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-fire",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-2"
+      ]
+    }
+  ],
+  "219": [
+    {
+      "area_raw": "friend-safari-rock",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-2"
+      ]
+    }
+  ],
+  "220": [],
+  "221": [
+    {
+      "area_raw": "frost-cavern-unknown-area-314",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-314",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-315",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-315",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-316",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-316",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-317",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-317",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-ice",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-3"
+      ]
+    }
+  ],
+  "222": [
+    {
+      "area_raw": "kalos-route-12-area",
+      "method_raw": "super-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-rock",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-2"
+      ]
+    }
+  ],
+  "223": [
+    {
+      "area_raw": "shalour-city-area",
+      "method_raw": "good-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "shalour-city-area",
+      "method_raw": "good-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-12-area",
+      "method_raw": "good-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-12-area",
+      "method_raw": "good-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "azure-bay-area",
+      "method_raw": "good-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "azure-bay-area",
+      "method_raw": "good-rod",
+      "conditions": []
+    }
+  ],
+  "224": [
+    {
+      "area_raw": "shalour-city-area",
+      "method_raw": "super-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-12-area",
+      "method_raw": "super-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "azure-bay-area",
+      "method_raw": "super-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-water",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-1"
+      ]
+    }
+  ],
+  "225": [
+    {
+      "area_raw": "kalos-route-17-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-17-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-17-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-17-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-ice",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-1"
+      ]
+    }
+  ],
+  "226": [],
+  "227": [
+    {
+      "area_raw": "kalos-victory-road-outside",
+      "method_raw": "sky-ambush",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-steel",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-2"
+      ]
+    }
+  ],
+  "228": [
+    {
+      "area_raw": "kalos-route-10-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-10-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-10-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-10-area",
+      "method_raw": "horde",
+      "conditions": []
+    }
+  ],
+  "229": [],
+  "230": [],
+  "231": [
+    {
+      "area_raw": "friend-safari-ground",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-1"
+      ]
+    }
+  ],
+  "232": [],
+  "233": [],
+  "234": [],
+  "235": [
+    {
+      "area_raw": "kalos-route-7-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-7-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-7-area",
+      "method_raw": "purple-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-normal",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-3"
+      ]
+    }
+  ],
+  "236": [
+    {
+      "area_raw": "friend-safari-fighting",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-3"
+      ]
+    }
+  ],
+  "237": [],
+  "238": [
+    {
+      "area_raw": "frost-cavern-unknown-area-313",
+      "method_raw": "horde",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-314",
+      "method_raw": "horde",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-315",
+      "method_raw": "horde",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-316",
+      "method_raw": "horde",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-317",
+      "method_raw": "horde",
+      "conditions": []
+    }
+  ],
+  "239": [],
+  "240": [],
+  "241": [
+    {
+      "area_raw": "kalos-route-12-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-12-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-12-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-12-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-12-area",
+      "method_raw": "horde",
+      "conditions": []
+    }
+  ],
+  "242": [],
+  "243": [],
+  "244": [],
+  "245": [],
+  "246": [],
+  "247": [
+    {
+      "area_raw": "friend-safari-rock",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-2"
+      ]
+    }
+  ],
+  "248": [],
+  "249": [],
+  "250": [],
+  "251": [],
+  "252": [],
+  "253": [],
+  "254": [],
+  "255": [],
+  "256": [],
+  "257": [],
+  "258": [],
+  "259": [],
+  "260": [],
+  "261": [],
+  "262": [
+    {
+      "area_raw": "kalos-route-15-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-15-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-15-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-15-area",
+      "method_raw": "red-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-dark",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-1"
+      ]
+    }
+  ],
+  "263": [
+    {
+      "area_raw": "kalos-route-2-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-2-area",
+      "method_raw": "walk",
+      "conditions": []
+    }
+  ],
+  "264": [],
+  "265": [],
+  "266": [],
+  "267": [
+    {
+      "area_raw": "friend-safari-bug",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-2"
+      ]
+    }
+  ],
+  "268": [
+    {
+      "area_raw": "friend-safari-poison",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-1"
+      ]
+    }
+  ],
+  "269": [],
+  "270": [],
+  "271": [
+    {
+      "area_raw": "couriway-town-area",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "couriway-town-area",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "couriway-town-area",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-15-area",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-15-area",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-15-area",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-16-area",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-16-area",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-16-area",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-21-area",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-21-area",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-21-area",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "pokemon-village-area",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "pokemon-village-area",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "pokemon-village-area",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "pokemon-village-area",
+      "method_raw": "horde",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-outside",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-outside",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-outside",
+      "method_raw": "surf",
+      "conditions": []
+    }
+  ],
+  "272": [],
+  "273": [],
+  "274": [
+    {
+      "area_raw": "friend-safari-dark",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-1"
+      ]
+    }
+  ],
+  "275": [],
+  "276": [
+    {
+      "area_raw": "kalos-route-8-area",
+      "method_raw": "horde",
+      "conditions": []
+    }
+  ],
+  "277": [],
+  "278": [
+    {
+      "area_raw": "kalos-route-8-area",
+      "method_raw": "horde",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-12-area",
+      "method_raw": "horde",
+      "conditions": []
+    },
+    {
+      "area_raw": "azure-bay-area",
+      "method_raw": "horde",
+      "conditions": []
+    }
+  ],
+  "279": [],
+  "280": [
+    {
+      "area_raw": "kalos-route-4-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-4-area",
+      "method_raw": "red-flowers",
+      "conditions": []
+    }
+  ],
+  "281": [
+    {
+      "area_raw": "friend-safari-fairy",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-1"
+      ]
+    }
+  ],
+  "282": [],
+  "283": [],
+  "284": [
+    {
+      "area_raw": "kalos-route-3-area",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-3-area",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-3-area",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-bug",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-2"
+      ]
+    }
+  ],
+  "285": [],
+  "286": [
+    {
+      "area_raw": "friend-safari-fighting",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-3"
+      ]
+    }
+  ],
+  "287": [],
+  "288": [],
+  "289": [],
+  "290": [
+    {
+      "area_raw": "kalos-route-6-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-ground",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-2"
+      ]
+    }
+  ],
+  "291": [],
+  "292": [],
+  "293": [
+    {
+      "area_raw": "connecting-cave-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "connecting-cave-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "connecting-cave-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "connecting-cave-area",
+      "method_raw": "horde",
+      "conditions": []
+    }
+  ],
+  "294": [
+    {
+      "area_raw": "friend-safari-normal",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-2"
+      ]
+    }
+  ],
+  "295": [],
+  "296": [],
+  "297": [
+    {
+      "area_raw": "kalos-route-11-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-11-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-fighting",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-3"
+      ]
+    }
+  ],
+  "298": [
+    {
+      "area_raw": "kalos-route-3-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-22-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-22-area",
+      "method_raw": "walk",
+      "conditions": []
+    }
+  ],
+  "299": [
+    {
+      "area_raw": "kalos-route-10-area",
+      "method_raw": "horde",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-rock",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-1"
+      ]
+    }
+  ],
+  "300": [
+    {
+      "area_raw": "kalos-route-4-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-4-area",
+      "method_raw": "red-flowers",
+      "conditions": []
+    }
+  ],
+  "301": [],
+  "302": [
+    {
+      "area_raw": "reflection-cave-unknown-area-305",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "reflection-cave-unknown-area-305",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "reflection-cave-unknown-area-306",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "reflection-cave-unknown-area-306",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "reflection-cave-unknown-area-307",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "reflection-cave-unknown-area-307",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "reflection-cave-unknown-area-308",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "reflection-cave-unknown-area-308",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-dark",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-3"
+      ]
+    }
+  ],
+  "303": [
+    {
+      "area_raw": "glittering-cave-unknown-area-303",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "glittering-cave-unknown-area-303",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-steel",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-1"
+      ]
+    },
+    {
+      "area_raw": "friend-safari-fairy",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-2"
+      ]
+    }
+  ],
+  "304": [
+    {
+      "area_raw": "terminus-cave-1f",
+      "method_raw": "horde",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-b1f-left",
+      "method_raw": "horde",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-b1f-right",
+      "method_raw": "horde",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-b2f",
+      "method_raw": "horde",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-zygardes-chamber",
+      "method_raw": "horde",
+      "conditions": []
+    }
+  ],
+  "305": [
+    {
+      "area_raw": "kalos-route-18-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-18-area",
+      "method_raw": "red-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-18-area",
+      "method_raw": "red-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-18-area",
+      "method_raw": "red-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-1f",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-1f",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-b1f-left",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-b1f-left",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-b1f-right",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-b1f-right",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-b2f",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-b2f",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-zygardes-chamber",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-zygardes-chamber",
+      "method_raw": "walk",
+      "conditions": []
+    }
+  ],
+  "306": [],
+  "307": [
+    {
+      "area_raw": "connecting-cave-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "connecting-cave-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "connecting-cave-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-fighting",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-1"
+      ]
+    }
+  ],
+  "308": [],
+  "309": [],
+  "310": [
+    {
+      "area_raw": "friend-safari-electric",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-3"
+      ]
+    }
+  ],
+  "311": [
+    {
+      "area_raw": "kalos-route-5-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-5-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-5-area",
+      "method_raw": "purple-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-5-area",
+      "method_raw": "purple-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-5-area",
+      "method_raw": "horde",
+      "conditions": []
+    }
+  ],
+  "312": [
+    {
+      "area_raw": "kalos-route-5-area",
+      "method_raw": "horde",
+      "conditions": []
+    }
+  ],
+  "313": [
+    {
+      "area_raw": "kalos-route-7-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-7-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-7-area",
+      "method_raw": "purple-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-bug",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-2"
+      ]
+    },
+    {
+      "area_raw": "kalos-berry-fields-area",
+      "method_raw": "berry-trees",
+      "conditions": [
+        "berry-tree-type-blue"
+      ]
+    }
+  ],
+  "314": [
+    {
+      "area_raw": "kalos-route-7-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-7-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-7-area",
+      "method_raw": "purple-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-bug",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-2"
+      ]
+    },
+    {
+      "area_raw": "kalos-berry-fields-area",
+      "method_raw": "berry-trees",
+      "conditions": [
+        "berry-tree-type-purple"
+      ]
+    }
+  ],
+  "315": [
+    {
+      "area_raw": "kalos-route-7-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-7-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-7-area",
+      "method_raw": "purple-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-7-area",
+      "method_raw": "horde",
+      "conditions": []
+    }
+  ],
+  "316": [
+    {
+      "area_raw": "kalos-route-5-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-5-area",
+      "method_raw": "purple-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-5-area",
+      "method_raw": "horde",
+      "conditions": []
+    }
+  ],
+  "317": [
+    {
+      "area_raw": "friend-safari-poison",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-2"
+      ]
+    }
+  ],
+  "318": [
+    {
+      "area_raw": "kalos-route-22-area",
+      "method_raw": "good-rod",
+      "conditions": []
+    }
+  ],
+  "319": [
+    {
+      "area_raw": "kalos-route-22-area",
+      "method_raw": "super-rod",
+      "conditions": []
+    }
+  ],
+  "320": [
+    {
+      "area_raw": "ambrette-town-area",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "ambrette-town-area",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "cyllage-city-area",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "cyllage-city-area",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-8-area",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-8-area",
+      "method_raw": "surf",
+      "conditions": []
+    }
+  ],
+  "321": [],
+  "322": [],
+  "323": [
+    {
+      "area_raw": "friend-safari-ground",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-2"
+      ]
+    }
+  ],
+  "324": [
+    {
+      "area_raw": "kalos-route-18-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-18-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-18-area",
+      "method_raw": "red-flowers",
+      "conditions": []
+    }
+  ],
+  "325": [
+    {
+      "area_raw": "kalos-route-8-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-8-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-8-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    }
+  ],
+  "326": [
+    {
+      "area_raw": "friend-safari-psychic",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-1"
+      ]
+    }
+  ],
+  "327": [
+    {
+      "area_raw": "kalos-route-21-area",
+      "method_raw": "purple-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-21-area",
+      "method_raw": "purple-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-21-area",
+      "method_raw": "red-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-21-area",
+      "method_raw": "red-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-21-area",
+      "method_raw": "horde",
+      "conditions": []
+    }
+  ],
+  "328": [
+    {
+      "area_raw": "kalos-route-13-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-13-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-13-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-13-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-13-area",
+      "method_raw": "ground-ambush",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-ground",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-1"
+      ]
+    }
+  ],
+  "329": [],
+  "330": [],
+  "331": [],
+  "332": [
+    {
+      "area_raw": "friend-safari-dark",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-2"
+      ]
+    }
+  ],
+  "333": [
+    {
+      "area_raw": "kalos-route-21-area",
+      "method_raw": "horde",
+      "conditions": []
+    }
+  ],
+  "334": [
+    {
+      "area_raw": "kalos-route-21-area",
+      "method_raw": "purple-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-21-area",
+      "method_raw": "purple-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-21-area",
+      "method_raw": "red-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-21-area",
+      "method_raw": "red-flowers",
+      "conditions": []
+    }
+  ],
+  "335": [
+    {
+      "area_raw": "kalos-route-8-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-8-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-8-area",
+      "method_raw": "horde",
+      "conditions": []
+    }
+  ],
+  "336": [
+    {
+      "area_raw": "kalos-route-8-area",
+      "method_raw": "horde",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-poison",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-1"
+      ]
+    }
+  ],
+  "337": [
+    {
+      "area_raw": "glittering-cave-unknown-area-303",
+      "method_raw": "walk",
+      "conditions": []
+    }
+  ],
+  "338": [
+    {
+      "area_raw": "glittering-cave-unknown-area-303",
+      "method_raw": "walk",
+      "conditions": []
+    }
+  ],
+  "339": [
+    {
+      "area_raw": "kalos-route-14-area",
+      "method_raw": "good-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-14-area",
+      "method_raw": "good-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-19-area",
+      "method_raw": "good-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-19-area",
+      "method_raw": "good-rod",
+      "conditions": []
+    }
+  ],
+  "340": [
+    {
+      "area_raw": "kalos-route-14-area",
+      "method_raw": "super-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-19-area",
+      "method_raw": "super-rod",
+      "conditions": []
+    }
+  ],
+  "341": [
+    {
+      "area_raw": "kalos-route-3-area",
+      "method_raw": "good-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "parfum-palace-area",
+      "method_raw": "good-rod",
+      "conditions": []
+    }
+  ],
+  "342": [
+    {
+      "area_raw": "kalos-route-3-area",
+      "method_raw": "super-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "parfum-palace-area",
+      "method_raw": "super-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-dark",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-2"
+      ]
+    }
+  ],
+  "343": [],
+  "344": [],
+  "345": [],
+  "346": [],
+  "347": [],
+  "348": [],
+  "349": [],
+  "350": [],
+  "351": [],
+  "352": [
+    {
+      "area_raw": "kalos-route-6-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-6-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-normal",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-2"
+      ]
+    }
+  ],
+  "353": [
+    {
+      "area_raw": "friend-safari-ghost",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-1"
+      ]
+    }
+  ],
+  "354": [
+    {
+      "area_raw": "pokemon-village-area",
+      "method_raw": "trash-can-ambush",
+      "conditions": [
+        "trash-can-type-thursday"
+      ]
+    }
+  ],
+  "355": [],
+  "356": [
+    {
+      "area_raw": "friend-safari-ghost",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-3"
+      ]
+    }
+  ],
+  "357": [
+    {
+      "area_raw": "friend-safari-flying",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-3"
+      ]
+    }
+  ],
+  "358": [],
+  "359": [
+    {
+      "area_raw": "kalos-route-8-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-8-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-8-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-dark",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-3"
+      ]
+    }
+  ],
+  "360": [],
+  "361": [
+    {
+      "area_raw": "friend-safari-ice",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-1"
+      ]
+    }
+  ],
+  "362": [],
+  "363": [
+    {
+      "area_raw": "friend-safari-ice",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-1"
+      ]
+    }
+  ],
+  "364": [],
+  "365": [],
+  "366": [
+    {
+      "area_raw": "kalos-route-12-area",
+      "method_raw": "good-rod",
+      "conditions": []
+    }
+  ],
+  "367": [
+    {
+      "area_raw": "kalos-route-12-area",
+      "method_raw": "super-rod",
+      "conditions": []
+    }
+  ],
+  "368": [],
+  "369": [
+    {
+      "area_raw": "ambrette-town-area",
+      "method_raw": "super-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "cyllage-city-area",
+      "method_raw": "super-rod",
+      "conditions": []
+    }
+  ],
+  "370": [
+    {
+      "area_raw": "ambrette-town-area",
+      "method_raw": "old-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "ambrette-town-area",
+      "method_raw": "old-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "ambrette-town-area",
+      "method_raw": "old-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "cyllage-city-area",
+      "method_raw": "old-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "cyllage-city-area",
+      "method_raw": "old-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "cyllage-city-area",
+      "method_raw": "old-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "shalour-city-area",
+      "method_raw": "old-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "shalour-city-area",
+      "method_raw": "old-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "shalour-city-area",
+      "method_raw": "old-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-8-area",
+      "method_raw": "old-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-8-area",
+      "method_raw": "old-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-8-area",
+      "method_raw": "old-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-12-area",
+      "method_raw": "old-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-12-area",
+      "method_raw": "old-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-12-area",
+      "method_raw": "old-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "azure-bay-area",
+      "method_raw": "old-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "azure-bay-area",
+      "method_raw": "old-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "azure-bay-area",
+      "method_raw": "old-rod",
+      "conditions": []
+    }
+  ],
+  "371": [
+    {
+      "area_raw": "kalos-route-8-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-8-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-8-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-8-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    }
+  ],
+  "372": [
+    {
+      "area_raw": "friend-safari-dragon",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-2"
+      ]
+    }
+  ],
+  "373": [],
+  "374": [],
+  "375": [
+    {
+      "area_raw": "friend-safari-steel",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-2"
+      ]
+    }
+  ],
+  "376": [],
+  "377": [],
+  "378": [],
+  "379": [],
+  "380": [],
+  "381": [],
+  "382": [],
+  "383": [],
+  "384": [],
+  "385": [],
+  "386": [],
+  "387": [],
+  "388": [],
+  "389": [],
+  "390": [],
+  "391": [],
+  "392": [],
+  "393": [],
+  "394": [],
+  "395": [],
+  "396": [
+    {
+      "area_raw": "kalos-route-11-area",
+      "method_raw": "horde",
+      "conditions": []
+    }
+  ],
+  "397": [
+    {
+      "area_raw": "kalos-route-11-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-11-area",
+      "method_raw": "walk",
+      "conditions": []
+    }
+  ],
+  "398": [],
+  "399": [
+    {
+      "area_raw": "kalos-route-3-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-3-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-22-area",
+      "method_raw": "walk",
+      "conditions": []
+    }
+  ],
+  "400": [
+    {
+      "area_raw": "kalos-route-22-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-22-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-water",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-1"
+      ]
+    }
+  ],
+  "401": [],
+  "402": [],
+  "403": [],
+  "404": [
+    {
+      "area_raw": "friend-safari-electric",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-3"
+      ]
+    }
+  ],
+  "405": [],
+  "406": [
+    {
+      "area_raw": "kalos-route-4-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-4-area",
+      "method_raw": "red-flowers",
+      "conditions": []
+    }
+  ],
+  "407": [],
+  "408": [],
+  "409": [],
+  "410": [],
+  "411": [],
+  "412": [
+    {
+      "area_raw": "kalos-route-3-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-berry-fields-area",
+      "method_raw": "berry-trees",
+      "conditions": [
+        "berry-tree-type-green"
+      ]
+    }
+  ],
+  "413": [],
+  "414": [],
+  "415": [
+    {
+      "area_raw": "kalos-route-4-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-4-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-4-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-4-area",
+      "method_raw": "red-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-bug",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-1"
+      ]
+    },
+    {
+      "area_raw": "kalos-berry-fields-area",
+      "method_raw": "berry-trees",
+      "conditions": [
+        "berry-tree-type-yellow"
+      ]
+    }
+  ],
+  "416": [],
+  "417": [
+    {
+      "area_raw": "kalos-route-12-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-12-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-12-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-12-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-electric",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-1"
+      ]
+    }
+  ],
+  "418": [],
+  "419": [
+    {
+      "area_raw": "couriway-town-area",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "couriway-town-area",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-15-area",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-15-area",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-16-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-16-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-16-area",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-16-area",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-21-area",
+      "method_raw": "purple-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-21-area",
+      "method_raw": "purple-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-21-area",
+      "method_raw": "purple-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-21-area",
+      "method_raw": "purple-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-21-area",
+      "method_raw": "red-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-21-area",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-21-area",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-313",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-313",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-315",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-315",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-322",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-322",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-322",
+      "method_raw": "horde",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-outside",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-outside",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-328",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-328",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-328",
+      "method_raw": "horde",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-water",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-2"
+      ]
+    }
+  ],
+  "420": [],
+  "421": [],
+  "422": [],
+  "423": [
+    {
+      "area_raw": "friend-safari-ground",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-3"
+      ]
+    }
+  ],
+  "424": [],
+  "425": [
+    {
+      "area_raw": "kalos-route-8-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-8-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-8-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-8-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    }
+  ],
+  "426": [
+    {
+      "area_raw": "friend-safari-ghost",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-3"
+      ]
+    }
+  ],
+  "427": [],
+  "428": [],
+  "429": [],
+  "430": [],
+  "431": [],
+  "432": [],
+  "433": [
+    {
+      "area_raw": "kalos-route-11-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "reflection-cave-unknown-area-305",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "reflection-cave-unknown-area-305",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "reflection-cave-unknown-area-306",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "reflection-cave-unknown-area-306",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "reflection-cave-unknown-area-307",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "reflection-cave-unknown-area-307",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "reflection-cave-unknown-area-308",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "reflection-cave-unknown-area-308",
+      "method_raw": "walk",
+      "conditions": []
+    }
+  ],
+  "434": [
+    {
+      "area_raw": "kalos-route-11-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-11-area",
+      "method_raw": "horde",
+      "conditions": []
+    }
+  ],
+  "435": [],
+  "436": [],
+  "437": [
+    {
+      "area_raw": "friend-safari-steel",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-3"
+      ]
+    }
+  ],
+  "438": [],
+  "439": [
+    {
+      "area_raw": "reflection-cave-unknown-area-305",
+      "method_raw": "horde",
+      "conditions": []
+    },
+    {
+      "area_raw": "reflection-cave-unknown-area-306",
+      "method_raw": "horde",
+      "conditions": []
+    },
+    {
+      "area_raw": "reflection-cave-unknown-area-307",
+      "method_raw": "horde",
+      "conditions": []
+    },
+    {
+      "area_raw": "reflection-cave-unknown-area-308",
+      "method_raw": "horde",
+      "conditions": []
+    }
+  ],
+  "440": [],
+  "441": [
+    {
+      "area_raw": "kalos-route-12-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-12-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-12-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-12-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "azure-bay-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "azure-bay-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "azure-bay-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "azure-bay-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "azure-bay-area",
+      "method_raw": "walk",
+      "conditions": []
+    }
+  ],
+  "442": [
+    {
+      "area_raw": "friend-safari-ghost",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-3"
+      ]
+    }
+  ],
+  "443": [
+    {
+      "area_raw": "kalos-route-13-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-13-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-13-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-13-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-13-area",
+      "method_raw": "ground-ambush",
+      "conditions": []
+    }
+  ],
+  "444": [
+    {
+      "area_raw": "friend-safari-dragon",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-1"
+      ]
+    }
+  ],
+  "445": [],
+  "446": [],
+  "447": [
+    {
+      "area_raw": "kalos-route-22-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-22-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-22-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-22-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-fighting",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-3"
+      ]
+    }
+  ],
+  "448": [
+    {
+      "area_raw": "tower-of-mastery-area",
+      "method_raw": "gift",
+      "conditions": []
+    }
+  ],
+  "449": [
+    {
+      "area_raw": "kalos-route-9-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-9-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-9-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-9-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    }
+  ],
+  "450": [],
+  "451": [
+    {
+      "area_raw": "kalos-route-14-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-14-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-14-area",
+      "method_raw": "horde",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-15-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-15-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-15-area",
+      "method_raw": "red-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-16-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-16-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    }
+  ],
+  "452": [
+    {
+      "area_raw": "kalos-route-19-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-19-area",
+      "method_raw": "purple-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-19-area",
+      "method_raw": "purple-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-19-area",
+      "method_raw": "purple-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-poison",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-3"
+      ]
+    }
+  ],
+  "453": [
+    {
+      "area_raw": "kalos-route-7-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-7-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-7-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-7-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-7-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-7-area",
+      "method_raw": "purple-flowers",
+      "conditions": []
+    }
+  ],
+  "454": [
+    {
+      "area_raw": "friend-safari-poison",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-3"
+      ]
+    }
+  ],
+  "455": [
+    {
+      "area_raw": "kalos-route-14-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-14-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-14-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-14-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-14-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-19-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-19-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-19-area",
+      "method_raw": "purple-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-19-area",
+      "method_raw": "purple-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-19-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-19-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    }
+  ],
+  "456": [],
+  "457": [],
+  "458": [
+    {
+      "area_raw": "shalour-city-area",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "shalour-city-area",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-12-area",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "azure-bay-area",
+      "method_raw": "surf",
+      "conditions": []
+    }
+  ],
+  "459": [
+    {
+      "area_raw": "kalos-route-17-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-17-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-17-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-ice",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-1"
+      ]
+    }
+  ],
+  "460": [
+    {
+      "area_raw": "kalos-route-17-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    }
+  ],
+  "461": [],
+  "462": [],
+  "463": [],
+  "464": [],
+  "465": [],
+  "466": [],
+  "467": [],
+  "468": [],
+  "469": [],
+  "470": [],
+  "471": [],
+  "472": [],
+  "473": [],
+  "474": [],
+  "475": [],
+  "476": [],
+  "477": [],
+  "478": [],
+  "479": [
+    {
+      "area_raw": "lost-hotel-area",
+      "method_raw": "trash-can-ambush",
+      "conditions": [
+        "trash-can-type-tuesday"
+      ]
+    }
+  ],
+  "480": [],
+  "481": [],
+  "482": [],
+  "483": [],
+  "484": [],
+  "485": [],
+  "486": [],
+  "487": [],
+  "488": [],
+  "489": [],
+  "490": [],
+  "491": [],
+  "492": [],
+  "493": [],
+  "494": [],
+  "495": [],
+  "496": [],
+  "497": [],
+  "498": [],
+  "499": [],
+  "500": [],
+  "501": [],
+  "502": [],
+  "503": [],
+  "504": [],
+  "505": [
+    {
+      "area_raw": "kalos-route-15-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-15-area",
+      "method_raw": "red-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-15-area",
+      "method_raw": "red-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-15-area",
+      "method_raw": "red-flowers",
+      "conditions": []
+    }
+  ],
+  "506": [
+    {
+      "area_raw": "friend-safari-normal",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-1"
+      ]
+    }
+  ],
+  "507": [],
+  "508": [],
+  "509": [],
+  "510": [
+    {
+      "area_raw": "friend-safari-dark",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-3"
+      ]
+    }
+  ],
+  "511": [
+    {
+      "area_raw": "santalune-forest-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-grass",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-1"
+      ]
+    }
+  ],
+  "512": [],
+  "513": [
+    {
+      "area_raw": "santalune-forest-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-fire",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-1"
+      ]
+    }
+  ],
+  "514": [],
+  "515": [
+    {
+      "area_raw": "santalune-forest-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-water",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-1"
+      ]
+    }
+  ],
+  "516": [],
+  "517": [
+    {
+      "area_raw": "friend-safari-psychic",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-1"
+      ]
+    }
+  ],
+  "518": [],
+  "519": [],
+  "520": [
+    {
+      "area_raw": "friend-safari-flying",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-2"
+      ]
+    }
+  ],
+  "521": [],
+  "522": [],
+  "523": [
+    {
+      "area_raw": "friend-safari-electric",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-3"
+      ]
+    }
+  ],
+  "524": [
+    {
+      "area_raw": "reflection-cave-unknown-area-305",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "reflection-cave-unknown-area-305",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "reflection-cave-unknown-area-305",
+      "method_raw": "horde",
+      "conditions": []
+    },
+    {
+      "area_raw": "reflection-cave-unknown-area-305",
+      "method_raw": "horde",
+      "conditions": []
+    },
+    {
+      "area_raw": "reflection-cave-unknown-area-306",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "reflection-cave-unknown-area-306",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "reflection-cave-unknown-area-306",
+      "method_raw": "horde",
+      "conditions": []
+    },
+    {
+      "area_raw": "reflection-cave-unknown-area-306",
+      "method_raw": "horde",
+      "conditions": []
+    },
+    {
+      "area_raw": "reflection-cave-unknown-area-307",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "reflection-cave-unknown-area-307",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "reflection-cave-unknown-area-307",
+      "method_raw": "horde",
+      "conditions": []
+    },
+    {
+      "area_raw": "reflection-cave-unknown-area-307",
+      "method_raw": "horde",
+      "conditions": []
+    },
+    {
+      "area_raw": "reflection-cave-unknown-area-308",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "reflection-cave-unknown-area-308",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "reflection-cave-unknown-area-308",
+      "method_raw": "horde",
+      "conditions": []
+    },
+    {
+      "area_raw": "reflection-cave-unknown-area-308",
+      "method_raw": "horde",
+      "conditions": []
+    }
+  ],
+  "525": [
+    {
+      "area_raw": "friend-safari-rock",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-1"
+      ]
+    }
+  ],
+  "526": [],
+  "527": [
+    {
+      "area_raw": "glittering-cave-unknown-area-303",
+      "method_raw": "ceiling-ambush",
+      "conditions": []
+    },
+    {
+      "area_raw": "glittering-cave-unknown-area-304",
+      "method_raw": "ceiling-ambush",
+      "conditions": []
+    },
+    {
+      "area_raw": "reflection-cave-unknown-area-305",
+      "method_raw": "ceiling-ambush",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-flying",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-2"
+      ]
+    }
+  ],
+  "528": [],
+  "529": [],
+  "530": [
+    {
+      "area_raw": "friend-safari-steel",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-3"
+      ]
+    }
+  ],
+  "531": [
+    {
+      "area_raw": "kalos-route-6-area",
+      "method_raw": "rustling-bush-ambush",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-normal",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-2"
+      ]
+    }
+  ],
+  "532": [],
+  "533": [
+    {
+      "area_raw": "kalos-route-18-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-18-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-18-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-18-area",
+      "method_raw": "red-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-322",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-322",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-322",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-324",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-324",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-324",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-326",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-326",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-326",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-328",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-328",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-328",
+      "method_raw": "walk",
+      "conditions": []
+    }
+  ],
+  "534": [],
+  "535": [],
+  "536": [
+    {
+      "area_raw": "friend-safari-ground",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-3"
+      ]
+    }
+  ],
+  "537": [],
+  "538": [
+    {
+      "area_raw": "friend-safari-fighting",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-2"
+      ]
+    }
+  ],
+  "539": [
+    {
+      "area_raw": "kalos-route-11-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-11-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-fighting",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-2"
+      ]
+    }
+  ],
+  "540": [],
+  "541": [
+    {
+      "area_raw": "friend-safari-grass",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-2"
+      ]
+    }
+  ],
+  "542": [],
+  "543": [
+    {
+      "area_raw": "kalos-route-6-area",
+      "method_raw": "rustling-bush-ambush",
+      "conditions": []
+    }
+  ],
+  "544": [
+    {
+      "area_raw": "friend-safari-poison",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-3"
+      ]
+    }
+  ],
+  "545": [],
+  "546": [],
+  "547": [],
+  "548": [
+    {
+      "area_raw": "friend-safari-grass",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-2"
+      ]
+    }
+  ],
+  "549": [],
+  "550": [
+    {
+      "area_raw": "couriway-town-area",
+      "method_raw": "super-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "laverre-city-area",
+      "method_raw": "super-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-15-area",
+      "method_raw": "super-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-16-area",
+      "method_raw": "super-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-21-area",
+      "method_raw": "good-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-21-area",
+      "method_raw": "super-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-313",
+      "method_raw": "super-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-315",
+      "method_raw": "super-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "pokemon-village-area",
+      "method_raw": "super-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-322",
+      "method_raw": "super-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-outside",
+      "method_raw": "super-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-328",
+      "method_raw": "super-rod",
+      "conditions": []
+    }
+  ],
+  "551": [
+    {
+      "area_raw": "kalos-route-9-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-9-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-9-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-9-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-dark",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-2"
+      ]
+    }
+  ],
+  "552": [],
+  "553": [],
+  "554": [],
+  "555": [],
+  "556": [
+    {
+      "area_raw": "friend-safari-grass",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-3"
+      ]
+    }
+  ],
+  "557": [
+    {
+      "area_raw": "ambrette-town-area",
+      "method_raw": "rock-smash",
+      "conditions": []
+    },
+    {
+      "area_raw": "ambrette-town-area",
+      "method_raw": "rock-smash",
+      "conditions": []
+    },
+    {
+      "area_raw": "ambrette-town-area",
+      "method_raw": "rock-smash",
+      "conditions": []
+    },
+    {
+      "area_raw": "cyllage-city-area",
+      "method_raw": "rock-smash",
+      "conditions": []
+    },
+    {
+      "area_raw": "cyllage-city-area",
+      "method_raw": "rock-smash",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-8-area",
+      "method_raw": "rock-smash",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-8-area",
+      "method_raw": "rock-smash",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-8-area",
+      "method_raw": "rock-smash",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-12-area",
+      "method_raw": "rock-smash",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-12-area",
+      "method_raw": "rock-smash",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-12-area",
+      "method_raw": "rock-smash",
+      "conditions": []
+    },
+    {
+      "area_raw": "glittering-cave-unknown-area-304",
+      "method_raw": "rock-smash",
+      "conditions": []
+    },
+    {
+      "area_raw": "glittering-cave-unknown-area-304",
+      "method_raw": "rock-smash",
+      "conditions": []
+    },
+    {
+      "area_raw": "azure-bay-area",
+      "method_raw": "rock-smash",
+      "conditions": []
+    },
+    {
+      "area_raw": "azure-bay-area",
+      "method_raw": "rock-smash",
+      "conditions": []
+    },
+    {
+      "area_raw": "azure-bay-area",
+      "method_raw": "rock-smash",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-rock",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-1"
+      ]
+    }
+  ],
+  "558": [],
+  "559": [
+    {
+      "area_raw": "kalos-route-5-area",
+      "method_raw": "horde",
+      "conditions": []
+    }
+  ],
+  "560": [],
+  "561": [
+    {
+      "area_raw": "kalos-route-10-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-10-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-10-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-psychic",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-2"
+      ]
+    }
+  ],
+  "562": [],
+  "563": [],
+  "564": [],
+  "565": [],
+  "566": [],
+  "567": [],
+  "568": [
+    {
+      "area_raw": "lost-hotel-area",
+      "method_raw": "trash-can-ambush",
+      "conditions": [
+        "trash-can-type-daily"
+      ]
+    }
+  ],
+  "569": [
+    {
+      "area_raw": "pokemon-village-area",
+      "method_raw": "trash-can-ambush",
+      "conditions": [
+        "trash-can-type-daily"
+      ]
+    },
+    {
+      "area_raw": "lost-hotel-area",
+      "method_raw": "trash-can-ambush",
+      "conditions": [
+        "trash-can-type-daily"
+      ]
+    },
+    {
+      "area_raw": "friend-safari-poison",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-2"
+      ]
+    }
+  ],
+  "570": [],
+  "571": [
+    {
+      "area_raw": "kalos-route-20-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-20-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-20-area",
+      "method_raw": "red-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-20-area",
+      "method_raw": "red-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "pokemon-village-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "pokemon-village-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "pokemon-village-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "pokemon-village-area",
+      "method_raw": "purple-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "pokemon-village-area",
+      "method_raw": "purple-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "pokemon-village-area",
+      "method_raw": "purple-flowers",
+      "conditions": []
+    }
+  ],
+  "572": [
+    {
+      "area_raw": "friend-safari-normal",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-2"
+      ]
+    }
+  ],
+  "573": [],
+  "574": [],
+  "575": [
+    {
+      "area_raw": "kalos-route-20-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-20-area",
+      "method_raw": "red-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-20-area",
+      "method_raw": "red-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-20-area",
+      "method_raw": "red-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "pokemon-village-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "pokemon-village-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "pokemon-village-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "pokemon-village-area",
+      "method_raw": "purple-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-psychic",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-3"
+      ]
+    }
+  ],
+  "576": [],
+  "577": [
+    {
+      "area_raw": "reflection-cave-unknown-area-305",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "reflection-cave-unknown-area-305",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "reflection-cave-unknown-area-306",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "reflection-cave-unknown-area-306",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "reflection-cave-unknown-area-307",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "reflection-cave-unknown-area-307",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "reflection-cave-unknown-area-308",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "reflection-cave-unknown-area-308",
+      "method_raw": "walk",
+      "conditions": []
+    }
+  ],
+  "578": [
+    {
+      "area_raw": "friend-safari-psychic",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-3"
+      ]
+    }
+  ],
+  "579": [],
+  "580": [
+    {
+      "area_raw": "kalos-route-7-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-7-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-7-area",
+      "method_raw": "purple-flowers",
+      "conditions": []
+    }
+  ],
+  "581": [
+    {
+      "area_raw": "friend-safari-flying",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-2"
+      ]
+    }
+  ],
+  "582": [
+    {
+      "area_raw": "frost-cavern-unknown-area-313",
+      "method_raw": "horde",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-314",
+      "method_raw": "horde",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-315",
+      "method_raw": "horde",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-316",
+      "method_raw": "horde",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-317",
+      "method_raw": "horde",
+      "conditions": []
+    }
+  ],
+  "583": [],
+  "584": [],
+  "585": [],
+  "586": [
+    {
+      "area_raw": "friend-safari-grass",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-2"
+      ]
+    }
+  ],
+  "587": [
+    {
+      "area_raw": "kalos-route-10-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-10-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-10-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-10-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-electric",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-1"
+      ]
+    }
+  ],
+  "588": [
+    {
+      "area_raw": "kalos-route-14-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-14-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-19-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-19-area",
+      "method_raw": "purple-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-19-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    }
+  ],
+  "589": [],
+  "590": [
+    {
+      "area_raw": "kalos-route-15-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-15-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-15-area",
+      "method_raw": "red-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-15-area",
+      "method_raw": "red-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-15-area",
+      "method_raw": "horde",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-16-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-16-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-16-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-16-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-16-area",
+      "method_raw": "horde",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-20-area",
+      "method_raw": "horde",
+      "conditions": []
+    },
+    {
+      "area_raw": "pokemon-village-area",
+      "method_raw": "horde",
+      "conditions": []
+    }
+  ],
+  "591": [
+    {
+      "area_raw": "kalos-route-20-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-20-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-20-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-20-area",
+      "method_raw": "red-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-20-area",
+      "method_raw": "red-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-20-area",
+      "method_raw": "red-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "pokemon-village-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "pokemon-village-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "pokemon-village-area",
+      "method_raw": "purple-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "pokemon-village-area",
+      "method_raw": "purple-flowers",
+      "conditions": []
+    }
+  ],
+  "592": [],
+  "593": [],
+  "594": [
+    {
+      "area_raw": "shalour-city-area",
+      "method_raw": "super-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "azure-bay-area",
+      "method_raw": "super-rod",
+      "conditions": []
+    }
+  ],
+  "595": [],
+  "596": [
+    {
+      "area_raw": "friend-safari-electric",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-3"
+      ]
+    }
+  ],
+  "597": [
+    {
+      "area_raw": "glittering-cave-unknown-area-303",
+      "method_raw": "ceiling-ambush",
+      "conditions": []
+    },
+    {
+      "area_raw": "glittering-cave-unknown-area-304",
+      "method_raw": "ceiling-ambush",
+      "conditions": []
+    },
+    {
+      "area_raw": "reflection-cave-unknown-area-305",
+      "method_raw": "ceiling-ambush",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-steel",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-1"
+      ]
+    }
+  ],
+  "598": [],
+  "599": [],
+  "600": [
+    {
+      "area_raw": "friend-safari-steel",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-2"
+      ]
+    }
+  ],
+  "601": [],
+  "602": [],
+  "603": [],
+  "604": [],
+  "605": [],
+  "606": [],
+  "607": [
+    {
+      "area_raw": "lost-hotel-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "lost-hotel-area",
+      "method_raw": "walk",
+      "conditions": []
+    }
+  ],
+  "608": [
+    {
+      "area_raw": "friend-safari-ghost",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-1"
+      ]
+    }
+  ],
+  "609": [],
+  "610": [
+    {
+      "area_raw": "connecting-cave-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "connecting-cave-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "connecting-cave-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "connecting-cave-area",
+      "method_raw": "horde",
+      "conditions": []
+    }
+  ],
+  "611": [
+    {
+      "area_raw": "friend-safari-dragon",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-1"
+      ]
+    }
+  ],
+  "612": [],
+  "613": [
+    {
+      "area_raw": "frost-cavern-unknown-area-313",
+      "method_raw": "horde",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-314",
+      "method_raw": "horde",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-315",
+      "method_raw": "horde",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-316",
+      "method_raw": "horde",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-317",
+      "method_raw": "horde",
+      "conditions": []
+    }
+  ],
+  "614": [
+    {
+      "area_raw": "frost-cavern-unknown-area-314",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-314",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-315",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-315",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-316",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-316",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-317",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-317",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-ice",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-2"
+      ]
+    }
+  ],
+  "615": [
+    {
+      "area_raw": "frost-cavern-unknown-area-314",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-315",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-316",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-317",
+      "method_raw": "walk",
+      "conditions": []
+    }
+  ],
+  "616": [
+    {
+      "area_raw": "kalos-route-14-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-14-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-19-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-19-area",
+      "method_raw": "purple-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-19-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    }
+  ],
+  "617": [],
+  "618": [
+    {
+      "area_raw": "kalos-route-14-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-14-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-14-area",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-14-area",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-14-area",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-19-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-19-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-19-area",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-19-area",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-electric",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-2"
+      ]
+    }
+  ],
+  "619": [
+    {
+      "area_raw": "kalos-route-8-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-8-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-8-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-8-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-fighting",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-1"
+      ]
+    }
+  ],
+  "620": [],
+  "621": [
+    {
+      "area_raw": "kalos-victory-road-unknown-area-322",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-322",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-324",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-324",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-326",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-326",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-328",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-328",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-dragon",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-3"
+      ]
+    }
+  ],
+  "622": [
+    {
+      "area_raw": "kalos-route-10-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-10-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-10-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-10-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    }
+  ],
+  "623": [
+    {
+      "area_raw": "friend-safari-ghost",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-3"
+      ]
+    }
+  ],
+  "624": [
+    {
+      "area_raw": "kalos-route-15-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-15-area",
+      "method_raw": "red-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-15-area",
+      "method_raw": "red-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "lost-hotel-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "lost-hotel-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-dark",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-1"
+      ]
+    }
+  ],
+  "625": [],
+  "626": [],
+  "627": [
+    {
+      "area_raw": "friend-safari-flying",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-3"
+      ]
+    }
+  ],
+  "628": [],
+  "629": [
+    {
+      "area_raw": "friend-safari-dark",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-1"
+      ]
+    }
+  ],
+  "630": [],
+  "631": [
+    {
+      "area_raw": "kalos-route-18-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-18-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-18-area",
+      "method_raw": "red-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-18-area",
+      "method_raw": "red-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-18-area",
+      "method_raw": "horde",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-18-area",
+      "method_raw": "rustling-bush-ambush",
+      "conditions": []
+    }
+  ],
+  "632": [
+    {
+      "area_raw": "kalos-route-18-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-18-area",
+      "method_raw": "red-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-18-area",
+      "method_raw": "horde",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-18-area",
+      "method_raw": "horde",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-18-area",
+      "method_raw": "rustling-bush-ambush",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-1f",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-1f",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-1f",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-1f",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-1f",
+      "method_raw": "horde",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-b1f-left",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-b1f-left",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-b1f-left",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-b1f-left",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-b1f-left",
+      "method_raw": "horde",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-b1f-right",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-b1f-right",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-b1f-right",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-b1f-right",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-b1f-right",
+      "method_raw": "horde",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-b2f",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-b2f",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-b2f",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-b2f",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-b2f",
+      "method_raw": "horde",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-zygardes-chamber",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-zygardes-chamber",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-zygardes-chamber",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-zygardes-chamber",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-zygardes-chamber",
+      "method_raw": "horde",
+      "conditions": []
+    }
+  ],
+  "633": [],
+  "634": [
+    {
+      "area_raw": "kalos-victory-road-unknown-area-322",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-322",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-324",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-324",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-326",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-326",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-328",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-328",
+      "method_raw": "walk",
+      "conditions": []
+    }
+  ],
+  "635": [
+    {
+      "area_raw": "kalos-victory-road-outside",
+      "method_raw": "sky-ambush",
+      "conditions": []
+    }
+  ],
+  "636": [
+    {
+      "area_raw": "friend-safari-fire",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-2"
+      ]
+    }
+  ],
+  "637": [],
+  "638": [],
+  "639": [],
+  "640": [],
+  "641": [],
+  "642": [],
+  "643": [],
+  "644": [],
+  "645": [],
+  "646": [],
+  "647": [],
+  "648": [],
+  "649": [],
+  "650": [
+    {
+      "area_raw": "aquacorde-town-area",
+      "method_raw": "gift",
+      "conditions": []
+    }
+  ],
+  "651": [
+    {
+      "area_raw": "friend-safari-grass",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-3"
+      ]
+    }
+  ],
+  "652": [],
+  "653": [
+    {
+      "area_raw": "aquacorde-town-area",
+      "method_raw": "gift",
+      "conditions": []
+    }
+  ],
+  "654": [
+    {
+      "area_raw": "friend-safari-fire",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-3"
+      ]
+    }
+  ],
+  "655": [],
+  "656": [
+    {
+      "area_raw": "aquacorde-town-area",
+      "method_raw": "gift",
+      "conditions": []
+    }
+  ],
+  "657": [
+    {
+      "area_raw": "friend-safari-water",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-3"
+      ]
+    }
+  ],
+  "658": [],
+  "659": [
+    {
+      "area_raw": "kalos-route-2-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-2-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-3-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-3-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-5-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-5-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-5-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-5-area",
+      "method_raw": "purple-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-22-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-22-area",
+      "method_raw": "walk",
+      "conditions": []
+    }
+  ],
+  "660": [
+    {
+      "area_raw": "kalos-route-22-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-ground",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-3"
+      ]
+    }
+  ],
+  "661": [
+    {
+      "area_raw": "kalos-route-2-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-2-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-3-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-3-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "santalune-forest-area",
+      "method_raw": "walk",
+      "conditions": []
+    }
+  ],
+  "662": [
+    {
+      "area_raw": "friend-safari-fire",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-3"
+      ]
+    },
+    {
+      "area_raw": "friend-safari-flying",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-3"
+      ]
+    }
+  ],
+  "663": [],
+  "664": [
+    {
+      "area_raw": "kalos-route-2-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-2-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "santalune-forest-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "santalune-forest-area",
+      "method_raw": "walk",
+      "conditions": []
+    }
+  ],
+  "665": [
+    {
+      "area_raw": "kalos-berry-fields-area",
+      "method_raw": "berry-trees",
+      "conditions": [
+        "berry-tree-type-pink"
+      ]
+    }
+  ],
+  "666": [
+    {
+      "area_raw": "friend-safari-bug",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-3"
+      ]
+    }
+  ],
+  "667": [
+    {
+      "area_raw": "kalos-route-22-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-22-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-22-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    }
+  ],
+  "668": [
+    {
+      "area_raw": "friend-safari-fire",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-2"
+      ]
+    }
+  ],
+  "669": [
+    {
+      "area_raw": "kalos-route-4-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-4-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-4-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-4-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-4-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-4-area",
+      "method_raw": "red-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-4-area",
+      "method_raw": "red-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-4-area",
+      "method_raw": "red-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-4-area",
+      "method_raw": "red-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-4-area",
+      "method_raw": "red-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-7-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-7-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-7-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-7-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-7-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-7-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-7-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-7-area",
+      "method_raw": "purple-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-7-area",
+      "method_raw": "purple-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-7-area",
+      "method_raw": "purple-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-7-area",
+      "method_raw": "purple-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-7-area",
+      "method_raw": "purple-flowers",
+      "conditions": []
+    }
+  ],
+  "670": [
+    {
+      "area_raw": "friend-safari-fairy",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-3"
+      ]
+    }
+  ],
+  "671": [],
+  "672": [
+    {
+      "area_raw": "kalos-route-5-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-5-area",
+      "method_raw": "purple-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-5-area",
+      "method_raw": "purple-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-5-area",
+      "method_raw": "purple-flowers",
+      "conditions": []
+    }
+  ],
+  "673": [
+    {
+      "area_raw": "friend-safari-grass",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-3"
+      ]
+    }
+  ],
+  "674": [
+    {
+      "area_raw": "kalos-route-5-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-5-area",
+      "method_raw": "purple-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-5-area",
+      "method_raw": "purple-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-fighting",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-2"
+      ]
+    }
+  ],
+  "675": [],
+  "676": [
+    {
+      "area_raw": "kalos-route-5-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-5-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-5-area",
+      "method_raw": "purple-flowers",
+      "conditions": []
+    }
+  ],
+  "677": [
+    {
+      "area_raw": "kalos-route-6-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-6-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-psychic",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-2"
+      ]
+    }
+  ],
+  "678": [],
+  "679": [
+    {
+      "area_raw": "kalos-route-6-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-6-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    }
+  ],
+  "680": [],
+  "681": [],
+  "682": [
+    {
+      "area_raw": "friend-safari-fairy",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-2"
+      ]
+    }
+  ],
+  "683": [],
+  "684": [
+    {
+      "area_raw": "kalos-route-7-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-7-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-7-area",
+      "method_raw": "purple-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-fairy",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-2"
+      ]
+    }
+  ],
+  "685": [],
+  "686": [
+    {
+      "area_raw": "kalos-route-8-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-8-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-8-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-8-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "azure-bay-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "azure-bay-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-dark",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-3"
+      ]
+    }
+  ],
+  "687": [],
+  "688": [
+    {
+      "area_raw": "ambrette-town-area",
+      "method_raw": "rock-smash",
+      "conditions": []
+    },
+    {
+      "area_raw": "ambrette-town-area",
+      "method_raw": "rock-smash",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-8-area",
+      "method_raw": "rock-smash",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-8-area",
+      "method_raw": "rock-smash",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-12-area",
+      "method_raw": "rock-smash",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-12-area",
+      "method_raw": "rock-smash",
+      "conditions": []
+    },
+    {
+      "area_raw": "azure-bay-area",
+      "method_raw": "rock-smash",
+      "conditions": []
+    },
+    {
+      "area_raw": "azure-bay-area",
+      "method_raw": "rock-smash",
+      "conditions": []
+    }
+  ],
+  "689": [
+    {
+      "area_raw": "friend-safari-rock",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-3"
+      ]
+    }
+  ],
+  "690": [],
+  "691": [],
+  "692": [
+    {
+      "area_raw": "ambrette-town-area",
+      "method_raw": "good-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "ambrette-town-area",
+      "method_raw": "good-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "cyllage-city-area",
+      "method_raw": "good-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "cyllage-city-area",
+      "method_raw": "good-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-8-area",
+      "method_raw": "good-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-8-area",
+      "method_raw": "good-rod",
+      "conditions": []
+    }
+  ],
+  "693": [
+    {
+      "area_raw": "ambrette-town-area",
+      "method_raw": "super-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "cyllage-city-area",
+      "method_raw": "super-rod",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-8-area",
+      "method_raw": "super-rod",
+      "conditions": []
+    }
+  ],
+  "694": [
+    {
+      "area_raw": "kalos-route-9-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-9-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-9-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-9-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-electric",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-2"
+      ]
+    }
+  ],
+  "695": [],
+  "696": [
+    {
+      "area_raw": "glittering-cave-unknown-area-303",
+      "method_raw": "gift",
+      "conditions": []
+    }
+  ],
+  "697": [],
+  "698": [
+    {
+      "area_raw": "glittering-cave-unknown-area-303",
+      "method_raw": "gift",
+      "conditions": []
+    }
+  ],
+  "699": [],
+  "700": [],
+  "701": [
+    {
+      "area_raw": "kalos-route-10-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-10-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-10-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-flying",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-3"
+      ]
+    }
+  ],
+  "702": [
+    {
+      "area_raw": "kalos-route-11-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-11-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-electric",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-1"
+      ]
+    },
+    {
+      "area_raw": "friend-safari-fairy",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-1"
+      ]
+    }
+  ],
+  "703": [
+    {
+      "area_raw": "reflection-cave-unknown-area-305",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "reflection-cave-unknown-area-305",
+      "method_raw": "horde",
+      "conditions": []
+    },
+    {
+      "area_raw": "reflection-cave-unknown-area-306",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "reflection-cave-unknown-area-306",
+      "method_raw": "horde",
+      "conditions": []
+    },
+    {
+      "area_raw": "reflection-cave-unknown-area-307",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "reflection-cave-unknown-area-307",
+      "method_raw": "horde",
+      "conditions": []
+    },
+    {
+      "area_raw": "reflection-cave-unknown-area-308",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "reflection-cave-unknown-area-308",
+      "method_raw": "horde",
+      "conditions": []
+    }
+  ],
+  "704": [
+    {
+      "area_raw": "kalos-route-14-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-14-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-14-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-14-area",
+      "method_raw": "surf",
+      "conditions": []
+    }
+  ],
+  "705": [
+    {
+      "area_raw": "kalos-route-19-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-19-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-19-area",
+      "method_raw": "purple-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-19-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-19-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-19-area",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-19-area",
+      "method_raw": "surf",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-dragon",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-3"
+      ]
+    }
+  ],
+  "706": [],
+  "707": [
+    {
+      "area_raw": "kalos-route-15-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-15-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-15-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-15-area",
+      "method_raw": "red-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-15-area",
+      "method_raw": "red-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-15-area",
+      "method_raw": "red-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-15-area",
+      "method_raw": "horde",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-16-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-16-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-16-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-16-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-16-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-16-area",
+      "method_raw": "horde",
+      "conditions": []
+    },
+    {
+      "area_raw": "lost-hotel-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "lost-hotel-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "lost-hotel-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "lost-hotel-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-steel",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-3"
+      ]
+    }
+  ],
+  "708": [
+    {
+      "area_raw": "kalos-route-16-area",
+      "method_raw": "yellow-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-16-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-ghost",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-2"
+      ]
+    }
+  ],
+  "709": [
+    {
+      "area_raw": "kalos-route-20-area",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-20-area",
+      "method_raw": "red-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-20-area",
+      "method_raw": "red-flowers",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-20-area",
+      "method_raw": "horde",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-20-area",
+      "method_raw": "horde",
+      "conditions": []
+    }
+  ],
+  "710": [
+    {
+      "area_raw": "kalos-route-16-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-16-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-route-16-area",
+      "method_raw": "rough-terrain",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-ghost",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-2"
+      ]
+    }
+  ],
+  "711": [],
+  "712": [
+    {
+      "area_raw": "frost-cavern-unknown-area-314",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-314",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-315",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-315",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-316",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-316",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-317",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "frost-cavern-unknown-area-317",
+      "method_raw": "walk",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-ice",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-2"
+      ]
+    }
+  ],
+  "713": [],
+  "714": [
+    {
+      "area_raw": "kalos-victory-road-unknown-area-322",
+      "method_raw": "ceiling-ambush",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-324",
+      "method_raw": "ceiling-ambush",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-326",
+      "method_raw": "ceiling-ambush",
+      "conditions": []
+    },
+    {
+      "area_raw": "kalos-victory-road-unknown-area-328",
+      "method_raw": "ceiling-ambush",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-1f",
+      "method_raw": "ceiling-ambush",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-b1f-left",
+      "method_raw": "ceiling-ambush",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-b1f-right",
+      "method_raw": "ceiling-ambush",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-b2f",
+      "method_raw": "ceiling-ambush",
+      "conditions": []
+    },
+    {
+      "area_raw": "terminus-cave-zygardes-chamber",
+      "method_raw": "ceiling-ambush",
+      "conditions": []
+    },
+    {
+      "area_raw": "friend-safari-dragon",
+      "method_raw": "walk",
+      "conditions": [
+        "friend-safari-slot-2"
+      ]
+    }
+  ],
+  "715": [],
+  "716": [
+    {
+      "area_raw": "team-flare-secret-hq-area",
+      "method_raw": "static",
+      "conditions": []
+    }
+  ],
+  "717": [],
+  "718": [
+    {
+      "area_raw": "terminus-cave-zygardes-chamber",
+      "method_raw": "static",
+      "conditions": [
+        "story-progress-hall-of-fame"
+      ]
+    }
+  ],
+  "719": [],
+  "720": [],
+  "721": []
+}

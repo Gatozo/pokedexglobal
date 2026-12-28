@@ -242,9 +242,10 @@ def get_unown_catalog(game_slug: str = "gold"):
     is_hoenn = clean_slug in ["ruby", "sapphire", "emerald"]
     is_hgss = clean_slug in ["heartgold", "soulsilver"]
     is_unova = clean_slug in ["black", "white", "black-2", "white-2"]
-    is_gen3_plus = is_hoenn or is_tanoby or is_sinnoh or is_hgss or is_unova or gen >= 3
+    is_kalos = clean_slug in ["x", "y"]
+    is_gen3_plus = is_hoenn or is_tanoby or is_sinnoh or is_hgss or is_unova or is_kalos or gen >= 3
 
-    if is_unova:
+    if is_kalos or is_unova:
         sprite_slug = clean_slug
     elif is_hgss:
         sprite_slug = clean_slug
@@ -301,6 +302,13 @@ def get_unown_catalog(game_slug: str = "gold"):
             chamber_badge = "hidden"
             hint = "No aparece en estado salvaje en Teselia. Se obtiene mediante el Laboratorio de Pokétransfer (Ruta 15) desde juegos de 4.ª Generación."
             rate_val = ""
+        elif is_kalos:
+            chamber_key = ""
+            chamber_title = ""
+            chamber_name = "Kalos (Banco de Pokémon)"
+            chamber_badge = "hidden"
+            hint = "No aparece en estado salvaje en Kalos. Se obtiene transfiriéndolo desde juegos anteriores mediante el Banco de Pokémon y el Poké Trasladador."
+            rate_val = ""
         elif not ch and gen >= 6:
             chamber_key = ""
             chamber_title = ""
@@ -316,7 +324,9 @@ def get_unown_catalog(game_slug: str = "gold"):
             hint = ch["secret_requirement"] if ch else ""
             rate_val = ch.get("rates", {}).get(letter, "") if ch else ""
 
-        if is_unova or gen >= 6:
+        if is_kalos or gen >= 6:
+            icon_gen = "gen6"
+        elif is_unova:
             icon_gen = "gen5"
         elif is_sinnoh or is_hgss:
             icon_gen = "gen4"

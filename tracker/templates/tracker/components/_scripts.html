@@ -144,7 +144,7 @@
                         ? (isShiny ? (data.sprite_modern_shiny || data.sprite_retro_shiny) : (data.sprite_modern || data.sprite_retro))
                         : (isShiny ? (data.sprite_retro_shiny || data.sprite_modern_shiny) : (data.sprite_retro || data.sprite_modern));
                     if (src) {
-                        const isCroppedGen5Anim = /\/(black|white|black-2|white-2)_animated(_shiny)?\//.test(src);
+                        const isCroppedGen5Anim = /\/(black|white|black-2|white-2|x|y)_animated(_shiny)?\//.test(src);
                         const applyEarlyScale = function() {
                             if (isCroppedGen5Anim && imgEl.naturalWidth && imgEl.naturalHeight) {
                                 const maxBox = window.innerWidth >= 640 ? 128 : 112;

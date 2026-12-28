@@ -1801,6 +1801,7 @@ class GameSelectorClassificationTests(TestCase):
             "ruby", "sapphire", "emerald", "firered", "leafgreen",
             "diamond", "pearl", "platinum", "heartgold", "soulsilver",
             "black", "white", "black-2", "white-2",
+            "x",
         ]
         self.assertEqual(ordered_slugs, expected_order)
 

@@ -59,6 +59,7 @@ export function prefetchStonesCatalog(gameSlug) {
 const TRADE_EVOLUTION_SLUGS = new Set([
     'kings-rock', 'metal-coat', 'dragon-scale', 'up-grade', 'deep-sea-tooth', 'deep-sea-scale',
     'protector', 'electirizer', 'magmarizer', 'dubious-disc', 'reaper-cloth', 'prism-scale',
+    'sachet', 'whipped-dream',
 ]);
 
 function getStoneCategory(stone, stoneSlug) {

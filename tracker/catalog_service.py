@@ -75,7 +75,9 @@ LEGENDARY_NATIONAL_NUMBERS = {
     # Gen 4: Uxie, Mesprit, Azelf, Dialga, Palkia, Heatran, Regigigas, Giratina, Cresselia, Phione, Manaphy, Darkrai, Shaymin, Arceus
     480, 481, 482, 483, 484, 485, 486, 487, 488, 489, 490, 491, 492, 493,
     # Gen 5: Victini, Cobalion, Terrakion, Virizion, Tornadus, Thundurus, Reshiram, Zekrom, Landorus, Kyurem, Keldeo, Meloetta, Genesect
-    494, 638, 639, 640, 641, 642, 643, 644, 645, 646, 647, 648, 649
+    494, 638, 639, 640, 641, 642, 643, 644, 645, 646, 647, 648, 649,
+    # Gen 6: Xerneas, Yveltal, Zygarde, Diancie, Hoopa, Volcanion
+    716, 717, 718, 719, 720, 721,
 }
 
 GAME_GENERATION_MAP: Dict[str, int] = {
@@ -229,8 +231,8 @@ class CatalogPokemon:
         raw_sprite_url = data.get("sprite_url", "")
         # En modo moderno, usar preferentemente los renders oficiales de Pokémon HOME
         if self.national_number:
-            unown_suffix = "-f" if self.national_number == 201 else ""
-            self.sprite_url = f"/media/pokemon/home/{self.national_number}{unown_suffix}.png"
+            home_suffix = "-f" if self.national_number == 201 else ("-active" if self.national_number == 716 else "")
+            self.sprite_url = f"/media/pokemon/home/{self.national_number}{home_suffix}.png"
         else:
             self.sprite_url = raw_sprite_url
         self._sprite_shiny_url = data.get("sprite_shiny_url", "")
@@ -244,6 +246,8 @@ class CatalogPokemon:
             return self._sprite_shiny_url
         if self.national_number == 201:
             return "/media/pokemon/home/shiny/201-f.png"
+        if self.national_number == 716:
+            return "/media/pokemon/home/shiny/716-active.png"
         return f"/media/pokemon/home/shiny/{self.national_number}.png"
 
     @property
@@ -251,8 +255,8 @@ class CatalogPokemon:
         if self._artwork_shiny_url:
             return self._artwork_shiny_url
         if self.national_number:
-            unown_suffix = "-f" if self.national_number == 201 else ""
-            return f"/media/pokemon/home/shiny/{self.national_number}{unown_suffix}.png"
+            home_suffix = "-f" if self.national_number == 201 else ("-active" if self.national_number == 716 else "")
+            return f"/media/pokemon/home/shiny/{self.national_number}{home_suffix}.png"
         return ""
 
     @property
@@ -383,8 +387,8 @@ class CatalogEntry:
         self.game_sprite_url = data.get("game_sprite_url") or self.pokemon.sprite_url
         self.game_sprite_shiny_url = data.get("game_sprite_shiny_url") or self.pokemon.sprite_shiny_url
         if self.pokemon and self.pokemon.national_number:
-            unown_suffix = "-f" if self.pokemon.national_number == 201 else ""
-            self.modern_sprite_shiny_url = f"/media/pokemon/home/shiny/{self.pokemon.national_number}{unown_suffix}.png"
+            home_suffix = "-f" if self.pokemon.national_number == 201 else ("-active" if self.pokemon.national_number == 716 else "")
+            self.modern_sprite_shiny_url = f"/media/pokemon/home/shiny/{self.pokemon.national_number}{home_suffix}.png"
         else:
             self.modern_sprite_shiny_url = data.get("modern_sprite_shiny_url") or ""
 
@@ -511,8 +515,8 @@ class CatalogEntry:
             if "regalo" in loc_entry_text or (obt_type == "gift" and not is_daycare):
                 tags.add("gift")
 
-        # Zona Safari y Biomas de Johto (HG/SS)
-        if not is_transfer:
+        # Zona Safari y Biomas de Johto (HG/SS) — excluyendo Safari Amistad de Kalos
+        if not is_transfer and clean_slug not in ("x", "y"):
             has_safari_area = "zona safari" in area_lower or ("safari" in area_lower and "acceso al safari" not in area_lower)
             if has_safari_area:
                 m = re.search(r"Zona Safari \((.*?)\)", area, re.IGNORECASE)
@@ -528,12 +532,19 @@ class CatalogEntry:
             tags.add("great_marsh")
         if ("miel" in loc_entry_text or "honey" in loc_entry_text) and not is_transfer:
             tags.add("honey_tree")
-        if gen == 4 and "radar" in loc_entry_text and not is_transfer:
+        if (gen == 4 or clean_slug in ("x", "y")) and "radar" in loc_entry_text and not is_transfer:
             tags.add("radar")
         if ("inserción dual" in loc_entry_text or "insercion dual" in loc_entry_text or "dual-slot" in loc_entry_text or "gba:" in loc_entry_text) and not is_transfer:
             tags.add("dual_slot")
         if ("manada" in loc_entry_text or "swarm" in loc_entry_text) and not is_transfer:
             tags.add("swarm")
+
+        # Mecánicas de 6.ª Generación (Kalos: Hordas y Safari Amistad)
+        if gen >= 6 and not is_transfer:
+            if "horda" in method_lower:
+                tags.add("horde")
+            if clean_slug in ("x", "y") and ("safari amistad" in area_lower or "safari amistad" in method_lower):
+                tags.add("friend_safari")
 
         # Surf (solo si este método real usa Surf)
         if "surf" in method_lower and not is_transfer and obt_type not in ("trade", "fossil"):
@@ -573,7 +584,7 @@ class CatalogEntry:
                 tags.add("time_night")
 
         # Estaciones y encuentros especiales (5.ª Generación - Teselia)
-        if gen >= 5 and not is_transfer:
+        if gen == 5 and not is_transfer:
             if nat_num in (585, 586) and not is_daycare:
                 for s in ("spring", "summer", "autumn", "winter"):
                     tags.add(f"season_{s}")
@@ -750,7 +761,7 @@ class CatalogEntry:
         if ("sintonía de sinnoh" in full_obt_text or ("sinnoh" in full_obt_text and "radio" in full_obt_text)) and not is_wild_inaccessible:
             tags.add("sinnoh_sound")
 
-        if gen >= 5 and not is_transfer:
+        if gen == 5 and not is_transfer:
             valid_seasons = {"spring", "summer", "autumn", "winter"}
             for s in (obt.get("seasons") or []):
                 if s in valid_seasons:
@@ -980,7 +991,8 @@ def ensure_all_catalogs_loaded():
         "red", "blue", "yellow", "gold", "silver", "crystal",
         "ruby", "sapphire", "emerald", "firered", "leafgreen",
         "diamond", "pearl", "platinum", "heartgold", "soulsilver",
-        "black", "white", "black-2", "white-2"
+        "black", "white", "black-2", "white-2",
+        "x",
     ]
     for slug in all_slugs:
         if slug not in _CATALOG_CACHE:

@@ -579,7 +579,8 @@ AVAILABLE_CONSOLES = [
 ]
 
 MASCOT_HOME_IDS = {
-    "omega-ruby": 10077,     # Groudon Primigenio
+    "x": "716-active",        # Xerneas Forma Activa (colorida)
+    "omega-ruby": 10077,      # Groudon Primigenio
     "alpha-sapphire": 10078,  # Kyogre Primigenio
     "platinum": 10007,        # Giratina Forma Origen
     "black-2": 10022,         # Kyurem Negro

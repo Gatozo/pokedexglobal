@@ -488,6 +488,51 @@ VERSION_EXCLUSIVES_CATALOG: Dict[str, List[int]] = {
         # Legendarios exclusivos de Blanco 2 (Regice vía Clave Iceberg, Latias, Reshiram)
         378, 380, 643,
     ],
+    # Gen 6 (Pokémon X y Pokémon Y)
+    'x': [
+        # Familia Staryu
+        120, 121,
+        # Pinsir (+ Pinsirita)
+        127,
+        # Familia Houndour
+        228, 229,
+        # Familia Poochyena
+        261, 262,
+        # Familia Aron
+        304, 305, 306,
+        # Fósiles exclusivos de X en Cueva Brillante (post-Liga): Fósil Raíz y Fósil Garra
+        345, 346, 347, 348,
+        # Sawk
+        539,
+        # Familia Swirlix
+        684, 685,
+        # Familia Clauncher
+        692, 693,
+        # Legendario exclusivo de portada
+        716,
+    ],
+    'y': [
+        # Familia Shellder
+        90, 91,
+        # Fósiles exclusivos de Y en Cueva Brillante (post-Liga): Fósil Hélix y Fósil Domo
+        138, 139, 140, 141,
+        # Heracross (+ Heracrossita)
+        214,
+        # Familia Larvitar
+        246, 247, 248,
+        # Familia Electrike
+        309, 310,
+        # Familia Purrloin
+        509, 510,
+        # Throh
+        538,
+        # Familia Spritzee
+        682, 683,
+        # Familia Skrelp
+        690, 691,
+        # Legendario exclusivo de portada
+        717,
+    ],
 
 }
 
@@ -862,6 +907,16 @@ VERSION_TRANSFERS_CATALOG: Dict[str, List[int]] = {
     'white': NON_UNOVA_TRANSFERS_BLACK,
     'black-2': NON_UNOVA_TRANSFERS_B2W2,
     'white-2': NON_UNOVA_TRANSFERS_B2W2,
+    # Gen 6 (Pokédex Nacional de Pokémon X — 125 especies estrictamente Gen 1-5 ausentes en Kalos/Safari Amistad)
+    'x': [
+        19, 20, 52, 53, 109, 110, 137, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160,
+        200, 201, 233, 234, 243, 244, 245, 249, 250, 251, 252, 253, 254, 255, 256, 257, 258, 259, 260,
+        287, 288, 289, 343, 344, 349, 350, 351, 377, 378, 379, 380, 381, 382, 383, 384, 385, 386,
+        387, 388, 389, 390, 391, 392, 393, 394, 395, 401, 402, 420, 421, 427, 428, 429, 431, 432,
+        456, 457, 474, 480, 481, 482, 483, 484, 485, 486, 487, 488, 489, 490, 491, 492, 493, 494,
+        495, 496, 497, 498, 499, 500, 501, 502, 503, 546, 547, 554, 555, 562, 563, 592, 593,
+        602, 603, 604, 605, 606, 626, 638, 639, 640, 641, 642, 643, 644, 645, 646, 647, 648, 649,
+    ],
 }
 
 
@@ -2385,6 +2440,28 @@ VERSION_TRANSFERS_META: Dict[str, Dict[str, Any]] = {
         'default_origin': 'Pokétransfer (Ruta 15) / Gen 5',
         'origins': {}
     },
+    'x': {
+        'mechanic_title': 'Banco de Pokémon y Poké Trasladador • Kalos',
+        'mechanic_badge': 'Banco de Pokémon',
+        'subtitle': 'Especies de generaciones anteriores (Gen 1–5) que requieren transferencia mediante Banco de Pokémon y Poké Trasladador',
+        'description': (
+            'Para completar la Pokédex Nacional de 721 especies en <strong>Pokémon X</strong>, estas 125 especies '
+            'de Kanto, Johto, Hoenn, Sinnoh y Teselia que no aparecen en Kalos ni en el <strong>Safari Amistad</strong> '
+            'deben transferirse desde cartuchos de 5.ª Generación (<em>Negro, Blanco, Negro 2 o Blanco 2</em>) '
+            'utilizando el <strong>Poké Trasladador</strong> hacia el <strong>Banco de Pokémon</strong> en Nintendo 3DS.'
+        ),
+        'historical_note': (
+            '<strong>Nota histórica (Nintendo eShop y servicios en línea de Nintendo 3DS):</strong> Tras el cierre '
+            'definitivo de la <strong>Nintendo eShop de Nintendo 3DS</strong> el 27 de marzo de 2023, ya no es posible '
+            'descargar por primera vez el <strong>Banco de Pokémon</strong> ni el <strong>Poké Trasladador</strong> '
+            '(aunque siguen operando de forma gratuita para consolas que ya los tenían instalados). Asimismo, los '
+            'servicios en línea de Nintendo 3DS (GTS, Intercambio Prodigioso y combate en línea) cesaron el 8 de abril '
+            'de 2024; actualmente los intercambios entre consolas operan de forma local o mediante proyectos '
+            'comunitarios de preservación.'
+        ),
+        'default_origin': 'Banco de Pokémon / Poké Trasladador',
+        'origins': {}
+    },
 }
 
 
@@ -2644,6 +2721,17 @@ GAME_VERSION_EXCLUSIVES_NOTICES: Dict[str, str] = {
         '<em>Mankey, Cranidos, Sableye y Phanpy</em>.<br><br>'
         '<strong>Especies depuradas:</strong> <em>Cottonee/Petilil</em> quedan fuera porque en Blanco 2 obtienes a Cottonee por intercambio NPC en la '
         '<strong>Ruta 4</strong>, y <em>Volbeat/Illumise</em> quedan fuera porque en 5.ª Generación criar Illumise produce ambos al 50 %.'
+    ),
+    'x': (
+        'Estos Pokémon <span class="underline">no aparecen salvajes de forma directa</span> en tu edición de <strong>Pokémon X</strong> '
+        'y pertenecen de forma nativa a <strong>Pokémon Y</strong>.<br><br>'
+        '<strong>Megapiedras exclusivas cruzadas:</strong> En <strong>Pokémon X</strong> obtienes <em>Charizardita X, Mewtwoita X, Pinsirita, '
+        'Tyranitarita</em> (para Tyranitar, exclusivo de Y) y <em>Manectricita</em> (para Manectric, exclusivo de Y); mientras que en '
+        '<strong>Pokémon Y</strong> se obtienen <em>Charizardita Y, Mewtwoita Y, Heracrossita, Aggronita</em> (para Aggron, exclusivo de X) '
+        'y <em>Houndoomita</em> (para Houndoom, exclusivo de X).<br><br>'
+        '<strong>Safari Amistad (Ciudad Batik):</strong> Varias líneas exclusivas salvajes de Pokémon Y (<em>Cloyster, Heracross, Pupitar, '
+        'Manectric, Liepard, Throh y Spritzee</em>) pueden capturarse en Pokémon X si cuentas con códigos de amigo cuyos Safaris coincidan con sus tipos. '
+        'En cambio, <em>Yveltal, Skrelp/Dragalge, Omanyte/Omastar</em> (Fósil Hélix) y <em>Kabuto/Kabutops</em> (Fósil Domo) requieren intercambio con Pokémon Y.'
     ),
 }
 
@@ -3169,11 +3257,47 @@ GAME_MODAL_THEMES: Dict[str, Dict[str, str]] = {
         'acc_box': 'bg-red-50/80 border-red-300 text-red-950',
         'badge': 'border-red-700 bg-red-50 text-red-900',
     },
+    'x': {
+        'header_bg': 'bg-blue-600 text-white',
+        'header_title': 'text-white [text-shadow:2px_2px_0px_#1e3a8a]',
+        'dot': 'bg-blue-500',
+        'btn_dot': 'bg-blue-600',
+        'caught_text': 'text-blue-700',
+        'btn_text': 'text-blue-700 group-hover:text-blue-900',
+        'progress_bar': 'bg-blue-600',
+        'acc_bg': 'bg-blue-50',
+        'acc_btn': 'bg-blue-100/90 hover:bg-blue-100 text-blue-950',
+        'acc_title': 'text-blue-950',
+        'acc_muted': 'text-blue-800',
+        'acc_badge_border': 'border-blue-950',
+        'acc_box': 'bg-blue-50/80 border-blue-200 text-blue-950',
+        'badge': 'border-blue-900 bg-blue-100 text-blue-950',
+    },
+    'y': {
+        'header_bg': 'bg-red-600 text-white',
+        'header_title': 'text-white [text-shadow:2px_2px_0px_#7f1d1d]',
+        'dot': 'bg-red-500',
+        'btn_dot': 'bg-red-600',
+        'caught_text': 'text-red-700',
+        'btn_text': 'text-red-700 group-hover:text-red-900',
+        'progress_bar': 'bg-red-600',
+        'acc_bg': 'bg-red-50',
+        'acc_btn': 'bg-red-100/90 hover:bg-red-100 text-red-950',
+        'acc_title': 'text-red-950',
+        'acc_muted': 'text-red-800',
+        'acc_badge_border': 'border-red-950',
+        'acc_box': 'bg-red-50/80 border-red-200 text-red-950',
+        'badge': 'border-red-900 bg-red-100 text-red-950',
+    },
 }
 
 
 def _resolve_game_theme_key(slug: str) -> str:
     """Devuelve la clave de tema compartida para una edición."""
+    if slug == 'x':
+        return 'x'
+    if slug == 'y':
+        return 'y'
     if slug in ['sapphire']:
         return 'sapphire'
     if slug in ['ruby']:

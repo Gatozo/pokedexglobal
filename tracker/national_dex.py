@@ -68,6 +68,97 @@ NATIONAL_REGIONS_CATALOG: List[Dict[str, Any]] = [
 ]
 
 
+KALOS_REGIONAL_SECTIONS_CATALOG: List[Dict[str, Any]] = [
+    {
+        "slug": "central",
+        "name": "Kalos Centro",
+        "generation": 6,
+        "range": (1, 153),
+    },
+    {
+        "slug": "coastal",
+        "name": "Kalos Costa",
+        "generation": 6,
+        "range": (154, 306),
+    },
+    {
+        "slug": "mountain",
+        "name": "Kalos Montaña",
+        "generation": 6,
+        "range": (307, 457),
+    },
+]
+
+
+def get_regional_sections_context(
+    game,
+    pokedex,
+    entries_list: List[Any],
+    caught_entry_ids: set,
+    shiny_caught_entry_ids: set,
+    requested_slug: Optional[str] = None,
+    is_shinydex: bool = False,
+) -> Optional[Dict[str, Any]]:
+    """
+    Computa el contexto de secciones regionales para Pokédex Regionales divididas
+    en varios tomos (ej. Kalos Centro / Kalos Costa / Kalos Montaña en Pokémon X/Y).
+    Reutiliza el mismo contrato de datos que get_national_regions_context().
+    """
+    is_national = bool(getattr(pokedex, "is_national", False) or pokedex.slug == "national")
+    if is_national or game.slug not in ("x", "y") or not entries_list:
+        return None
+
+    sections = KALOS_REGIONAL_SECTIONS_CATALOG
+    valid_slugs = {s["slug"] for s in sections}
+    is_all = (requested_slug == "all")
+    active_slug = "all" if is_all else (requested_slug if requested_slug in valid_slugs else sections[0]["slug"])
+
+    regions_data = []
+    active_region_meta = None
+
+    for sec in sections:
+        start_id, end_id = sec["range"]
+        sec_entries = [e for e in entries_list if start_id <= e.entry_number <= end_id]
+        total_in_sec = len(sec_entries)
+
+        caught_count = sum(1 for e in sec_entries if e.id in caught_entry_ids)
+        shiny_caught_count = sum(1 for e in sec_entries if e.id in shiny_caught_entry_ids)
+        display_caught = shiny_caught_count if is_shinydex else caught_count
+
+        is_active = (sec["slug"] == active_slug)
+        sec_item = {
+            "slug": sec["slug"],
+            "name": sec["name"],
+            "generation": sec["generation"],
+            "start_id": start_id,
+            "end_id": end_id,
+            "total": total_in_sec,
+            "caught": caught_count,
+            "shiny_caught": shiny_caught_count,
+            "display_caught": display_caught,
+            "is_active": is_active,
+            "url": f"?gen={sec['slug']}",
+        }
+        regions_data.append(sec_item)
+        if is_active:
+            active_region_meta = sec_item
+
+    max_entry = max(e.entry_number for e in entries_list)
+    active_range = (1, max_entry) if is_all else (
+        (active_region_meta["start_id"], active_region_meta["end_id"]) if active_region_meta else (1, max_entry)
+    )
+
+    return {
+        "regions": regions_data,
+        "active_slug": active_slug,
+        "active_region": active_region_meta,
+        "active_range": active_range,
+        "bar_label": "Kalos",
+        "filter_by": "entry_number",
+        "is_regional_sections": True,
+    }
+
+
 def get_national_regions_context(
     game,
     pokedex,
@@ -153,4 +244,7 @@ def get_national_regions_context(
         "active_slug": active_slug,
         "active_region": active_region_meta,
         "active_range": active_range,
+        "bar_label": "Región",
+        "filter_by": "national_number",
+        "is_regional_sections": False,
     }

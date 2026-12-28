@@ -227,11 +227,15 @@ def get_evolution_stones_catalog(force_reload: bool = False) -> Dict[str, Any]:
 
 def get_evolution_stones_for_game(game_slug: str) -> Dict[str, Any]:
     """Retorna el catálogo de piedras/objetos evolutivos filtrado únicamente para el juego indicado."""
+    from .catalog_service import get_game_generation
     clean_slug = (game_slug or "").replace("_national", "").strip()
+    game_gen = get_game_generation(clean_slug) if clean_slug else 9
     catalog = get_evolution_stones_catalog()
     filtered: Dict[str, Any] = {}
     for slug, stone in catalog.items():
         if not isinstance(stone, dict):
+            continue
+        if int(stone.get("introduced_generation", 1)) > game_gen:
             continue
         games_map = stone.get("games") or {}
         entry = {
@@ -524,6 +528,10 @@ EVOLUTION_ITEMS_ES = {
     'armor-fossil': 'Fósil Coraza',
     'cover-fossil': 'Fósil Tapa',
     'plume-fossil': 'Fósil Pluma',
+    'jaw-fossil': 'Fósil Mandíbula',
+    'sail-fossil': 'Fósil Aleta',
+    'sachet': 'Saquito Fragante',
+    'whipped-dream': 'Dulce de Nata',
 }
 
 FOSSIL_SLUGS = {
@@ -536,6 +544,8 @@ FOSSIL_SLUGS = {
     'armor-fossil',
     'cover-fossil',
     'plume-fossil',
+    'jaw-fossil',
+    'sail-fossil',
 }
 
 FOSSIL_POKEMON_MAP: Dict[int, str] = {
@@ -548,9 +558,17 @@ FOSSIL_POKEMON_MAP: Dict[int, str] = {
     410: 'armor-fossil',   # Shieldon
     564: 'cover-fossil',   # Tirtouga
     566: 'plume-fossil',   # Archen
+    696: 'jaw-fossil',     # Tyrunt
+    698: 'sail-fossil',    # Amaura
 }
 
 STONE_NAME_TO_SLUG = {
+    'fósil mandíbula': 'jaw-fossil',
+    'fosil mandibula': 'jaw-fossil',
+    'fósil aleta': 'sail-fossil',
+    'fosil aleta': 'sail-fossil',
+    'saquito fragante': 'sachet',
+    'dulce de nata': 'whipped-dream',
     'fósil hélix': 'helix-fossil',
     'fosil helix': 'helix-fossil',
     'fósil domo': 'dome-fossil',
@@ -721,6 +739,19 @@ def resolve_evolution_stone(
                 availability_note = "Obtenible en Teselia (Galería Unión, Ciudad Negra/Bosque Blanco, Pokémon salvajes o ubicaciones fijas)."
             else:
                 availability_note = "Obtenible en Teselia (Buscatesoros de la Ruta 13, Pokémon salvajes o ubicaciones fijas)."
+        elif effective_game in ['x', 'y']:
+            if slug in FOSSIL_SLUGS:
+                availability_note = "Objeto fósil restaurable en el Instituto Paleontológico de Pueblo Petroglifo."
+            elif slug.endswith("-incense"):
+                availability_note = "A la venta por 9 600 ₽ en el puesto de inciensos de Ciudad Témpera."
+            elif slug in ('fire-stone', 'water-stone', 'leaf-stone'):
+                availability_note = "A la venta por 2 100 ₽ en la Boutique de la Piedra (Ciudad Luminalia) o mediante Superentrenamiento secreto."
+            elif slug.endswith("-stone"):
+                availability_note = "Obtenible en Kalos (rutas, Superentrenamiento secreto u otros métodos)."
+            elif slug in ('sachet', 'whipped-dream', 'protector', 'electirizer', 'magmarizer', 'dubious-disc', 'reaper-cloth', 'up-grade', 'razor-claw', 'razor-fang'):
+                availability_note = "Canjeable por PB en la Mansión Batalla (Ciudad Batik) u obtenible en Kalos."
+            else:
+                availability_note = "Obtenible en Kalos (Mansión Batalla, Pokémon salvajes o ubicaciones fijas)."
         elif not availability_note or "2.100" in availability_note:
             availability_note = "Objeto limitado. No se encuentra a la venta en tiendas."
 
@@ -825,6 +856,8 @@ NON_HATCHABLE_SPECIES = {
     480, 481, 482, 483, 484, 485, 486, 487, 488, 490, 491, 492, 493,
     # Legendarios y Míticos Gen 5
     494, 638, 639, 640, 641, 642, 643, 644, 645, 646, 647, 648, 649,
+    # Legendarios y Míticos Gen 6
+    716, 717, 718, 719, 720, 721,
 }
 
 # Pokémon bebé reconocidos en la franquicia
