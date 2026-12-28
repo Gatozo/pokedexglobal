@@ -1110,6 +1110,7 @@ html.dark [class*="bg-[#faf0e6]"] {
 }
 
 html.dark .bg-white:not(.keep-light),
+html.dark .bg-white\/95:not(.keep-light),
 html.dark .bg-white\/90:not(.keep-light),
 html.dark .bg-white\/80:not(.keep-light) {
     background-color: #162033 !important;
@@ -1195,7 +1196,8 @@ html.dark .bg-sky-50\/70,
 html.dark .bg-sky-50\/80,
 html.dark .bg-sky-50\/90,
 html.dark .bg-sky-100,
-html.dark .bg-sky-100\/90 {
+html.dark .bg-sky-100\/90,
+html.dark .bg-sky-100\/95 {
     background-color: rgba(12, 74, 110, 0.36) !important;
 }
 html.dark .bg-indigo-50,
@@ -1216,8 +1218,26 @@ html.dark .bg-pink-50,
 html.dark .bg-pink-50\/80,
 html.dark .bg-pink-100,
 html.dark .bg-pink-100\/60,
-html.dark .bg-pink-100\/90 {
+html.dark .bg-pink-100\/90,
+html.dark .bg-pink-100\/95 {
     background-color: rgba(131, 24, 67, 0.34) !important;
+}
+
+/* Contraste AAA en Modo Oscuro para la etiqueta flotante de género en el modal cómic */
+html.dark #modal-gender-notice.bg-pink-100\/95 {
+    background-color: rgba(80, 7, 36, 0.94) !important;
+    color: #fbcfe8 !important;
+    border-color: #f472b6 !important;
+}
+html.dark #modal-gender-notice.bg-sky-100\/95 {
+    background-color: rgba(12, 74, 110, 0.94) !important;
+    color: #bae6fd !important;
+    border-color: #38bdf8 !important;
+}
+html.dark #modal-gender-notice.bg-white\/95 {
+    background-color: rgba(30, 41, 59, 0.94) !important;
+    color: #e2e8f0 !important;
+    border-color: #64748b !important;
 }
 html.dark .bg-purple-50,
 html.dark .bg-purple-100,
