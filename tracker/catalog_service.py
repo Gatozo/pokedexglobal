@@ -10,7 +10,7 @@ import re
 from pathlib import Path
 from typing import Dict, List, Optional, Any
 from django.conf import settings
-from .utils import get_home_vertical_offset_for_url
+from .utils import get_home_vertical_offset_for_url, get_x_sprite_scale_for_url
 
 CATALOGS_DIR = Path(__file__).resolve().parent / "data" / "catalogs"
 
@@ -809,6 +809,13 @@ class CatalogEntry:
     def home_vertical_offset(self) -> str:
         """Desplazamiento vertical CSS porcentual para centrar el render de Pokémon HOME en Modo Moderno."""
         return get_home_vertical_offset_for_url(getattr(self.pokemon, "sprite_url", ""))
+
+    @property
+    def x_sprite_scale(self) -> str:
+        """Factor de escala óptica CSS para sprites estáticos de 3DS en Pokémon X."""
+        if self.game_slug != "x":
+            return ""
+        return get_x_sprite_scale_for_url(self.game_sprite_url)
 
     @property
     def forms(self) -> List[dict]:

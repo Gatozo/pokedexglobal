@@ -2262,4 +2262,16 @@ body[data-sprite-style="modern"] .home-centered-img[data-home-y] {
     translate: 0 var(--pg-home-y, 0%);
 }
 
+/* Ajuste óptico no destructivo para sprites estáticos de 3DS en Pokémon X.
+   Da aire respecto al círculo de 96px y usa la propiedad independiente `scale`
+   para no interferir con `transform` (hover:scale-110). */
+body[data-game="x"][data-sprite-style="retro"] .pokemon-img {
+    width: 82px;
+    height: 82px;
+}
+
+body[data-game="x"][data-sprite-style="retro"] .pokemon-img[data-x-scale] {
+    scale: var(--pg-x-scale, 1);
+}
+
 

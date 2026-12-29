@@ -211,6 +211,50 @@ HOME_VERTICAL_OFFSETS_PATH = Path(__file__).resolve().parent / "data" / "home_ve
 _HOME_OFFSETS_CACHE: Optional[Dict[str, float]] = None
 _HOME_OFFSETS_MTIME: float = 0.0
 
+X_SPRITE_SCALES_PATH = Path(__file__).resolve().parent / "data" / "x_sprite_scales.json"
+_X_SCALES_CACHE: Optional[Dict[str, float]] = None
+_X_SCALES_MTIME: float = 0.0
+
+
+def get_x_sprite_scales(force_reload: bool = False) -> Dict[str, float]:
+    """Carga y cachea en memoria el mapa precalculado de escalas ópticas para sprites estáticos de Pokémon X."""
+    global _X_SCALES_CACHE, _X_SCALES_MTIME
+    mtime = X_SPRITE_SCALES_PATH.stat().st_mtime if X_SPRITE_SCALES_PATH.exists() else 0.0
+    if _X_SCALES_CACHE is None or force_reload or mtime != _X_SCALES_MTIME:
+        if X_SPRITE_SCALES_PATH.exists():
+            try:
+                with open(X_SPRITE_SCALES_PATH, "r", encoding="utf-8") as f:
+                    _X_SCALES_CACHE = json.load(f)
+                    _X_SCALES_MTIME = mtime
+            except Exception:
+                _X_SCALES_CACHE = {}
+        else:
+            _X_SCALES_CACHE = {}
+    return _X_SCALES_CACHE
+
+
+def get_x_sprite_scale_for_url(url: Optional[str]) -> str:
+    """
+    Retorna el factor de escala óptica CSS (ej. '1.22' o '0.869') para un sprite estático
+    de Pokémon X (`sprites/x/` o `sprites/x_shiny/`), o '' si no aplica o es ~1.0.
+    """
+    if not url:
+        return ""
+    if "/pokemon/sprites/x/" in url:
+        rel = url.split("/pokemon/sprites/x/", 1)[1].split("?", 1)[0].strip("/")
+    elif "/pokemon/sprites/x_shiny/" in url:
+        rel = url.split("/pokemon/sprites/x_shiny/", 1)[1].split("?", 1)[0].strip("/")
+    else:
+        return ""
+    if rel.lower().endswith(".png"):
+        rel = rel[:-4]
+    if not rel:
+        return ""
+    val = get_x_sprite_scales().get(rel)
+    if not val:
+        return ""
+    return f"{val:g}"
+
 
 def get_home_vertical_offsets(force_reload: bool = False) -> Dict[str, float]:
     """Carga y cachea en memoria el mapa precalculado de centrado vertical para renders de Pokémon HOME."""
