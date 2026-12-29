@@ -20,6 +20,7 @@ from .models import (
     Game,
     Pokedex,
     UserPokemonCatch,
+    UserGameItem,
     UserProfile,
     DEFAULT_POKEDEX_PREFERENCES,
     get_user_profile,
@@ -1032,6 +1033,25 @@ def merge_session_catches_to_user(session_key, user):
 
             anon.delete()
             transferred_count += 1
+
+    # Migrar también objetos coleccionables (Megapiedras, etc.) de la sesión anónima al usuario
+    anon_items = UserGameItem.objects.filter(session_key=session_key, user__isnull=True)
+    for item in anon_items:
+        exists = UserGameItem.objects.filter(
+            user=user,
+            game_slug=item.game_slug,
+            item_type=item.item_type,
+            item_key=item.item_key,
+        ).exists()
+        if not exists:
+            UserGameItem.objects.create(
+                user=user,
+                game_slug=item.game_slug,
+                item_type=item.item_type,
+                item_key=item.item_key,
+                obtained_at=item.obtained_at,
+            )
+        item.delete()
 
     return transferred_count
 
@@ -2246,6 +2266,24 @@ def pokedex_view(request, game_slug="red", pokedex_slug=None):
                 else:
                     vivillon_regional_forms.append(f_copy)
 
+    # Catálogo de Megaevoluciones / Megapiedras (#X/Y) usando tabla genérica UserGameItem
+    megas_catalog = []
+    megas_obtained_keys = set()
+    if game.slug in ("x", "y"):
+        from .pokemon_forms_gen6 import get_xy_mega_stones_catalog
+        megas_obtained_keys = set(
+            UserGameItem.objects.filter(
+                item_type="megastone",
+                **user_filter,
+            ).values_list("item_key", flat=True)
+        )
+        for item in get_xy_mega_stones_catalog(game.slug):
+            m_copy = dict(item)
+            linked_entry = entries_by_num.get(m_copy["national_number"])
+            m_copy["entry_id"] = linked_entry.id if linked_entry else 0
+            m_copy["is_obtained"] = m_copy["stone_slug"] in megas_obtained_keys
+            megas_catalog.append(m_copy)
+
     # Barra de Generaciones/Regiones (Pokédex Nacional Gen >= 3) o Secciones Regionales (Kalos)
     from .national_dex import get_national_regions_context, get_regional_sections_context
     requested_gen = request.GET.get("gen")
@@ -2333,6 +2371,10 @@ def pokedex_view(request, game_slug="red", pokedex_slug=None):
         "vivillon_normal_percent": round((len(vivillon_normal_caught) / len(vivillon_catalog) * 100), 1) if vivillon_catalog else 0,
         "vivillon_shiny_count": len(vivillon_shiny_caught),
         "vivillon_shiny_percent": round((len(vivillon_shiny_caught) / len(vivillon_catalog) * 100), 1) if vivillon_catalog else 0,
+        "megas_catalog": megas_catalog,
+        "megas_total": len(megas_catalog),
+        "megas_obtained_count": len([m for m in megas_catalog if m.get("is_obtained")]),
+        "megas_obtained_percent": round((len([m for m in megas_catalog if m.get("is_obtained")]) / len(megas_catalog) * 100), 1) if megas_catalog else 0,
     }
     if not partial_mode and request.user.is_authenticated:
         context["user_sound_prefs"] = normalize_sound_preferences(raw_user_prefs)
@@ -2357,6 +2399,11 @@ def pokedex_view(request, game_slug="red", pokedex_slug=None):
             return render(request, "tracker/components/_vivillon_modal.html", context)
         return HttpResponse("")
 
+    if partial_mode == "modal_megas":
+        if megas_catalog:
+            return render(request, "tracker/components/_megas_modal.html", context)
+        return HttpResponse("")
+
     if partial_mode == "pokedex_mode":
         return JsonResponse({
             "title": f"{pokedex.name} - {game.display_name} | Pokédex Global",
@@ -2365,6 +2412,7 @@ def pokedex_view(request, game_slug="red", pokedex_slug=None):
             "isNational": bool(is_national),
             "hasUnownModal": bool(unown_catalog),
             "hasVivillonModal": bool(vivillon_catalog),
+            "hasMegasModal": bool(megas_catalog),
             "exclusiveCounterpartEntryIds": exclusives_info.get("counterpart_entry_ids", []) if exclusives_info else [],
             "exclusiveCounterpartCaughtIds": exclusives_info.get("counterpart_caught_ids", []) if exclusives_info else [],
             "exclusiveCounterpartShinyCaughtIds": exclusives_info.get("counterpart_shiny_caught_ids", []) if exclusives_info else [],
@@ -2672,6 +2720,79 @@ def toggle_form_catch(request):
         "global_normal_percent": global_caught_percent,
         "global_shiny_caught": global_shiny_count,
         "global_shiny_percent": global_shiny_percent,
+    })
+
+
+@require_POST
+def toggle_game_item(request):
+    """
+    Endpoint AJAX genérico para marcar/desmarcar un objeto coleccionable por juego
+    (Megapiedras, Cristales Z, etc.) en la tabla `UserGameItem`.
+    No modifica `UserPokemonCatch` (`is_caught` / `is_shiny`).
+    """
+    try:
+        data = json.loads(request.body)
+        game_slug = str(data.get("game_slug", "")).strip()
+        item_type = str(data.get("item_type", "megastone")).strip()
+        item_key = str(data.get("item_key", "")).strip()
+        target_status = data.get("target_status")
+    except (ValueError, KeyError, AttributeError):
+        return JsonResponse({"error": "JSON inválido"}, status=400)
+
+    if not game_slug or not item_type or not item_key:
+        return JsonResponse({"error": "Parámetros incompletos"}, status=400)
+    if _is_game_hidden_for_user(request, game_slug):
+        return JsonResponse({"error": "Esta Pokédex está desactivada en tu Perfil de Entrenador"}, status=404)
+
+    valid_keys = []
+    if item_type == "megastone" and game_slug in ("x", "y"):
+        from .pokemon_forms_gen6 import get_xy_mega_stones_catalog
+        valid_keys = [m["stone_slug"] for m in get_xy_mega_stones_catalog(game_slug)]
+    else:
+        return JsonResponse({"error": "Tipo de objeto o juego no soportado"}, status=400)
+
+    if item_key not in valid_keys:
+        return JsonResponse({"error": "Objeto inválido para este juego"}, status=400)
+
+    user, session_key = _get_user_or_session(request)
+    owner_filter = {"game_slug": game_slug, "item_type": item_type}
+    if user:
+        owner_filter["user"] = user
+    else:
+        owner_filter["session_key"] = session_key
+
+    with transaction.atomic():
+        existing = UserGameItem.objects.filter(item_key=item_key, **owner_filter).first()
+        if target_status is not None:
+            should_have = bool(target_status)
+        else:
+            should_have = existing is None
+
+        if should_have and existing is None:
+            UserGameItem.objects.create(
+                item_key=item_key,
+                obtained_at=timezone.now(),
+                **owner_filter,
+            )
+            is_obtained = True
+        elif not should_have and existing is not None:
+            existing.delete()
+            is_obtained = False
+        else:
+            is_obtained = should_have
+
+    obtained_count = UserGameItem.objects.filter(**owner_filter, item_key__in=valid_keys).count()
+    total_count = len(valid_keys)
+
+    return JsonResponse({
+        "success": True,
+        "game_slug": game_slug,
+        "item_type": item_type,
+        "item_key": item_key,
+        "is_obtained": is_obtained,
+        "obtained_count": obtained_count,
+        "total_count": total_count,
+        "obtained_percent": round(obtained_count / total_count * 100, 1) if total_count else 0,
     })
 
 

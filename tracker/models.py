@@ -395,6 +395,44 @@ class UserPokemonCatch(models.Model):
         self.save(update_fields=['is_caught', 'caught_at'])
 
 
+class UserGameItem(models.Model):
+    """
+    Registro genérico de objetos coleccionables por juego (Megapiedras, Cristales Z, etc.)
+    independiente de la captura del Pokémon base en UserPokemonCatch.
+    Soporta tanto usuarios autenticados (`user`) como invitados (`session_key`).
+    """
+    user = models.ForeignKey(User, on_delete=models.CASCADE, null=True, blank=True, related_name="game_items")
+    session_key = models.CharField(max_length=50, null=True, blank=True, db_index=True)
+    game_slug = models.CharField(max_length=30, default="", db_index=True)
+    item_type = models.CharField(max_length=30, default="megastone", db_index=True)
+    item_key = models.CharField(max_length=60, db_index=True)
+    obtained_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        verbose_name = "Objeto de Juego de Usuario"
+        verbose_name_plural = "Objetos de Juego de Usuarios"
+        indexes = [
+            models.Index(fields=['user', 'game_slug', 'item_type']),
+            models.Index(fields=['session_key', 'game_slug', 'item_type']),
+        ]
+        constraints = [
+            models.UniqueConstraint(
+                fields=['user', 'game_slug', 'item_type', 'item_key'],
+                condition=models.Q(user__isnull=False),
+                name='unique_user_game_item',
+            ),
+            models.UniqueConstraint(
+                fields=['session_key', 'game_slug', 'item_type', 'item_key'],
+                condition=models.Q(session_key__isnull=False),
+                name='unique_session_game_item',
+            ),
+        ]
+
+    def __str__(self):
+        owner = self.user.username if self.user else f"Anon ({self.session_key[:8]})"
+        return f"{owner} - [{self.game_slug}] {self.item_type}:{self.item_key}"
+
+
 DEFAULT_SOUND_PREFERENCES = {
     "muted": False,
     "master_volume": 100,

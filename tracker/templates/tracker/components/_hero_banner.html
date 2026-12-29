@@ -13,7 +13,7 @@
     </div>
 
     <!-- Progress Metric (Estilo Tarjeta Coleccionable Cómic) -->
-    <div id="progress-card" class="z-10 bg-white border-2 border-slate-950 rounded-2xl p-3.5 sm:p-4 w-full md:w-[280px] shrink-0 shadow-[3.5px_3.5px_0px_#0f172a] text-center md:text-right transition-colors duration-200">
+    <div id="progress-card" class="z-10 bg-white border-2 border-slate-950 rounded-2xl p-3.5 sm:p-4 w-full {% if megas_catalog %}md:w-auto md:min-w-[310px]{% else %}md:w-[280px]{% endif %} shrink-0 shadow-[3.5px_3.5px_0px_#0f172a] text-center md:text-right transition-colors duration-200">
         <div class="text-[11px] font-black uppercase tracking-wider text-slate-600 flex items-center justify-between gap-1.5">
             <div class="flex items-center gap-1.5">
                 <span id="progress-dot" class="w-2 h-2 rounded-full {% if is_shinydex_active %}bg-amber-400{% elif game.slug == 'blue' %}bg-blue-600{% elif game.slug == 'yellow' %}bg-amber-500{% elif game.slug == 'gold' %}bg-[#c59b27]{% elif game.slug == 'silver' or game.slug == 'soulsilver' %}bg-slate-400{% elif game.slug == 'crystal' %}bg-sky-500{% elif game.slug == 'ruby' %}bg-rose-900{% elif game.slug == 'sapphire' %}bg-[#0f3870]{% elif game.slug == 'emerald' %}bg-[#059669]{% elif game.slug == 'firered' %}bg-[#ea580c]{% elif game.slug == 'leafgreen' %}bg-[#16a34a]{% elif game.slug == 'diamond' %}bg-[#1e40af]{% elif game.slug == 'pearl' %}bg-[#be185d]{% elif game.slug == 'platinum' %}bg-[#475569]{% elif game.slug == 'heartgold' %}bg-[#b45309]{% elif game.slug == 'black' %}bg-slate-900{% elif game.slug == 'white' %}bg-slate-300 border border-slate-950{% elif game.slug == 'black-2' %}bg-sky-500{% elif game.slug == 'white-2' %}bg-red-600{% elif game.slug == 'x' %}bg-blue-500{% else %}bg-red-600{% endif %}"></span>
@@ -37,6 +37,25 @@
                     <!-- Indicador activo cuando hay configuración guardada -->
                     <span id="cfg-active-dot" class="hidden absolute -top-1 -right-1 w-2.5 h-2.5 bg-emerald-500 border border-slate-950 rounded-full shadow-xs"></span>
                 </div>
+            </button>
+            {% endif %}
+            {% if megas_catalog %}
+            <button 
+                type="button" 
+                id="btn-open-megas"
+                onclick="openMegasModal()"
+                title="Megaevoluciones y Megapiedras ({{ megas_obtained_count|default:0 }} / {{ megas_total|default:28 }})"
+                aria-label="Abrir colección de Megaevoluciones"
+                class="cursor-pointer focus:outline-none shrink-0 mr-1 relative group"
+            >
+                <img 
+                    id="megas-keystone-icon"
+                    src="/media/items/key-stone.png" 
+                    alt="Piedra Activadora - Megaevoluciones" 
+                    width="32"
+                    height="32"
+                    class="w-7 h-7 sm:w-8 sm:h-8 object-contain drop-shadow group-hover:scale-110 transition-transform"
+                >
             </button>
             {% endif %}
             {% if game.generation >= 2 %}

@@ -2163,6 +2163,76 @@ class VivillonCollectionModalTests(TestCase):
         self.assertTrue(d_rem["entry_is_shiny"])
 
 
+class MegaEvolutionsModalTests(TestCase):
+    """Pruebas del modal de Megaevoluciones / Megapiedras y persistencia independiente en UserGameItem."""
+
+    def test_hero_keystone_button_modal_partial_and_game_item_toggle(self):
+        from tracker.models import UserGameItem
+
+        url_x = reverse("tracker:pokedex_default", kwargs={"game_slug": "x"})
+        resp_main = self.client.get(url_x)
+        self.assertEqual(resp_main.status_code, 200)
+        html_main = resp_main.content.decode("utf-8")
+        self.assertIn('id="btn-open-megas"', html_main)
+        self.assertIn("/media/items/key-stone.png", html_main)
+        self.assertIn("hasMegasModal: true", html_main)
+        # El botón de la piedra activadora aparece a la izquierda del botón Shinydex
+        self.assertLess(html_main.index('id="btn-open-megas"'), html_main.index('id="btn-toggle-shinydex"'))
+
+        resp_modal = self.client.get(f"{url_x}?partial=modal_megas")
+        self.assertEqual(resp_modal.status_code, 200)
+        html_modal = resp_modal.content.decode("utf-8")
+        self.assertIn('id="megas-modal"', html_modal)
+        self.assertIn("0 / 28", html_modal)
+        self.assertIn('id="mega-card-charizardite-x"', html_modal)
+        self.assertIn('id="mega-card-charizardite-y"', html_modal)
+        self.assertIn("mega-stone-slot", html_modal)
+
+        toggle_url = reverse("tracker:toggle_game_item")
+
+        # Megapiedra inválida -> 400
+        r_bad = self.client.post(
+            toggle_url,
+            data=json.dumps({"game_slug": "x", "item_type": "megastone", "item_key": "fake-stone"}),
+            content_type="application/json",
+        )
+        self.assertEqual(r_bad.status_code, 400)
+
+        # Marcar Charizardita X como obtenida -> se guarda en UserGameItem SIN tocar UserPokemonCatch
+        r_add = self.client.post(
+            toggle_url,
+            data=json.dumps({"game_slug": "x", "item_type": "megastone", "item_key": "charizardite-x"}),
+            content_type="application/json",
+        )
+        self.assertEqual(r_add.status_code, 200)
+        d_add = r_add.json()
+        self.assertTrue(d_add["success"])
+        self.assertTrue(d_add["is_obtained"])
+        self.assertEqual(d_add["obtained_count"], 1)
+        self.assertEqual(d_add["total_count"], 28)
+
+        self.assertTrue(
+            UserGameItem.objects.filter(game_slug="x", item_type="megastone", item_key="charizardite-x").exists()
+        )
+        # Charizard (#6) NO se marca automáticamente como capturado
+        self.assertFalse(UserPokemonCatch.objects.filter(game_slug="x", entry_number=6, is_caught=True).exists())
+
+        # Desmarcar Charizardita X -> se elimina de UserGameItem
+        r_rem = self.client.post(
+            toggle_url,
+            data=json.dumps({"game_slug": "x", "item_type": "megastone", "item_key": "charizardite-x"}),
+            content_type="application/json",
+        )
+        self.assertEqual(r_rem.status_code, 200)
+        d_rem = r_rem.json()
+        self.assertFalse(d_rem["is_obtained"])
+        self.assertEqual(d_rem["obtained_count"], 0)
+        self.assertFalse(
+            UserGameItem.objects.filter(game_slug="x", item_type="megastone", item_key="charizardite-x").exists()
+        )
+
+
+
 
 
 

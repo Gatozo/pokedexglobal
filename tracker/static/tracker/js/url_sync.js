@@ -8,6 +8,7 @@ import { openExclusivesModal, closeExclusivesModal } from './modal_exclusives.js
 import { openTransfersModal, closeTransfersModal } from './modal_transfers.js';
 import { openUnownModal, closeUnownModal } from './modal_unown.js';
 import { openVivillonModal, closeVivillonModal } from './modal_vivillon.js';
+import { openMegasModal, closeMegasModal } from './modal_megas.js';
 import { openStoneModal, closeStoneModal } from './modal_stones.js';
 import { openPokemonModal, closePokemonModal } from './modal_comic.js';
 
@@ -92,6 +93,7 @@ export function releaseScrollIfNoModalOpen() {
     const transModal = document.getElementById('transfers-modal');
     const unownModal = document.getElementById('unown-modal');
     const vivillonModal = document.getElementById('vivillon-modal');
+    const megasModal = document.getElementById('megas-modal');
     const cfgModal = document.getElementById('game-config-modal');
     const feebasModal = document.getElementById('feebas-map-modal');
     const wfModal = document.getElementById('white-forest-modal');
@@ -102,11 +104,12 @@ export function releaseScrollIfNoModalOpen() {
     const isTransOpen = transModal && !transModal.classList.contains('opacity-0');
     const isUnownOpen = unownModal && !unownModal.classList.contains('opacity-0');
     const isVivillonOpen = vivillonModal && !vivillonModal.classList.contains('opacity-0');
+    const isMegasOpen = megasModal && !megasModal.classList.contains('opacity-0');
     const isCfgOpen = cfgModal && !cfgModal.classList.contains('opacity-0');
     const isFeebasOpen = feebasModal && !feebasModal.classList.contains('opacity-0');
     const isWfOpen = wfModal && !wfModal.classList.contains('opacity-0');
     const isConfirmReleaseOpen = confirmReleaseModal && !confirmReleaseModal.classList.contains('opacity-0');
-    if (!isComicOpen && !isExclOpen && !isStoneOpen && !isTransOpen && !isUnownOpen && !isVivillonOpen && !isCfgOpen && !isFeebasOpen && !isWfOpen && !isConfirmReleaseOpen) {
+    if (!isComicOpen && !isExclOpen && !isStoneOpen && !isTransOpen && !isUnownOpen && !isVivillonOpen && !isMegasOpen && !isCfgOpen && !isFeebasOpen && !isWfOpen && !isConfirmReleaseOpen) {
         document.documentElement.classList.remove('overflow-hidden');
         document.body.classList.remove('overflow-hidden');
     }
@@ -120,6 +123,7 @@ export function syncUrlToCurrentOpenModal() {
     const transModal = document.getElementById('transfers-modal');
     const unownModal = document.getElementById('unown-modal');
     const vivillonModal = document.getElementById('vivillon-modal');
+    const megasModal = document.getElementById('megas-modal');
 
     if (stoneModal && !stoneModal.classList.contains('opacity-0')) {
         return;
@@ -146,6 +150,10 @@ export function syncUrlToCurrentOpenModal() {
     }
     if (vivillonModal && !vivillonModal.classList.contains('opacity-0')) {
         setModalUrlHash('vivillon', true);
+        return;
+    }
+    if (megasModal && !megasModal.classList.contains('opacity-0')) {
+        setModalUrlHash('megas', true);
         return;
     }
 
@@ -176,6 +184,10 @@ export function syncModalFromUrlHash(retries = 3) {
         }
         if (rawHash === 'vivillon' || rawHash === 'vivillondex') {
             openVivillonModal(false);
+            return;
+        }
+        if (rawHash === 'megas' || rawHash === 'megaevoluciones' || rawHash === 'megastones') {
+            openMegasModal(false);
             return;
         }
         if (rawHash.startsWith('objeto-') || rawHash.startsWith('item-') || rawHash.startsWith('piedra-') || rawHash.startsWith('stone-')) {
@@ -223,4 +235,5 @@ export function closeAllModals(syncUrl = true) {
     closeStoneModal(syncUrl);
     closeUnownModal(syncUrl);
     closeVivillonModal(syncUrl);
+    closeMegasModal(syncUrl);
 }

@@ -93,6 +93,14 @@ import {
     updateVivillonModalUI,
     toggleVivillonCatch
 } from './modal_vivillon.js';
+import {
+    openMegasModal,
+    closeMegasModal,
+    openMegaFormCard,
+    filterMegasTab,
+    updateMegasModalUI,
+    toggleMegaStone
+} from './modal_megas.js';
 import { 
     openPokemonModal, 
     openPokemonModalDirect, 
@@ -227,6 +235,13 @@ window.switchToVivillonModal = switchToVivillonModal;
 window.filterVivillonTab = filterVivillonTab;
 window.updateVivillonModalUI = updateVivillonModalUI;
 window.toggleVivillonCatch = toggleVivillonCatch;
+
+window.openMegasModal = openMegasModal;
+window.closeMegasModal = closeMegasModal;
+window.openMegaFormCard = openMegaFormCard;
+window.filterMegasTab = filterMegasTab;
+window.updateMegasModalUI = updateMegasModalUI;
+window.toggleMegaStone = toggleMegaStone;
 
 window.openPokemonModal = openPokemonModal;
 window.openPokemonModalDirect = openPokemonModalDirect;

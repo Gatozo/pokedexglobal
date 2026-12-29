@@ -481,6 +481,20 @@ def get_xy_mega_forms(national_number: int, game_slug: str = "x") -> List[Dict[s
             **_build_sprites(clean_slug, stem),
             "sprite_modern": f"/media/pokemon/home/{home_id}.png",
             "sprite_modern_shiny": f"/media/pokemon/home/shiny/{home_id}.png",
+            "type": "item",
+            "summary": f"{stone_es}: {desc}",
+            "badge_label": "Megapiedra",
+            "badge_color": "purple",
+            "locations": [
+                {
+                    "name": stone_es,
+                    "location": stone_es,
+                    "method": desc,
+                    "rate": "",
+                }
+            ],
+            "mega_stone_slug": stone_slug,
+            "mega_stone_name": stone_es,
             "notes": [
                 {
                     "title": f"Megaevolución • {stone_es}",
@@ -491,6 +505,54 @@ def get_xy_mega_forms(national_number: int, game_slug: str = "x") -> List[Dict[s
             ],
         })
     return forms
+
+
+def get_xy_mega_stones_catalog(game_slug: str = "x") -> List[Dict[str, Any]]:
+    """
+    Retorna el catálogo plano de las 28 Megaevoluciones / Megapiedras oficiales de Pokémon X/Y,
+    con sprites (retro/moderno y normal/shiny), icono de megapiedra y disponibilidad por versión.
+    """
+    clean_slug = (game_slug or "x").replace("_national", "")
+    catalog: List[Dict[str, Any]] = []
+    for nat_num in sorted(XY_MEGA_SPECIES_DATA.keys()):
+        spec = XY_MEGA_SPECIES_DATA[nat_num]
+        for f_key, m_name, stem, home_id, mp, ms, stone_es, stone_slug, desc in spec["megas"]:
+            desc_lower = desc.lower()
+            if "evento" in desc_lower or "regalo misterioso" in desc_lower:
+                version_group = "event"
+                availability_label = "Evento"
+            elif "exclusiva de pokémon y" in desc_lower:
+                version_group = "y_only"
+                availability_label = "Exclusiva Y"
+            elif "exclusiva de pokémon x" in desc_lower:
+                version_group = "x_only"
+                availability_label = "Exclusiva X"
+            else:
+                version_group = "both"
+                availability_label = "X / Y"
+
+            if clean_slug == "y":
+                is_obtainable = version_group in ("both", "y_only")
+            else:
+                is_obtainable = version_group in ("both", "x_only")
+
+            catalog.append({
+                "national_number": nat_num,
+                "species_name": spec["name"],
+                "form_key": f_key,
+                "display_name": m_name,
+                "stone_slug": stone_slug,
+                "stone_name": stone_es,
+                "stone_icon": f"/media/items/{stone_slug}.png",
+                "description": desc,
+                "version_group": version_group,
+                "availability_label": availability_label,
+                "is_obtainable_in_game": is_obtainable,
+                **_build_sprites(clean_slug, stem),
+                "sprite_modern": f"/media/pokemon/home/{home_id}.png",
+                "sprite_modern_shiny": f"/media/pokemon/home/shiny/{home_id}.png",
+            })
+    return catalog
 
 
 def adapt_inherited_forms_for_kalos(national_number: int, forms: List[Dict[str, Any]], game_slug: str = "x") -> List[Dict[str, Any]]:

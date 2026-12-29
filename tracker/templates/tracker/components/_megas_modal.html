@@ -1,0 +1,204 @@
+<div 
+    id="megas-modal" 
+    data-megas-total="{{ megas_total|default:28 }}"
+    class="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 sm:pt-24 sm:pb-6 bg-slate-950/70 opacity-0 pointer-events-none transition-opacity duration-200 hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="megas-modal-title"
+>
+    <!-- Modal Card Container -->
+    <div 
+        id="megas-modal-card" 
+        class="bg-white border-4 border-slate-950 rounded-2xl sm:rounded-3xl w-full max-w-5xl h-[92dvh] max-h-[92dvh] sm:h-[82vh] sm:max-h-[82vh] flex flex-col shadow-[8px_8px_0px_#0f172a] transform scale-95 transition-transform duration-200 overflow-hidden"
+    >
+        <!-- Modal Header -->
+        <div class="px-3.5 py-2.5 sm:px-6 sm:py-4 bg-gradient-to-r from-indigo-700 via-purple-700 to-fuchsia-600 text-white border-b-4 border-slate-950 flex items-center justify-between gap-2.5 sm:gap-3 shrink-0 comic-header-pattern relative">
+            <div class="flex items-center gap-2.5 sm:gap-3 z-10 min-w-0 flex-1">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-white border-2 border-slate-950 flex items-center justify-center shadow-[2px_2px_0px_#0f172a] shrink-0 overflow-hidden">
+                    <img 
+                        src="/media/items/key-stone.png" 
+                        alt="Piedra Activadora" 
+                        width="32"
+                        height="32"
+                        decoding="async"
+                        class="w-7 h-7 sm:w-8 sm:h-8 object-contain"
+                    >
+                </div>
+                <div class="min-w-0 flex-1">
+                    <div class="inline-flex items-center gap-1 sm:gap-1.5 px-1.5 sm:px-2 py-0.5 rounded-md text-[9.5px] sm:text-[10px] font-black uppercase tracking-wider bg-slate-950 text-fuchsia-200 border border-fuchsia-300/30 shadow-sm mb-0.5 max-w-full truncate">
+                        <span>{{ game.display_name }}</span> • <span>{{ megas_total|default:28 }} Megapiedras</span>
+                    </div>
+                    <h2 id="megas-modal-title" class="text-base sm:text-2xl font-black uppercase tracking-wide leading-tight truncate text-white [text-shadow:2px_2px_0px_#0f172a] drop-shadow-[0_2px_4px_rgba(0,0,0,0.6)]">
+                        <span class="sm:hidden">Megaevoluciones</span>
+                        <span class="hidden sm:inline">Megaevoluciones • Megapiedras</span>
+                    </h2>
+                </div>
+            </div>
+
+            <!-- Close Button -->
+            <button 
+                type="button" 
+                onclick="closeMegasModal()"
+                title="Cerrar Megaevoluciones (Esc)"
+                aria-label="Cerrar Megaevoluciones"
+                class="z-10 w-10 h-10 sm:w-9 sm:h-9 rounded-xl bg-white hover:bg-rose-100 text-slate-950 border-2 border-slate-950 shadow-[2px_2px_0px_#0f172a] flex items-center justify-center font-black text-lg transition-all cursor-pointer shrink-0"
+            >
+                ✕
+            </button>
+        </div>
+
+        <!-- Scrollable Body -->
+        <div class="flex-1 min-h-0 overflow-y-auto overscroll-contain flex flex-col">
+            <!-- Progress Bar -->
+            <div class="px-3.5 py-2.5 sm:px-6 sm:py-3 bg-slate-50 border-b-2 border-slate-950 shrink-0">
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                    <span class="text-[11px] sm:text-xs font-black uppercase tracking-wider text-slate-900">
+                        Megapiedras Obtenidas
+                    </span>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <span id="megas-progress-count" class="text-xs sm:text-sm font-mono font-black text-slate-950">
+                            {{ megas_obtained_count|default:0 }} / {{ megas_total|default:28 }}
+                        </span>
+                        <span id="megas-progress-percent" class="text-[10px] sm:text-xs font-black px-1.5 py-0.5 rounded border border-slate-950 bg-fuchsia-100 text-fuchsia-900">
+                            {{ megas_obtained_percent|default:0 }}%
+                        </span>
+                    </div>
+                </div>
+                <div class="w-full h-3.5 rounded-full bg-slate-200 border-2 border-slate-950 overflow-hidden shadow-inner">
+                    <div 
+                        id="megas-progress-bar" 
+                        class="h-full bg-gradient-to-r from-indigo-500 via-purple-500 to-fuchsia-500 transition-all duration-300"
+                        style="width: {{ megas_obtained_percent|default:0 }}%;"
+                    ></div>
+                </div>
+            </div>
+
+            <!-- Filter Tabs -->
+            <div class="px-3.5 py-2 sm:px-6 bg-white border-b-2 border-slate-200 flex items-center gap-2 overflow-x-auto shrink-0">
+                <button 
+                    id="megas-tab-all" 
+                    type="button" 
+                    onclick="filterMegasTab('all')"
+                    aria-selected="true"
+                    class="megas-tab px-2.5 sm:px-3 py-1.5 sm:py-1 rounded-xl text-[11px] sm:text-xs font-black uppercase border-2 border-slate-950 shadow-[1.5px_1.5px_0px_#0f172a] bg-fuchsia-200 text-slate-950 cursor-pointer shrink-0"
+                >
+                    Todas ({{ megas_total|default:28 }})
+                </button>
+                <button 
+                    id="megas-tab-obtainable" 
+                    type="button" 
+                    onclick="filterMegasTab('obtainable')"
+                    aria-selected="false"
+                    class="megas-tab px-2.5 sm:px-3 py-1.5 sm:py-1 rounded-xl text-[11px] sm:text-xs font-black uppercase border-2 border-transparent text-slate-600 hover:text-slate-950 hover:bg-slate-200/60 cursor-pointer shrink-0"
+                >
+                    Obtenibles en {{ game.display_name }}
+                </button>
+                <button 
+                    id="megas-tab-other" 
+                    type="button" 
+                    onclick="filterMegasTab('other')"
+                    aria-selected="false"
+                    class="megas-tab px-2.5 sm:px-3 py-1.5 sm:py-1 rounded-xl text-[11px] sm:text-xs font-black uppercase border-2 border-transparent text-slate-600 hover:text-slate-950 hover:bg-slate-200/60 cursor-pointer shrink-0"
+                >
+                    Otra versión / Evento
+                </button>
+            </div>
+
+            <!-- Hint -->
+            <div class="mx-3.5 sm:mx-6 mt-3 px-3 py-2 rounded-xl bg-purple-50 border-2 border-slate-950 shadow-[2px_2px_0px_#0f172a] text-[11px] sm:text-xs text-slate-800 shrink-0">
+                <span class="font-black uppercase text-purple-950">Consejo:</span>
+                Pulsa en el círculo oscuro junto a <span class="font-black">Obtenida</span> para revelar y registrar cada megapiedra. Pulsa en el Pokémon para abrir su ficha Mega y ver cómo conseguir su piedra.
+            </div>
+
+            <!-- Mega Cards Grid -->
+            <div class="px-3.5 sm:px-6 pt-3.5 pb-4">
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2.5 sm:gap-3">
+                    {% for mega in megas_catalog %}
+                    <div
+                        id="mega-card-{{ mega.stone_slug }}"
+                        role="button"
+                        tabindex="0"
+                        data-stone-slug="{{ mega.stone_slug }}"
+                        data-entry-id="{{ mega.entry_id }}"
+                        data-form-key="{{ mega.form_key }}"
+                        data-obtained="{% if mega.is_obtained %}true{% else %}false{% endif %}"
+                        data-obtainable="{% if mega.is_obtainable_in_game %}true{% else %}false{% endif %}"
+                        data-sprite-retro="{{ mega.sprite_retro }}"
+                        data-sprite-modern="{{ mega.sprite_modern }}"
+                        data-sprite-retro-shiny="{{ mega.sprite_retro_shiny }}"
+                        data-sprite-modern-shiny="{{ mega.sprite_modern_shiny }}"
+                        onclick="openMegaFormCard({{ mega.entry_id }}, '{{ mega.form_key }}')"
+                        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMegaFormCard({{ mega.entry_id }}, '{{ mega.form_key }}');}"
+                        title="Ver ficha de {{ mega.display_name }} ({{ mega.stone_name }})"
+                        class="mega-card group relative rounded-2xl p-2.5 flex flex-col items-center justify-between border-2 border-slate-950 shadow-[2px_2px_0px_#0f172a] transition-all cursor-pointer select-none {% if mega.is_obtained %}bg-fuchsia-50/70 border-purple-700{% else %}bg-white hover:bg-slate-50{% endif %}"
+                    >
+                        <div class="w-full flex items-center justify-between gap-1 mb-0.5">
+                            <span class="text-[9px] font-mono font-black text-slate-500">
+                                #{{ mega.national_number|stringformat:"03d" }}
+                            </span>
+                            <span class="px-1.5 py-0.5 rounded text-[8px] font-black uppercase tracking-wider border border-slate-950 {% if mega.version_group == 'event' %}bg-amber-300 text-slate-950{% elif mega.version_group == 'x_only' %}bg-blue-100 text-blue-900{% elif mega.version_group == 'y_only' %}bg-rose-100 text-rose-900{% else %}bg-slate-100 text-slate-700{% endif %}">
+                                {{ mega.availability_label }}
+                            </span>
+                        </div>
+
+                        <div class="w-full flex items-center justify-center relative h-20">
+                            <div class="absolute inset-1 rounded-full {% if mega.is_obtained %}bg-fuchsia-100/80 border-fuchsia-300{% else %}bg-slate-100/80 border-slate-200/70{% endif %} border pointer-events-none group-hover:scale-105 transition-transform mega-sprite-halo"></div>
+                            <img
+                                src="{% if is_shinydex_active %}{% if is_modern_active %}{{ mega.sprite_modern_shiny }}{% else %}{{ mega.sprite_retro_shiny }}{% endif %}{% else %}{% if is_modern_active %}{{ mega.sprite_modern }}{% else %}{{ mega.sprite_retro }}{% endif %}{% endif %}"
+                                alt="{{ mega.display_name }}"
+                                loading="lazy"
+                                decoding="async"
+                                class="mega-sprite w-[72px] h-[72px] object-contain relative z-10 transition-transform duration-200 group-hover:scale-110"
+                            >
+                        </div>
+
+                        <div class="w-full text-center mt-1">
+                            <div class="text-[10.5px] sm:text-[11px] font-black uppercase tracking-tight text-slate-900 truncate">
+                                {{ mega.display_name }}
+                            </div>
+                            <div class="text-[9px] font-bold text-slate-500 truncate">
+                                {{ mega.stone_name }}
+                            </div>
+                        </div>
+
+                        <!-- Toggle Obtenida + Ranura circular oscurecida para la Megapiedra -->
+                        <button
+                            type="button"
+                            onclick="event.stopPropagation(); toggleMegaStone('{{ mega.stone_slug }}')"
+                            aria-pressed="{% if mega.is_obtained %}true{% else %}false{% endif %}"
+                            title="{% if mega.is_obtained %}Marcar {{ mega.stone_name }} como pendiente{% else %}Marcar {{ mega.stone_name }} como obtenida{% endif %}"
+                            class="mega-stone-toggle mt-2 w-full py-1 px-2 rounded-xl border-2 border-slate-950 shadow-[1.5px_1.5px_0px_#0f172a] flex items-center justify-between gap-1.5 cursor-pointer transition-colors {% if mega.is_obtained %}bg-purple-600 hover:bg-purple-700 text-white{% else %}bg-slate-100 hover:bg-slate-200 text-slate-700{% endif %}"
+                        >
+                            <span class="mega-toggle-label text-[9.5px] font-black uppercase tracking-wider truncate">
+                                {% if mega.is_obtained %}Obtenida{% else %}Falta{% endif %}
+                            </span>
+                            <span class="mega-stone-slot w-7 h-7 rounded-full border-2 border-slate-950 flex items-center justify-center shrink-0 transition-all {% if mega.is_obtained %}bg-fuchsia-100 shadow-[0_0_8px_rgba(217,70,239,0.75)]{% else %}bg-slate-900 shadow-inner{% endif %}">
+                                <img
+                                    src="{{ mega.stone_icon }}"
+                                    alt="{{ mega.stone_name }}"
+                                    width="22"
+                                    height="22"
+                                    loading="lazy"
+                                    decoding="async"
+                                    class="mega-stone-icon w-5 h-5 object-contain transition-all duration-200 {% if mega.is_obtained %}opacity-100 brightness-100 scale-105{% else %}opacity-20 brightness-0 scale-90{% endif %}"
+                                >
+                            </span>
+                        </button>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal Footer -->
+        <div class="px-3.5 py-2.5 sm:px-6 sm:py-3 bg-slate-100 border-t-2 border-slate-950 flex items-center justify-end gap-2 shrink-0">
+            <button 
+                type="button" 
+                onclick="closeMegasModal()"
+                class="py-1.5 px-4 rounded-lg text-[11px] sm:text-xs font-black uppercase tracking-wider border-2 border-slate-950 shadow-[1.5px_1.5px_0px_#0f172a] bg-slate-950 hover:bg-slate-800 text-white cursor-pointer"
+            >
+                Listo
+            </button>
+        </div>
+    </div>
+</div>

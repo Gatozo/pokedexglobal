@@ -15,6 +15,7 @@
         stonesApiUrl: "{% url 'tracker:catalog_stones_api' game_slug=game.slug %}",
         hasUnownModal: {% if unown_catalog %}true{% else %}false{% endif %},
         hasVivillonModal: {% if vivillon_catalog %}true{% else %}false{% endif %},
+        hasMegasModal: {% if megas_catalog %}true{% else %}false{% endif %},
         exclusiveCounterpartEntryIds: {{ exclusives_info.counterpart_entry_ids|default:"[]"|safe }},
         exclusiveCounterpartCaughtIds: {{ exclusives_info.counterpart_caught_ids|default:"[]"|safe }},
         exclusiveCounterpartShinyCaughtIds: {{ exclusives_info.counterpart_shiny_caught_ids|default:"[]"|safe }},
@@ -47,6 +48,11 @@
                 caught: parseInt("{{ vivillon_shiny_count|default:0 }}", 10),
                 percent: parseFloat("{{ vivillon_shiny_percent|default:0.0 }}")
             }
+        },
+        megasStats: {
+            obtained: parseInt("{{ megas_obtained_count|default:0 }}", 10),
+            total: parseInt("{{ megas_total|default:0 }}", 10),
+            percent: parseFloat("{{ megas_obtained_percent|default:0.0 }}")
         }
     };
 </script>
