@@ -287,7 +287,7 @@
                         <span>Safari Amistad</span>
                     </button>
                     {% endif %}
-                    {% if game.has_poke_radar and pokedex.is_national %}
+                    {% if game.has_poke_radar and pokedex.is_national and game.slug != 'x' and game.slug != 'y' %}
                     <button type="button" onclick="toggleFilterTag('radar', this)" class="filter-tag-pill h-8 px-2 sm:px-3 rounded-lg text-[10px] sm:text-xs font-black uppercase border-2 border-slate-950 bg-white text-slate-800 shadow-[1px_1px_0px_#0f172a] hover:bg-slate-50 cursor-pointer transition select-none flex flex-auto sm:flex-none items-center justify-center gap-1.5 whitespace-nowrap" data-tag="radar">
                         <img src="/media/items/poke-radar.png" alt="" class="w-4 h-4 sm:w-6 sm:h-6 object-contain inline-block pixel-art shrink-0">
                         <span>Poké Radar</span>
