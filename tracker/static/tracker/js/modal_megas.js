@@ -139,15 +139,15 @@ export function updateMegasModalUI() {
         const slot = card.querySelector('.mega-stone-slot');
         if (slot) {
             slot.className = isObtained
-                ? 'mega-stone-slot w-7 h-7 rounded-full border-2 border-slate-950 flex items-center justify-center shrink-0 transition-all bg-fuchsia-100 shadow-[0_0_8px_rgba(217,70,239,0.75)]'
-                : 'mega-stone-slot w-7 h-7 rounded-full border-2 border-slate-950 flex items-center justify-center shrink-0 transition-all bg-slate-900 shadow-inner';
+                ? 'mega-stone-slot w-7 h-7 rounded-full border-2 border-slate-950 flex items-center justify-center shrink-0 overflow-hidden transition-all bg-fuchsia-100 shadow-[0_0_8px_rgba(217,70,239,0.75)]'
+                : 'mega-stone-slot w-7 h-7 rounded-full border-2 border-slate-950 flex items-center justify-center shrink-0 overflow-hidden transition-all bg-slate-800 shadow-inner';
         }
 
         const stoneIcon = card.querySelector('.mega-stone-icon');
         if (stoneIcon) {
             stoneIcon.className = isObtained
-                ? 'mega-stone-icon w-5 h-5 object-contain transition-all duration-200 opacity-100 brightness-100 scale-105'
-                : 'mega-stone-icon w-5 h-5 object-contain transition-all duration-200 opacity-20 brightness-0 scale-90';
+                ? 'mega-stone-icon w-7 h-7 max-w-none object-contain scale-[1.85] pixel-art transition-all duration-200 opacity-100'
+                : 'mega-stone-icon w-7 h-7 max-w-none object-contain scale-[1.85] pixel-art transition-all duration-200 grayscale brightness-[0.42] contrast-125 opacity-90';
         }
     });
 

@@ -172,15 +172,15 @@
                             <span class="mega-toggle-label text-[9.5px] font-black uppercase tracking-wider truncate">
                                 {% if mega.is_obtained %}Obtenida{% else %}Falta{% endif %}
                             </span>
-                            <span class="mega-stone-slot w-7 h-7 rounded-full border-2 border-slate-950 flex items-center justify-center shrink-0 transition-all {% if mega.is_obtained %}bg-fuchsia-100 shadow-[0_0_8px_rgba(217,70,239,0.75)]{% else %}bg-slate-900 shadow-inner{% endif %}">
+                            <span class="mega-stone-slot w-7 h-7 rounded-full border-2 border-slate-950 flex items-center justify-center shrink-0 overflow-hidden transition-all {% if mega.is_obtained %}bg-fuchsia-100 shadow-[0_0_8px_rgba(217,70,239,0.75)]{% else %}bg-slate-800 shadow-inner{% endif %}">
                                 <img
                                     src="{{ mega.stone_icon }}"
                                     alt="{{ mega.stone_name }}"
-                                    width="22"
-                                    height="22"
+                                    width="28"
+                                    height="28"
                                     loading="lazy"
                                     decoding="async"
-                                    class="mega-stone-icon w-5 h-5 object-contain transition-all duration-200 {% if mega.is_obtained %}opacity-100 brightness-100 scale-105{% else %}opacity-20 brightness-0 scale-90{% endif %}"
+                                    class="mega-stone-icon w-7 h-7 max-w-none object-contain scale-[1.85] pixel-art transition-all duration-200 {% if mega.is_obtained %}opacity-100{% else %}grayscale brightness-[0.42] contrast-125 opacity-90{% endif %}"
                                 >
                             </span>
                         </button>

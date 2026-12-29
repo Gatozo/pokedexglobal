@@ -2274,4 +2274,57 @@ body[data-game="x"][data-sprite-style="retro"] .pokemon-img[data-x-scale] {
     scale: var(--pg-x-scale, 1);
 }
 
+/* Ajustes de contraste en modo oscuro para el modal de Megaevoluciones */
+html.dark #megas-modal .mega-card[data-obtained="true"] {
+    background-color: rgba(88, 28, 135, 0.34);
+    border-color: #c084fc;
+}
+
+html.dark #megas-modal .mega-card[data-obtained="true"] .mega-sprite-halo {
+    background-color: rgba(168, 85, 247, 0.22);
+    border-color: rgba(192, 132, 252, 0.45);
+}
+
+html.dark #megas-modal .mega-card[data-obtained="true"] .text-slate-900 {
+    color: #f8fafc;
+}
+
+html.dark #megas-modal .mega-card[data-obtained="true"] .text-slate-500 {
+    color: #e9d5ff;
+}
+
+html.dark #megas-modal .megas-tab[aria-selected="true"] {
+    background-color: #7e22ce;
+    color: #f8fafc;
+    border-color: #c084fc;
+}
+
+html.dark #megas-modal #megas-progress-percent {
+    background-color: #3b0764;
+    color: #f5d0fe;
+    border-color: #a855f7;
+}
+
+html.dark #megas-modal .mega-stone-slot {
+    border-color: #e9d5ff;
+}
+
+html.dark #megas-modal .mega-card[data-obtained="false"] .mega-stone-slot {
+    background-color: #1e293b;
+    border-color: #475569;
+}
+
+html.dark #megas-modal .bg-purple-50 {
+    background-color: rgba(88, 28, 135, 0.22);
+    border-color: #a855f7;
+}
+
+html.dark #megas-modal .bg-purple-50 .text-purple-950 {
+    color: #f0abfc;
+}
+
+html.dark #megas-modal .bg-purple-50 .text-slate-800 {
+    color: #e2e8f0;
+}
+
 
