@@ -55,11 +55,14 @@ export function closeMegasModal(syncUrl = true) {
     if (syncUrl) syncUrlToCurrentOpenModal();
 }
 
-export function openMegaFormCard(entryId, formKey) {
+export function openMegaFormCard(entryId, formKey, forceNational = false) {
     const parsedId = parseInt(entryId || 0, 10);
     if (!parsedId) return;
     closeMegasModal(false);
-    openPokemonModalDirect(parsedId, { selectedFormKey: formKey || 'mega' });
+    openPokemonModalDirect(parsedId, {
+        selectedFormKey: formKey || 'mega',
+        forceNational: Boolean(forceNational)
+    });
 }
 
 export function filterMegasTab(tabKey) {

@@ -2277,10 +2277,22 @@ def pokedex_view(request, game_slug="red", pokedex_slug=None):
                 **user_filter,
             ).values_list("item_key", flat=True)
         )
+        nat_entries_by_num = None
         for item in get_xy_mega_stones_catalog(game.slug):
             m_copy = dict(item)
             linked_entry = entries_by_num.get(m_copy["national_number"])
+            is_nat_fallback = False
+            if not linked_entry and not is_national:
+                if nat_entries_by_num is None:
+                    nat_entries_by_num = {
+                        e.pokemon.national_number: e
+                        for e in get_compiled_catalog(game.slug, is_national=True)
+                    }
+                linked_entry = nat_entries_by_num.get(m_copy["national_number"])
+                if linked_entry:
+                    is_nat_fallback = True
             m_copy["entry_id"] = linked_entry.id if linked_entry else 0
+            m_copy["is_national_fallback"] = is_nat_fallback
             m_copy["is_obtained"] = m_copy["stone_slug"] in megas_obtained_keys
             megas_catalog.append(m_copy)
 

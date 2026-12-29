@@ -413,7 +413,7 @@ function getScopedEntryCacheKey(entryId) {
 
 export function getEntryData(entryId) {
     const cacheKey = getScopedEntryCacheKey(entryId);
-    let data = _entryDataCache.get(cacheKey);
+    let data = _entryDataCache.get(cacheKey) || _entryDataCache.get(`${cacheKey}:nat`);
     if (!data) {
         const dataScript = document.getElementById(`entry-data-${entryId}`);
         if (!dataScript) return null;
@@ -428,12 +428,15 @@ export function getEntryData(entryId) {
     return data;
 }
 
-export async function getEntryDataAsync(entryId) {
-    const cacheKey = getScopedEntryCacheKey(entryId);
+export async function getEntryDataAsync(entryId, options = {}) {
+    const forceNational = Boolean(options && options.forceNational);
+    const cacheKey = forceNational
+        ? `${getScopedEntryCacheKey(entryId)}:nat`
+        : getScopedEntryCacheKey(entryId);
     let data = _entryDataCache.get(cacheKey);
     if (data) return data;
 
-    const dataScript = document.getElementById(`entry-data-${entryId}`);
+    const dataScript = !forceNational ? document.getElementById(`entry-data-${entryId}`) : null;
     if (dataScript) {
         try {
             data = JSON.parse(dataScript.textContent);
@@ -448,7 +451,11 @@ export async function getEntryDataAsync(entryId) {
         const cfg = window.POKEDEX_CONFIG || {};
         const params = new URLSearchParams();
         if (cfg.gameSlug) params.set('game', cfg.gameSlug);
-        if (typeof cfg.isNational === 'boolean') params.set('national', cfg.isNational ? '1' : '0');
+        if (forceNational) {
+            params.set('national', '1');
+        } else if (typeof cfg.isNational === 'boolean') {
+            params.set('national', cfg.isNational ? '1' : '0');
+        }
         const qs = params.toString();
         const res = await fetch(`/api/catalog/entry/${entryId}/modal/${qs ? `?${qs}` : ''}`);
         if (res.ok) {
@@ -2015,9 +2022,9 @@ export function cycleModalPokemonForm(direction) {
 }
 
 export async function openPokemonModalDirect(entryId, options = {}) {
-    let data = getEntryData(entryId);
+    let data = (options && options.forceNational) ? null : getEntryData(entryId);
     if (!data) {
-        data = await getEntryDataAsync(entryId);
+        data = await getEntryDataAsync(entryId, options);
     }
     if (!data) return;
 
