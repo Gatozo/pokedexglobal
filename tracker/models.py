@@ -359,6 +359,7 @@ class UserPokemonCatch(models.Model):
     is_caught = models.BooleanField(default=False)
     is_shiny = models.BooleanField(default=False)
     unown_forms_caught = models.JSONField(default=dict, blank=True, help_text="Formas capturadas de Unown: {'normal': [...], 'shiny': [...]}")
+    forms_caught = models.JSONField(default=dict, blank=True, help_text="Colección genérica de formas capturadas por Pokémon (ej. Vivillon, Furfrou): {'normal': [...], 'shiny': [...]}")
     caught_at = models.DateTimeField(null=True, blank=True)
 
     class Meta:

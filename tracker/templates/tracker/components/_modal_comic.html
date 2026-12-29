@@ -57,6 +57,18 @@
                         <span class="hidden sm:inline">Bloc Unown</span>
                     </button>
 
+                    <!-- Botón de acceso a la Colección Vivillon (solo activo en la ficha de Vivillon) -->
+                    <button 
+                        id="modal-vivillondex-header-btn"
+                        type="button" 
+                        onclick="switchToVivillonModal()"
+                        class="hidden py-1 px-2.5 rounded-xl text-xs font-black uppercase tracking-wider border-2 border-slate-950 shadow-[1.5px_1.5px_0px_0px_#0f172a] bg-pink-300 hover:bg-pink-200 text-slate-950 items-center gap-1.5 transition-all cursor-pointer"
+                        title="Ver Colección de 20 motivos de Vivillon"
+                    >
+                        <img src="/media/pokemon/icons/gen6/666.png" alt="Vivillon" class="w-4 h-4 object-contain">
+                        <span class="hidden sm:inline">20 Motivos</span>
+                    </button>
+
                     <!-- Comic Style Close Button -->
                     <button 
                         type="button" 
@@ -288,6 +300,16 @@
                 >
                     <img src="/media/pokemon/icons/gen2/201-f.png" alt="Unown" class="w-4 h-4 object-contain pixel-art">
                     <span>Bloc Unown</span>
+                </button>
+                <button 
+                    id="modal-vivillondex-btn"
+                    type="button" 
+                    onclick="switchToVivillonModal()"
+                    class="hidden py-1 sm:py-1.5 px-2 sm:px-3 rounded-lg text-[10px] sm:text-xs font-black uppercase tracking-wider border-2 border-slate-950 shadow-[1.5px_1.5px_0px_0px_#0f172a] bg-pink-300 hover:bg-pink-200 text-slate-950 items-center gap-1 sm:gap-1.5 transition-all cursor-pointer whitespace-nowrap shrink-0"
+                    title="Ver Colección de 20 motivos de Vivillon"
+                >
+                    <img src="/media/pokemon/icons/gen6/666.png" alt="Vivillon" class="w-4 h-4 object-contain">
+                    <span>20 Motivos</span>
                 </button>
             </div>
             <button 

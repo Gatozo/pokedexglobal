@@ -15,6 +15,7 @@ import {
 } from './url_sync.js';
 import { openStoneModal, prefetchStonesCatalog } from './modal_stones.js';
 import { openUnownModal } from './modal_unown.js';
+import { openVivillonModal } from './modal_vivillon.js';
 import { toggleCatch, setElementHomeOffset } from './cards.js';
 import { loadGameConfig, getMunchlaxTreeNames } from './game_config.js';
 import { calculatePrimoWords } from './primo_calculator.js';
@@ -34,6 +35,10 @@ export async function openPokemonModal(entryId, updateHistory = true) {
     const cardName = (anyCard && anyCard.dataset && anyCard.dataset.name) || '';
     if (cardName === 'unown' && (config.hasUnownModal || document.getElementById('unown-modal'))) {
         await openUnownModal(updateHistory);
+        return;
+    }
+    if (cardName === 'vivillon' && (config.hasVivillonModal || document.getElementById('vivillon-modal'))) {
+        await openVivillonModal(updateHistory);
         return;
     }
     await openPokemonModalDirect(entryId);
@@ -2081,8 +2086,9 @@ export async function openPokemonModalDirect(entryId, options = {}) {
                 initialFormIdx = 0;
             }
         }
-        if (options && options.selectedLetter) {
-            const idx = data.forms.findIndex(f => f.form_key === options.selectedLetter);
+        const requestedFormKey = options && (options.selectedFormKey || options.selectedLetter);
+        if (requestedFormKey) {
+            const idx = data.forms.findIndex(f => f.form_key === requestedFormKey);
             if (idx !== -1) {
                 initialFormIdx = idx;
             }
@@ -2167,6 +2173,22 @@ export async function openPokemonModalDirect(entryId, options = {}) {
             unownHeaderBtn.classList.remove('flex');
         }
     }
+
+    // 7b. Botones de acceso a la Colección Vivillon (20 motivos)
+    const isVivillon = (data.name && data.name.toLowerCase() === 'vivillon') || (card && card.dataset.name === 'vivillon');
+    const vivillonBtn = document.getElementById('modal-vivillondex-btn');
+    const vivillonHeaderBtn = document.getElementById('modal-vivillondex-header-btn');
+    const hasVivillonModal = Boolean(config.hasVivillonModal || document.getElementById('vivillon-modal'));
+    [vivillonBtn, vivillonHeaderBtn].forEach(el => {
+        if (!el) return;
+        if (isVivillon && hasVivillonModal) {
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+        } else {
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+        }
+    });
 
     // 8. Mostrar modal
     const modal = document.getElementById('comic-modal');
@@ -2317,6 +2339,13 @@ export function closePokemonModal(syncUrl = true) {
         unownHeaderBtn.classList.add('hidden');
         unownHeaderBtn.classList.remove('flex');
     }
+    const vivillonBtn = document.getElementById('modal-vivillondex-btn');
+    const vivillonHeaderBtn = document.getElementById('modal-vivillondex-header-btn');
+    [vivillonBtn, vivillonHeaderBtn].forEach(el => {
+        if (!el) return;
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+    });
     state.activeModalEntryId = null;
     window.__activeModalEntryId = null;
     if (syncUrl) syncUrlToCurrentOpenModal();

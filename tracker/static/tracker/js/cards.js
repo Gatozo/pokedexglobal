@@ -10,6 +10,7 @@ import { updateModalCatchStatus, updateModalSpriteDisplay, getEntryData, syncEnt
 import { updateExclusivesCardStatus, updateExclusivesModalUI } from './modal_exclusives.js';
 import { updateTransfersCardStatus } from './modal_transfers.js';
 import { updateUnownModalUI } from './modal_unown.js';
+import { updateVivillonModalUI } from './modal_vivillon.js';
 import { invalidateNationalRegionCache } from './national_bar.js';
 import { invalidatePokedexModeCache } from './pokedex_mode.js';
 import { isReleaseConfirmationEnabled, requestReleaseConfirmation } from './confirm_release.js';
@@ -253,6 +254,7 @@ export function applyShinydexMode(active, options = {}) {
     }
 
     updateUnownModalUI();
+    updateVivillonModalUI();
     updateExclusivesModalUI();
 }
 

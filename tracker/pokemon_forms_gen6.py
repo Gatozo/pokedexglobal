@@ -43,6 +43,13 @@ def get_vivillon_forms(game_slug: str = "x") -> List[Dict[str, Any]]:
     ]
     forms = []
     for key, label, stem, home_stem, desc in motifs:
+        is_event = key in ("fancy", "poke-ball")
+        note_title = f"Evento especial • {label}" if is_event else f"Patrón regional • {label}"
+        note_text = (
+            desc
+            if is_event
+            else f"{desc} El motivo de Vivillon queda determinado por la región configurada en la consola Nintendo 3DS al iniciar la partida."
+        )
         forms.append({
             "form_key": key,
             "name": label,
@@ -57,9 +64,9 @@ def get_vivillon_forms(game_slug: str = "x") -> List[Dict[str, Any]]:
             "sprite_modern_shiny": f"/media/pokemon/home/shiny/{home_stem}.png",
             "notes": [
                 {
-                    "title": f"Patrón regional • {label}",
-                    "text": f"{desc} El motivo de Vivillon queda determinado por la región configurada en la consola Nintendo 3DS al iniciar la partida.",
-                    "tag": label,
+                    "title": note_title,
+                    "text": note_text,
+                    "tag": "",
                     "icon": "/media/items/poke-ball.png" if key == "poke-ball" else "/media/items/rule-book.png",
                 }
             ],

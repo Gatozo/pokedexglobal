@@ -1,0 +1,266 @@
+<div 
+    id="vivillon-modal" 
+    data-vivillon-entry-id="{{ vivillon_entry.id|default:'' }}"
+    data-vivillon-total-forms="{{ vivillon_total_forms|default:20 }}"
+    class="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 sm:pt-24 sm:pb-6 bg-slate-950/70 opacity-0 pointer-events-none transition-opacity duration-200 hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="vivillon-modal-title"
+>
+    <!-- Modal Card Container -->
+    <div 
+        id="vivillon-modal-card" 
+        class="bg-white border-4 border-slate-950 rounded-2xl sm:rounded-3xl w-full max-w-4xl h-[92dvh] max-h-[92dvh] sm:h-[82vh] sm:max-h-[82vh] flex flex-col shadow-[8px_8px_0px_#0f172a] transform scale-95 transition-transform duration-200 overflow-hidden"
+    >
+        <!-- Modal Header -->
+        <div class="px-3.5 py-2.5 sm:px-6 sm:py-4 {% if game.slug == 'x' %}bg-blue-600 text-white{% else %}bg-sky-700 text-white{% endif %} border-b-4 border-slate-950 flex items-center justify-between gap-2.5 sm:gap-3 shrink-0 comic-header-pattern relative">
+            <div class="flex items-center gap-2.5 sm:gap-3 z-10 min-w-0 flex-1">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-pink-200 border-2 border-slate-950 flex items-center justify-center shadow-[2px_2px_0px_#0f172a] shrink-0 overflow-hidden">
+                    <img 
+                        src="/media/pokemon/icons/gen6/666.png" 
+                        alt="Vivillon" 
+                        width="32"
+                        height="32"
+                        decoding="async"
+                        onerror="this.onerror=null;this.src='/media/pokemon/sprites/x/666.png';"
+                        class="w-7 h-7 sm:w-8 sm:h-8 object-contain"
+                    >
+                </div>
+                <div class="min-w-0 flex-1">
+                    <div class="inline-flex items-center gap-1 sm:gap-1.5 px-1.5 sm:px-2 py-0.5 rounded-md text-[9.5px] sm:text-[10px] font-black uppercase tracking-wider bg-slate-950 text-pink-200 border border-pink-200/30 shadow-sm mb-0.5 max-w-full truncate">
+                        <span>#666 Vivillon</span> • <span>{{ vivillon_total_forms|default:20 }} Motivos</span>
+                    </div>
+                    <h2 id="vivillon-modal-title" class="text-base sm:text-2xl font-black uppercase tracking-wide leading-tight truncate text-white [text-shadow:2px_2px_0px_#0f172a] drop-shadow-[0_2px_4px_rgba(0,0,0,0.6)]">
+                        <span class="sm:hidden">Colección Vivillon</span>
+                        <span class="hidden sm:inline">Colección Vivillon • 20 Motivos</span>
+                    </h2>
+                </div>
+            </div>
+
+            <!-- Close Button -->
+            <button 
+                type="button" 
+                onclick="closeVivillonModal()"
+                title="Cerrar Colección Vivillon (Esc)"
+                aria-label="Cerrar Colección Vivillon"
+                class="z-10 w-10 h-10 sm:w-9 sm:h-9 rounded-xl bg-white hover:bg-rose-100 text-slate-950 border-2 border-slate-950 shadow-[2px_2px_0px_#0f172a] flex items-center justify-center font-black text-lg transition-all cursor-pointer shrink-0"
+            >
+                ✕
+            </button>
+        </div>
+
+        <!-- Scrollable Body -->
+        <div class="flex-1 min-h-0 overflow-y-auto overscroll-contain flex flex-col">
+            <!-- Progress Bar -->
+            <div class="px-3.5 py-2.5 sm:px-6 sm:py-3 bg-slate-50 border-b-2 border-slate-950 shrink-0">
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span class="text-[11px] sm:text-xs font-black uppercase tracking-wider text-slate-900">
+                            Progreso de Motivos
+                        </span>
+                        <span id="vivillon-mode-pill" class="px-1.5 py-0.5 rounded text-[9px] font-black uppercase tracking-wider border border-slate-950 bg-white text-slate-800">
+                            {% if is_shinydex_active %}✨ Shiny{% else %}Normal{% endif %}
+                        </span>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <span id="vivillon-progress-count" class="text-xs sm:text-sm font-mono font-black text-slate-950">
+                            {% if is_shinydex_active %}{{ vivillon_shiny_count|default:0 }}{% else %}{{ vivillon_normal_count|default:0 }}{% endif %} / {{ vivillon_total_forms|default:20 }}
+                        </span>
+                        <span id="vivillon-progress-percent" class="text-[10px] sm:text-xs font-black px-1.5 py-0.5 rounded border border-slate-950 bg-pink-100 text-pink-900">
+                            {% if is_shinydex_active %}{{ vivillon_shiny_percent|default:0 }}{% else %}{{ vivillon_normal_percent|default:0 }}{% endif %}%
+                        </span>
+                    </div>
+                </div>
+                <div class="w-full h-3.5 rounded-full bg-slate-200 border-2 border-slate-950 overflow-hidden shadow-inner">
+                    <div 
+                        id="vivillon-progress-bar" 
+                        class="h-full bg-gradient-to-r from-pink-500 via-fuchsia-500 to-emerald-500 transition-all duration-300"
+                        style="width: {% if is_shinydex_active %}{{ vivillon_shiny_percent|default:0 }}{% else %}{{ vivillon_normal_percent|default:0 }}{% endif %}%;"
+                    ></div>
+                </div>
+            </div>
+
+            <!-- Filter Tabs -->
+            <div class="px-3.5 py-2 sm:px-6 bg-white border-b-2 border-slate-200 flex items-center gap-2 overflow-x-auto shrink-0">
+                <button 
+                    id="vivillon-tab-all" 
+                    type="button" 
+                    onclick="filterVivillonTab('all')"
+                    aria-selected="true"
+                    class="vivillon-tab px-2.5 sm:px-3 py-1.5 sm:py-1 rounded-xl text-[11px] sm:text-xs font-black uppercase border-2 border-slate-950 shadow-[1.5px_1.5px_0px_#0f172a] bg-pink-300 text-slate-950 cursor-pointer shrink-0"
+                >
+                    Todos ({{ vivillon_total_forms|default:20 }})
+                </button>
+                <button 
+                    id="vivillon-tab-regional" 
+                    type="button" 
+                    onclick="filterVivillonTab('regional')"
+                    aria-selected="false"
+                    class="vivillon-tab px-2.5 sm:px-3 py-1.5 sm:py-1 rounded-xl text-[11px] sm:text-xs font-black uppercase border-2 border-transparent text-slate-600 hover:text-slate-950 hover:bg-slate-200/60 cursor-pointer shrink-0"
+                >
+                    Regionales ({{ vivillon_regional_forms|length|default:18 }})
+                </button>
+                <button 
+                    id="vivillon-tab-event" 
+                    type="button" 
+                    onclick="filterVivillonTab('event')"
+                    aria-selected="false"
+                    class="vivillon-tab px-2.5 sm:px-3 py-1.5 sm:py-1 rounded-xl text-[11px] sm:text-xs font-black uppercase border-2 border-transparent text-slate-600 hover:text-slate-950 hover:bg-slate-200/60 cursor-pointer shrink-0"
+                >
+                    Evento ({{ vivillon_event_forms|length|default:2 }})
+                </button>
+            </div>
+
+            <!-- Hint Banner -->
+            <div class="mx-3.5 sm:mx-6 mt-3 px-3 py-2 rounded-xl bg-sky-50 border-2 border-slate-950 shadow-[2px_2px_0px_#0f172a] text-[11px] sm:text-xs text-slate-800 shrink-0">
+                <span id="vivillon-hint-title" class="font-black uppercase text-slate-950">Patrones de Vivillon:</span>
+                <span id="vivillon-hint-text">El motivo depende de la región configurada en la Nintendo 3DS al iniciar la partida. Los motivos Fantasía y Poké Ball son distribuciones de evento.</span>
+            </div>
+
+            <!-- Regional Forms Section -->
+            <div id="vivillon-section-regional" class="px-3.5 sm:px-6 pt-3.5 pb-2">
+                <div class="flex items-center gap-2 mb-2.5">
+                    <span class="px-2 py-0.5 rounded-md bg-slate-950 text-white text-[10px] font-black uppercase tracking-wider">
+                        18 Motivos Regionales
+                    </span>
+                    <div class="flex-1 h-0.5 bg-slate-200"></div>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5 sm:gap-3">
+                    {% for form in vivillon_regional_forms %}
+                    <div
+                        id="vivillon-card-{{ form.form_key }}"
+                        role="button"
+                        tabindex="0"
+                        data-form-key="{{ form.form_key }}"
+                        data-form-group="regional"
+                        data-caught="{% if form.is_caught %}true{% else %}false{% endif %}"
+                        data-shiny-caught="{% if form.is_shiny_caught %}true{% else %}false{% endif %}"
+                        data-sprite-retro="{{ form.sprite_retro }}"
+                        data-sprite-modern="{{ form.sprite_modern }}"
+                        data-sprite-retro-shiny="{{ form.sprite_retro_shiny }}"
+                        data-sprite-modern-shiny="{{ form.sprite_modern_shiny }}"
+                        onclick="openVivillonFormCard('{{ form.form_key }}')"
+                        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openVivillonFormCard('{{ form.form_key }}');}"
+                        title="Ver ficha de {{ form.display_name }} — {% if form.locations %}{{ form.locations.0.text }}{% endif %}"
+                        class="vivillon-card group relative rounded-2xl p-2 flex flex-col items-center justify-between border-2 border-slate-950 shadow-[2px_2px_0px_#0f172a] transition-all cursor-pointer select-none {% if is_shinydex_active %}{% if form.is_shiny_caught %}bg-emerald-50 border-emerald-700{% else %}bg-white hover:bg-slate-50{% endif %}{% else %}{% if form.is_caught %}bg-emerald-50 border-emerald-700{% else %}bg-white hover:bg-slate-50{% endif %}{% endif %}"
+                    >
+                        <div class="w-full flex items-center justify-between gap-1 mb-0.5">
+                            <span class="vivillon-badge px-1.5 py-0.5 rounded-md text-[8px] font-black uppercase tracking-wider border border-slate-950 {% if is_shinydex_active %}{% if form.is_shiny_caught %}bg-emerald-500 text-white{% else %}bg-slate-100 text-slate-500{% endif %}{% else %}{% if form.is_caught %}bg-emerald-500 text-white{% else %}bg-slate-100 text-slate-500{% endif %}{% endif %}">
+                                {% if is_shinydex_active %}{% if form.is_shiny_caught %}✓ Atrapado{% else %}Falta{% endif %}{% else %}{% if form.is_caught %}✓ Atrapado{% else %}Falta{% endif %}{% endif %}
+                            </span>
+                        </div>
+                        <div class="w-full flex items-center justify-center relative h-16 sm:h-20">
+                            <div class="absolute inset-1 rounded-full bg-slate-100/80 border border-slate-200/70 pointer-events-none group-hover:scale-105 transition-transform"></div>
+                            <img
+                                src="{% if is_shinydex_active %}{% if is_modern_active %}{{ form.sprite_modern_shiny }}{% else %}{{ form.sprite_retro_shiny }}{% endif %}{% else %}{% if is_modern_active %}{{ form.sprite_modern }}{% else %}{{ form.sprite_retro }}{% endif %}{% endif %}"
+                                alt="{{ form.display_name }}"
+                                loading="lazy"
+                                decoding="async"
+                                class="vivillon-sprite w-14 h-14 sm:w-16 sm:h-16 object-contain relative z-10 transition-transform duration-200 group-hover:scale-110"
+                            >
+                        </div>
+                        <span class="mt-1 text-[10.5px] sm:text-[11px] font-black uppercase tracking-tight text-slate-900 truncate w-full text-center">
+                            {{ form.short_label }}
+                        </span>
+                        <button
+                            type="button"
+                            onclick="event.stopPropagation(); toggleVivillonCatch('{{ form.form_key }}')"
+                            class="vivillon-action-btn mt-1.5 w-full py-1 px-1.5 rounded-lg text-[9.5px] font-black uppercase tracking-wider border-2 border-slate-950 shadow-[1.5px_1.5px_0px_#0f172a] flex items-center justify-center gap-1 cursor-pointer transition-colors {% if is_shinydex_active %}{% if form.is_shiny_caught %}bg-rose-500 hover:bg-rose-600 text-white{% else %}bg-emerald-500 hover:bg-emerald-400 text-white{% endif %}{% else %}{% if form.is_caught %}bg-rose-500 hover:bg-rose-600 text-white{% else %}bg-emerald-500 hover:bg-emerald-400 text-white{% endif %}{% endif %}"
+                        >
+                            <svg class="w-2.5 h-2.5 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                                <use href="#icon-pokeball"></use>
+                            </svg>
+                            <span class="vivillon-action-text">
+                                {% if is_shinydex_active %}{% if form.is_shiny_caught %}Liberar{% else %}Capturar{% endif %}{% else %}{% if form.is_caught %}Liberar{% else %}Capturar{% endif %}{% endif %}
+                            </span>
+                        </button>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Event Forms Section -->
+            <div id="vivillon-section-event" class="px-3.5 sm:px-6 pt-3 pb-4">
+                <div class="flex items-center gap-2 mb-2.5">
+                    <span class="px-2 py-0.5 rounded-md bg-amber-400 text-slate-950 border border-slate-950 text-[10px] font-black uppercase tracking-wider">
+                        ★ 2 Motivos de Evento
+                    </span>
+                    <div class="flex-1 h-0.5 bg-amber-200"></div>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5 sm:gap-3">
+                    {% for form in vivillon_event_forms %}
+                    <div
+                        id="vivillon-card-{{ form.form_key }}"
+                        role="button"
+                        tabindex="0"
+                        data-form-key="{{ form.form_key }}"
+                        data-form-group="event"
+                        data-caught="{% if form.is_caught %}true{% else %}false{% endif %}"
+                        data-shiny-caught="{% if form.is_shiny_caught %}true{% else %}false{% endif %}"
+                        data-sprite-retro="{{ form.sprite_retro }}"
+                        data-sprite-modern="{{ form.sprite_modern }}"
+                        data-sprite-retro-shiny="{{ form.sprite_retro_shiny }}"
+                        data-sprite-modern-shiny="{{ form.sprite_modern_shiny }}"
+                        onclick="openVivillonFormCard('{{ form.form_key }}')"
+                        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openVivillonFormCard('{{ form.form_key }}');}"
+                        title="Ver ficha de {{ form.display_name }} — {% if form.locations %}{{ form.locations.0.text }}{% endif %}"
+                        class="vivillon-card group relative rounded-2xl p-2 flex flex-col items-center justify-between border-2 border-slate-950 shadow-[2px_2px_0px_#0f172a] transition-all cursor-pointer select-none {% if is_shinydex_active %}{% if form.is_shiny_caught %}bg-emerald-50 border-emerald-700{% else %}bg-amber-50/70 hover:bg-amber-50{% endif %}{% else %}{% if form.is_caught %}bg-emerald-50 border-emerald-700{% else %}bg-amber-50/70 hover:bg-amber-50{% endif %}{% endif %}"
+                    >
+                        <div class="w-full flex items-center justify-between gap-1 mb-0.5">
+                            <span class="vivillon-badge px-1.5 py-0.5 rounded-md text-[8px] font-black uppercase tracking-wider border border-slate-950 {% if is_shinydex_active %}{% if form.is_shiny_caught %}bg-emerald-500 text-white{% else %}bg-slate-100 text-slate-500{% endif %}{% else %}{% if form.is_caught %}bg-emerald-500 text-white{% else %}bg-slate-100 text-slate-500{% endif %}{% endif %}">
+                                {% if is_shinydex_active %}{% if form.is_shiny_caught %}✓ Atrapado{% else %}Falta{% endif %}{% else %}{% if form.is_caught %}✓ Atrapado{% else %}Falta{% endif %}{% endif %}
+                            </span>
+                            <span class="px-1 py-0.2 rounded bg-amber-400 border border-slate-950 text-[8px] font-black text-slate-950 uppercase">
+                                ★
+                            </span>
+                        </div>
+                        <div class="w-full flex items-center justify-center relative h-16 sm:h-20">
+                            <div class="absolute inset-1 rounded-full bg-amber-100/80 border border-amber-200 pointer-events-none group-hover:scale-105 transition-transform"></div>
+                            <img
+                                src="{% if is_shinydex_active %}{% if is_modern_active %}{{ form.sprite_modern_shiny }}{% else %}{{ form.sprite_retro_shiny }}{% endif %}{% else %}{% if is_modern_active %}{{ form.sprite_modern }}{% else %}{{ form.sprite_retro }}{% endif %}{% endif %}"
+                                alt="{{ form.display_name }}"
+                                loading="lazy"
+                                decoding="async"
+                                class="vivillon-sprite w-14 h-14 sm:w-16 sm:h-16 object-contain relative z-10 transition-transform duration-200 group-hover:scale-110"
+                            >
+                        </div>
+                        <span class="mt-1 text-[10.5px] sm:text-[11px] font-black uppercase tracking-tight text-slate-900 truncate w-full text-center">
+                            {{ form.short_label }}
+                        </span>
+                        <button
+                            type="button"
+                            onclick="event.stopPropagation(); toggleVivillonCatch('{{ form.form_key }}')"
+                            class="vivillon-action-btn mt-1.5 w-full py-1 px-1.5 rounded-lg text-[9.5px] font-black uppercase tracking-wider border-2 border-slate-950 shadow-[1.5px_1.5px_0px_#0f172a] flex items-center justify-center gap-1 cursor-pointer transition-colors {% if is_shinydex_active %}{% if form.is_shiny_caught %}bg-rose-500 hover:bg-rose-600 text-white{% else %}bg-emerald-500 hover:bg-emerald-400 text-white{% endif %}{% else %}{% if form.is_caught %}bg-rose-500 hover:bg-rose-600 text-white{% else %}bg-emerald-500 hover:bg-emerald-400 text-white{% endif %}{% endif %}"
+                        >
+                            <svg class="w-2.5 h-2.5 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                                <use href="#icon-pokeball"></use>
+                            </svg>
+                            <span class="vivillon-action-text">
+                                {% if is_shinydex_active %}{% if form.is_shiny_caught %}Liberar{% else %}Capturar{% endif %}{% else %}{% if form.is_caught %}Liberar{% else %}Capturar{% endif %}{% endif %}
+                            </span>
+                        </button>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal Footer -->
+        <div class="px-3.5 py-2.5 sm:px-6 sm:py-3 bg-slate-100 border-t-2 border-slate-950 flex items-center justify-between gap-2 shrink-0">
+            <button 
+                type="button" 
+                onclick="openClassicVivillonModal()"
+                class="py-1.5 px-3 rounded-lg text-[11px] sm:text-xs font-black uppercase tracking-wider border-2 border-slate-950 shadow-[1.5px_1.5px_0px_#0f172a] bg-white hover:bg-slate-50 text-slate-900 cursor-pointer"
+            >
+                Ver ficha clásica
+            </button>
+            <button 
+                type="button" 
+                onclick="closeVivillonModal()"
+                class="py-1.5 px-4 rounded-lg text-[11px] sm:text-xs font-black uppercase tracking-wider border-2 border-slate-950 shadow-[1.5px_1.5px_0px_#0f172a] bg-slate-950 hover:bg-slate-800 text-white cursor-pointer"
+            >
+                Listo
+            </button>
+        </div>
+    </div>
+</div>

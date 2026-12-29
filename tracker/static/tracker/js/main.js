@@ -83,6 +83,16 @@ import {
     toggleUnownSinnohAccordion,
     initUnownMarquees
 } from './modal_unown.js';
+import {
+    openVivillonModal,
+    closeVivillonModal,
+    openClassicVivillonModal,
+    openVivillonFormCard,
+    switchToVivillonModal,
+    filterVivillonTab,
+    updateVivillonModalUI,
+    toggleVivillonCatch
+} from './modal_vivillon.js';
 import { 
     openPokemonModal, 
     openPokemonModalDirect, 
@@ -208,6 +218,15 @@ window.toggleUnownHistoricalAccordion = toggleUnownHistoricalAccordion;
 window.toggleUnownHgssAccordion = toggleUnownHgssAccordion;
 window.toggleUnownSinnohAccordion = toggleUnownSinnohAccordion;
 window.initUnownMarquees = initUnownMarquees;
+
+window.openVivillonModal = openVivillonModal;
+window.closeVivillonModal = closeVivillonModal;
+window.openClassicVivillonModal = openClassicVivillonModal;
+window.openVivillonFormCard = openVivillonFormCard;
+window.switchToVivillonModal = switchToVivillonModal;
+window.filterVivillonTab = filterVivillonTab;
+window.updateVivillonModalUI = updateVivillonModalUI;
+window.toggleVivillonCatch = toggleVivillonCatch;
 
 window.openPokemonModal = openPokemonModal;
 window.openPokemonModalDirect = openPokemonModalDirect;

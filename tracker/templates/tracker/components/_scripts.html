@@ -14,6 +14,7 @@
         confirmRelease: {% if user_pokedex_prefs and user_pokedex_prefs.confirm_release %}true{% else %}false{% endif %},
         stonesApiUrl: "{% url 'tracker:catalog_stones_api' game_slug=game.slug %}",
         hasUnownModal: {% if unown_catalog %}true{% else %}false{% endif %},
+        hasVivillonModal: {% if vivillon_catalog %}true{% else %}false{% endif %},
         exclusiveCounterpartEntryIds: {{ exclusives_info.counterpart_entry_ids|default:"[]"|safe }},
         exclusiveCounterpartCaughtIds: {{ exclusives_info.counterpart_caught_ids|default:"[]"|safe }},
         exclusiveCounterpartShinyCaughtIds: {{ exclusives_info.counterpart_shiny_caught_ids|default:"[]"|safe }},
@@ -35,6 +36,16 @@
             shiny: {
                 caught: parseInt("{{ unown_shiny_count|default:0 }}", 10),
                 percent: parseFloat("{{ unown_shiny_percent|default:0.0 }}")
+            }
+        },
+        vivillonStats: {
+            normal: {
+                caught: parseInt("{{ vivillon_normal_count|default:0 }}", 10),
+                percent: parseFloat("{{ vivillon_normal_percent|default:0.0 }}")
+            },
+            shiny: {
+                caught: parseInt("{{ vivillon_shiny_count|default:0 }}", 10),
+                percent: parseFloat("{{ vivillon_shiny_percent|default:0.0 }}")
             }
         }
     };

@@ -2068,6 +2068,102 @@ class ModernHomeVerticalCenteringTests(TestCase):
         self.assertIn("translate: 0 var(--pg-home-y, 0%);", css_text)
 
 
+class VivillonCollectionModalTests(TestCase):
+    """Pruebas del modal dedicado de Vivillon (#666) y del endpoint genérico forms_caught."""
+
+    def test_modal_vivillon_partial_and_generic_form_toggle(self):
+        url_x = reverse("tracker:pokedex_default", kwargs={"game_slug": "x"})
+        resp_main = self.client.get(url_x)
+        self.assertEqual(resp_main.status_code, 200)
+        self.assertContains(resp_main, "hasVivillonModal: true")
+
+        resp_modal = self.client.get(f"{url_x}?partial=modal_vivillon")
+        self.assertEqual(resp_modal.status_code, 200)
+        html = resp_modal.content.decode("utf-8")
+        self.assertIn('id="vivillon-modal"', html)
+        self.assertIn("18 Motivos Regionales", html)
+        self.assertIn("2 Motivos de Evento", html)
+        self.assertIn('id="vivillon-card-meadow"', html)
+        self.assertIn('id="vivillon-card-poke-ball"', html)
+
+        cat_x = get_compiled_catalog("x", is_national=False)
+        viv_entry = next(e for e in cat_x if e.pokemon.national_number == 666)
+        toggle_url = reverse("tracker:toggle_form_catch")
+
+        # Forma inválida -> 400
+        r_bad = self.client.post(
+            toggle_url,
+            data=json.dumps({"entry_id": viv_entry.id, "form_key": "no-existe", "game_slug": "x"}),
+            content_type="application/json",
+        )
+        self.assertEqual(r_bad.status_code, 400)
+
+        # Marcar 'meadow' normal -> Vivillon queda atrapado y se guarda en forms_caught
+        r_add = self.client.post(
+            toggle_url,
+            data=json.dumps({
+                "entry_id": viv_entry.id,
+                "form_key": "meadow",
+                "is_shiny": False,
+                "game_slug": "x",
+                "is_national": False,
+            }),
+            content_type="application/json",
+        )
+        self.assertEqual(r_add.status_code, 200)
+        d_add = r_add.json()
+        self.assertTrue(d_add["success"])
+        self.assertTrue(d_add["is_caught"])
+        self.assertEqual(d_add["forms_normal_count"], 1)
+        self.assertEqual(d_add["forms_shiny_count"], 0)
+        self.assertEqual(d_add["forms_total"], 20)
+        self.assertTrue(d_add["entry_is_caught"])
+        self.assertFalse(d_add["entry_is_shiny"])
+
+        # Marcar 'poke-ball' shiny -> independencia normal vs shiny
+        r_shiny = self.client.post(
+            toggle_url,
+            data=json.dumps({
+                "entry_id": viv_entry.id,
+                "form_key": "poke-ball",
+                "is_shiny": True,
+                "game_slug": "x",
+                "is_national": False,
+            }),
+            content_type="application/json",
+        )
+        self.assertEqual(r_shiny.status_code, 200)
+        d_shiny = r_shiny.json()
+        self.assertEqual(d_shiny["forms_normal_count"], 1)
+        self.assertEqual(d_shiny["forms_shiny_count"], 1)
+        self.assertTrue(d_shiny["entry_is_caught"])
+        self.assertTrue(d_shiny["entry_is_shiny"])
+
+        row = UserPokemonCatch.objects.get(game_slug="x", entry_number=666)
+        self.assertEqual(row.unown_forms_caught, {})
+        self.assertEqual(row.forms_caught, {"normal": ["meadow"], "shiny": ["poke-ball"]})
+
+        # Desmarcar 'meadow' normal -> normal pasa a pendiente, shiny sigue atrapado
+        r_rem = self.client.post(
+            toggle_url,
+            data=json.dumps({
+                "entry_id": viv_entry.id,
+                "form_key": "meadow",
+                "is_shiny": False,
+                "game_slug": "x",
+                "is_national": False,
+            }),
+            content_type="application/json",
+        )
+        self.assertEqual(r_rem.status_code, 200)
+        d_rem = r_rem.json()
+        self.assertFalse(d_rem["is_caught"])
+        self.assertEqual(d_rem["forms_normal_count"], 0)
+        self.assertFalse(d_rem["entry_is_caught"])
+        self.assertTrue(d_rem["entry_is_shiny"])
+
+
+
 
 
 

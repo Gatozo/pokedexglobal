@@ -235,6 +235,11 @@ def _merge_catch_records_state(target: UserPokemonCatch, source: UserPokemonCatc
         if merged_unown != (target.unown_forms_caught or {}):
             target.unown_forms_caught = merged_unown
             changed = True
+    if source.forms_caught:
+        merged_forms = _merge_unown_forms_dicts(target.forms_caught, source.forms_caught)
+        if merged_forms != (target.forms_caught or {}):
+            target.forms_caught = merged_forms
+            changed = True
     return changed
 
 
@@ -305,6 +310,7 @@ def _get_or_migrate_canonical_catch(owner_filter: dict, entry, create: bool = Fa
                     is_caught=False,
                     is_shiny=False,
                     unown_forms_caught={},
+                    forms_caught={},
                     **owner_filter,
                 )
                 canonical.save()
@@ -1018,6 +1024,7 @@ def merge_session_catches_to_user(session_key, user):
                         is_caught=anon.is_caught,
                         is_shiny=anon.is_shiny,
                         unown_forms_caught=anon.unown_forms_caught,
+                        forms_caught=anon.forms_caught,
                         caught_at=anon.caught_at,
                     )
                 elif _merge_catch_records_state(user_catch, anon):
@@ -2105,7 +2112,7 @@ def pokedex_view(request, game_slug="red", pokedex_slug=None):
     # Consolidar capturas normales, shiny y formas de Unown en una sola consulta optimizada
     user_catches = list(
         UserPokemonCatch.objects.filter(**user_filter).values(
-            "entry_id", "entry_number", "is_caught", "is_shiny", "unown_forms_caught"
+            "entry_id", "entry_number", "is_caught", "is_shiny", "unown_forms_caught", "forms_caught"
         )
     )
     id_to_nat = get_game_entry_id_to_national_map(game.slug)
@@ -2129,6 +2136,10 @@ def pokedex_view(request, game_slug="red", pokedex_slug=None):
             if c.get("unown_forms_caught"):
                 prev["unown_forms_caught"] = _merge_unown_forms_dicts(
                     prev.get("unown_forms_caught"), c.get("unown_forms_caught")
+                )
+            if c.get("forms_caught"):
+                prev["forms_caught"] = _merge_unown_forms_dicts(
+                    prev.get("forms_caught"), c.get("forms_caught")
                 )
 
     # Copias superficiales ultra-rápidas (~1 ms) para anotar estado de captura específico del usuario de forma thread-safe
@@ -2203,6 +2214,37 @@ def pokedex_view(request, game_slug="red", pokedex_slug=None):
                 item_copy["is_caught"] = l in unown_normal_caught
                 item_copy["is_shiny_caught"] = l in unown_shiny_caught
                 unown_catalog.append(item_copy)
+
+    # Catálogo de Vivillon (#666) para Gen >= 6 usando el campo genérico forms_caught
+    vivillon_entry = None
+    vivillon_catalog = []
+    vivillon_regional_forms = []
+    vivillon_event_forms = []
+    vivillon_normal_caught = set()
+    vivillon_shiny_caught = set()
+    if game.generation >= 6:
+        vivillon_entry = entries_by_num.get(666)
+        if vivillon_entry:
+            vivillon_data = catches_by_national.get(666)
+            if vivillon_data and vivillon_data.get("forms_caught"):
+                v_forms_map = vivillon_data["forms_caught"]
+                vivillon_normal_caught = set(v_forms_map.get("normal", []))
+                vivillon_shiny_caught = set(v_forms_map.get("shiny", []))
+            for form in (vivillon_entry.forms or []):
+                fk = form.get("form_key", "")
+                if not fk:
+                    continue
+                is_event = fk in ("fancy", "poke-ball")
+                f_copy = dict(form)
+                f_copy["is_event"] = is_event
+                f_copy["short_label"] = f_copy.get("name", "").replace("Motivo ", "")
+                f_copy["is_caught"] = fk in vivillon_normal_caught
+                f_copy["is_shiny_caught"] = fk in vivillon_shiny_caught
+                vivillon_catalog.append(f_copy)
+                if is_event:
+                    vivillon_event_forms.append(f_copy)
+                else:
+                    vivillon_regional_forms.append(f_copy)
 
     # Barra de Generaciones/Regiones (Pokédex Nacional Gen >= 3) o Secciones Regionales (Kalos)
     from .national_dex import get_national_regions_context, get_regional_sections_context
@@ -2282,6 +2324,15 @@ def pokedex_view(request, game_slug="red", pokedex_slug=None):
         "unown_normal_percent": round((len(unown_normal_caught) / (len(unown_catalog) if unown_catalog else 26) * 100), 1) if unown_catalog else 0,
         "unown_shiny_count": len(unown_shiny_caught),
         "unown_shiny_percent": round((len(unown_shiny_caught) / (len(unown_catalog) if unown_catalog else 26) * 100), 1) if unown_catalog else 0,
+        "vivillon_entry": vivillon_entry,
+        "vivillon_catalog": vivillon_catalog,
+        "vivillon_regional_forms": vivillon_regional_forms,
+        "vivillon_event_forms": vivillon_event_forms,
+        "vivillon_total_forms": len(vivillon_catalog) if vivillon_catalog else 20,
+        "vivillon_normal_count": len(vivillon_normal_caught),
+        "vivillon_normal_percent": round((len(vivillon_normal_caught) / len(vivillon_catalog) * 100), 1) if vivillon_catalog else 0,
+        "vivillon_shiny_count": len(vivillon_shiny_caught),
+        "vivillon_shiny_percent": round((len(vivillon_shiny_caught) / len(vivillon_catalog) * 100), 1) if vivillon_catalog else 0,
     }
     if not partial_mode and request.user.is_authenticated:
         context["user_sound_prefs"] = normalize_sound_preferences(raw_user_prefs)
@@ -2301,6 +2352,11 @@ def pokedex_view(request, game_slug="red", pokedex_slug=None):
             return render(request, "tracker/components/_unown_modal.html", context)
         return HttpResponse("")
 
+    if partial_mode == "modal_vivillon":
+        if vivillon_catalog:
+            return render(request, "tracker/components/_vivillon_modal.html", context)
+        return HttpResponse("")
+
     if partial_mode == "pokedex_mode":
         return JsonResponse({
             "title": f"{pokedex.name} - {game.display_name} | Pokédex Global",
@@ -2308,6 +2364,7 @@ def pokedex_view(request, game_slug="red", pokedex_slug=None):
             "pokedexSlug": pokedex.slug,
             "isNational": bool(is_national),
             "hasUnownModal": bool(unown_catalog),
+            "hasVivillonModal": bool(vivillon_catalog),
             "exclusiveCounterpartEntryIds": exclusives_info.get("counterpart_entry_ids", []) if exclusives_info else [],
             "exclusiveCounterpartCaughtIds": exclusives_info.get("counterpart_caught_ids", []) if exclusives_info else [],
             "exclusiveCounterpartShinyCaughtIds": exclusives_info.get("counterpart_shiny_caught_ids", []) if exclusives_info else [],
@@ -2323,6 +2380,16 @@ def pokedex_view(request, game_slug="red", pokedex_slug=None):
                 "shiny": {
                     "caught": context["unown_shiny_count"],
                     "percent": context["unown_shiny_percent"],
+                },
+            },
+            "vivillonStats": {
+                "normal": {
+                    "caught": context["vivillon_normal_count"],
+                    "percent": context["vivillon_normal_percent"],
+                },
+                "shiny": {
+                    "caught": context["vivillon_shiny_count"],
+                    "percent": context["vivillon_shiny_percent"],
                 },
             },
             "heroHtml": render_to_string("tracker/components/_pokedex_hero_shell.html", context, request=request),
@@ -2497,6 +2564,108 @@ def toggle_unown_catch(request):
         "unown_shiny_count": shiny_unown_count,
         "unown_shiny_percent": round(shiny_unown_count / total_unown_forms * 100, 1),
         "unown_total_forms": total_unown_forms,
+        "entry_is_caught": catch_record.is_caught,
+        "entry_is_shiny": catch_record.is_shiny,
+        "global_normal_caught": global_caught_count,
+        "global_normal_percent": global_caught_percent,
+        "global_shiny_caught": global_shiny_count,
+        "global_shiny_percent": global_shiny_percent,
+    })
+
+
+@require_POST
+def toggle_form_catch(request):
+    """
+    Endpoint AJAX genérico para marcar/desmarcar una forma específica de un Pokémon
+    con colección de formas (Vivillon, Furfrou, Flabébé, etc.) en `forms_caught`.
+    """
+    try:
+        data = json.loads(request.body)
+        entry_id = data.get("entry_id")
+        form_key = str(data.get("form_key", "")).strip()
+        is_shiny = bool(data.get("is_shiny", False))
+        target_status = data.get("target_status")
+        game_slug = data.get("game_slug") or None
+        is_national = _parse_optional_bool(data.get("is_national"))
+    except (ValueError, KeyError, AttributeError):
+        return JsonResponse({"error": "JSON inválido"}, status=400)
+
+    if not entry_id or not form_key:
+        return JsonResponse({"error": "Parámetros incompletos"}, status=400)
+
+    entry = get_catalog_entry_by_id(entry_id, game_slug=game_slug, is_national=is_national)
+    if not entry:
+        return JsonResponse({"error": "Entrada de catálogo no encontrada"}, status=404)
+    if _is_game_hidden_for_user(request, entry.game_slug):
+        return JsonResponse({"error": "Esta Pokédex está desactivada en tu Perfil de Entrenador"}, status=404)
+
+    valid_forms = [f.get("form_key") for f in (entry.forms or []) if isinstance(f, dict) and f.get("form_key")]
+    if not valid_forms or form_key not in valid_forms:
+        return JsonResponse({"error": "Forma inválida para esta entrada"}, status=400)
+
+    user, session_key = _get_user_or_session(request)
+    owner_filter = {"game_slug": entry.game_slug}
+    if user:
+        owner_filter["user"] = user
+    else:
+        owner_filter["session_key"] = session_key
+
+    with transaction.atomic():
+        catch_record = _get_or_migrate_canonical_catch(owner_filter, entry, create=True)
+
+        forms_data = dict(catch_record.forms_caught or {})
+        key = "shiny" if is_shiny else "normal"
+        form_set = set(forms_data.get(key, []))
+
+        if target_status is not None:
+            if target_status:
+                form_set.add(form_key)
+                is_now_caught = True
+            else:
+                form_set.discard(form_key)
+                is_now_caught = False
+        else:
+            if form_key in form_set:
+                form_set.remove(form_key)
+                is_now_caught = False
+            else:
+                form_set.add(form_key)
+                is_now_caught = True
+
+        forms_data[key] = sorted(list(form_set))
+        catch_record.forms_caught = forms_data
+
+        # Sincronizar captura general del Pokémon (al menos 1 forma = atrapado)
+        catch_record.is_caught = len(forms_data.get("normal", [])) > 0
+        catch_record.is_shiny = len(forms_data.get("shiny", [])) > 0
+        if not is_shiny and is_now_caught and not catch_record.caught_at:
+            catch_record.caught_at = timezone.now()
+        catch_record.save()
+
+    active_is_national = bool(is_national) if is_national is not None else False
+    global_caught_count, _, global_caught_percent = _compute_active_catalog_catch_stats(
+        owner_filter, entry.game_slug, is_national=active_is_national, is_shiny=False
+    )
+    global_shiny_count, _, global_shiny_percent = _compute_active_catalog_catch_stats(
+        owner_filter, entry.game_slug, is_national=active_is_national, is_shiny=True
+    )
+
+    normal_count = len(forms_data.get("normal", []))
+    shiny_count = len(forms_data.get("shiny", []))
+    total_forms = len(valid_forms)
+
+    return JsonResponse({
+        "success": True,
+        "entry_id": entry.id,
+        "national_number": entry.pokemon.national_number,
+        "form_key": form_key,
+        "is_shiny": is_shiny,
+        "is_caught": is_now_caught,
+        "forms_normal_count": normal_count,
+        "forms_normal_percent": round(normal_count / total_forms * 100, 1) if total_forms else 0,
+        "forms_shiny_count": shiny_count,
+        "forms_shiny_percent": round(shiny_count / total_forms * 100, 1) if total_forms else 0,
+        "forms_total": total_forms,
         "entry_is_caught": catch_record.is_caught,
         "entry_is_shiny": catch_record.is_shiny,
         "global_normal_caught": global_caught_count,

@@ -20,6 +20,7 @@ urlpatterns = [
     path("<slug:game_slug>/<slug:pokedex_slug>/", views.pokedex_view, name="pokedex_detail"),
     path("api/catch/toggle/", views.toggle_catch, name="toggle_catch"),
     path("api/unown-catch/toggle/", views.toggle_unown_catch, name="toggle_unown_catch"),
+    path("api/form-catch/toggle/", views.toggle_form_catch, name="toggle_form_catch"),
     path("api/auth/check-username/", views.check_username, name="check_username"),
     path("api/catalog/entry/<int:entry_id>/modal/", views.catalog_entry_modal, name="catalog_entry_modal"),
     path("api/catalog/<slug:game_slug>/stones/", views.catalog_stones_api, name="catalog_stones_api"),
