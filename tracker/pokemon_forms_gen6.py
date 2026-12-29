@@ -462,8 +462,8 @@ def get_xy_mega_forms(national_number: int, game_slug: str = "x") -> List[Dict[s
                 {
                     "title": "Forma Base",
                     "text": f"Forma estándar de {spec['name']}. Puede megaevolucionar en combate al equipar su megapiedra y contar con el Mega-Aro.",
-                    "tag": "Base",
-                    "icon": "/media/items/mega-ring.png",
+                    "tag": "",
+                    "icon": "",
                 }
             ],
         }
@@ -499,7 +499,7 @@ def get_xy_mega_forms(national_number: int, game_slug: str = "x") -> List[Dict[s
                 {
                     "title": f"Megaevolución • {stone_es}",
                     "text": desc,
-                    "tag": stone_es,
+                    "tag": "",
                     "icon": f"/media/items/{stone_slug}.png",
                 }
             ],

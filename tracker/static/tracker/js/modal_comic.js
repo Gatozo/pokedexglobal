@@ -1935,13 +1935,29 @@ export function renderModalNotes(data, activeForm = null) {
     section.classList.remove('hidden');
     if (counter) counter.textContent = allNotes.length;
 
+    const isMegaStoneIcon = (src) => /\/media\/items\/(?!eviolite\.png$|meteorite\.png$)[a-z-]+ite(-[xy])?\.png$/i.test(src || '');
+
     if (allNotes.length > 1) {
         if (title) title.textContent = "Notas y Detalles";
-        if (icon) icon.src = "/media/items/journal.png";
+        if (icon) {
+            icon.src = "/media/items/journal.png";
+            icon.classList.remove('hidden', 'scale-[1.75]');
+        }
     } else {
         const firstNote = typeof allNotes[0] === 'string' ? { title: "Notas y Detalles", text: allNotes[0] } : (allNotes[0] || {});
         if (title) title.textContent = firstNote.title || "Notas y Detalles";
-        if (icon) icon.src = firstNote.icon || "/media/items/journal.png";
+        if (icon) {
+            if (firstNote.icon === '') {
+                icon.src = '';
+                icon.classList.add('hidden');
+                icon.classList.remove('scale-[1.75]');
+            } else {
+                const hdrSrc = firstNote.icon || "/media/items/journal.png";
+                icon.src = hdrSrc;
+                icon.classList.remove('hidden');
+                icon.classList.toggle('scale-[1.75]', isMegaStoneIcon(hdrSrc));
+            }
+        }
     }
 
     content.innerHTML = '';
@@ -1949,13 +1965,16 @@ export function renderModalNotes(data, activeForm = null) {
         const note = typeof rawNote === 'string' ? { title: "Nota", text: rawNote } : (rawNote || {});
         const card = document.createElement('div');
         card.className = 'flex items-start gap-2.5 p-2.5 rounded-lg border-2 border-slate-950 bg-amber-50/80 shadow-[1px_1px_0px_0px_#0f172a]';
-        const iconSrc = note.icon || '/media/items/rule-book.png';
+        const hasIcon = note.icon !== '';
+        const iconSrc = hasIcon ? (note.icon || '/media/items/rule-book.png') : '';
+        const megaZoom = isMegaStoneIcon(iconSrc) ? ' w-7 h-7 max-w-none scale-[1.8]' : ' w-6 h-6';
+        const iconHtml = hasIcon
+            ? `<div class="w-7 h-7 flex items-center justify-center shrink-0 pt-0.5 overflow-hidden"><img src="${iconSrc}" alt="" class="object-contain pixel-art drop-shadow-sm${megaZoom}"></div>`
+            : '';
         const tagHtml = note.tag ? `<span class="text-[9px] font-black uppercase px-1.5 py-0.2 rounded border border-slate-900 bg-amber-300 text-slate-950 shadow-sm">${note.tag}</span>` : '';
 
         card.innerHTML = `
-            <div class="w-7 h-7 flex items-center justify-center shrink-0 pt-0.5">
-                <img src="${iconSrc}" alt="" class="w-6 h-6 object-contain pixel-art drop-shadow-sm">
-            </div>
+            ${iconHtml}
             <div class="min-w-0 flex-1 space-y-0.5 text-left">
                 <div class="flex items-center gap-1.5 flex-wrap">
                     <span class="text-xs font-black uppercase text-slate-900 tracking-tight">${note.title || 'Nota'}</span>
