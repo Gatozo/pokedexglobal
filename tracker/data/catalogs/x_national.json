@@ -8626,7 +8626,12 @@
     },
     "evolution_stone": null,
     "notes": [
-      "En los hoteles de Kalos (excepto el Gran Hotel Ricachilton), un Pescador te ofrece intercambiar un Magikarp (mote «Karpirinha», Nv. 5) por tu Gyarados tras hablar con él 4 días."
+      {
+        "title": "Intercambio en hoteles de Kalos",
+        "text": "En los hoteles de Kalos (excepto el Gran Hotel Ricachilton), un Pescador te ofrece intercambiar un Magikarp (mote «Karpirinha», Nv. 5) por tu Gyarados tras hablar con él 4 días.",
+        "tag": "Intercambio",
+        "icon": "/media/items/rule-book.png"
+      }
     ],
     "game_data": {
       "generation": 6,
@@ -8907,7 +8912,12 @@
     },
     "evolution_stone": null,
     "notes": [
-      "En los hoteles de Kalos (excepto el Gran Hotel Ricachilton), una Criada te ofrece intercambiar un Eevee (mote «Fortunyet», Nv. 5 con Caramelo raro) por cualquier Pokémon tras hablar con ella 4 días."
+      {
+        "title": "Intercambio en hoteles de Kalos",
+        "text": "En los hoteles de Kalos (excepto el Gran Hotel Ricachilton), una Criada te ofrece intercambiar un Eevee (mote «Fortunyet», Nv. 5 con Caramelo raro) por cualquier Pokémon tras hablar con ella 4 días.",
+        "tag": "Intercambio",
+        "icon": "/media/items/rule-book.png"
+      }
     ],
     "game_data": {
       "generation": 6,
@@ -16761,20 +16771,33 @@
     "cry_url": "/media/pokemon/cries/latest/255.ogg",
     "flavor_text": "En su interior, guarda una llama que arde sin cesar. Si se le abraza, se nota que tiene una temperatura muy alta.",
     "obtaining_info": {
-      "type": "transfer",
-      "badge_label": "Banco de Pokémon",
+      "type": "event",
+      "badge_label": "Evento / Intercambio",
       "badge_color": "amber",
-      "summary": "No aparece en estado salvaje en Kalos ni en el Safari Amistad. Requiere transferencia desde 5.ª Generación mediante el Banco de Pokémon y el Poké Trasladador.",
+      "summary": "No aparece salvaje en Kalos ni en el Safari Amistad. Se distribuyó por evento oficial (Regalo Misterioso con Blazikenita y habilidad oculta Impulso) y también puede conseguirse mediante intercambio convencional (cría de otro entrenador en 6.ª Gen).",
       "locations": [
         {
+          "area": "Evento Regalo Misterioso (X/Y)",
+          "method": "Distribución oficial de lanzamiento (Impulso + Blazikenita)"
+        },
+        {
+          "area": "Intercambio convencional / Crianza",
+          "method": "Cría de un Torchic obtenido en 6.ª Gen (sin transferir desde 5.ª)"
+        },
+        {
           "area": "Banco de Pokémon / Poké Trasladador",
-          "method": "Transferencia desde 5.ª generación (Banco de Pokémon)"
+          "method": "Transferencia alternativa desde 5.ª generación"
         }
       ]
     },
     "evolution_stone": null,
     "notes": [
-      "Durante el lanzamiento de Pokémon X/Y se distribuyó un Torchic especial con habilidad oculta Impulso equipado con la Blazikenita mediante Regalo Misterioso."
+      {
+        "title": "Evento de lanzamiento (Regalo Misterioso)",
+        "text": "Durante el lanzamiento de Pokémon X/Y se distribuyó un Torchic especial con habilidad oculta Impulso equipado con la Blazikenita mediante Regalo Misterioso. Por ello, sus crías también pueden obtenerse por intercambio convencional en 6.ª Generación sin transferir desde 5.ª.",
+        "tag": "Evento",
+        "icon": "/media/items/blazikenite.png"
+      }
     ],
     "game_data": {
       "generation": 6,
@@ -16821,14 +16844,14 @@
     "cry_url": "/media/pokemon/cries/latest/256.ogg",
     "flavor_text": "Su habilidad le permite dar diez patadas por segundo. Lanza potentes gritos para intimidar.",
     "obtaining_info": {
-      "type": "transfer",
-      "badge_label": "Banco de Pokémon",
-      "badge_color": "amber",
-      "summary": "No aparece en estado salvaje en Kalos ni en el Safari Amistad. Requiere transferencia desde 5.ª Generación mediante el Banco de Pokémon y el Poké Trasladador.",
+      "type": "evolution",
+      "badge_label": "Evolución",
+      "badge_color": "indigo",
+      "summary": "Evoluciona de Torchic (Nivel 16), obtenido originalmente mediante el evento de lanzamiento de X/Y, intercambio convencional o transferencia.",
       "locations": [
         {
           "area": "Banco de Pokémon / Poké Trasladador",
-          "method": "Transferencia desde 5.ª generación (Banco de Pokémon)"
+          "method": "Transferencia alternativa desde 5.ª generación"
         }
       ],
       "evolution_info": {
@@ -16886,14 +16909,14 @@
     "cry_url": "/media/pokemon/cries/latest/257.ogg",
     "flavor_text": "Puede saltar edificios de 30 plantas. Con sus golpes de fuego quema a sus rivales.",
     "obtaining_info": {
-      "type": "transfer",
-      "badge_label": "Banco de Pokémon",
-      "badge_color": "amber",
-      "summary": "No aparece en estado salvaje en Kalos ni en el Safari Amistad. Requiere transferencia desde 5.ª Generación mediante el Banco de Pokémon y el Poké Trasladador.",
+      "type": "evolution",
+      "badge_label": "Evolución",
+      "badge_color": "indigo",
+      "summary": "Evoluciona de Combusken (Nivel 36), a partir de un Torchic del evento de lanzamiento de X/Y, intercambio convencional o transferencia.",
       "locations": [
         {
           "area": "Banco de Pokémon / Poké Trasladador",
-          "method": "Transferencia desde 5.ª generación (Banco de Pokémon)"
+          "method": "Transferencia alternativa desde 5.ª generación"
         }
       ],
       "evolution_info": {
@@ -23207,7 +23230,12 @@
     },
     "evolution_stone": null,
     "notes": [
-      "Banette aparece los jueves en los cubos de basura móviles de la Villa Pokémon."
+      {
+        "title": "Aparición semanal",
+        "text": "Banette aparece los jueves en los cubos de basura móviles de la Villa Pokémon.",
+        "tag": "Semanal",
+        "icon": "/media/items/rule-book.png"
+      }
     ],
     "game_data": {
       "generation": 6,
@@ -31510,7 +31538,12 @@
     },
     "evolution_stone": null,
     "notes": [
-      "Rotom aparece los martes en los cubos de basura móviles del Hotel Desolación. En la P2 del Laboratorio del Profesor Ciprés (Ciudad Luminalia) puedes cambiar sus formas de electrodoméstico."
+      {
+        "title": "Aparición semanal y cambio de forma",
+        "text": "Rotom aparece los martes en los cubos de basura móviles del Hotel Desolación. En la P2 del Laboratorio del Profesor Ciprés (Ciudad Luminalia) puedes cambiar sus formas de electrodoméstico.",
+        "tag": "Formas",
+        "icon": "/media/items/rule-book.png"
+      }
     ],
     "game_data": {
       "generation": 6,
@@ -46775,7 +46808,12 @@
     },
     "evolution_stone": null,
     "notes": [
-      "Xerneas cuenta con dos formas oficiales: Forma Activa (astas iluminadas en combate, mostrada por defecto) y Forma Relajada (astas azul celeste fuera de combate)."
+      {
+        "title": "Formas de Xerneas",
+        "text": "Xerneas cuenta con dos formas oficiales: Forma Activa (astas iluminadas en combate, mostrada por defecto) y Forma Relajada (astas azul celeste fuera de combate).",
+        "tag": "Formas",
+        "icon": "/media/items/rule-book.png"
+      }
     ],
     "game_data": {
       "generation": 6,

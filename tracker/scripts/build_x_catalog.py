@@ -395,12 +395,91 @@ SPECIAL_OBTAINING_X = {
 }
 
 SPECIAL_NOTES_X = {
-    129: ["En los hoteles de Kalos (excepto el Gran Hotel Ricachilton), un Pescador te ofrece intercambiar un Magikarp (mote «Karpirinha», Nv. 5) por tu Gyarados tras hablar con él 4 días."],
-    133: ["En los hoteles de Kalos (excepto el Gran Hotel Ricachilton), una Criada te ofrece intercambiar un Eevee (mote «Fortunyet», Nv. 5 con Caramelo raro) por cualquier Pokémon tras hablar con ella 4 días."],
-    255: ["Durante el lanzamiento de Pokémon X/Y se distribuyó un Torchic especial con habilidad oculta Impulso equipado con la Blazikenita mediante Regalo Misterioso."],
-    479: ["Rotom aparece los martes en los cubos de basura móviles del Hotel Desolación. En la P2 del Laboratorio del Profesor Ciprés (Ciudad Luminalia) puedes cambiar sus formas de electrodoméstico."],
-    354: ["Banette aparece los jueves en los cubos de basura móviles de la Villa Pokémon."],
-    716: ["Xerneas cuenta con dos formas oficiales: Forma Activa (astas iluminadas en combate, mostrada por defecto) y Forma Relajada (astas azul celeste fuera de combate)."],
+    129: [{
+        "title": "Intercambio en hoteles de Kalos",
+        "text": "En los hoteles de Kalos (excepto el Gran Hotel Ricachilton), un Pescador te ofrece intercambiar un Magikarp (mote «Karpirinha», Nv. 5) por tu Gyarados tras hablar con él 4 días.",
+        "tag": "Intercambio",
+        "icon": "/media/items/rule-book.png",
+    }],
+    133: [{
+        "title": "Intercambio en hoteles de Kalos",
+        "text": "En los hoteles de Kalos (excepto el Gran Hotel Ricachilton), una Criada te ofrece intercambiar un Eevee (mote «Fortunyet», Nv. 5 con Caramelo raro) por cualquier Pokémon tras hablar con ella 4 días.",
+        "tag": "Intercambio",
+        "icon": "/media/items/rule-book.png",
+    }],
+    255: [{
+        "title": "Evento de lanzamiento (Regalo Misterioso)",
+        "text": "Durante el lanzamiento de Pokémon X/Y se distribuyó un Torchic especial con habilidad oculta Impulso equipado con la Blazikenita mediante Regalo Misterioso. Por ello, sus crías también pueden obtenerse por intercambio convencional en 6.ª Generación sin transferir desde 5.ª.",
+        "tag": "Evento",
+        "icon": "/media/items/blazikenite.png",
+    }],
+    479: [{
+        "title": "Aparición semanal y cambio de forma",
+        "text": "Rotom aparece los martes en los cubos de basura móviles del Hotel Desolación. En la P2 del Laboratorio del Profesor Ciprés (Ciudad Luminalia) puedes cambiar sus formas de electrodoméstico.",
+        "tag": "Formas",
+        "icon": "/media/items/rule-book.png",
+    }],
+    354: [{
+        "title": "Aparición semanal",
+        "text": "Banette aparece los jueves en los cubos de basura móviles de la Villa Pokémon.",
+        "tag": "Semanal",
+        "icon": "/media/items/rule-book.png",
+    }],
+    716: [{
+        "title": "Formas de Xerneas",
+        "text": "Xerneas cuenta con dos formas oficiales: Forma Activa (astas iluminadas en combate, mostrada por defecto) y Forma Relajada (astas azul celeste fuera de combate).",
+        "tag": "Formas",
+        "icon": "/media/items/rule-book.png",
+    }],
+}
+
+# Torchic fue distribuido por evento oficial en lanzamiento de X/Y (con Blazikenita e Impulso),
+# por lo que sus crías pueden intercambiarse convencionalmente en 6.ª Gen sin requerir 5.ª Gen.
+TORCHIC_LINE_OBTAINING_X = {
+    255: {
+        "type": "event",
+        "badge_label": "Evento / Intercambio",
+        "badge_color": "amber",
+        "summary": "No aparece salvaje en Kalos ni en el Safari Amistad. Se distribuyó por evento oficial (Regalo Misterioso con Blazikenita y habilidad oculta Impulso) y también puede conseguirse mediante intercambio convencional (cría de otro entrenador en 6.ª Gen).",
+        "locations": [
+            {
+                "area": "Evento Regalo Misterioso (X/Y)",
+                "method": "Distribución oficial de lanzamiento (Impulso + Blazikenita)",
+            },
+            {
+                "area": "Intercambio convencional / Crianza",
+                "method": "Cría de un Torchic obtenido en 6.ª Gen (sin transferir desde 5.ª)",
+            },
+            {
+                "area": "Banco de Pokémon / Poké Trasladador",
+                "method": "Transferencia alternativa desde 5.ª generación",
+            },
+        ],
+    },
+    256: {
+        "type": "evolution",
+        "badge_label": "Evolución",
+        "badge_color": "indigo",
+        "summary": "Evoluciona de Torchic (Nivel 16), obtenido originalmente mediante el evento de lanzamiento de X/Y, intercambio convencional o transferencia.",
+        "locations": [
+            {
+                "area": "Banco de Pokémon / Poké Trasladador",
+                "method": "Transferencia alternativa desde 5.ª generación",
+            },
+        ],
+    },
+    257: {
+        "type": "evolution",
+        "badge_label": "Evolución",
+        "badge_color": "indigo",
+        "summary": "Evoluciona de Combusken (Nivel 36), a partir de un Torchic del evento de lanzamiento de X/Y, intercambio convencional o transferencia.",
+        "locations": [
+            {
+                "area": "Banco de Pokémon / Poké Trasladador",
+                "method": "Transferencia alternativa desde 5.ª generación",
+            },
+        ],
+    },
 }
 
 
@@ -700,6 +779,12 @@ def build_entry(
     if kalos_section:
         game_data["kalos_section"] = kalos_section
         game_data["kalos_section_number"] = display_number
+
+    if nat_id in TORCHIC_LINE_OBTAINING_X:
+        override = dict(TORCHIC_LINE_OBTAINING_X[nat_id])
+        if obtaining.get("evolution_info"):
+            override["evolution_info"] = obtaining["evolution_info"]
+        obtaining = override
 
     return {
         "id": entry_id,

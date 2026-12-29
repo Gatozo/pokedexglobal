@@ -3262,7 +3262,12 @@
     },
     "evolution_stone": null,
     "notes": [
-      "En los hoteles de Kalos (excepto el Gran Hotel Ricachilton), un Pescador te ofrece intercambiar un Magikarp (mote «Karpirinha», Nv. 5) por tu Gyarados tras hablar con él 4 días."
+      {
+        "title": "Intercambio en hoteles de Kalos",
+        "text": "En los hoteles de Kalos (excepto el Gran Hotel Ricachilton), un Pescador te ofrece intercambiar un Magikarp (mote «Karpirinha», Nv. 5) por tu Gyarados tras hablar con él 4 días.",
+        "tag": "Intercambio",
+        "icon": "/media/items/rule-book.png"
+      }
     ],
     "game_data": {
       "generation": 6,
@@ -15288,7 +15293,12 @@
     },
     "evolution_stone": null,
     "notes": [
-      "En los hoteles de Kalos (excepto el Gran Hotel Ricachilton), una Criada te ofrece intercambiar un Eevee (mote «Fortunyet», Nv. 5 con Caramelo raro) por cualquier Pokémon tras hablar con ella 4 días."
+      {
+        "title": "Intercambio en hoteles de Kalos",
+        "text": "En los hoteles de Kalos (excepto el Gran Hotel Ricachilton), una Criada te ofrece intercambiar un Eevee (mote «Fortunyet», Nv. 5 con Caramelo raro) por cualquier Pokémon tras hablar con ella 4 días.",
+        "tag": "Intercambio",
+        "icon": "/media/items/rule-book.png"
+      }
     ],
     "game_data": {
       "generation": 6,
@@ -25197,7 +25207,12 @@
     },
     "evolution_stone": null,
     "notes": [
-      "Rotom aparece los martes en los cubos de basura móviles del Hotel Desolación. En la P2 del Laboratorio del Profesor Ciprés (Ciudad Luminalia) puedes cambiar sus formas de electrodoméstico."
+      {
+        "title": "Aparición semanal y cambio de forma",
+        "text": "Rotom aparece los martes en los cubos de basura móviles del Hotel Desolación. En la P2 del Laboratorio del Profesor Ciprés (Ciudad Luminalia) puedes cambiar sus formas de electrodoméstico.",
+        "tag": "Formas",
+        "icon": "/media/items/rule-book.png"
+      }
     ],
     "game_data": {
       "generation": 6,
@@ -28879,7 +28894,12 @@
     },
     "evolution_stone": null,
     "notes": [
-      "Banette aparece los jueves en los cubos de basura móviles de la Villa Pokémon."
+      {
+        "title": "Aparición semanal",
+        "text": "Banette aparece los jueves en los cubos de basura móviles de la Villa Pokémon.",
+        "tag": "Semanal",
+        "icon": "/media/items/rule-book.png"
+      }
     ],
     "game_data": {
       "generation": 6,
@@ -30517,7 +30537,12 @@
     },
     "evolution_stone": null,
     "notes": [
-      "Xerneas cuenta con dos formas oficiales: Forma Activa (astas iluminadas en combate, mostrada por defecto) y Forma Relajada (astas azul celeste fuera de combate)."
+      {
+        "title": "Formas de Xerneas",
+        "text": "Xerneas cuenta con dos formas oficiales: Forma Activa (astas iluminadas en combate, mostrada por defecto) y Forma Relajada (astas azul celeste fuera de combate).",
+        "tag": "Formas",
+        "icon": "/media/items/rule-book.png"
+      }
     ],
     "game_data": {
       "generation": 6,

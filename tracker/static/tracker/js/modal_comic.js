@@ -1939,12 +1939,14 @@ export function renderModalNotes(data, activeForm = null) {
         if (title) title.textContent = "Notas y Detalles";
         if (icon) icon.src = "/media/items/journal.png";
     } else {
-        if (title) title.textContent = allNotes[0].title || "Notas y Detalles";
-        if (icon) icon.src = allNotes[0].icon || "/media/items/journal.png";
+        const firstNote = typeof allNotes[0] === 'string' ? { title: "Notas y Detalles", text: allNotes[0] } : (allNotes[0] || {});
+        if (title) title.textContent = firstNote.title || "Notas y Detalles";
+        if (icon) icon.src = firstNote.icon || "/media/items/journal.png";
     }
 
     content.innerHTML = '';
-    allNotes.forEach(note => {
+    allNotes.forEach(rawNote => {
+        const note = typeof rawNote === 'string' ? { title: "Nota", text: rawNote } : (rawNote || {});
         const card = document.createElement('div');
         card.className = 'flex items-start gap-2.5 p-2.5 rounded-lg border-2 border-slate-950 bg-amber-50/80 shadow-[1px_1px_0px_0px_#0f172a]';
         const iconSrc = note.icon || '/media/items/rule-book.png';
@@ -1959,7 +1961,7 @@ export function renderModalNotes(data, activeForm = null) {
                     <span class="text-xs font-black uppercase text-slate-900 tracking-tight">${note.title || 'Nota'}</span>
                     ${tagHtml}
                 </div>
-                <p class="text-xs font-semibold text-slate-700 leading-snug whitespace-pre-line">${note.text}</p>
+                <p class="text-xs font-semibold text-slate-700 leading-snug whitespace-pre-line">${note.text || ''}</p>
             </div>
         `;
         content.appendChild(card);
