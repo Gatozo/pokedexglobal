@@ -448,9 +448,9 @@ SPECIAL_OBTAINING_BLACK2 = {
         'type': 'trade_npc',
         'badge_label': 'Intercambio NPC',
         'badge_color': 'amber',
-        'summary': 'Una Científica en la autocaravana de la Ruta 15 te entrega un Rotom (Nv. 60) a cambio de un Ditto (también obtenible mediante crianza). Sus formas alternas se activan en las cajas del Centro Comercial R9.',
+        'summary': 'Una Científica en la autocaravana de la Ruta 15 te entrega un Rotom (Nv. 60, mote: Tecno) a cambio de un Ditto (también obtenible mediante crianza).',
         'locations': [
-            {'area': 'Ruta 15 (Autocaravana)', 'method': 'Intercambio NPC con Científica por Ditto (Nv. 60)'},
+            {'area': 'Ruta 15 (Autocaravana)', 'method': 'Intercambio NPC con Científica por Ditto (Nv. 60, mote: Tecno)'},
             DAYCARE_LOCATION
         ]
     },
@@ -999,7 +999,7 @@ DREAM_RADAR_POKEMON_BLACK2 = {
     175: {"method": "Transferencia directa (Habilidad Oculta)", "note": "Se desbloquea en RAdar Pokémon (Nintendo 3DS) tras capturar a Landorus (Forma Tótem), apareciendo en nubes de gotas oníricas rosas, verdes y azules. Incluye habilidad oculta Afortunado."},
     238: {"method": "Transferencia directa (Habilidad Oculta)", "note": "Se desbloquea en RAdar Pokémon (Nintendo 3DS) tras capturar a Landorus (Forma Tótem), apareciendo en nubes de gotas oníricas azules. Incluye habilidad oculta Hidratación."},
     442: {"method": "Transferencia directa (Habilidad Oculta)", "note": "Se desbloquea en RAdar Pokémon (Nintendo 3DS) tras capturar a Landorus (Forma Tótem), apareciendo en nubes de gotas oníricas rosas y azules. Incluye habilidad oculta Allanamiento."},
-    479: {"method": "Transferencia directa (Levitación)", "note": "Se desbloquea en RAdar Pokémon (Nintendo 3DS) tras capturar a Landorus (Forma Tótem), apareciendo en nubes de gotas oníricas rosas y naranjas en su forma base con Levitación."},
+    479: {"method": "Transferencia directa (Levitación)", "note": "Se desbloquea en RAdar Pokémon (Nintendo 3DS) tras capturar a Landorus (Forma Tótem), apareciendo en nubes de gotas oníricas rosas y naranjas en su forma base con Levitación. La Nintendo eShop de 3DS cerró en marzo de 2023, por lo que hoy solo es accesible si ya se posee la aplicación."},
     # Fuerzas de la Naturaleza (3)
     641: {"method": "Transferencia directa (Habilidad Oculta)", "note": "Jefe inicial de RAdar Pokémon (Nintendo 3DS) mediante la Lente Maravilla α: se captura en su Forma Tótem con habilidad oculta Regeneración tras reunir 400 gotas oníricas."},
     642: {"method": "Transferencia directa (Habilidad Oculta)", "note": "Segundo jefe de RAdar Pokémon (Nintendo 3DS) mediante la Lente Maravilla β: se captura en su Forma Tótem con habilidad oculta Absorbe Elec tras reunir 1.500 gotas oníricas."},

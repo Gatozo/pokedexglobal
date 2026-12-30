@@ -1630,7 +1630,10 @@ def get_rotom_forms(game_slug: str = "platinum"):
             icon_path = "/media/items/card-key.png"
         else:
             title_text = "Edificio Galaxia"
-            body_text = f"{desc} Requiere la Llave Secreta en la Sala Secreta del Edificio Galaxia de Ciudad Vetusta."
+            body_text = (
+                f"{desc} Requiere la Llave Secreta en la Sala Secreta del Edificio Galaxia de Ciudad Vetusta "
+                f"(objeto clave de evento distribuido por Conexión Wi-Fi de Nintendo en 2009, ya finalizado oficialmente)."
+            )
             icon_path = "/media/items/secret-key.png"
 
         forms.append({

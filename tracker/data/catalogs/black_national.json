@@ -31133,11 +31133,11 @@
       "type": "trade_npc",
       "badge_label": "Intercambio NPC",
       "badge_color": "amber",
-      "summary": "Obtenible en la caravana de la Ruta 15 intercambiando un Ditto con una entrenadora (mote: Tecno). Sus formas alternas se activan en las cajas del almacén de la planta baja del Centro Comercial R9.",
+      "summary": "Una Científica en la autocaravana de la Ruta 15 te entrega un Rotom (Nv. 60, mote: Tecno) a cambio de un Ditto (también obtenible mediante crianza).",
       "locations": [
         {
-          "area": "Ruta 15 (Caravana)",
-          "method": "Intercambio NPC (mote: Tecno) por Ditto"
+          "area": "Ruta 15 (Autocaravana)",
+          "method": "Intercambio NPC con Científica por Ditto (Nv. 60, mote: Tecno)"
         },
         {
           "area": "Ruta 3 (Guardería Pokémon)",

@@ -36272,11 +36272,11 @@
       "type": "transfer",
       "badge_label": "Transferir",
       "badge_color": "purple",
-      "summary": "Inaccesible en estado salvaje en Pokémon Plata SoulSilver. Requiere Vieja Mansión en Bosque Vetusto (Sinnoh: D/P/Pt). (también obtenible mediante crianza).",
+      "summary": "Inaccesible en estado salvaje en Pokémon Plata SoulSilver. Requiere intercambio con Pokémon Diamante, Perla o Platino (también obtenible mediante crianza).",
       "locations": [
         {
           "area": "Intercambio con D/P/Pt",
-          "method": "Transferencia desde Vieja Mansión en Bosque Vetusto (Sinnoh: D/P/Pt)"
+          "method": "Intercambio con Pokémon Diamante, Perla o Platino"
         },
         {
           "area": "Ruta 34 (Guardería Pokémon)",

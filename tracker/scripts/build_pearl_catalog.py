@@ -458,7 +458,7 @@ SPECIAL_OBTAINING = {
         'badge_label': 'Vieja Mansión',
         'badge_color': 'indigo',
         'summary': 'Interactuar con el televisor encendido en la Habitación Televisión de la Vieja Mansión (Bosque Vetusto) entre las 20:00 y las 03:59 tras obtener la Pokédex Nacional.',
-        'locations': [{'area': 'Vieja Mansión (Televisor)', 'method': 'Encuentro nocturno al Nivel 15 tras Pokédex Nacional'}]
+        'locations': [{'area': 'Vieja Mansión (Bosque Vetusto)', 'method': 'Televisor encendido por la noche (Nv. 15 tras Pokédex Nacional)'}]
     },
 
     # Singulares y Eventos Oficiales de Sinnoh

@@ -278,9 +278,9 @@ SPECIAL_OBTAINING_WHITE2 = {
         'type': 'trade_npc',
         'badge_label': 'Intercambio NPC',
         'badge_color': 'amber',
-        'summary': 'Una Científica en la autocaravana de la Ruta 15 te entrega un Rotom (Nv. 60) a cambio de un Ditto (también obtenible mediante crianza). Sus formas alternas se activan en las cajas del Centro Comercial R9.',
+        'summary': 'Una Científica en la autocaravana de la Ruta 15 te entrega un Rotom (Nv. 60, mote: Tecno) a cambio de un Ditto (también obtenible mediante crianza).',
         'locations': [
-            {'area': 'Ruta 15 (Autocaravana)', 'method': 'Intercambio NPC con Científica por Ditto (Nv. 60)'},
+            {'area': 'Ruta 15 (Autocaravana)', 'method': 'Intercambio NPC con Científica por Ditto (Nv. 60, mote: Tecno)'},
             DAYCARE_LOCATION
         ]
     },

@@ -468,7 +468,7 @@ SPECIAL_OBTAINING = {
         'badge_label': 'Vieja Mansión',
         'badge_color': 'indigo',
         'summary': 'Interactuar con el televisor encendido en la Habitación Televisión de la Vieja Mansión (Bosque Vetusto) entre las 20:00 y las 03:59 al nivel 20 (accesible antes de la Liga Pokémon, Sinnoh #152).',
-        'locations': [{'area': 'Vieja Mansión (Televisor)', 'method': 'Encuentro nocturno al Nivel 20'}]
+        'locations': [{'area': 'Vieja Mansión (Bosque Vetusto)', 'method': 'Televisor encendido por la noche (Nv. 20)'}]
     },
     480: {
         'type': 'legendary',

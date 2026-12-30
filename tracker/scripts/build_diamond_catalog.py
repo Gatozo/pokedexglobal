@@ -429,9 +429,9 @@ SPECIAL_OBTAINING = {
         'type': 'static',
         'badge_label': 'Vieja Mansión',
         'badge_color': 'amber',
-        'summary': 'Interactuar de noche (20:00 a 03:59) con el televisor de la habitación este de la Vieja Mansión en el Bosque Vetusto al Nivel 15 (también obtenible mediante crianza).',
+        'summary': 'Interactuar con el televisor encendido en la Habitación Televisión de la Vieja Mansión (Bosque Vetusto) entre las 20:00 y las 03:59 al Nivel 15 tras obtener la Pokédex Nacional (también obtenible mediante crianza).',
         'locations': [
-            {'area': 'Vieja Mansión (Televisor)', 'method': 'Interacción con televisor por la noche'},
+            {'area': 'Vieja Mansión (Bosque Vetusto)', 'method': 'Televisor encendido por la noche (Nv. 15 tras Pokédex Nacional)'},
             DAYCARE_LOCATION
         ]
     },
