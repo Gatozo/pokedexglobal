@@ -414,9 +414,9 @@ SPECIAL_NOTES_X = {
         "icon": "/media/items/blazikenite.png",
     }],
     479: [{
-        "title": "Aparición semanal y cambio de forma",
-        "text": "Rotom aparece los martes en los cubos de basura móviles del Hotel Desolación. En la P2 del Laboratorio del Profesor Ciprés (Ciudad Luminalia) puedes cambiar sus formas de electrodoméstico.",
-        "tag": "Formas",
+        "title": "Aparición semanal",
+        "text": "Rotom aparece los martes en los cubos de basura móviles del Hotel Desolación.",
+        "tag": "Semanal",
         "icon": "/media/items/rule-book.png",
     }],
     354: [{

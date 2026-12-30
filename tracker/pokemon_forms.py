@@ -1601,35 +1601,35 @@ def get_rotom_forms(game_slug: str = "platinum"):
 
     if is_gen5:
         appliances = [
-            ("normal", "Forma Normal", "Rotom", "479", 479, "Forma original de plasma de Rotom.", "Rayo", "ghost", "Fantasma"),
-            ("heat", "Rotom Calor", "Rotom Calor (Microondas)", "rotom/heat", 10008, "Posee un microondas. En 5.ª Generación adquiere el tipo Eléctrico/Fuego y aprende Sofoco.", "Sofoco", "fire", "Fuego"),
-            ("wash", "Rotom Lavado", "Rotom Lavado (Lavadora)", "rotom/wash", 10009, "Posee una lavadora. En 5.ª Generación adquiere el tipo Eléctrico/Agua y aprende Hidrobomba.", "Hidrobomba", "water", "Agua"),
-            ("frost", "Rotom Frío", "Rotom Frío (Frigorífico)", "rotom/frost", 10010, "Posee un frigorífico. En 5.ª Generación adquiere el tipo Eléctrico/Hielo y aprende Ventisca.", "Ventisca", "ice", "Hielo"),
-            ("fan", "Rotom Ventilador", "Rotom Ventilador (Ventilador)", "rotom/fan", 10011, "Posee un ventilador. En 5.ª Generación adquiere el tipo Eléctrico/Volador y aprende Tajo Aéreo.", "Tajo Aéreo", "flying", "Volador"),
-            ("mow", "Rotom Corte", "Rotom Corte (Cortacésped)", "rotom/mow", 10012, "Posee un cortacésped. En 5.ª Generación adquiere el tipo Eléctrico/Planta y aprende Lluevehojas.", "Lluevehojas", "grass", "Planta"),
+            ("normal", "Forma Normal", "Rotom", "479", 479, "Forma original de plasma de Rotom. Al volver a esta forma, olvida el movimiento exclusivo de electrodoméstico.", "", "ghost", "Fantasma"),
+            ("heat", "Rotom Calor", "Rotom Calor (Microondas)", "rotom/heat", 10008, "Posee un microondas. En 5.ª Generación adquiere el tipo Eléctrico/Fuego y aprende su movimiento exclusivo: Sofoco.", "Sofoco", "fire", "Fuego"),
+            ("wash", "Rotom Lavado", "Rotom Lavado (Lavadora)", "rotom/wash", 10009, "Posee una lavadora. En 5.ª Generación adquiere el tipo Eléctrico/Agua y aprende su movimiento exclusivo: Hidrobomba.", "Hidrobomba", "water", "Agua"),
+            ("frost", "Rotom Frío", "Rotom Frío (Frigorífico)", "rotom/frost", 10010, "Posee un frigorífico. En 5.ª Generación adquiere el tipo Eléctrico/Hielo y aprende su movimiento exclusivo: Ventisca.", "Ventisca", "ice", "Hielo"),
+            ("fan", "Rotom Ventilador", "Rotom Ventilador (Ventilador)", "rotom/fan", 10011, "Posee un ventilador. En 5.ª Generación adquiere el tipo Eléctrico/Volador y aprende su movimiento exclusivo: Tajo Aéreo.", "Tajo Aéreo", "flying", "Volador"),
+            ("mow", "Rotom Corte", "Rotom Corte (Cortacésped)", "rotom/mow", 10012, "Posee un cortacésped. En 5.ª Generación adquiere el tipo Eléctrico/Planta y aprende su movimiento exclusivo: Lluevehojas.", "Lluevehojas", "grass", "Planta"),
         ]
     else:
         appliances = [
-            ("normal", "Forma Normal", "Rotom", "479", 479, "Forma original de plasma de Rotom.", "Rayo", "ghost", "Fantasma"),
-            ("heat", "Rotom Calor", "Rotom Calor (Microondas)", "rotom/heat", 10008, "Posee un microondas. En 4ª Generación mantiene el tipo Eléctrico/Fantasma y aprende Sofoco.", "Sofoco", "ghost", "Fantasma"),
-            ("wash", "Rotom Lavado", "Rotom Lavado (Lavadora)", "rotom/wash", 10009, "Posee una lavadora. En 4ª Generación mantiene el tipo Eléctrico/Fantasma y aprende Hidrobomba.", "Hidrobomba", "ghost", "Fantasma"),
-            ("frost", "Rotom Frío", "Rotom Frío (Frigorífico)", "rotom/frost", 10010, "Posee un frigorífico. En 4ª Generación mantiene el tipo Eléctrico/Fantasma y aprende Ventisca.", "Ventisca", "ghost", "Fantasma"),
-            ("fan", "Rotom Ventilador", "Rotom Ventilador (Ventilador)", "rotom/fan", 10011, "Posee un ventilador. En 4ª Generación mantiene el tipo Eléctrico/Fantasma y aprende Tajo Aéreo.", "Tajo Aéreo", "ghost", "Fantasma"),
-            ("mow", "Rotom Corte", "Rotom Corte (Cortacésped)", "rotom/mow", 10012, "Posee un cortacésped. En 4ª Generación mantiene el tipo Eléctrico/Fantasma y aprende Lluevehojas.", "Lluevehojas", "ghost", "Fantasma"),
+            ("normal", "Forma Normal", "Rotom", "479", 479, "Forma original de plasma de Rotom. Al volver a esta forma, olvida el movimiento exclusivo de electrodoméstico.", "", "ghost", "Fantasma"),
+            ("heat", "Rotom Calor", "Rotom Calor (Microondas)", "rotom/heat", 10008, "Posee un microondas. En 4ª Generación mantiene el tipo Eléctrico/Fantasma y aprende su movimiento exclusivo: Sofoco.", "Sofoco", "ghost", "Fantasma"),
+            ("wash", "Rotom Lavado", "Rotom Lavado (Lavadora)", "rotom/wash", 10009, "Posee una lavadora. En 4ª Generación mantiene el tipo Eléctrico/Fantasma y aprende su movimiento exclusivo: Hidrobomba.", "Hidrobomba", "ghost", "Fantasma"),
+            ("frost", "Rotom Frío", "Rotom Frío (Frigorífico)", "rotom/frost", 10010, "Posee un frigorífico. En 4ª Generación mantiene el tipo Eléctrico/Fantasma y aprende su movimiento exclusivo: Ventisca.", "Ventisca", "ghost", "Fantasma"),
+            ("fan", "Rotom Ventilador", "Rotom Ventilador (Ventilador)", "rotom/fan", 10011, "Posee un ventilador. En 4ª Generación mantiene el tipo Eléctrico/Fantasma y aprende su movimiento exclusivo: Tajo Aéreo.", "Tajo Aéreo", "ghost", "Fantasma"),
+            ("mow", "Rotom Corte", "Rotom Corte (Cortacésped)", "rotom/mow", 10012, "Posee un cortacésped. En 4ª Generación mantiene el tipo Eléctrico/Fantasma y aprende su movimiento exclusivo: Lluevehojas.", "Lluevehojas", "ghost", "Fantasma"),
         ]
 
     forms = []
     for f_key, f_name, d_name, rel_stem, home_id, desc, special_move, sec_type, sec_type_es in appliances:
         if is_gen5:
-            title_text = f"Centro Comercial R9 ({special_move})"
+            title_text = "Centro Comercial R9"
             body_text = f"{desc} En el almacén de cajas de la planta baja del Centro Comercial R9 (Ruta 9), Rotom puede poseer los electrodomésticos para cambiar de forma y de tipo secundario."
             icon_path = "/media/items/card-key.png"
         elif is_hgss:
-            title_text = f"Silph S.A. ({special_move})"
+            title_text = "Silph S.A."
             body_text = f"{desc} Requiere llevar a Rotom en primer lugar del equipo para activar el ascensor a la Sala de Electrodomésticos en el Edificio Silph S.A. de Ciudad Azafrán."
             icon_path = "/media/items/card-key.png"
         else:
-            title_text = f"Edificio Galaxia ({special_move})"
+            title_text = "Edificio Galaxia"
             body_text = f"{desc} Requiere la Llave Secreta en la Sala Secreta del Edificio Galaxia de Ciudad Vetusta."
             icon_path = "/media/items/secret-key.png"
 
@@ -1649,7 +1649,7 @@ def get_rotom_forms(game_slug: str = "platinum"):
                 {
                     "title": title_text,
                     "text": body_text,
-                    "tag": special_move,
+                    "tag": "Formas",
                     "icon": icon_path,
                 }
             ],

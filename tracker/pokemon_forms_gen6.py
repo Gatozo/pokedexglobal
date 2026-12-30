@@ -611,10 +611,32 @@ def adapt_inherited_forms_for_kalos(national_number: int, forms: List[Dict[str, 
                 f.update(kalos_bank_meta)
                 f["summary"] = "La variante Mar Este no aparece en el Safari Amistad de Kalos; requiere transferencia mediante Banco de Pokémon desde 5.ª Generación."
     elif national_number == 479:  # Rotom
+        rotom_moves = {
+            "heat": "Sofoco",
+            "wash": "Hidrobomba",
+            "frost": "Ventisca",
+            "fan": "Tajo Aéreo",
+            "mow": "Lluevehojas",
+        }
         for f in forms:
+            f_key = f.get("form_key", "normal")
+            move_name = rotom_moves.get(f_key, "")
             for n in f.get("notes", []):
-                n["title"] = f"Laboratorio del Profesor Ciprés ({n.get('tag', 'Rotom')})"
-                n["text"] = "Examina las cajas de electrodomésticos en la P2 del Laboratorio del Profesor Ciprés (Ciudad Luminalia) llevando a Rotom en el equipo para cambiar de forma y tipo secundario."
+                n["title"] = "Laboratorio del Profesor Ciprés"
+                n["tag"] = "Formas"
+                if f_key == "normal":
+                    n["text"] = (
+                        "Examina las cajas de electrodomésticos en la P2 del Laboratorio del Profesor Ciprés "
+                        "(Ciudad Luminalia) llevando a Rotom en el equipo para volver a su forma normal "
+                        "(Eléctrico/Fantasma). Al revertirla, olvida el movimiento exclusivo de electrodoméstico."
+                    )
+                else:
+                    move_clause = f" Al adoptar esta forma aprende su movimiento exclusivo: {move_name}." if move_name else ""
+                    n["text"] = (
+                        f"Examina las cajas de electrodomésticos en la P2 del Laboratorio del Profesor Ciprés "
+                        f"(Ciudad Luminalia) llevando a Rotom en el equipo para cambiar a {f.get('name', 'esta forma')} "
+                        f"({f.get('primary_type_es', 'Eléctrico')}/{f.get('secondary_type_es', '')}).{move_clause}"
+                    )
                 n["icon"] = "/media/items/rule-book.png"
     elif national_number == 487:  # Giratina
         for f in forms:
