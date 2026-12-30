@@ -499,7 +499,7 @@
         },
         {
           "area": "Habilidad Recogida",
-          "detail": "Muy rara (1 %) con un Pokémon con la habilidad Recogida de nivel 41 a 100."
+          "detail": "Tras cada combate (10 % de activación si no lleva objeto equipado): 4 % en Nv. 41–60 (0,4 % real por combate) y 10 % en Nv. 61–100 (1 % real por combate)."
         }
       ]
     }
@@ -2294,7 +2294,7 @@
         },
         {
           "area": "Habilidad Recogida",
-          "detail": "Rara con un Pokémon con la habilidad Recogida de nivel 31 a 100."
+          "detail": "Tras cada combate (10 % de activación si no lleva objeto equipado): 4 % en Nv. 31–50 (0,4 % real por combate) y 10 % en Nv. 51–100 (1 % real por combate)."
         }
       ]
     }
@@ -2573,7 +2573,7 @@
         },
         {
           "area": "Habilidad Recogida",
-          "detail": "Muy rara / rara con un Pokémon con la habilidad Recogida de nivel 11 a 30."
+          "detail": "Tras cada combate (10 % de activación si no lleva objeto equipado): 1 % en Nv. 11–30 (0,1 % real por combate)."
         }
       ]
     }
@@ -6030,7 +6030,7 @@
         },
         {
           "area": "Habilidad Recogida",
-          "detail": "Muy rara (1 %) con un Pokémon con la habilidad Recogida de nivel 51 a 100."
+          "detail": "Tras cada combate (10 % de activación si no lleva objeto equipado): 1 % en Nv. 51–100 (0,1 % real por combate)."
         }
       ]
     }
