@@ -92,7 +92,7 @@
           "detail": "Mamá puede comprarla ocasionalmente con el dinero que guardas en casa."
         },
         {
-          "area": "Pokémon salvajes (Clefairy)",
+          "area": "Pokémon salvajes",
           "detail": "8% de probabilidad de que Clefairy salvaje en Ruta 33 o Ruta 46 la lleve equipada."
         }
       ],
@@ -114,7 +114,7 @@
           "detail": "Mamá puede comprarla ocasionalmente con el dinero que guardas en casa."
         },
         {
-          "area": "Pokémon salvajes (Clefairy)",
+          "area": "Pokémon salvajes",
           "detail": "8% de probabilidad de que Clefairy salvaje en Ruta 33 o Ruta 46 la lleve equipada."
         }
       ],
@@ -140,7 +140,7 @@
           "detail": "Mamá la compra una única vez con el dinero que guardas en casa al acumular 15.000 ₽."
         },
         {
-          "area": "Pokémon salvajes (Clefairy)",
+          "area": "Pokémon salvajes",
           "detail": "Probabilidad reducida (~2% a 8%) de que Clefairy salvaje en Ruta 33 o Ruta 46 la lleve equipada (usar Ladrón o capturar)."
         }
       ],
@@ -156,7 +156,7 @@
           "detail": "En el suelo en la parte superior derecha de la sala principal (pasando la cascada)."
         },
         {
-          "area": "Salvaje equipado (Exclusivo Zafiro)",
+          "area": "Pokémon salvajes",
           "detail": "Equipada raramente en Lunatone salvajes (5% de probabilidad en Cascada Meteoro; Lunatone es exclusivo de Zafiro)."
         }
       ],
@@ -166,7 +166,7 @@
           "detail": "En el suelo en la parte superior derecha de la sala principal (pasando la cascada)."
         },
         {
-          "area": "Pokémon salvajes (Jigglypuff)",
+          "area": "Pokémon salvajes",
           "detail": "Equipada con 5% de probabilidad en Jigglypuff salvaje en la Ruta 115."
         }
       ],
@@ -192,7 +192,7 @@
           "detail": "Entregada por el padre de Pedrita en la sala de recreativas tras rescatar a su hija en el Bosque Baya y entregarle el Meteorito."
         },
         {
-          "area": "Pokémon salvajes (Clefairy)",
+          "area": "Pokémon salvajes",
           "detail": "Equipada con un 5% de probabilidad en Clefairy salvajes en el Monte Moon."
         }
       ],
@@ -218,7 +218,7 @@
           "detail": "Entregada por el padre de Pedrita en la sala de recreativas tras rescatar a su hija en el Bosque Baya y entregarle el Meteorito."
         },
         {
-          "area": "Pokémon salvajes (Clefairy)",
+          "area": "Pokémon salvajes",
           "detail": "Equipada con un 5% de probabilidad en Clefairy salvajes en el Monte Moon."
         }
       ],
@@ -232,8 +232,8 @@
           "detail": "Objeto oculto en una roca nevada exterior camino a la cumbre."
         },
         {
-          "area": "Pokémon salvajes (Clefairy y Cleffa)",
-          "detail": "5% de probabilidad de llevarla equipada en estado salvaje (Monte Corona)."
+          "area": "Pokémon salvajes",
+          "detail": "Equipada ocasionalmente (5 %) por Clefairy y Cleffa salvajes en Monte Corona."
         }
       ],
       "pearl": [
@@ -246,8 +246,8 @@
           "detail": "Objeto oculto en una roca nevada exterior camino a la cumbre."
         },
         {
-          "area": "Pokémon salvajes (Clefairy y Cleffa)",
-          "detail": "5% de probabilidad de llevarla equipada en estado salvaje (Monte Corona)."
+          "area": "Pokémon salvajes",
+          "detail": "Equipada ocasionalmente (5 %) por Clefairy y Cleffa salvajes en Monte Corona."
         }
       ],
       "platinum": [
@@ -264,8 +264,8 @@
           "detail": "Excavación en las paredes del subsuelo."
         },
         {
-          "area": "Pokémon salvajes (Clefairy y Cleffa)",
-          "detail": "5% de probabilidad de llevarla equipada en estado salvaje (Monte Corona)."
+          "area": "Pokémon salvajes",
+          "detail": "Equipada ocasionalmente (5 %) por Clefairy y Cleffa salvajes en Monte Corona."
         }
       ],
       "heartgold": [
@@ -494,7 +494,7 @@
           "detail": "Recompensa aleatoria repetible en la misión «¡Todo o nada contra Hydreigon!» (contra Deino, Zweilous y Hydreigon)."
         },
         {
-          "area": "Pokémon salvajes (Kalos)",
+          "area": "Pokémon salvajes",
           "detail": "Equipado ocasionalmente (5 %) por Lunatone en Cueva Brillante y por Clefairy en el Safari Amistad (tipo Hada)."
         },
         {
@@ -930,7 +930,7 @@
           "detail": "Canjeable con el Buscatesoros a cambio de una Parte Azul."
         },
         {
-          "area": "Salvaje equipado",
+          "area": "Pokémon salvajes",
           "detail": "Equipada raramente en Corsola salvajes (5% de probabilidad al capturar o usar Ladrón)."
         }
       ],
@@ -944,7 +944,7 @@
           "detail": "Canjeable con el Buscatesoros a cambio de una Parte Azul."
         },
         {
-          "area": "Salvaje equipado",
+          "area": "Pokémon salvajes",
           "detail": "Equipada raramente en Corsola salvajes (5% de probabilidad al capturar o usar Ladrón)."
         }
       ],
@@ -958,7 +958,7 @@
           "detail": "Canjeando una Parte Azul con el Buscatesoros."
         },
         {
-          "area": "Pokémon salvajes (Corsola)",
+          "area": "Pokémon salvajes",
           "detail": "Equipada raramente en Corsola salvajes (5% de probabilidad pescando con Supercaña en Ruta 128 o Ciudad Colosalia)."
         }
       ],
@@ -2009,7 +2009,7 @@
           "detail": "Regalo de un marinero en la primera planta del edificio."
         },
         {
-          "area": "Salvaje equipado (Exclusivo Rubí)",
+          "area": "Pokémon salvajes",
           "detail": "Equipada raramente en Solrock salvajes (5% de probabilidad en Cascada Meteoro; Solrock es exclusivo de Rubí)."
         }
       ],
@@ -2029,7 +2029,7 @@
           "detail": "Regalo de un marinero en la primera planta del edificio."
         },
         {
-          "area": "Pokémon salvajes (Solrock)",
+          "area": "Pokémon salvajes",
           "detail": "Equipada raramente en Solrock salvajes (5% de probabilidad en Cascada Meteoro)."
         }
       ],
@@ -2055,8 +2055,8 @@
           "detail": "Objeto oculto en una roca junto a la cueva previa a la cumbre (requiere Golpe Roca)."
         },
         {
-          "area": "Pokémon salvajes (Solrock)",
-          "detail": "5% de probabilidad de llevarla equipada con cartucho GBA de Rubí insertado en Ranura 2."
+          "area": "Pokémon salvajes",
+          "detail": "Equipada ocasionalmente (5 %) por Solrock salvajes con cartucho GBA de Rubí insertado en Ranura 2."
         }
       ],
       "pearl": [
@@ -2069,8 +2069,8 @@
           "detail": "Objeto oculto en una roca junto a la cueva previa a la cumbre (requiere Golpe Roca)."
         },
         {
-          "area": "Pokémon salvajes (Solrock)",
-          "detail": "5% de probabilidad de llevarla equipada con cartucho GBA de Rubí insertado en Ranura 2."
+          "area": "Pokémon salvajes",
+          "detail": "Equipada ocasionalmente (5 %) por Solrock salvajes con cartucho GBA de Rubí insertado en Ranura 2."
         }
       ],
       "platinum": [
@@ -2087,8 +2087,8 @@
           "detail": "Excavación en las paredes del subsuelo."
         },
         {
-          "area": "Pokémon salvajes (Solrock)",
-          "detail": "5% de probabilidad de llevarla equipada con cartucho GBA de Rubí insertado en Ranura 2."
+          "area": "Pokémon salvajes",
+          "detail": "Equipada ocasionalmente (5 %) por Solrock salvajes con cartucho GBA de Rubí insertado en Ranura 2."
         }
       ],
       "heartgold": [
@@ -2289,8 +2289,8 @@
           "detail": "Recompensa aleatoria repetible en la misión «¡Todo o nada contra Hydreigon!» (contra Deino, Zweilous y Hydreigon)."
         },
         {
-          "area": "Cueva Brillante (Pokémon salvajes)",
-          "detail": "Equipado ocasionalmente (5 %) por Solrock salvajes."
+          "area": "Pokémon salvajes",
+          "detail": "Equipado ocasionalmente (5 %) por Solrock salvajes en Cueva Brillante."
         },
         {
           "area": "Habilidad Recogida",
@@ -2314,7 +2314,7 @@
           "detail": "Entregada por un hombre en la orilla del lago subterráneo tras derrotar al Team Rocket (requiere Surf y Fuerza)."
         },
         {
-          "area": "Pokémon salvajes (Slowpoke / Poliwhirl)",
+          "area": "Pokémon salvajes",
           "detail": "Probabilidad reducida (~2% a 8%) de que Slowpoke o Poliwhirl salvajes la lleven equipada (capturándolos o usando Ladrón)."
         }
       ],
@@ -2324,7 +2324,7 @@
           "detail": "Entregada por un hombre en la orilla del lago subterráneo tras derrotar al Team Rocket (requiere Surf y Fuerza)."
         },
         {
-          "area": "Pokémon salvajes (Slowpoke / Poliwhirl)",
+          "area": "Pokémon salvajes",
           "detail": "Probabilidad reducida (~2% a 8%) de que Slowpoke o Poliwhirl salvajes la lleven equipada (capturándolos o usando Ladrón)."
         }
       ],
@@ -2334,7 +2334,7 @@
           "detail": "Entregada por un hombre en la orilla del lago subterráneo tras derrotar al Team Rocket (requiere Surf y Fuerza)."
         },
         {
-          "area": "Pokémon salvajes (Slowpoke / Poliwhirl)",
+          "area": "Pokémon salvajes",
           "detail": "Probabilidad reducida (~2% a 8%) de que Slowpoke o Poliwhirl salvajes la lleven equipada (capturándolos o usando Ladrón)."
         }
       ],
@@ -2344,7 +2344,7 @@
           "detail": "Regalo de un chico con gorra en el extremo norte de la ciudad."
         },
         {
-          "area": "Salvaje equipado",
+          "area": "Pokémon salvajes",
           "detail": "Equipada raramente en Hariyama salvajes (5% de probabilidad en Calle Victoria)."
         },
         {
@@ -2358,7 +2358,7 @@
           "detail": "Regalo de un chico con gorra en el extremo norte de la ciudad."
         },
         {
-          "area": "Salvaje equipado",
+          "area": "Pokémon salvajes",
           "detail": "Equipada raramente en Hariyama salvajes (5% de probabilidad en Calle Victoria)."
         },
         {
@@ -2372,8 +2372,8 @@
           "detail": "Entregada por un chico en la casa junto a la Escuela de Entrenadores tras vencer a la líder Petra."
         },
         {
-          "area": "Calle Victoria (Hariyama)",
-          "detail": "Equipada con un 5% de probabilidad en Hariyama salvaje en los pisos inferiores."
+          "area": "Pokémon salvajes",
+          "detail": "Equipado con un 5 % de probabilidad en Hariyama salvajes en los pisos inferiores de la Calle Victoria."
         },
         {
           "area": "Frente de Batalla",
@@ -2394,7 +2394,7 @@
           "detail": "Premio tras completar con éxito el Modo Combinado en la Torre Desafío."
         },
         {
-          "area": "Pokémon salvajes (Poliwhirl)",
+          "area": "Pokémon salvajes",
           "detail": "Equipada con un 5% de probabilidad en Poliwhirl salvajes al pescar con Supercaña."
         }
       ],
@@ -2408,7 +2408,7 @@
           "detail": "Premio tras completar con éxito el Modo Combinado en la Torre Desafío."
         },
         {
-          "area": "Pokémon salvajes (Poliwhirl)",
+          "area": "Pokémon salvajes",
           "detail": "Equipada con un 5% de probabilidad en Poliwhirl salvajes al pescar con Supercaña."
         }
       ],
@@ -2418,8 +2418,8 @@
           "detail": "Objeto oculto con Zahorí en la cornisa oeste junto a las ruinas."
         },
         {
-          "area": "Pokémon salvajes (Poliwhirl y Hariyama)",
-          "detail": "5% de probabilidad de llevarla equipada en estado salvaje."
+          "area": "Pokémon salvajes",
+          "detail": "Equipado ocasionalmente (5 %) por Poliwhirl y Hariyama salvajes."
         },
         {
           "area": "Habilidad Recogida",
@@ -2432,8 +2432,8 @@
           "detail": "Objeto oculto con Zahorí en la cornisa oeste junto a las ruinas."
         },
         {
-          "area": "Pokémon salvajes (Poliwhirl y Hariyama)",
-          "detail": "5% de probabilidad de llevarla equipada en estado salvaje."
+          "area": "Pokémon salvajes",
+          "detail": "Equipado ocasionalmente (5 %) por Poliwhirl y Hariyama salvajes."
         },
         {
           "area": "Habilidad Recogida",
@@ -2446,8 +2446,8 @@
           "detail": "Objeto oculto con Zahorí en la cornisa oeste junto a las ruinas."
         },
         {
-          "area": "Pokémon salvajes (Poliwhirl y Hariyama)",
-          "detail": "5% de probabilidad de llevarla equipada en estado salvaje."
+          "area": "Pokémon salvajes",
+          "detail": "Equipado ocasionalmente (5 %) por Poliwhirl y Hariyama salvajes."
         },
         {
           "area": "Habilidad Recogida",
@@ -2584,7 +2584,7 @@
           "detail": "Regalo de Lysson durante la segunda visita a Ciudad Luminalia."
         },
         {
-          "area": "Kalos (Pokémon salvajes)",
+          "area": "Pokémon salvajes",
           "detail": "Equipado ocasionalmente (5 %) por Poliwhirl, Poliwrath, Politoed, Hariyama y Hawlucha salvajes."
         },
         {
@@ -2609,7 +2609,7 @@
           "detail": "Regalo del abuelo tras encontrar a su nieta en el camarote del capitán del barco."
         },
         {
-          "area": "Pokémon salvajes (Magnemite)",
+          "area": "Pokémon salvajes",
           "detail": "Probabilidad reducida (~2% a 8%) de que Magnemite salvaje en Rutas 38 o 39 lo lleve equipado."
         }
       ],
@@ -2619,7 +2619,7 @@
           "detail": "Regalo del abuelo tras encontrar a su nieta en el camarote del capitán del barco."
         },
         {
-          "area": "Pokémon salvajes (Magnemite)",
+          "area": "Pokémon salvajes",
           "detail": "Probabilidad reducida (~2% a 8%) de que Magnemite salvaje en Rutas 38 o 39 lo lleve equipado."
         }
       ],
@@ -2633,19 +2633,19 @@
           "detail": "Viene equipado en el Magneton que te entrega un científico a cambio de un Dugtrio."
         },
         {
-          "area": "Pokémon salvajes (Magnemite / Magneton)",
+          "area": "Pokémon salvajes",
           "detail": "Probabilidad reducida (~2% a 8%) de que Magnemite o Magneton salvajes lo lleven equipado."
         }
       ],
       "ruby": [
         {
-          "area": "Salvaje equipado",
+          "area": "Pokémon salvajes",
           "detail": "Equipada raramente en Magnemite salvajes (5% en Malvalona Nueva y Ruta 110) y Magneton (5%)."
         }
       ],
       "sapphire": [
         {
-          "area": "Salvaje equipado",
+          "area": "Pokémon salvajes",
           "detail": "Equipada raramente en Magnemite salvajes (5% en Malvalona Nueva y Ruta 110) y Magneton (5%)."
         }
       ],
@@ -2669,7 +2669,7 @@
           "detail": "Premio tras completar con éxito el Modo Eliminatorias en la Torre Desafío."
         },
         {
-          "area": "Pokémon salvajes (Magnemite)",
+          "area": "Pokémon salvajes",
           "detail": "Equipado con un 5% de probabilidad en Magnemite salvajes en la Central de Energía."
         }
       ],
@@ -2683,7 +2683,7 @@
           "detail": "Premio tras completar con éxito el Modo Eliminatorias en la Torre Desafío."
         },
         {
-          "area": "Pokémon salvajes (Magnemite)",
+          "area": "Pokémon salvajes",
           "detail": "Equipado con un 5% de probabilidad en Magnemite salvajes en la Central de Energía."
         }
       ],
@@ -2843,8 +2843,8 @@
           "detail": "Objeto en el suelo en el interior de la fábrica."
         },
         {
-          "area": "Hotel Desolación (Pokémon salvajes)",
-          "detail": "Equipado ocasionalmente (5 %) por Magneton salvajes (y Metang/Bronzong en Safari Amistad de tipo Acero)."
+          "area": "Pokémon salvajes",
+          "detail": "Equipado ocasionalmente (5 %) por Magneton salvajes en el Hotel Desolación (y Metang/Bronzong en Safari Amistad de tipo Acero)."
         }
       ]
     }
@@ -2864,7 +2864,7 @@
           "detail": "Objeto en el suelo en lo profundo de las cavernas superiores (requiere Surf y Cascada)."
         },
         {
-          "area": "Pokémon salvajes (Horsea / Seadra)",
+          "area": "Pokémon salvajes",
           "detail": "Probabilidad reducida (~2% a 8%) de que Horsea o Seadra salvajes en Islas Remolino la lleven equipada."
         }
       ],
@@ -2874,7 +2874,7 @@
           "detail": "Objeto en el suelo en lo profundo de las cavernas superiores (requiere Surf y Cascada)."
         },
         {
-          "area": "Pokémon salvajes (Horsea / Seadra)",
+          "area": "Pokémon salvajes",
           "detail": "Probabilidad reducida (~2% a 8%) de que Horsea o Seadra salvajes en Islas Remolino la lleven equipada."
         }
       ],
@@ -2894,7 +2894,7 @@
           "detail": "En el suelo en la sala de Bagon (requiere Surf y Cascada)."
         },
         {
-          "area": "Salvaje equipado",
+          "area": "Pokémon salvajes",
           "detail": "Equipada raramente en Horsea y Seadra salvajes (5% pescando con Supercaña)."
         }
       ],
@@ -2904,17 +2904,17 @@
           "detail": "En el suelo en la sala de Bagon (requiere Surf y Cascada)."
         },
         {
-          "area": "Salvaje equipado",
+          "area": "Pokémon salvajes",
           "detail": "Equipada raramente en Horsea y Seadra salvajes (5% pescando con Supercaña)."
         }
       ],
       "emerald": [
         {
-          "area": "Cascada Meteoro (Bagon)",
+          "area": "Pokémon salvajes",
           "detail": "Equipada con un 5% de probabilidad en Bagon salvajes en la sala profunda de Cascada Meteoro."
         },
         {
-          "area": "Pokémon salvajes (Horsea / Seadra)",
+          "area": "Pokémon salvajes",
           "detail": "Equipada con un 5% de probabilidad en Horsea y Seadra salvajes pescando con Supercaña."
         },
         {
@@ -2932,7 +2932,7 @@
           "detail": "Premio tras completar con éxito el Modo Doble en la Torre Desafío."
         },
         {
-          "area": "Pokémon salvajes (Horsea / Seadra)",
+          "area": "Pokémon salvajes",
           "detail": "Equipada con un 5% de probabilidad en Horsea y Seadra salvajes pescando con Supercaña."
         }
       ],
@@ -2946,38 +2946,38 @@
           "detail": "Premio tras completar con éxito el Modo Doble en la Torre Desafío."
         },
         {
-          "area": "Pokémon salvajes (Horsea / Seadra)",
+          "area": "Pokémon salvajes",
           "detail": "Equipada con un 5% de probabilidad en Horsea y Seadra salvajes pescando con Supercaña."
         }
       ],
       "diamond": [
         {
-          "area": "Pokémon salvajes (Horsea y Seadra)",
-          "detail": "5% de probabilidad de llevarla equipada pescando con Supercaña en Ruta 226."
+          "area": "Pokémon salvajes",
+          "detail": "Equipada ocasionalmente (5 %) por Horsea y Seadra salvajes pescando con Supercaña en Ruta 226."
         },
         {
-          "area": "Pokémon salvajes (Dratini y Dragonair)",
-          "detail": "5% de probabilidad de llevarla equipada pescando con Supercaña en Monte Corona (detrás de la cascada)."
+          "area": "Pokémon salvajes",
+          "detail": "Equipada ocasionalmente (5 %) por Dratini y Dragonair salvajes pescando con Supercaña en Monte Corona (detrás de la cascada)."
         }
       ],
       "pearl": [
         {
-          "area": "Pokémon salvajes (Horsea y Seadra)",
-          "detail": "5% de probabilidad de llevarla equipada pescando con Supercaña en Ruta 226."
+          "area": "Pokémon salvajes",
+          "detail": "Equipada ocasionalmente (5 %) por Horsea y Seadra salvajes pescando con Supercaña en Ruta 226."
         },
         {
-          "area": "Pokémon salvajes (Dratini y Dragonair)",
-          "detail": "5% de probabilidad de llevarla equipada pescando con Supercaña en Monte Corona (detrás de la cascada)."
+          "area": "Pokémon salvajes",
+          "detail": "Equipada ocasionalmente (5 %) por Dratini y Dragonair salvajes pescando con Supercaña en Monte Corona (detrás de la cascada)."
         }
       ],
       "platinum": [
         {
-          "area": "Pokémon salvajes (Horsea y Seadra)",
-          "detail": "5% de probabilidad de llevarla equipada pescando con Supercaña en Ruta 226."
+          "area": "Pokémon salvajes",
+          "detail": "Equipada ocasionalmente (5 %) por Horsea y Seadra salvajes pescando con Supercaña en Ruta 226."
         },
         {
-          "area": "Pokémon salvajes (Dratini y Dragonair)",
-          "detail": "5% de probabilidad de llevarla equipada pescando con Supercaña en Monte Corona (detrás de la cascada)."
+          "area": "Pokémon salvajes",
+          "detail": "Equipada ocasionalmente (5 %) por Dratini y Dragonair salvajes pescando con Supercaña en Monte Corona (detrás de la cascada)."
         }
       ],
       "heartgold": [
@@ -3078,7 +3078,7 @@
           "detail": "Objeto en el suelo en la pequeña gruta accesible bajo las vías de la Ruta 18."
         },
         {
-          "area": "Pueblo Petroglifo / Ciudad Relieve (Pesca)",
+          "area": "Pokémon salvajes",
           "detail": "Equipado ocasionalmente (5 %) por Horsea y Seadra salvajes (Pueblo Petroglifo / Ciudad Relieve), y por Dratini/Dragonair en Ruta 21 (o Dragonair en Safari Amistad de tipo Dragón)."
         }
       ]
@@ -3278,7 +3278,7 @@
           "detail": "Regalo del Capitán Babor a cambio del Escáner (hallado en el Naufragio con Buceo). Se elige entre Diente Marino o Escama Marina."
         },
         {
-          "area": "Salvaje equipado",
+          "area": "Pokémon salvajes",
           "detail": "Equipado raramente en Carvanha salvajes (5% de probabilidad pescando) y Sharpedo (5%)."
         }
       ],
@@ -3288,7 +3288,7 @@
           "detail": "Regalo del Capitán Babor a cambio del Escáner (hallado en el Naufragio con Buceo). Se elige entre Diente Marino o Escama Marina."
         },
         {
-          "area": "Salvaje equipado",
+          "area": "Pokémon salvajes",
           "detail": "Equipado raramente en Carvanha salvajes (5% de probabilidad pescando) y Sharpedo (5%)."
         }
       ],
@@ -3298,7 +3298,7 @@
           "detail": "Regalo del Capitán Babor a cambio del Escáner (hallado en la Nao Abandonada). Solo puedes elegir uno entre Diente Marino o Escama Marina."
         },
         {
-          "area": "Pokémon salvajes (Carvanha / Sharpedo)",
+          "area": "Pokémon salvajes",
           "detail": "Equipado con un 5% de probabilidad en Carvanha y Sharpedo salvajes pescando o haciendo Surf."
         }
       ],
@@ -3316,20 +3316,20 @@
       ],
       "diamond": [
         {
-          "area": "Pokémon salvajes (Carvanha y Sharpedo)",
-          "detail": "5% de probabilidad de llevarlo equipado pescando con Supercaña (Ruta 222)."
+          "area": "Pokémon salvajes",
+          "detail": "Equipado ocasionalmente (5 %) por Carvanha y Sharpedo salvajes pescando con Supercaña (Ruta 222)."
         }
       ],
       "pearl": [
         {
-          "area": "Pokémon salvajes (Carvanha y Sharpedo)",
-          "detail": "5% de probabilidad de llevarlo equipado pescando con Supercaña (Ruta 222)."
+          "area": "Pokémon salvajes",
+          "detail": "Equipado ocasionalmente (5 %) por Carvanha y Sharpedo salvajes pescando con Supercaña (Ruta 222)."
         }
       ],
       "platinum": [
         {
-          "area": "Pokémon salvajes (Carvanha y Sharpedo)",
-          "detail": "5% de probabilidad de llevarlo equipado pescando con Supercaña (Ruta 222)."
+          "area": "Pokémon salvajes",
+          "detail": "Equipado ocasionalmente (5 %) por Carvanha y Sharpedo salvajes pescando con Supercaña (Ruta 222)."
         }
       ],
       "heartgold": [
@@ -3430,7 +3430,7 @@
           "detail": "Objeto en el suelo en la isla suroeste, entre la hierba hacia el noreste (requiere Surf)."
         },
         {
-          "area": "Kalos (Pesca)",
+          "area": "Pokémon salvajes",
           "detail": "Equipado ocasionalmente (5 %) por Carvanha (Ruta 22, Caña Buena), Sharpedo (Ruta 22, Supercaña), Huntail (Ruta 12, Supercaña) y Basculin raya roja (Ruta 21, Caña Buena)."
         }
       ]
@@ -3451,7 +3451,7 @@
           "detail": "Regalo del Capitán Babor a cambio del Escáner (hallado en el Naufragio con Buceo). Se elige entre Diente Marino o Escama Marina."
         },
         {
-          "area": "Salvaje equipado",
+          "area": "Pokémon salvajes",
           "detail": "Equipado raramente en Chinchou salvajes (5% de probabilidad buceando en Rutas 124 y 126) y Lanturn (5%)."
         }
       ],
@@ -3461,7 +3461,7 @@
           "detail": "Regalo del Capitán Babor a cambio del Escáner (hallado en el Naufragio con Buceo). Se elige entre Diente Marino o Escama Marina."
         },
         {
-          "area": "Salvaje equipado",
+          "area": "Pokémon salvajes",
           "detail": "Equipado raramente en Chinchou salvajes (5% de probabilidad buceando en Rutas 124 y 126) y Lanturn (5%)."
         }
       ],
@@ -3471,7 +3471,7 @@
           "detail": "Regalo del Capitán Babor a cambio del Escáner (hallado en la Nao Abandonada). Solo puedes elegir uno entre Diente Marino o Escama Marina."
         },
         {
-          "area": "Pokémon salvajes (Chinchou / Lanturn / Relicanth)",
+          "area": "Pokémon salvajes",
           "detail": "Equipada con un 5% de probabilidad en Chinchou, Lanturn y Relicanth salvajes en fondos marinos con Buceo."
         }
       ],
@@ -3489,20 +3489,20 @@
       ],
       "diamond": [
         {
-          "area": "Pokémon salvajes (Chinchou, Lanturn y Relicanth)",
-          "detail": "5% de probabilidad de llevarla equipada pescando con Supercaña (Ruta 220)."
+          "area": "Pokémon salvajes",
+          "detail": "Equipada ocasionalmente (5 %) por Chinchou, Lanturn y Relicanth salvajes pescando con Supercaña (Ruta 220)."
         }
       ],
       "pearl": [
         {
-          "area": "Pokémon salvajes (Chinchou, Lanturn y Relicanth)",
-          "detail": "5% de probabilidad de llevarla equipada pescando con Supercaña (Ruta 220)."
+          "area": "Pokémon salvajes",
+          "detail": "Equipada ocasionalmente (5 %) por Chinchou, Lanturn y Relicanth salvajes pescando con Supercaña (Ruta 220)."
         }
       ],
       "platinum": [
         {
-          "area": "Pokémon salvajes (Chinchou, Lanturn y Relicanth)",
-          "detail": "5% de probabilidad de llevarla equipada pescando con Supercaña (Ruta 220)."
+          "area": "Pokémon salvajes",
+          "detail": "Equipada ocasionalmente (5 %) por Chinchou, Lanturn y Relicanth salvajes pescando con Supercaña (Ruta 220)."
         }
       ],
       "heartgold": [
@@ -3603,7 +3603,7 @@
           "detail": "Objeto en el suelo en la isla suroeste, entre la hierba hacia el sur (requiere Surf)."
         },
         {
-          "area": "Kalos (Pesca)",
+          "area": "Pokémon salvajes",
           "detail": "Equipado ocasionalmente (5 %) por Chinchou (Ciudad Yantra y Bahía Azul, Caña Buena), Lanturn (Ciudad Yantra y Bahía Azul, Supercaña), Relicanth (Pueblo Petroglifo y Ciudad Relieve, Supercaña) y Basculin raya azul (Rutas 15, 16, Ciudad Romantis, Pueblo Mosaico, Gruta Helada, Villa Pokémon y Calle Victoria, Supercaña)."
         }
       ]
@@ -4541,8 +4541,8 @@
           "detail": "Equipada en el Happiny que nace del Huevo entregado por el Montañero."
         },
         {
-          "area": "Pokémon salvajes (Happiny y Chansey)",
-          "detail": "50% de probabilidad de llevarla equipada en estado salvaje (Jardín Trofeo)."
+          "area": "Pokémon salvajes",
+          "detail": "Equipada ocasionalmente (50 %) por Happiny y Chansey salvajes (Jardín Trofeo)."
         }
       ],
       "pearl": [
@@ -4555,8 +4555,8 @@
           "detail": "Equipada en el Happiny que nace del Huevo entregado por el Montañero."
         },
         {
-          "area": "Pokémon salvajes (Happiny y Chansey)",
-          "detail": "50% de probabilidad de llevarla equipada en estado salvaje (Jardín Trofeo)."
+          "area": "Pokémon salvajes",
+          "detail": "Equipada ocasionalmente (50 %) por Happiny y Chansey salvajes (Jardín Trofeo)."
         }
       ],
       "platinum": [
@@ -4569,8 +4569,8 @@
           "detail": "Equipada en el Happiny que nace del Huevo entregado por el Montañero."
         },
         {
-          "area": "Pokémon salvajes (Happiny y Chansey)",
-          "detail": "50% de probabilidad de llevarla equipada al capturarlos en el Jardín Trofeo."
+          "area": "Pokémon salvajes",
+          "detail": "Equipada ocasionalmente (50 %) por Happiny y Chansey salvajes al capturarlos en el Jardín Trofeo."
         }
       ],
       "heartgold": [
@@ -4807,8 +4807,8 @@
           "detail": "Detrás de la central eólica navegando hacia el norte por el río con Surf."
         },
         {
-          "area": "Pokémon salvajes (Electabuzz)",
-          "detail": "5% de probabilidad de llevarlo equipado en estado salvaje (Ruta 222)."
+          "area": "Pokémon salvajes",
+          "detail": "Equipado ocasionalmente (5 %) por Electabuzz salvajes (Ruta 222)."
         }
       ],
       "heartgold": [
@@ -4920,8 +4920,8 @@
           "detail": "En una Poké Ball entre las rocas cerca de la Cueva del Ruinamaníaco (requiere Golpe Roca)."
         },
         {
-          "area": "Pokémon salvajes (Magmar)",
-          "detail": "5% de probabilidad de llevarlo equipado en estado salvaje (Forja Fuego)."
+          "area": "Pokémon salvajes",
+          "detail": "Equipado ocasionalmente (5 %) por Magmar salvajes (Forja Fuego)."
         }
       ],
       "heartgold": [
