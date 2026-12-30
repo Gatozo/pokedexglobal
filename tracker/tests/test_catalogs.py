@@ -5409,7 +5409,7 @@ class GlobalFormContractInvariantsTests(TestCase):
         self.assertIn("Nv. 61–100", moon_blob)
         self.assertNotIn("Museo de Ciudad Esmalte", moon_blob)
         self.assertNotIn("Castillo Ancestral", moon_blob)
-        self.assertNotIn("Boquete Gigante", moon_blob)
+        self.assertNotIn("Boquete Gigante", [l["area"] for l in moon["locations"]])
 
         oval_blob = json.dumps(stones_catalog["oval-stone"]["games"]["black"], ensure_ascii=False)
         self.assertIn("Sótano 2 (S2)", oval_blob)

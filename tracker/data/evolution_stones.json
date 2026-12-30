@@ -299,7 +299,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "Equipada con un 5% de probabilidad en Clefairy, Clefable y Lunatone salvajes."
+          "detail": "Equipada ocasionalmente (5 %) por Clefairy (Monte Moon y Zona Safari: Prado) y Lunatone (Zona Safari: Montaña) salvajes."
         }
       ],
       "soulsilver": [
@@ -333,7 +333,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "Equipada con un 5% de probabilidad en Clefairy, Clefable y Lunatone salvajes."
+          "detail": "Equipada ocasionalmente (5 %) por Clefairy (Monte Moon y Zona Safari: Prado) y Lunatone (Zona Safari: Montaña) salvajes."
         }
       ],
       "black": [
@@ -355,7 +355,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "Equipada ocasionalmente en Clefairy, Clefable y Lunatone salvajes (5 % de probabilidad)."
+          "detail": "Equipada ocasionalmente (5 %) por Clefairy (Boquete Gigante: bosque), Clefable (Boquete Gigante: hierba agitada) y Lunatone (Boquete Gigante) salvajes."
         },
         {
           "area": "Habilidad Recogida",
@@ -381,7 +381,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "Equipada ocasionalmente en Clefairy, Clefable y Lunatone salvajes (5 % de probabilidad)."
+          "detail": "Equipada ocasionalmente (5 %) por Clefairy (Boquete Gigante: bosque), Clefable (Boquete Gigante: hierba agitada) y Lunatone (Boquete Gigante) salvajes."
         },
         {
           "area": "Habilidad Recogida",
@@ -931,7 +931,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "Equipada raramente en Corsola salvajes (5% de probabilidad al capturar o usar Ladrón)."
+          "detail": "Equipada raramente (5 %) por Corsola salvajes pescando con Supercaña en la Ruta 128 o Ciudad Colosalia."
         }
       ],
       "sapphire": [
@@ -945,7 +945,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "Equipada raramente en Corsola salvajes (5% de probabilidad al capturar o usar Ladrón)."
+          "detail": "Equipada raramente (5 %) por Corsola salvajes pescando con Supercaña en la Ruta 128 o Ciudad Colosalia."
         }
       ],
       "emerald": [
@@ -2056,7 +2056,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "Equipada ocasionalmente (5 %) por Solrock salvajes con cartucho GBA de Rubí insertado en Ranura 2."
+          "detail": "Equipada ocasionalmente (5 %) por Solrock salvajes en el Monte Corona, los Lagos (Agudeza, Valor y Veraz) y otras zonas de Sinnoh con el cartucho GBA de Rubí en Ranura 2."
         }
       ],
       "pearl": [
@@ -2070,7 +2070,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "Equipada ocasionalmente (5 %) por Solrock salvajes con cartucho GBA de Rubí insertado en Ranura 2."
+          "detail": "Equipada ocasionalmente (5 %) por Solrock salvajes en el Monte Corona, los Lagos (Agudeza, Valor y Veraz) y otras zonas de Sinnoh con el cartucho GBA de Rubí en Ranura 2."
         }
       ],
       "platinum": [
@@ -2088,7 +2088,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "Equipada ocasionalmente (5 %) por Solrock salvajes con cartucho GBA de Rubí insertado en Ranura 2."
+          "detail": "Equipada ocasionalmente (5 %) por Solrock salvajes en el Monte Corona, los Lagos (Agudeza, Valor y Veraz) y otras zonas de Sinnoh con el cartucho GBA de Rubí en Ranura 2."
         }
       ],
       "heartgold": [
@@ -2102,7 +2102,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "Equipada con un 5% de probabilidad en Solrock y Sunflora salvajes."
+          "detail": "Equipada ocasionalmente (5 %) por Solrock salvajes en la Zona Safari (Yermo)."
         }
       ],
       "soulsilver": [
@@ -2116,7 +2116,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "Equipada con un 5% de probabilidad en Solrock y Sunflora salvajes."
+          "detail": "Equipada ocasionalmente (5 %) por Solrock salvajes en la Zona Safari (Yermo)."
         }
       ],
       "black": [
@@ -2315,7 +2315,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "Probabilidad reducida (~2% a 8%) de que Slowpoke o Poliwhirl salvajes la lleven equipada (capturándolos o usando Ladrón)."
+          "detail": "Probabilidad reducida (~2 % a 8 %) de que Slowpoke (Pozo Slowpoke / Cataratas Tohjo) o Poliwhirl (pesca o Surf en múltiples zonas de Johto/Kanto) salvajes la lleven equipada."
         }
       ],
       "silver": [
@@ -2325,7 +2325,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "Probabilidad reducida (~2% a 8%) de que Slowpoke o Poliwhirl salvajes la lleven equipada (capturándolos o usando Ladrón)."
+          "detail": "Probabilidad reducida (~2 % a 8 %) de que Slowpoke (Pozo Slowpoke / Cataratas Tohjo) o Poliwhirl (pesca o Surf en múltiples zonas de Johto/Kanto) salvajes la lleven equipada."
         }
       ],
       "crystal": [
@@ -2335,7 +2335,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "Probabilidad reducida (~2% a 8%) de que Slowpoke o Poliwhirl salvajes la lleven equipada (capturándolos o usando Ladrón)."
+          "detail": "Probabilidad reducida (~2 % a 8 %) de que Slowpoke (Pozo Slowpoke / Cataratas Tohjo) o Poliwhirl (pesca o Surf en múltiples zonas de Johto/Kanto) salvajes la lleven equipada."
         }
       ],
       "ruby": [
@@ -2395,7 +2395,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "Equipada con un 5% de probabilidad en Poliwhirl salvajes al pescar con Supercaña."
+          "detail": "Equipada ocasionalmente (5 %) por Poliwhirl salvajes pescando con Supercaña en múltiples zonas de Kanto y Archi7 (p. ej. Ruta 22, Cueva Celeste, Isla Quarta y Cueva Glaciada)."
         }
       ],
       "leafgreen": [
@@ -2409,7 +2409,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "Equipada con un 5% de probabilidad en Poliwhirl salvajes al pescar con Supercaña."
+          "detail": "Equipada ocasionalmente (5 %) por Poliwhirl salvajes pescando con Supercaña en múltiples zonas de Kanto y Archi7 (p. ej. Ruta 22, Cueva Celeste, Isla Quarta y Cueva Glaciada)."
         }
       ],
       "diamond": [
@@ -2419,7 +2419,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "Equipado ocasionalmente (5 %) por Poliwhirl y Hariyama salvajes."
+          "detail": "Equipado ocasionalmente (5 %) por Poliwhirl salvajes en Ruta 225 (Surf / Supercaña) y Rutas 227 y 228 (Surf)."
         },
         {
           "area": "Habilidad Recogida",
@@ -2433,7 +2433,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "Equipado ocasionalmente (5 %) por Poliwhirl y Hariyama salvajes."
+          "detail": "Equipado ocasionalmente (5 %) por Poliwhirl salvajes en Ruta 225 (Surf / Supercaña) y Rutas 227 y 228 (Surf)."
         },
         {
           "area": "Habilidad Recogida",
@@ -2447,7 +2447,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "Equipado ocasionalmente (5 %) por Poliwhirl y Hariyama salvajes."
+          "detail": "Equipado ocasionalmente (5 %) por Poliwhirl salvajes en Rutas 227 y 228 (Surf)."
         },
         {
           "area": "Habilidad Recogida",
@@ -2465,7 +2465,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "Equipada raramente en Poliwhirl y Slowpoke salvajes (5% prob.)."
+          "detail": "Equipado ocasionalmente (5 %) por Poliwhirl (múltiples zonas con Surf / Supercaña, p. ej. Cueva Celeste y Rutas 30–31) y Slowpoke (Pozo Slowpoke, Cataratas Tohjo y Zona Safari: Playa Rocosa) salvajes."
         },
         {
           "area": "Habilidad Recogida",
@@ -2483,7 +2483,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "Equipada raramente en Poliwhirl y Slowpoke salvajes (5% prob.)."
+          "detail": "Equipado ocasionalmente (5 %) por Poliwhirl (múltiples zonas con Surf / Supercaña, p. ej. Cueva Celeste y Rutas 30–31) y Slowpoke (Pozo Slowpoke, Cataratas Tohjo y Zona Safari: Playa Rocosa) salvajes."
         },
         {
           "area": "Habilidad Recogida",
@@ -2501,7 +2501,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "Equipada ocasionalmente en Poliwhirl, Poliwrath, Politoed, Slowbro y Slowking salvajes (5 % de probabilidad)."
+          "detail": "Equipada ocasionalmente (5 %) por Poliwhirl (múltiples zonas con Supercaña), Poliwrath (Cueva Loza, Boquete Gigante, Calle Victoria y Cueva Manantial, remolinos con Supercaña), Politoed (Ruta 6, remolinos con Supercaña), Slowbro y Slowking (Santuario Abundancia, remolinos con Surf)."
         },
         {
           "area": "Habilidad Recogida",
@@ -2519,7 +2519,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "Equipada ocasionalmente en Poliwhirl, Poliwrath, Politoed, Slowbro y Slowking salvajes (5 % de probabilidad)."
+          "detail": "Equipada ocasionalmente (5 %) por Poliwhirl (múltiples zonas con Supercaña), Poliwrath (Cueva Loza, Boquete Gigante, Calle Victoria y Cueva Manantial, remolinos con Supercaña), Politoed (Ruta 6, remolinos con Supercaña), Slowbro y Slowking (Santuario Abundancia, remolinos con Surf)."
         },
         {
           "area": "Habilidad Recogida",
@@ -2545,7 +2545,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "5% de probabilidad de que Poliwhirl, Poliwrath o Politoed salvajes la lleven equipada."
+          "detail": "Equipada ocasionalmente (5 %) por Poliwhirl (múltiples zonas con remolinos / Supercaña y Claro Oculto en Bosque Azulejo), Poliwrath (Túnel Yakón, Boquete Gigante, Pasadizo Ancestral, Ruta 23 y Calle Victoria, remolinos con Supercaña) y Politoed (Rancho Ocre, Bosque Perdido y Rutas 6, 19 y 20, remolinos con Supercaña)."
         },
         {
           "area": "Habilidad Recogida",
@@ -2571,7 +2571,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "5% de probabilidad de que Poliwhirl, Poliwrath o Politoed salvajes la lleven equipada."
+          "detail": "Equipada ocasionalmente (5 %) por Poliwhirl (múltiples zonas con remolinos / Supercaña y Claro Oculto en Bosque Azulejo), Poliwrath (Túnel Yakón, Boquete Gigante, Pasadizo Ancestral, Ruta 23 y Calle Victoria, remolinos con Supercaña) y Politoed (Rancho Ocre, Bosque Perdido y Rutas 6, 19 y 20, remolinos con Supercaña)."
         },
         {
           "area": "Habilidad Recogida",
@@ -2585,7 +2585,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "Equipado ocasionalmente (5 %) por Poliwhirl, Poliwrath, Politoed, Hariyama y Hawlucha salvajes."
+          "detail": "Equipado ocasionalmente (5 %) por Poliwhirl (múltiples rutas/lagos con pesca o Surf; Safari Amistad tipo Agua), Poliwrath (Calle Victoria, Supercaña), Politoed (Ruta 19, Supercaña), Hariyama (Ruta 11; Safari Amistad tipo Lucha) y Hawlucha (Ruta 10; Safari Amistad tipo Volador)."
         },
         {
           "area": "Habilidad Recogida",
@@ -2634,7 +2634,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "Probabilidad reducida (~2% a 8%) de que Magnemite o Magneton salvajes lo lleven equipado."
+          "detail": "Probabilidad reducida (~2 % a 8 %) de que Magnemite o Magneton salvajes en las Rutas 38 y 39 lo lleven equipado."
         }
       ],
       "ruby": [
@@ -2694,7 +2694,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "5% de probabilidad de llevarlo equipado en Magnemite, Magneton, Steelix y Bronzor."
+          "detail": "Equipado ocasionalmente (5 %) por Magnemite (Forja Fuego), Steelix (Isla Hierro y Calle Victoria) y Bronzor (Monte Corona, Ruta 206 y Cueva Retorno)."
         }
       ],
       "pearl": [
@@ -2704,7 +2704,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "5% de probabilidad de llevarlo equipado en Magnemite, Magneton, Steelix y Bronzor."
+          "detail": "Equipado ocasionalmente (5 %) por Magnemite (Forja Fuego), Steelix (Isla Hierro y Calle Victoria) y Bronzor (Monte Corona, Ruta 206 y Cueva Retorno)."
         }
       ],
       "platinum": [
@@ -2718,7 +2718,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "5% de probabilidad de llevarlo equipado en Magnemite, Magneton, Steelix, Bronzor y Bronzong."
+          "detail": "Equipado ocasionalmente (5 %) por Magnemite (Forja Fuego y Ruta 222), Magneton (Ruta 222 y Calle Victoria), Steelix (Isla Hierro y Calle Victoria), Bronzor (Monte Corona y Ruta 211) y Bronzong (Monte Corona)."
         }
       ],
       "heartgold": [
@@ -2736,7 +2736,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "Equipada con un 5% de probabilidad en Magnemite, Magneton y Steelix salvajes."
+          "detail": "Equipado ocasionalmente (5 %) por Magnemite (Rutas 6, 11, 38, 39 y Zona Safari), Magneton (Cueva Celeste y Zona Safari) y Steelix (Cueva de la Ruta 47 y Monte Plateado)."
         }
       ],
       "soulsilver": [
@@ -2754,7 +2754,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "Equipada con un 5% de probabilidad en Magnemite, Magneton y Steelix salvajes."
+          "detail": "Equipado ocasionalmente (5 %) por Magnemite (Rutas 6, 11, 38, 39 y Zona Safari), Magneton (Cueva Celeste y Zona Safari) y Steelix (Cueva de la Ruta 47 y Monte Plateado)."
         }
       ],
       "black": [
@@ -2768,7 +2768,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "Equipado ocasionalmente en Metang, Metagross y Bronzong salvajes (5 % de probabilidad)."
+          "detail": "Equipado ocasionalmente (5 %) por Metang (Boquete Gigante: bosque), Metagross (Boquete Gigante: hierba agitada) y Bronzong (Santuario Abundancia) salvajes."
         }
       ],
       "white": [
@@ -2808,7 +2808,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "5% de probabilidad de que Magnemite, Magneton, Magnezone, Steelix, Metang, Metagross, Bronzor o Bronzong salvajes lo lleven equipado."
+          "detail": "Equipado ocasionalmente (5 %) por Magnemite (Complejo Hormigón), Magneton y Magnezone (Laboratorio P+P), Steelix (Túnel Yakón, Monte Tuerca y Ruinas Subterráneas, nubes de polvo), Metang y Metagross (Boquete Gigante; Metang también en Claro Oculto), Bronzor y Bronzong (Santuario Abundancia; Bronzor también en Claro Oculto)."
         }
       ],
       "white-2": [
@@ -2834,7 +2834,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "5% de probabilidad de que Magnemite, Magneton, Magnezone, Steelix, Metang, Metagross, Bronzor o Bronzong salvajes lo lleven equipado."
+          "detail": "Equipado ocasionalmente (5 %) por Magnemite (Complejo Hormigón), Magneton y Magnezone (Laboratorio P+P), Steelix (Túnel Yakón, Monte Tuerca y Ruinas Subterráneas, nubes de polvo), Metang y Metagross (Boquete Gigante; Metang también en Claro Oculto), Bronzor y Bronzong (Santuario Abundancia; Bronzor también en Claro Oculto)."
         }
       ],
       "x": [
@@ -2844,7 +2844,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "Equipado ocasionalmente (5 %) por Magneton salvajes en el Hotel Desolación (y Metang/Bronzong en Safari Amistad de tipo Acero)."
+          "detail": "Equipado ocasionalmente (5 %) por Magneton (Hotel Desolación; Safari Amistad tipo Acero), Metang y Bronzong (Safari Amistad tipo Acero)."
         }
       ]
     }
@@ -2895,7 +2895,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "Equipada raramente en Horsea y Seadra salvajes (5% pescando con Supercaña)."
+          "detail": "Equipada raramente (5 %) por Horsea salvajes pescando con Supercaña en las Rutas 132, 133 y 134."
         }
       ],
       "sapphire": [
@@ -2905,7 +2905,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "Equipada raramente en Horsea y Seadra salvajes (5% pescando con Supercaña)."
+          "detail": "Equipada raramente (5 %) por Horsea salvajes pescando con Supercaña en las Rutas 132, 133 y 134."
         }
       ],
       "emerald": [
@@ -2915,7 +2915,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "Equipada con un 5% de probabilidad en Horsea y Seadra salvajes pescando con Supercaña."
+          "detail": "Equipada ocasionalmente (5 %) por Horsea salvajes pescando con Supercaña en las Rutas 132, 133 y 134."
         },
         {
           "area": "Frente de Batalla",
@@ -2933,7 +2933,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "Equipada con un 5% de probabilidad en Horsea y Seadra salvajes pescando con Supercaña."
+          "detail": "Equipada ocasionalmente (5 %) por Horsea (múltiples zonas marinas, Caña Buena / Supercaña) y Seadra (múltiples rutas y Archi7, Supercaña; p. ej. Isla Canela, Isla Inta y Puente Unión)."
         }
       ],
       "leafgreen": [
@@ -2947,7 +2947,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "Equipada con un 5% de probabilidad en Horsea y Seadra salvajes pescando con Supercaña."
+          "detail": "Equipada ocasionalmente (5 %) por Horsea salvajes pescando con Caña Buena en múltiples zonas de Kanto y Archi7 (p. ej. Ciudad Celeste, Isla Canela y Rutas 10–13)."
         }
       ],
       "diamond": [
@@ -2991,7 +2991,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "Equipada con un 5% de probabilidad en Horsea, Seadra, Dratini y Dragonair salvajes."
+          "detail": "Equipada ocasionalmente (5 %) por Horsea y Seadra (Islas Espuma e Islas Remolino, Surf / pesca), y por Dratini y Dragonair (Guarida Dragón y Zona Safari: Pantano, Surf / pesca)."
         }
       ],
       "soulsilver": [
@@ -3005,7 +3005,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "Equipada con un 5% de probabilidad en Horsea, Seadra, Dratini y Dragonair salvajes."
+          "detail": "Equipada ocasionalmente (5 %) por Horsea y Seadra (Islas Espuma e Islas Remolino, Surf / pesca), y por Dratini y Dragonair (Guarida Dragón y Zona Safari: Pantano, Surf / pesca)."
         }
       ],
       "black": [
@@ -3019,7 +3019,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "Equipada ocasionalmente en Horsea, Seadra, Kingdra, Dratini, Dragonair y Dragonite salvajes (5 % de probabilidad)."
+          "detail": "Equipada ocasionalmente (5 %) por Horsea, Seadra y Kingdra (Laboratorio P+P y Rutas 17–18, Supercaña / remolinos), y por Dratini, Dragonair y Dragonite (exterior de Torre Duodraco, Supercaña / remolinos)."
         }
       ],
       "white": [
@@ -3033,7 +3033,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "Equipada ocasionalmente en Horsea, Seadra, Kingdra, Dratini, Dragonair y Dragonite salvajes (5 % de probabilidad)."
+          "detail": "Equipada ocasionalmente (5 %) por Horsea, Seadra y Kingdra (Laboratorio P+P y Rutas 17–18, Supercaña / remolinos), y por Dratini, Dragonair y Dragonite (exterior de Torre Duodraco, Supercaña / remolinos)."
         }
       ],
       "black-2": [
@@ -3079,7 +3079,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "Equipado ocasionalmente (5 %) por Horsea y Seadra salvajes (Pueblo Petroglifo / Ciudad Relieve), y por Dratini/Dragonair en Ruta 21 (o Dragonair en Safari Amistad de tipo Dragón)."
+          "detail": "Equipada ocasionalmente (5 %) por Horsea (Pueblo Petroglifo / Ciudad Relieve, Caña Buena), Seadra (Pueblo Petroglifo / Ciudad Relieve, Supercaña), Dratini (Ruta 21, Caña Buena) y Dragonair (Ruta 21, Supercaña; Safari Amistad tipo Dragón)."
         }
       ]
     }
@@ -3279,7 +3279,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "Equipado raramente en Carvanha salvajes (5% de probabilidad pescando) y Sharpedo (5%)."
+          "detail": "Equipado raramente (5 %) por Carvanha (Rutas 118 y 119, Caña Buena / Supercaña) y Sharpedo (múltiples rutas marinas con Supercaña, p. ej. 103, 118, 122 y 124–126)."
         }
       ],
       "sapphire": [
@@ -3289,7 +3289,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "Equipado raramente en Carvanha salvajes (5% de probabilidad pescando) y Sharpedo (5%)."
+          "detail": "Equipado raramente (5 %) por Carvanha (Rutas 118 y 119, Caña Buena / Supercaña) y Sharpedo (múltiples rutas marinas con Supercaña, p. ej. 103, 118, 122 y 124–126)."
         }
       ],
       "emerald": [
@@ -3299,7 +3299,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "Equipado con un 5% de probabilidad en Carvanha y Sharpedo salvajes pescando o haciendo Surf."
+          "detail": "Equipado ocasionalmente (5 %) por Carvanha (Rutas 118 y 119, Caña Buena / Supercaña) y Sharpedo (múltiples rutas marinas con Supercaña, p. ej. 103, 118, 122 y 124–126)."
         }
       ],
       "firered": [
@@ -3339,7 +3339,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "Equipada con un 5% de probabilidad en Carvanha y Sharpedo salvajes."
+          "detail": "Equipado ocasionalmente (5 %) por Carvanha salvajes (únicamente vía Pokéwalker: Playa Cálida, o Parque Compi)."
         },
         {
           "area": "Transferencia / Evento",
@@ -3353,7 +3353,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "Equipada con un 5% de probabilidad en Carvanha y Sharpedo salvajes."
+          "detail": "Equipado ocasionalmente (5 %) por Carvanha salvajes (únicamente vía Pokéwalker: Playa Cálida, o Parque Compi)."
         },
         {
           "area": "Transferencia / Evento",
@@ -3371,7 +3371,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "Equipado ocasionalmente en Basculin (Raya Roja), Carvanha, Sharpedo y Huntail salvajes (5 % de probabilidad)."
+          "detail": "Equipado ocasionalmente (5 %) por Basculin Raya Roja (múltiples zonas de agua de Teselia), Carvanha y Sharpedo (Puente Villa, Supercaña / remolinos) y Huntail (Ruta 4, remolinos con Supercaña)."
         }
       ],
       "white": [
@@ -3385,7 +3385,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "Equipado ocasionalmente en Basculin (Raya Roja, raro en sombras del agua en Blanco), Carvanha y Sharpedo salvajes (5 % de probabilidad)."
+          "detail": "Equipado ocasionalmente (5 %) por Basculin (Raya Roja, raro en remolinos de agua en Blanco), Carvanha y Sharpedo (Puente Villa, Supercaña / remolinos)."
         }
       ],
       "black-2": [
@@ -3403,7 +3403,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "5% de probabilidad de que Carvanha, Sharpedo, Huntail o Basculin (Raya Roja) salvajes lo lleven equipado."
+          "detail": "Equipado ocasionalmente (5 %) por Carvanha y Sharpedo (Puente Villa, Supercaña / remolinos), Huntail (Ruta 4, remolinos con Supercaña) y Basculin Raya Roja (múltiples zonas de agua de Teselia)."
         }
       ],
       "white-2": [
@@ -3421,7 +3421,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "5% de probabilidad de que Carvanha, Sharpedo o Basculin (Raya Roja) salvajes lo lleven equipado."
+          "detail": "Equipado ocasionalmente (5 %) por Carvanha y Sharpedo (Puente Villa, Supercaña / remolinos) y Basculin Raya Roja (múltiples zonas de agua de Teselia)."
         }
       ],
       "x": [
@@ -3472,7 +3472,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "Equipada con un 5% de probabilidad en Chinchou, Lanturn y Relicanth salvajes en fondos marinos con Buceo."
+          "detail": "Equipada ocasionalmente (5 %) por Chinchou y Relicanth salvajes buceando en las algas de las Rutas 124 y 126."
         }
       ],
       "firered": [
@@ -3512,7 +3512,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "Equipada con un 5% de probabilidad en Chinchou, Lanturn y Relicanth salvajes."
+          "detail": "Equipada ocasionalmente (5 %) por Chinchou (múltiples zonas marinas con Caña Buena / Supercaña, p. ej. Isla Canela y Rutas 41 y 47), Lanturn (múltiples zonas marinas, Supercaña) y Relicanth (Ruta 12, pesca)."
         },
         {
           "area": "Transferencia / Evento",
@@ -3526,7 +3526,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "Equipada con un 5% de probabilidad en Chinchou, Lanturn y Relicanth salvajes."
+          "detail": "Equipada ocasionalmente (5 %) por Chinchou (múltiples zonas marinas con Caña Buena / Supercaña, p. ej. Isla Canela y Rutas 41 y 47), Lanturn (múltiples zonas marinas, Supercaña) y Relicanth (Ruta 12, pesca)."
         },
         {
           "area": "Transferencia / Evento",
@@ -3544,7 +3544,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "Equipada ocasionalmente en Basculin (Raya Azul, raro en remolinos en Negro), Chinchou, Lanturn y Relicanth salvajes (5 % de probabilidad)."
+          "detail": "Equipada ocasionalmente (5 %) por Basculin Raya Azul (raro en remolinos en Negro), Chinchou (Ciudad Fayenza y Ruta 18, Supercaña), Lanturn (Ciudad Fayenza, remolinos con Supercaña) y Relicanth (Ruta 4, remolinos con Supercaña)."
         }
       ],
       "white": [
@@ -3558,7 +3558,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "Equipada ocasionalmente en Basculin (Raya Azul), Chinchou, Lanturn, Gorebyss y Relicanth salvajes (5 % de probabilidad)."
+          "detail": "Equipada ocasionalmente (5 %) por Basculin Raya Azul (múltiples zonas de agua de Teselia), Chinchou (Ciudad Fayenza y Ruta 18, Supercaña), Lanturn (Ciudad Fayenza, sombras de agua con Supercaña), Gorebyss y Relicanth (Ruta 4, sombras de agua con Supercaña)."
         }
       ],
       "black-2": [
@@ -3576,7 +3576,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "5% de probabilidad de que Chinchou, Lanturn, Relicanth o Basculin (Raya Azul) salvajes la lleven equipada."
+          "detail": "Equipada ocasionalmente (5 %) por Chinchou y Lanturn (Bahía Arenisca, Supercaña / remolinos), Relicanth (Ruta 4, remolinos con Supercaña) y Basculin Raya Azul (múltiples zonas de agua de Teselia)."
         }
       ],
       "white-2": [
@@ -3594,7 +3594,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "5% de probabilidad de que Chinchou, Lanturn, Gorebyss, Relicanth o Basculin (Raya Azul) salvajes la lleven equipada."
+          "detail": "Equipada ocasionalmente (5 %) por Chinchou y Lanturn (Bahía Arenisca, Supercaña / remolinos), Gorebyss y Relicanth (Ruta 4, remolinos con Supercaña) y Basculin Raya Azul (múltiples zonas de agua de Teselia)."
         }
       ],
       "x": [
@@ -4588,7 +4588,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "Equipada con un 50% de probabilidad en Chansey salvajes."
+          "detail": "Equipada ocasionalmente (50 %) por Chansey salvajes en las Rutas 13, 14, 15 y la Zona Safari (Prado)."
         }
       ],
       "soulsilver": [
@@ -4606,7 +4606,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "Equipada con un 50% de probabilidad en Chansey salvajes."
+          "detail": "Equipada ocasionalmente (50 %) por Chansey salvajes en las Rutas 13, 14, 15 y la Zona Safari (Prado)."
         }
       ],
       "black": [
@@ -4818,7 +4818,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "Equipada con un 5% de probabilidad en Elekid salvajes (transferidos o Pokéwalker)."
+          "detail": "Equipado ocasionalmente (5 %) por Elekid salvajes (únicamente vía Pokéwalker o transferencia externa)."
         }
       ],
       "soulsilver": [
@@ -4828,7 +4828,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "Equipada con un 5% de probabilidad en Elekid salvajes (transferidos o Pokéwalker)."
+          "detail": "Equipado ocasionalmente (5 %) por Elekid salvajes (únicamente vía Pokéwalker o transferencia externa)."
         }
       ],
       "black": [
@@ -4931,7 +4931,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "Equipada con un 5% de probabilidad en Magby salvajes (transferidos o Pokéwalker)."
+          "detail": "Equipado ocasionalmente (5 %) por Magby salvajes (únicamente vía Pokéwalker o transferencia externa)."
         }
       ],
       "soulsilver": [
@@ -4941,7 +4941,7 @@
         },
         {
           "area": "Pokémon salvajes",
-          "detail": "Equipada con un 5% de probabilidad en Magby salvajes (transferidos o Pokéwalker)."
+          "detail": "Equipado ocasionalmente (5 %) por Magby salvajes (únicamente vía Pokéwalker o transferencia externa)."
         }
       ],
       "black": [
