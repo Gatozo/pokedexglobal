@@ -479,19 +479,27 @@
       "x": [
         {
           "area": "Cueva Reflejos",
-          "detail": "Objeto en el suelo en el interior de la cueva."
+          "detail": "Objeto en el suelo en la zona sur del interior de la cueva."
         },
         {
           "area": "Cueva Desenlace",
-          "detail": "Objeto en el suelo en los niveles inferiores."
+          "detail": "Objeto oculto en el Sótano 1 (lado este, requiere Golpe Roca)."
+        },
+        {
+          "area": "Ruta 18 (Combate Inverso)",
+          "detail": "Recompensa aleatoria diaria del Médium Axel al obtener una puntuación de 7 a 9 (entrega 3 unidades si ningún Pokémon cae debilitado)."
         },
         {
           "area": "Superentrenamiento secreto",
-          "detail": "Recompensa repetible al completar el reto del globo de Hydreigon."
+          "detail": "Recompensa aleatoria repetible en la misión «¡Todo o nada contra Hydreigon!» (contra Deino, Zweilous y Hydreigon)."
         },
         {
-          "area": "Cueva Brillante (Pokémon salvajes)",
-          "detail": "Equipado ocasionalmente (5 %) por Lunatone salvajes."
+          "area": "Pokémon salvajes (Kalos)",
+          "detail": "Equipado ocasionalmente (5 %) por Lunatone en Cueva Brillante y por Clefairy en el Safari Amistad (tipo Hada)."
+        },
+        {
+          "area": "Habilidad Recogida",
+          "detail": "Muy rara (1 %) con un Pokémon con la habilidad Recogida de nivel 41 a 100."
         }
       ]
     }
@@ -834,11 +842,19 @@
         },
         {
           "area": "Ruta 9",
-          "detail": "Objeto en el suelo accesible montando en Rhyhorn."
+          "detail": "Objeto en el suelo en la zona suroeste, rompiendo rocas montado en Rhyhorn."
+        },
+        {
+          "area": "Ruta 18 (Combate Inverso)",
+          "detail": "Recompensa aleatoria diaria del Médium Axel al obtener una puntuación de 7 a 9 (entrega 3 unidades si ningún Pokémon cae debilitado)."
+        },
+        {
+          "area": "Escenario de combate (objetos naturales)",
+          "detail": "Posible recompensa al final del combate al golpear rocas anchas o arena endurecida del fondo con Avalancha o Vozarrón en las Rutas 8, 9, 13, 18 y 19."
         },
         {
           "area": "Superentrenamiento secreto",
-          "detail": "Recompensa repetible al completar el reto del globo de Charizard."
+          "detail": "Recompensa aleatoria repetible en las misiones «¡Compite por la piedra fuego!» (contra Charizard) y «¿Quién es el más fuerte?» (contra Larvitar, Pupitar, Tyranitar y Mega-Tyranitar)."
         }
       ]
     }
@@ -1201,11 +1217,23 @@
         },
         {
           "area": "Ruta 8",
-          "detail": "Objeto en el suelo en la zona costera (acceso mediante Surf)."
+          "detail": "Objeto en el suelo en la parte montañosa de la ruta (requiere Fuerza)."
+        },
+        {
+          "area": "Ruta 12",
+          "detail": "Objeto oculto haciendo Surf hacia el oeste desde Ciudad Témpera (usar Zahorí)."
+        },
+        {
+          "area": "Ruta 18 (Combate Inverso)",
+          "detail": "Recompensa aleatoria diaria del Médium Axel al obtener una puntuación de 7 a 9 (entrega 3 unidades si ningún Pokémon cae debilitado)."
+        },
+        {
+          "area": "Escenario de combate (objetos naturales)",
+          "detail": "Posible recompensa al final del combate al golpear rocas anchas o arena endurecida del fondo con Avalancha o Vozarrón en las Rutas 8, 9, 13, 18 y 19."
         },
         {
           "area": "Superentrenamiento secreto",
-          "detail": "Recompensa repetible al completar el reto del globo de Blastoise."
+          "detail": "Recompensa aleatoria repetible en las misiones «¡Compite por la piedra agua!» (contra Blastoise) y «¿Quién es el más fuerte?» (contra Larvitar, Pupitar, Tyranitar y Mega-Tyranitar)."
         }
       ]
     }
@@ -1552,15 +1580,23 @@
       "x": [
         {
           "area": "Ruta 10",
-          "detail": "Objeto en el suelo entre los menhires de la ruta."
+          "detail": "Objeto en el suelo en la zona oeste, junto a la segunda muralla horizontal de menhires."
         },
         {
           "area": "Ruta 11",
-          "detail": "Objeto en el suelo en la zona elevada de la ruta."
+          "detail": "Objeto oculto en el cristal situado más al este de la ruta (usar Zahorí)."
+        },
+        {
+          "area": "Ruta 18 (Combate Inverso)",
+          "detail": "Recompensa aleatoria diaria del Médium Axel al obtener una puntuación de 7 a 9 (entrega 3 unidades si ningún Pokémon cae debilitado)."
+        },
+        {
+          "area": "Escenario de combate (objetos naturales)",
+          "detail": "Posible recompensa al final del combate al golpear rocas anchas o arena endurecida del fondo con Avalancha o Vozarrón en las Rutas 8, 9, 13, 18 y 19."
         },
         {
           "area": "Superentrenamiento secreto",
-          "detail": "Recompensa repetible al completar el reto del globo de Stunfisk."
+          "detail": "Recompensa aleatoria repetible en las misiones «¡Acierta las evasivas porterías!» (contra Snorlax) y «¿Quién es el más fuerte?» (contra Larvitar, Pupitar, Tyranitar y Mega-Tyranitar)."
         }
       ]
     }
@@ -1915,11 +1951,23 @@
         },
         {
           "area": "Ruta 8",
-          "detail": "Objeto en el suelo en la parte superior de la ruta."
+          "detail": "Objeto en el suelo en la parte montañosa superior de la ruta, cerca de Pueblo Petroglifo."
+        },
+        {
+          "area": "Ciudad Romantis",
+          "detail": "Objeto oculto en una de las setas junto a la casa situada detrás del gimnasio / junto a la cafetería (pulsar A o usar Zahorí)."
+        },
+        {
+          "area": "Ruta 18 (Combate Inverso)",
+          "detail": "Recompensa aleatoria diaria del Médium Axel al obtener una puntuación de 7 a 9 (entrega 3 unidades si ningún Pokémon cae debilitado)."
+        },
+        {
+          "area": "Escenario de combate (objetos naturales)",
+          "detail": "Posible recompensa al final del combate al golpear rocas anchas o arena endurecida del fondo con Avalancha o Vozarrón en las Rutas 8, 9, 13, 18 y 19."
         },
         {
           "area": "Superentrenamiento secreto",
-          "detail": "Recompensa repetible al completar el reto del globo de Venusaur."
+          "detail": "Recompensa aleatoria repetible en las misiones «¡Compite por la piedra hoja!» (contra Venusaur) y «¿Quién es el más fuerte?» (contra Larvitar, Pupitar, Tyranitar y Mega-Tyranitar)."
         }
       ]
     }
@@ -2218,19 +2266,31 @@
       "x": [
         {
           "area": "Ciudad Yantra",
-          "detail": "Regalo de un Montañero situado al noroeste de la ciudad."
+          "detail": "Entrega de un Montañero al este del Centro Pokémon a cambio de la Piedra Insólita (que te da Benigno y tras mostrársela al Megayayo)."
         },
         {
           "area": "Ruta 13",
-          "detail": "Objeto en el suelo en el Páramo de Luminalia."
+          "detail": "Objeto en el suelo en la zona suroeste del Páramo de Luminalia (acceso con patines)."
+        },
+        {
+          "area": "Ciudad Fluxus",
+          "detail": "Objeto oculto en el lado derecho del reloj solar."
+        },
+        {
+          "area": "Ruta 18 (Combate Inverso)",
+          "detail": "Recompensa aleatoria diaria del Médium Axel al obtener una puntuación de 7 a 9 (entrega 3 unidades si ningún Pokémon cae debilitado)."
         },
         {
           "area": "Superentrenamiento secreto",
-          "detail": "Recompensa repetible al completar el reto del globo de Hydreigon."
+          "detail": "Recompensa aleatoria repetible en la misión «¡Todo o nada contra Hydreigon!» (contra Deino, Zweilous y Hydreigon)."
         },
         {
           "area": "Cueva Brillante (Pokémon salvajes)",
           "detail": "Equipado ocasionalmente (5 %) por Solrock salvajes."
+        },
+        {
+          "area": "Habilidad Recogida",
+          "detail": "Rara con un Pokémon con la habilidad Recogida de nivel 31 a 100."
         }
       ]
     }
@@ -2505,7 +2565,11 @@
         },
         {
           "area": "Kalos (Pokémon salvajes)",
-          "detail": "Equipado ocasionalmente (5 %) por Poliwhirl, Slowpoke y Hawlucha salvajes."
+          "detail": "Equipado ocasionalmente (5 %) por Poliwhirl, Poliwrath, Politoed, Hariyama y Hawlucha salvajes."
+        },
+        {
+          "area": "Habilidad Recogida",
+          "detail": "Muy rara / rara con un Pokémon con la habilidad Recogida de nivel 11 a 30."
         }
       ]
     }
@@ -3346,8 +3410,8 @@
           "detail": "Objeto en el suelo en una de las islas de la bahía (requiere Surf)."
         },
         {
-          "area": "Ruta 12 / Bahía Azul (Pesca)",
-          "detail": "Equipado ocasionalmente (5 %) por Carvanha y Huntail salvajes."
+          "area": "Kalos (Pesca)",
+          "detail": "Equipado ocasionalmente (5 %) por Carvanha (Ruta 22, Caña Buena), Sharpedo (Ruta 22, Supercaña), Huntail (Ruta 12, Supercaña) y Basculin raya roja (Ruta 21, Caña Buena)."
         }
       ]
     }
@@ -3519,8 +3583,8 @@
           "detail": "Objeto en el suelo en una de las islas de la bahía (requiere Surf)."
         },
         {
-          "area": "Ruta 8 / Ruta 12 (Pesca)",
-          "detail": "Equipado ocasionalmente (5 %) por Chinchou, Lanturn y Gorebyss salvajes."
+          "area": "Kalos (Pesca)",
+          "detail": "Equipado ocasionalmente (5 %) por Chinchou (Ciudad Yantra y Bahía Azul, Caña Buena), Lanturn (Ciudad Yantra y Bahía Azul, Supercaña), Relicanth (Pueblo Petroglifo y Ciudad Relieve, Supercaña) y Basculin raya azul (Rutas 15, 16, Ciudad Romantis, Pueblo Mosaico, Gruta Helada, Villa Pokémon y Calle Victoria, Supercaña)."
         }
       ]
     }
@@ -3947,11 +4011,15 @@
       "x": [
         {
           "area": "Ruta 12",
-          "detail": "Objeto en el suelo accesible saltando los desniveles montado en Skiddo."
+          "detail": "Objeto en el suelo accesible saltando los desniveles al noreste montado en Skiddo."
+        },
+        {
+          "area": "Ruta 18 (Combate Inverso)",
+          "detail": "Recompensa aleatoria diaria del Médium Axel al obtener una puntuación de 7 a 9 (entrega 3 unidades si ningún Pokémon cae debilitado)."
         },
         {
           "area": "Superentrenamiento secreto",
-          "detail": "Recompensa repetible al completar el reto del globo de Roserade."
+          "detail": "Recompensa aleatoria repetible en la misión «¡Agilidad en el primer tiempo!» (contra Roserade)."
         }
       ]
     }
@@ -4182,15 +4250,19 @@
       "x": [
         {
           "area": "Cueva Desenlace",
-          "detail": "Objeto en el suelo en el interior de la cueva."
+          "detail": "Objeto en el suelo en el Sótano 2 (extremo oeste)."
         },
         {
           "area": "Ciudad Romantis (Post-Liga)",
-          "detail": "Regalo de un recluta del Team Flare tras superar la Liga Pokémon."
+          "detail": "Regalo de un recluta del Team Flare al noroeste del gimnasio tras superar la Liga Pokémon."
+        },
+        {
+          "area": "Ruta 18 (Combate Inverso)",
+          "detail": "Recompensa aleatoria diaria del Médium Axel al obtener una puntuación de 7 a 9 (entrega 3 unidades si ningún Pokémon cae debilitado)."
         },
         {
           "area": "Superentrenamiento secreto",
-          "detail": "Recompensa repetible al completar el reto del globo de Aegislash."
+          "detail": "Recompensa aleatoria repetible en la misión «¡Contraataque en el segundo tiempo!» (contra Aegislash)."
         }
       ]
     }
@@ -4393,11 +4465,15 @@
       "x": [
         {
           "area": "Ruta 3",
-          "detail": "Objeto en el suelo al otro lado del estanque (requiere Surf)."
+          "detail": "Objeto en el suelo al otro lado del estanque (suroeste, requiere Surf)."
+        },
+        {
+          "area": "Ruta 18 (Combate Inverso)",
+          "detail": "Recompensa aleatoria diaria del Médium Axel al obtener una puntuación de 7 a 9 (entrega 3 unidades si ningún Pokémon cae debilitado)."
         },
         {
           "area": "Superentrenamiento secreto",
-          "detail": "Recompensa repetible al completar el reto del globo de Gallade."
+          "detail": "Recompensa aleatoria repetible en la misión «¡Ristras de balones a diestro y siniestro!» (contra Gallade)."
         }
       ]
     }
@@ -4655,7 +4731,7 @@
       "x": [
         {
           "area": "Hotel Desolación",
-          "detail": "Objeto en el suelo en la sala accesible aprendiendo el truco de patines."
+          "detail": "Objeto en el suelo en la sección accesible desde la Ruta 16 (requiere Golpe Roca entre dos paredes agrietadas)."
         },
         {
           "area": "Ciudad Batik (Mansión Batalla)",
@@ -5945,8 +6021,16 @@
           "detail": "Regalo de una niña en la P3 del edificio frente a la Cafetería Quintaesencia."
         },
         {
-          "area": "Ciudad Témpera",
-          "detail": "Objeto oculto junto a la zona portuaria (usar Zahorí)."
+          "area": "Pueblo Mosaico",
+          "detail": "Objeto oculto regenerable junto a las cascadas (usar Zahorí)."
+        },
+        {
+          "area": "Villa Pokémon (Papeleras)",
+          "detail": "Posible objeto aleatorio en las papeleras que se agitan los jueves."
+        },
+        {
+          "area": "Habilidad Recogida",
+          "detail": "Muy rara (1 %) con un Pokémon con la habilidad Recogida de nivel 51 a 100."
         }
       ]
     }

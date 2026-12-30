@@ -217,6 +217,26 @@ export async function openStoneModal(stoneSlug, stoneName, updateHistory = true)
         } else if (['razor-claw', 'razor-fang'].includes(stoneSlug) && ['diamond', 'pearl', 'platinum', 'heartgold', 'soulsilver'].includes(cleanGameSlug)) {
             priceBadge.className = 'border border-sky-950 bg-sky-200 text-sky-950 text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded shadow-sm leading-tight';
             priceBadge.textContent = 'Frente de Batalla (48 PB)';
+        } else if (['x', 'y'].includes(cleanGameSlug)) {
+            if (['fire-stone', 'water-stone', 'leaf-stone'].includes(stoneSlug)) {
+                priceBadge.className = 'border border-emerald-950 bg-emerald-200 text-emerald-950 text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded shadow-sm leading-tight';
+                priceBadge.textContent = 'Boutique Piedra: 2 100 ₽';
+            } else if (stoneSlug.endsWith('-incense')) {
+                priceBadge.className = 'border border-emerald-950 bg-emerald-200 text-emerald-950 text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded shadow-sm leading-tight';
+                priceBadge.textContent = 'Ciudad Témpera: 9 600 ₽';
+            } else if (['sachet', 'whipped-dream', 'protector', 'electirizer', 'magmarizer', 'dubious-disc', 'reaper-cloth', 'up-grade'].includes(stoneSlug)) {
+                priceBadge.className = 'border border-sky-950 bg-sky-200 text-sky-950 text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded shadow-sm leading-tight';
+                priceBadge.textContent = 'Mansión Batalla (32 PB)';
+            } else if (['razor-claw', 'razor-fang'].includes(stoneSlug)) {
+                priceBadge.className = 'border border-sky-950 bg-sky-200 text-sky-950 text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded shadow-sm leading-tight';
+                priceBadge.textContent = 'Mansión Batalla (48 PB)';
+            } else if (['moon-stone', 'sun-stone', 'thunder-stone', 'shiny-stone', 'dusk-stone', 'dawn-stone'].includes(stoneSlug)) {
+                priceBadge.className = 'border border-sky-950 bg-sky-200 text-sky-950 text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded shadow-sm leading-tight';
+                priceBadge.textContent = 'Superentrenamiento / Kalos';
+            } else {
+                priceBadge.className = 'border border-amber-950 bg-amber-200 text-amber-950 text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded shadow-sm leading-tight';
+                priceBadge.textContent = 'Objeto Especial';
+            }
         } else {
             priceBadge.className = 'border border-amber-950 bg-amber-200 text-amber-950 text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded shadow-sm leading-tight';
             priceBadge.textContent = 'Objeto Limitado';

@@ -323,14 +323,38 @@ def get_evolution_stones_for_game(game_slug: str) -> Dict[str, Any]:
         if int(stone.get("introduced_generation", 1)) > game_gen:
             continue
         games_map = stone.get("games") or {}
+        is_purchasable = bool(stone.get("is_purchasable", False))
+        price = stone.get("price")
+        availability_note = stone.get("availability_note", "")
+        if clean_slug in ("x", "y"):
+            if slug in ("fire-stone", "water-stone", "leaf-stone"):
+                is_purchasable = True
+                price = 2100
+                availability_note = "A la venta por 2 100 ₽ en la Boutique de la Piedra (Ciudad Luminalia) o mediante Superentrenamiento secreto."
+            elif slug.endswith("-incense"):
+                is_purchasable = True
+                price = 9600
+                availability_note = "A la venta por 9 600 ₽ en el puesto de inciensos de Ciudad Témpera."
+            else:
+                is_purchasable = False
+                price = None
+                if slug in FOSSIL_SLUGS:
+                    availability_note = "Objeto fósil restaurable en el Instituto Paleontológico de Pueblo Petroglifo."
+                elif slug.endswith("-stone"):
+                    availability_note = "Obtenible en Kalos (rutas, Superentrenamiento secreto u otros métodos)."
+                elif slug in ("sachet", "whipped-dream", "protector", "electirizer", "magmarizer", "dubious-disc", "reaper-cloth", "up-grade", "razor-claw", "razor-fang"):
+                    availability_note = "Canjeable por PB en la Mansión Batalla (Ciudad Batik) u obtenible en Kalos."
+                else:
+                    availability_note = "Obtenible en Kalos (Pokémon salvajes o ubicaciones fijas)."
+
         entry = {
             "slug": stone.get("slug", slug),
             "name_es": stone.get("name_es", ""),
             "icon_url": stone.get("icon_url", f"/media/items/{slug}.png"),
             "description_es": stone.get("description_es", ""),
-            "is_purchasable": bool(stone.get("is_purchasable", False)),
-            "price": stone.get("price"),
-            "availability_note": stone.get("availability_note", ""),
+            "is_purchasable": is_purchasable,
+            "price": price,
+            "availability_note": availability_note,
             "games": {clean_slug: games_map.get(clean_slug, [])},
         }
         if "category" in stone:
@@ -828,15 +852,19 @@ def resolve_evolution_stone(
             if slug in FOSSIL_SLUGS:
                 availability_note = "Objeto fósil restaurable en el Instituto Paleontológico de Pueblo Petroglifo."
             elif slug.endswith("-incense"):
+                is_purchasable = True
+                price = 9600
                 availability_note = "A la venta por 9 600 ₽ en el puesto de inciensos de Ciudad Témpera."
             elif slug in ('fire-stone', 'water-stone', 'leaf-stone'):
+                is_purchasable = True
+                price = 2100
                 availability_note = "A la venta por 2 100 ₽ en la Boutique de la Piedra (Ciudad Luminalia) o mediante Superentrenamiento secreto."
             elif slug.endswith("-stone"):
                 availability_note = "Obtenible en Kalos (rutas, Superentrenamiento secreto u otros métodos)."
             elif slug in ('sachet', 'whipped-dream', 'protector', 'electirizer', 'magmarizer', 'dubious-disc', 'reaper-cloth', 'up-grade', 'razor-claw', 'razor-fang'):
                 availability_note = "Canjeable por PB en la Mansión Batalla (Ciudad Batik) u obtenible en Kalos."
             else:
-                availability_note = "Obtenible en Kalos (Mansión Batalla, Pokémon salvajes o ubicaciones fijas)."
+                availability_note = "Obtenible en Kalos (Pokémon salvajes o ubicaciones fijas)."
         elif not availability_note or "2.100" in availability_note:
             availability_note = "Objeto limitado. No se encuentra a la venta en tiendas."
 
