@@ -845,12 +845,16 @@
           "detail": "Objeto en el suelo en la zona suroeste, rompiendo rocas montado en Rhyhorn."
         },
         {
+          "area": "Ruta 13",
+          "detail": "Objeto oculto al final del camino detrás del edificio central del lado este, cerca de la Central de Kalos (usar Zahorí)."
+        },
+        {
           "area": "Ruta 18 (Combate Inverso)",
           "detail": "Recompensa aleatoria diaria del Médium Axel al obtener una puntuación de 7 a 9 (entrega 3 unidades si ningún Pokémon cae debilitado)."
         },
         {
           "area": "Escenario de combate (objetos naturales)",
-          "detail": "Posible recompensa al final del combate al golpear rocas anchas o arena endurecida del fondo con Avalancha o Vozarrón en las Rutas 8, 9, 13, 18 y 19."
+          "detail": "Posible recompensa al final del combate al golpear rocas anchas o arena endurecida del fondo con Avalancha, Vozarrón, Estallido, Onda Ígnea o Humareda en las Rutas 8 (zona elevada), 9, 13, 18 y 19."
         },
         {
           "area": "Superentrenamiento secreto",
@@ -1229,7 +1233,7 @@
         },
         {
           "area": "Escenario de combate (objetos naturales)",
-          "detail": "Posible recompensa al final del combate al golpear rocas anchas o arena endurecida del fondo con Avalancha o Vozarrón en las Rutas 8, 9, 13, 18 y 19."
+          "detail": "Posible recompensa al final del combate al golpear rocas anchas o arena endurecida del fondo con Avalancha, Vozarrón, Estallido, Onda Ígnea o Humareda en las Rutas 8 (zona elevada), 9, 13, 18 y 19."
         },
         {
           "area": "Superentrenamiento secreto",
@@ -1592,7 +1596,7 @@
         },
         {
           "area": "Escenario de combate (objetos naturales)",
-          "detail": "Posible recompensa al final del combate al golpear rocas anchas o arena endurecida del fondo con Avalancha o Vozarrón en las Rutas 8, 9, 13, 18 y 19."
+          "detail": "Posible recompensa al final del combate al golpear rocas anchas o arena endurecida del fondo con Avalancha, Vozarrón, Estallido, Onda Ígnea o Humareda en las Rutas 8 (zona elevada), 9, 13, 18 y 19."
         },
         {
           "area": "Superentrenamiento secreto",
@@ -1963,7 +1967,7 @@
         },
         {
           "area": "Escenario de combate (objetos naturales)",
-          "detail": "Posible recompensa al final del combate al golpear rocas anchas o arena endurecida del fondo con Avalancha o Vozarrón en las Rutas 8, 9, 13, 18 y 19."
+          "detail": "Posible recompensa al final del combate al golpear rocas anchas o arena endurecida del fondo con Avalancha, Vozarrón, Estallido, Onda Ígnea o Humareda en las Rutas 8 (zona elevada), 9, 13, 18 y 19."
         },
         {
           "area": "Superentrenamiento secreto",
@@ -3059,7 +3063,7 @@
         },
         {
           "area": "Pueblo Petroglifo / Ciudad Relieve (Pesca)",
-          "detail": "Equipado ocasionalmente (5 %) por Horsea y Seadra salvajes (y Dratini/Dragonair en Ruta 21)."
+          "detail": "Equipado ocasionalmente (5 %) por Horsea y Seadra salvajes (Pueblo Petroglifo / Ciudad Relieve), y por Dratini/Dragonair en Ruta 21 (o Dragonair en Safari Amistad de tipo Dragón)."
         }
       ]
     }
@@ -3407,7 +3411,7 @@
       "x": [
         {
           "area": "Bahía Azul",
-          "detail": "Objeto en el suelo en una de las islas de la bahía (requiere Surf)."
+          "detail": "Objeto en el suelo en la isla suroeste, entre la hierba hacia el noreste (requiere Surf)."
         },
         {
           "area": "Kalos (Pesca)",
@@ -3580,7 +3584,7 @@
       "x": [
         {
           "area": "Bahía Azul",
-          "detail": "Objeto en el suelo en una de las islas de la bahía (requiere Surf)."
+          "detail": "Objeto en el suelo en la isla suroeste, entre la hierba hacia el sur (requiere Surf)."
         },
         {
           "area": "Kalos (Pesca)",
@@ -4628,11 +4632,7 @@
       "x": [
         {
           "area": "Mazmorra Rara (Villa Pokémon)",
-          "detail": "Objeto oculto en una roca dentro de la cueva (post-Liga)."
-        },
-        {
-          "area": "Ciudad Batik (Safari Amistad • Tipo Normal)",
-          "detail": "Equipado ocasionalmente (50 %) por Chansey salvajes."
+          "detail": "Objeto oculto regenerable en una roca a la izquierda de Mewtwo dentro de la cueva (post-Liga)."
         }
       ]
     }
@@ -5171,7 +5171,7 @@
       "x": [
         {
           "area": "Cueva Desenlace",
-          "detail": "Objeto en el suelo en los niveles inferiores de la cueva."
+          "detail": "Objeto en el suelo en el Sótano 1, entre dos salientes en la parte este."
         },
         {
           "area": "Ciudad Batik (Mansión Batalla)",
