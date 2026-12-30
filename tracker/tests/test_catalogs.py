@@ -5387,7 +5387,8 @@ class GlobalFormContractInvariantsTests(TestCase):
         self.assertIn("detrás del Centro Pokémon", sun_blob)
         self.assertIn("Malena", sun_blob)
         self.assertIn("Solrock", sun_blob)
-        self.assertIn("niveles 31 a 100", sun_blob)
+        self.assertIn("Nv. 31–50", sun_blob)
+        self.assertIn("Nv. 51–100", sun_blob)
         self.assertNotIn("Concurso de Bichos", sun["availability_note"])
         self.assertEqual(reg_by[549].evolution_stone["locations"], sun["locations"])  # Lilligant
 
@@ -5404,7 +5405,8 @@ class GlobalFormContractInvariantsTests(TestCase):
         moon_blob = json.dumps(moon["locations"], ensure_ascii=False)
         self.assertIn("Bosque Azulejo", moon_blob)
         self.assertIn("Lunatone", moon_blob)
-        self.assertIn("niveles 41 a 100", moon_blob)
+        self.assertIn("Nv. 41–60", moon_blob)
+        self.assertIn("Nv. 61–100", moon_blob)
         self.assertNotIn("Museo de Ciudad Esmalte", moon_blob)
         self.assertNotIn("Castillo Ancestral", moon_blob)
         self.assertNotIn("Boquete Gigante", moon_blob)
@@ -5425,7 +5427,7 @@ class GlobalFormContractInvariantsTests(TestCase):
         kings_areas = [l["area"] for l in stones_catalog["kings-rock"]["games"]["black"]]
         self.assertIn("Ciudad Teja", kings_areas)
         self.assertIn("Habilidad Recogida", kings_areas)
-        self.assertIn("niveles 11 a 30", json.dumps(stones_catalog["kings-rock"]["games"]["black"], ensure_ascii=False))
+        self.assertIn("Nv. 11–30", json.dumps(stones_catalog["kings-rock"]["games"]["black"], ensure_ascii=False))
         self.assertNotIn("Pueblo Arcilla", kings_areas)
         self.assertEqual(
             [l["area"] for l in stones_catalog["electirizer"]["games"]["black"]],
@@ -5449,7 +5451,7 @@ class GlobalFormContractInvariantsTests(TestCase):
 
         prism_blob = json.dumps(stones_catalog["prism-scale"]["games"]["black"], ensure_ascii=False)
         self.assertIn("Pueblo Arenisca", prism_blob)
-        self.assertIn("niveles 51 a 100", prism_blob)
+        self.assertIn("Nv. 51–100", prism_blob)
         self.assertNotIn("Puente Villa", prism_blob)
         self.assertNotIn("buscatesoros", prism_blob)
 
@@ -5497,7 +5499,7 @@ class GlobalFormContractInvariantsTests(TestCase):
                 for m in reclut_re.finditer(blob):
                     ctx = blob[max(0, m.start() - 30):min(len(blob), m.end() + 40)]
                     self.assertTrue(
-                        "Equipo Galaxia" in ctx or "Equipo Plasma" in ctx,
+                        "Equipo Galaxia" in ctx or "Equipo Plasma" in ctx or "Team Flare" in ctx,
                         f"{cat_path.name} #{e.pokemon.national_number} ({e.pokemon.display_name}) contiene 'reclut' indebido: {ctx}",
                     )
 

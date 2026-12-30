@@ -359,7 +359,7 @@
         },
         {
           "area": "Habilidad Recogida",
-          "detail": "Recogida aleatoriamente tras combates por Pokémon con la habilidad Recogida (niveles 41 a 100)."
+          "detail": "Tras cada combate (10 % de activación si no lleva objeto equipado): 4 % en Nv. 41–60 (0,4 % real por combate) y 10 % en Nv. 61–100 (1 % real por combate)."
         }
       ],
       "white": [
@@ -385,7 +385,7 @@
         },
         {
           "area": "Habilidad Recogida",
-          "detail": "Recogida aleatoriamente tras combates por Pokémon con la habilidad Recogida (niveles 41 a 100)."
+          "detail": "Tras cada combate (10 % de activación si no lleva objeto equipado): 4 % en Nv. 41–60 (0,4 % real por combate) y 10 % en Nv. 61–100 (1 % real por combate)."
         }
       ],
       "black-2": [
@@ -429,7 +429,7 @@
         },
         {
           "area": "Habilidad Recogida",
-          "detail": "Puede recogerse tras combatir con un Pokémon con Recogida (Nv. 41–100)."
+          "detail": "Tras cada combate (10 % de activación si no lleva objeto equipado): 4 % en Nv. 41–60 (0,4 % real por combate) y 10 % en Nv. 61–100 (1 % real por combate)."
         }
       ],
       "white-2": [
@@ -473,7 +473,7 @@
         },
         {
           "area": "Habilidad Recogida",
-          "detail": "Puede recogerse tras combatir con un Pokémon con Recogida (Nv. 41–100)."
+          "detail": "Tras cada combate (10 % de activación si no lleva objeto equipado): 4 % en Nv. 41–60 (0,4 % real por combate) y 10 % en Nv. 61–100 (1 % real por combate)."
         }
       ],
       "x": [
@@ -2142,7 +2142,7 @@
         },
         {
           "area": "Habilidad Recogida",
-          "detail": "Recogida aleatoriamente tras combates por Pokémon con la habilidad Recogida (niveles 31 a 100)."
+          "detail": "Tras cada combate (10 % de activación si no lleva objeto equipado): 4 % en Nv. 31–50 (0,4 % real por combate) y 10 % en Nv. 51–100 (1 % real por combate)."
         }
       ],
       "white": [
@@ -2168,7 +2168,7 @@
         },
         {
           "area": "Habilidad Recogida",
-          "detail": "Recogida aleatoriamente tras combates por Pokémon con la habilidad Recogida (niveles 31 a 100)."
+          "detail": "Tras cada combate (10 % de activación si no lleva objeto equipado): 4 % en Nv. 31–50 (0,4 % real por combate) y 10 % en Nv. 51–100 (1 % real por combate)."
         }
       ],
       "black-2": [
@@ -2216,7 +2216,7 @@
         },
         {
           "area": "Habilidad Recogida",
-          "detail": "Puede recogerse tras combatir con un Pokémon con Recogida (Nv. 31–100)."
+          "detail": "Tras cada combate (10 % de activación si no lleva objeto equipado): 4 % en Nv. 31–50 (0,4 % real por combate) y 10 % en Nv. 51–100 (1 % real por combate)."
         }
       ],
       "white-2": [
@@ -2264,7 +2264,7 @@
         },
         {
           "area": "Habilidad Recogida",
-          "detail": "Puede recogerse tras combatir con un Pokémon con Recogida (Nv. 31–100)."
+          "detail": "Tras cada combate (10 % de activación si no lleva objeto equipado): 4 % en Nv. 31–50 (0,4 % real por combate) y 10 % en Nv. 51–100 (1 % real por combate)."
         }
       ],
       "x": [
@@ -2346,6 +2346,10 @@
         {
           "area": "Salvaje equipado",
           "detail": "Equipada raramente en Hariyama salvajes (5% de probabilidad en Calle Victoria)."
+        },
+        {
+          "area": "Habilidad Recogida",
+          "detail": "Tras cada combate (10 % de activación si no lleva objeto equipado): 1 % a cualquier nivel (0,1 % real por combate)."
         }
       ],
       "sapphire": [
@@ -2356,6 +2360,10 @@
         {
           "area": "Salvaje equipado",
           "detail": "Equipada raramente en Hariyama salvajes (5% de probabilidad en Calle Victoria)."
+        },
+        {
+          "area": "Habilidad Recogida",
+          "detail": "Tras cada combate (10 % de activación si no lleva objeto equipado): 1 % a cualquier nivel (0,1 % real por combate)."
         }
       ],
       "emerald": [
@@ -2373,7 +2381,7 @@
         },
         {
           "area": "Habilidad Recogida",
-          "detail": "Un Pokémon con la habilidad Recogida de nivel alto puede hallarla con un 1% de probabilidad tras un combate."
+          "detail": "Tras cada combate (10 % de activación si no lleva objeto equipado): 1 % en Nv. 11–30 (0,1 % real por combate)."
         }
       ],
       "firered": [
@@ -2415,7 +2423,7 @@
         },
         {
           "area": "Habilidad Recogida",
-          "detail": "Probabilidad aleatoria con Pokémon de Lv 11 a 30."
+          "detail": "Tras cada combate (10 % de activación si no lleva objeto equipado): 1 % en Nv. 11–30 (0,1 % real por combate)."
         }
       ],
       "pearl": [
@@ -2429,7 +2437,7 @@
         },
         {
           "area": "Habilidad Recogida",
-          "detail": "Probabilidad aleatoria con Pokémon de Lv 11 a 30."
+          "detail": "Tras cada combate (10 % de activación si no lleva objeto equipado): 1 % en Nv. 11–30 (0,1 % real por combate)."
         }
       ],
       "platinum": [
@@ -2443,7 +2451,7 @@
         },
         {
           "area": "Habilidad Recogida",
-          "detail": "Probabilidad aleatoria con Pokémon de Lv 11 a 30."
+          "detail": "Tras cada combate (10 % de activación si no lleva objeto equipado): 1 % en Nv. 11–30 (0,1 % real por combate)."
         }
       ],
       "heartgold": [
@@ -2458,6 +2466,10 @@
         {
           "area": "Pokémon salvajes",
           "detail": "Equipada raramente en Poliwhirl y Slowpoke salvajes (5% prob.)."
+        },
+        {
+          "area": "Habilidad Recogida",
+          "detail": "Tras cada combate (10 % de activación si no lleva objeto equipado): 1 % en Nv. 11–30 (0,1 % real por combate)."
         }
       ],
       "soulsilver": [
@@ -2472,6 +2484,10 @@
         {
           "area": "Pokémon salvajes",
           "detail": "Equipada raramente en Poliwhirl y Slowpoke salvajes (5% prob.)."
+        },
+        {
+          "area": "Habilidad Recogida",
+          "detail": "Tras cada combate (10 % de activación si no lleva objeto equipado): 1 % en Nv. 11–30 (0,1 % real por combate)."
         }
       ],
       "black": [
@@ -2489,7 +2505,7 @@
         },
         {
           "area": "Habilidad Recogida",
-          "detail": "Recogida aleatoriamente tras combates por Pokémon con la habilidad Recogida (niveles 11 a 30, 1 % de probabilidad)."
+          "detail": "Tras cada combate (10 % de activación si no lleva objeto equipado): 1 % en Nv. 11–30 (0,1 % real por combate)."
         }
       ],
       "white": [
@@ -2507,7 +2523,7 @@
         },
         {
           "area": "Habilidad Recogida",
-          "detail": "Recogida aleatoriamente tras combates por Pokémon con la habilidad Recogida (niveles 11 a 30, 1 % de probabilidad)."
+          "detail": "Tras cada combate (10 % de activación si no lleva objeto equipado): 1 % en Nv. 11–30 (0,1 % real por combate)."
         }
       ],
       "black-2": [
@@ -2533,7 +2549,7 @@
         },
         {
           "area": "Habilidad Recogida",
-          "detail": "Puede recogerse tras combatir con un Pokémon con Recogida (Nv. 11–30)."
+          "detail": "Tras cada combate (10 % de activación si no lleva objeto equipado): 1 % en Nv. 11–30 (0,1 % real por combate)."
         }
       ],
       "white-2": [
@@ -2559,7 +2575,7 @@
         },
         {
           "area": "Habilidad Recogida",
-          "detail": "Puede recogerse tras combatir con un Pokémon con Recogida (Nv. 11–30)."
+          "detail": "Tras cada combate (10 % de activación si no lleva objeto equipado): 1 % en Nv. 11–30 (0,1 % real por combate)."
         }
       ],
       "x": [
@@ -3817,7 +3833,7 @@
         },
         {
           "area": "Habilidad Recogida",
-          "detail": "Probabilidad aleatoria con Pokémon de Lv 41 o superior."
+          "detail": "Tras cada combate (10 % de activación si no lleva objeto equipado): 4 % en Nv. 41–60 (0,4 % real por combate) y 10 % en Nv. 61–100 (1 % real por combate)."
         }
       ],
       "pearl": [
@@ -3831,7 +3847,7 @@
         },
         {
           "area": "Habilidad Recogida",
-          "detail": "Probabilidad aleatoria con Pokémon de Lv 41 o superior."
+          "detail": "Tras cada combate (10 % de activación si no lleva objeto equipado): 4 % en Nv. 41–60 (0,4 % real por combate) y 10 % en Nv. 61–100 (1 % real por combate)."
         }
       ],
       "platinum": [
@@ -3849,7 +3865,7 @@
         },
         {
           "area": "Habilidad Recogida",
-          "detail": "Probabilidad aleatoria con Pokémon de Lv 41 o superior."
+          "detail": "Tras cada combate (10 % de activación si no lleva objeto equipado): 4 % en Nv. 41–60 (0,4 % real por combate) y 10 % en Nv. 61–100 (1 % real por combate)."
         }
       ],
       "heartgold": [
@@ -3868,6 +3884,10 @@
         {
           "area": "Parque Nacional (Concurso de Captura de Bichos)",
           "detail": "Posible premio por el 1.er puesto tras desbloquear la Pokédex Nacional."
+        },
+        {
+          "area": "Habilidad Recogida",
+          "detail": "Tras cada combate (10 % de activación si no lleva objeto equipado): 4 % en Nv. 41–60 (0,4 % real por combate) y 10 % en Nv. 61–100 (1 % real por combate)."
         }
       ],
       "soulsilver": [
@@ -3886,6 +3906,10 @@
         {
           "area": "Parque Nacional (Concurso de Captura de Bichos)",
           "detail": "Posible premio por el 1.er puesto tras desbloquear la Pokédex Nacional."
+        },
+        {
+          "area": "Habilidad Recogida",
+          "detail": "Tras cada combate (10 % de activación si no lleva objeto equipado): 4 % en Nv. 41–60 (0,4 % real por combate) y 10 % en Nv. 61–100 (1 % real por combate)."
         }
       ],
       "black": [
@@ -4052,7 +4076,7 @@
         },
         {
           "area": "Habilidad Recogida",
-          "detail": "Probabilidad aleatoria con Pokémon de Lv 31 o superior."
+          "detail": "Tras cada combate (10 % de activación si no lleva objeto equipado): 4 % en Nv. 31–50 (0,4 % real por combate) y 10 % en Nv. 51–100 (1 % real por combate)."
         }
       ],
       "pearl": [
@@ -4070,7 +4094,7 @@
         },
         {
           "area": "Habilidad Recogida",
-          "detail": "Probabilidad aleatoria con Pokémon de Lv 31 o superior."
+          "detail": "Tras cada combate (10 % de activación si no lleva objeto equipado): 4 % en Nv. 31–50 (0,4 % real por combate) y 10 % en Nv. 51–100 (1 % real por combate)."
         }
       ],
       "platinum": [
@@ -4088,7 +4112,7 @@
         },
         {
           "area": "Habilidad Recogida",
-          "detail": "Probabilidad aleatoria con Pokémon de Lv 31 o superior."
+          "detail": "Tras cada combate (10 % de activación si no lleva objeto equipado): 4 % en Nv. 31–50 (0,4 % real por combate) y 10 % en Nv. 51–100 (1 % real por combate)."
         }
       ],
       "heartgold": [
@@ -4111,6 +4135,10 @@
         {
           "area": "Parque Nacional (Concurso de Captura de Bichos)",
           "detail": "Posible premio por el 1.er puesto tras desbloquear la Pokédex Nacional."
+        },
+        {
+          "area": "Habilidad Recogida",
+          "detail": "Tras cada combate (10 % de activación si no lleva objeto equipado): 4 % en Nv. 31–50 (0,4 % real por combate) y 10 % en Nv. 51–100 (1 % real por combate)."
         }
       ],
       "soulsilver": [
@@ -4133,6 +4161,10 @@
         {
           "area": "Parque Nacional (Concurso de Captura de Bichos)",
           "detail": "Posible premio por el 1.er puesto tras desbloquear la Pokédex Nacional."
+        },
+        {
+          "area": "Habilidad Recogida",
+          "detail": "Tras cada combate (10 % de activación si no lleva objeto equipado): 4 % en Nv. 31–50 (0,4 % real por combate) y 10 % en Nv. 51–100 (1 % real por combate)."
         }
       ],
       "black": [
@@ -4291,7 +4323,7 @@
         },
         {
           "area": "Habilidad Recogida",
-          "detail": "Encontrada aleatoriamente por un Pokémon con la habilidad Recogida de nivel 51 o superior."
+          "detail": "Tras cada combate (10 % de activación si no lleva objeto equipado): 4 % en Nv. 51–70 (0,4 % real por combate) y 10 % en Nv. 71–100 (1 % real por combate)."
         }
       ],
       "pearl": [
@@ -4305,7 +4337,7 @@
         },
         {
           "area": "Habilidad Recogida",
-          "detail": "Encontrada aleatoriamente por un Pokémon con la habilidad Recogida de nivel 51 o superior."
+          "detail": "Tras cada combate (10 % de activación si no lleva objeto equipado): 4 % en Nv. 51–70 (0,4 % real por combate) y 10 % en Nv. 71–100 (1 % real por combate)."
         }
       ],
       "platinum": [
@@ -4323,7 +4355,7 @@
         },
         {
           "area": "Habilidad Recogida",
-          "detail": "Probabilidad aleatoria con Pokémon de Lv 51 o superior."
+          "detail": "Tras cada combate (10 % de activación si no lleva objeto equipado): 4 % en Nv. 51–70 (0,4 % real por combate) y 10 % en Nv. 71–100 (1 % real por combate)."
         }
       ],
       "heartgold": [
@@ -4346,6 +4378,10 @@
         {
           "area": "Parque Nacional (Concurso de Captura de Bichos)",
           "detail": "Posible premio por el 1.er puesto tras desbloquear la Pokédex Nacional."
+        },
+        {
+          "area": "Habilidad Recogida",
+          "detail": "Tras cada combate (10 % de activación si no lleva objeto equipado): 4 % en Nv. 51–70 (0,4 % real por combate) y 10 % en Nv. 71–100 (1 % real por combate)."
         }
       ],
       "soulsilver": [
@@ -4368,6 +4404,10 @@
         {
           "area": "Parque Nacional (Concurso de Captura de Bichos)",
           "detail": "Posible premio por el 1.er puesto tras desbloquear la Pokédex Nacional."
+        },
+        {
+          "area": "Habilidad Recogida",
+          "detail": "Tras cada combate (10 % de activación si no lleva objeto equipado): 4 % en Nv. 51–70 (0,4 % real por combate) y 10 % en Nv. 71–100 (1 % real por combate)."
         }
       ],
       "black": [
@@ -5954,7 +5994,7 @@
         },
         {
           "area": "Habilidad Recogida",
-          "detail": "Recogida aleatoriamente tras combates por Pokémon con la habilidad Recogida (niveles 51 a 100)."
+          "detail": "Tras cada combate (10 % de activación si no lleva objeto equipado): 1 % en Nv. 51–100 (0,1 % real por combate)."
         }
       ],
       "white": [
@@ -5968,7 +6008,7 @@
         },
         {
           "area": "Habilidad Recogida",
-          "detail": "Recogida aleatoriamente tras combates por Pokémon con la habilidad Recogida (niveles 51 a 100)."
+          "detail": "Tras cada combate (10 % de activación si no lleva objeto equipado): 1 % en Nv. 51–100 (0,1 % real por combate)."
         }
       ],
       "black-2": [
@@ -5990,7 +6030,7 @@
         },
         {
           "area": "Habilidad Recogida",
-          "detail": "Puede recogerse tras combatir con un Pokémon con Recogida (Nv. 51–100)."
+          "detail": "Tras cada combate (10 % de activación si no lleva objeto equipado): 1 % en Nv. 51–100 (0,1 % real por combate)."
         }
       ],
       "white-2": [
@@ -6012,7 +6052,7 @@
         },
         {
           "area": "Habilidad Recogida",
-          "detail": "Puede recogerse tras combatir con un Pokémon con Recogida (Nv. 51–100)."
+          "detail": "Tras cada combate (10 % de activación si no lleva objeto equipado): 1 % en Nv. 51–100 (0,1 % real por combate)."
         }
       ],
       "x": [

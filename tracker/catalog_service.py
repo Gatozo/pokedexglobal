@@ -442,6 +442,12 @@ class CatalogEntry:
         if self._evolution_stone is not None:
             if isinstance(self._evolution_stone, dict):
                 st = dict(self._evolution_stone)
+                slug = st.get("slug")
+                if slug:
+                    from .utils import resolve_evolution_stone
+                    live = resolve_evolution_stone(item_slug=slug, game_slug=self.game_slug)
+                    if live:
+                        st.update(live)
                 if not st.get("icon_url") and st.get("sprite_url"):
                     st["icon_url"] = st["sprite_url"]
                 if not st.get("sprite_url") and st.get("icon_url"):
